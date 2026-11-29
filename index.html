@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v51.25（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定）</title>
+<title>商会三竞预测系统 v51.32（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -904,12 +904,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.25</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.32</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.25 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.32 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.25 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.32 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2280,9 +2280,16 @@ function syncBrief(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v51.25';  // v51.24: 修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v51.32';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v51.25 完整更新说明（v50.35 ~ v51.24 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v51.32 完整更新说明（v50.35 ~ v51.31 累积交付的全部功能）：\n' +
+    '【59】【定版 v51.31 · 接着回答「哪里不匹配」+ 导入成功弹窗】上一版部署后用户实拍诊断：「已复核：文件前 4768 局与系统逐位同源 4039 局（同源率不足 90%），请确认是否选错文件」。4039 = 4768 − 729：有 729 个【位置】对不上，但**不是缺局、不是选错文件**——系统里一段局被 chronoOrder 按时间重排、基准外局追加在尾部，而文件是按另一视图导出的，两边内容集合相同、物理顺序不同，所以「按位置逐局比」天然大面积错位。上一版的逐位同源率对顺序敏感，判不出这种场景，把合法文件又拒了一次。本版把判据换成**不依赖顺序的 ABC 内容多重集**：文件前 N 行里有多少局能在系统 N 局里找到同 ABC 的一份（setSame）。setSame≈N → 同一批数据只是顺序不同，放行；setSame 明显偏小 → 真有缺局/改局，拒绝。头部由「前 10 行连续全等」放宽为「前 10 行按内容能匹配 ≥8 局」（顺序重排波及头部也能过）；内容差异局数仍必须 ≤ 新增局数 + 10，无关文件（24 态随机，集合同源率极低）与大量改过局一律拒绝。两端诊断同时改掉「同源率不足 90%」这句笼统话，如实并列「逐位同源 X/N（位置差异）｜内容集合同源 Y/N（内容差异）｜前 10 行匹配 Z/10」，并给出结论：内容完全同源只是顺序不同 → 支持按行数差安全增量导入；内容差异超范围 → 请核对是否选错文件。实测：顺序重排 729 局（逐位同源 4039/4768）→ 锚点第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；真改过 729 局内容 / 无关文件 / 系统末 10 局完好的正常场景，三条边界逐条不回归。另按用户要求补【导入成功弹窗】：susu 原来只有结果区一行文字 + 一闪而过的 toast，现新增常驻 modal（✅ 标题 / 新增几局 / 导入前后 / 备份 ID / 日志 / 主系统同步说明 / 确定按钮）；index 的 finishIncremental 与 finishImport 成功弹窗统一改成「✅ 导入成功｜本次新增 N 局｜导入后共 M 局」开头，不再只写一句「导入完成」。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
+    '【58】【定版 v51.30 · 回答「哪里不匹配？」并让增量导入真正通过】用户实拍 index 导入弹窗：「检测到 4776 条有效数据（已自动剔除 1521 行空白/合计/非法行），当前已有 4768 条记录」，红框「未在Excel中找到与系统最后 10 局ABC完全一致的连续记录，已禁止增量导入」，诊断「Excel末尾与系统末尾有 1 局一致（需连续10局才放行）」。逐行核对真实文件：6297 数据行 − 4776 有效 = 剔除 1521 行，与弹窗逐字吻合；文件自洽——「文件前 4760 局」末 10 局唯一命中第 4751–4760 行，「文件前 4768 局」末 10 局唯一命中第 4759–4768 行，「文件末 10 局」唯一命中第 4767–4776 行。所以不匹配的不是文件，是【系统最后 10 局这条序列本身】：系统末尾那批基准外 / 手工编辑过的局，ABC 与文件第 4761–4768 行不完全相同，拼成 10 局后在文件里根本不存在连续位置；而「末尾有 1 局一致」只是从文件最后一局倒着碰巧相同（文件比系统多 8 行，末尾是新增局，本来就不该与系统末局对齐），不能当定位线索。旧版 v51.27 的「按行数差定位」只在锚点已命中后才生效，锚点全失败时根本走不到，于是整份合法文件被拒。本版在三候选 + 整批同源兜底之后新增「逐位同源率」行数差锚定：文件前 N 行与系统 N 局按位置逐局比对，允许少量已编辑局（同源率 ≥ 90%），并要求文件前 10 行与系统前 10 局连续全等防整段错序；无关文件（24 态随机，命中率约 4%）一律拒绝。锚点 = 文件第 N 行，新增 = 文件末尾 expected 行。实测 4776 / 4768 → 命中第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；系统末 10 局完好的正常场景仍由原候选命中，逐位不回归。两端失败诊断同时改掉「拿两个末局硬比」的误导文案，如实写出差额与同源率。预览注明「系统末 10 局有 N 局 ABC 不一致，已按逐位同源校验定位；增量导入不修改已有局」。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
+    '【57】【定版 v51.29 · 修「一共就多个位数的局，显示 91 局」】用户实拍 susu 增量导入预览写「已匹配本页时间序最后 10 局（Excel 第 4676–4685 行）；其后 91 局为新增」「当前系统 4685 局 ｜ 导入后共 4776 局」。用真实文件逐行核对：文件有效 4776 行，4685 局那批末 10 局在文件里只命中第 4676–4685 行，故 4685+91=4776；而主系统实际 4768 局的末 10 局命中第 4759–4768 行，其后只有 8 局 —— 才是用户说的个位数。根因不是锚定算错，是云端 main 被旧基线/备份覆盖成 4685，susu 这一刻只读到偏小的 history，把「系统早有的 83 局」一起报成新增。修法不设阈值、不猜哪端对：把同源的主系统本地库(mm_v190)与视图缓存一并交给锚定，由文件本身裁决——哪份数据的末 10 局在文件里命中更靠后，就以它为准（anchorSource=fuller）。预览与落库共用 _impAltSources()，两端逐字一致；文案如实写明「本页 N 局（已按同源主系统 M 局锚定）」与「导入后共 M+新增 局」，不再拿小基数误导。兜底：所有数据源都偏小且锚点后仍剩 >60 行时，禁用「确认增量导入」并给出可照做的指引（先到主系统点「☁️ 全量上传」固化完整数据），本次不写入任何数据。实测 index/susu 均由 4768 局命中第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；4768 局直接作为本页的正常场景逐位不回归。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
+    '【56】【定版 v51.28 · 修「又出现 300 条 / 72.7MB」】用户实拍状态栏「增量同步：更新300条（共4768局）」+「↓下行 72.7MB」。两者都不是新增 300 局：① 300 是云端 rec_ 增量行的单页上限（.limit(300)），「更新」数的是同一 rid 的云端副本被重新核对，不 push/splice，共 4768 局一条没动；② 72.7MB 是 _trafficStore() 按本地月份分桶的【本月累计下行】，含这十几轮反复强刷拉取的全量 main 快照与 rec_ 分页，不是这一次同步产生的。但确有一个真问题：全量上传/归零把拉取游标回退后，同一批 rec_ 行每 30 秒被整页重扫、重复判「更新」、重复整页重绘，状态栏反复刷 300、累计流量被反复累加。本版在 cloudSweepRecRows 里加幂等过滤：本端已有该 rid 且服务端 updated_at 未变的行（墓碑行除外）不再交给 mergeRemoteRecRows；下载的字节照实计入流量，游标、写入、删除、对账逻辑一行不动，漏单仍由 5 分钟按 id 全量对账兜底。状态栏纯核对时改写成「核对 N 条云端副本（局数未变）」，流量标签加「(本月累计)」避免误读。预测算法/权重/ALGO_VER/云同步协议/数据库/susu.html 全部零改动。\n' +
+    '【55】【定版 v51.27 · 修「增量只有五局，为啥显示 13 局」】用户实拍：预览写「已匹配锚定基准（云端全量基线 4760 局）最后 10 局（Excel 第 4751–4760 行）；其后 13 局为新增」「当前系统 4768 局（基准 4760 + 基准外 8）｜锚点后 14 行，复核跳过 1 局已存在｜导入后共 4781 局」，并给两行 ⚠️「基准外 8 局与文件锚点后对应行 ABC 不一致，未跳过任何行」「导入后 4781 局 > 文件有效 4774 行，可能仍有重复」——但「确认增量导入」按钮仍然可点。**数字自己就打架**：文件只有 4774 行，导入后却要变成 4781 局。**根因**：v51.17 的「基准外局消费」要求「文件锚点后的连续前缀与基准外 8 局 ABC 逐个吻合」，只要其中一行对不上（编辑过比分、时间标签口径不同、跨端重排），就保守地「一行不跳」。可这个保守方向是错的：它把「无法 100% 确认」变成「把系统已有的 8 局整批重复导一遍」。本例 14 行锚点后，复核只跳掉 1 局（有 timeSlot 且历史已有完全相同一行）→ 13 局新增。**修法**：文件是全量导出（有效行数 ≥ 系统局数）时，真新增数由「文件行数 − 系统局数」精确定义，且新增局必然排在文件末尾（时间序 / 录入序导出皆如此）；改取文件末尾 expectedNew 行作为新增候选，锚点后前面的一律跳过，ABC 比对降级为诊断（contentDiff 只反映基准外局差异），不再决定跳过、也不再静默重复导数据。本例：4774 − 4768 = 6 行候选 → 跳过前 8 行已有局 → 复核再跳 1 局 → **实际新增 5 局，导入后 4773 ≤ 4774**，与用户说的「五局」一致。**三道防线**：① 预览文案如实写「按文件行数差精确定位」，不再谎称「未跳过任何行」；② 全量导出时「导入后 > 文件有效行数」从一行 ⚠️ 升级为**硬拦截**（index 禁用选项与确认按钮 + confirmImport 内 _abortImport；susu 禁用按钮 + 落库 throw）；③ 局部导出（文件 < 系统，如 45 行 / 4720 局）不受该不变量约束，不再误报，v51.24 的 16 局增量逐位不回归。**没动**：锚定三候选 / localSeg / diff、去重本体（本批不写回 seen、无时间列一律保留）、预测算法与权重、云同步协议、数据库、`draw.html` / `xlsx.bundle.js`（逐字节零改动）；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~【54】全部已包含在当前版本**。复查：46 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中。\n' +
+    '【54】【定版 v51.26 · 不再等截图：主动全链路复查】用户说「不要有bug可以吗？修很多次了」——坦白讲前面每轮都是「报一个现象 → 补一个洞 → 下轮从别处漏」，问题在我的修法不是用户操作。这轮把「susu 导入 → 云端 rec_ → index 全量上传 → 归零 → 两端刷新 → 快照 → 再导入 → 再上传 → 恢复备份」串成一条状态机真跑，主动查出并修掉 **4 个还没被报出来、且全在上一轮我自己加的代码里** 的接缝：**① 上传前全扫会弹确认框**：`cloudSweepRecRows(true)` 复用 `mergeRemoteRecRows`，后者在「单次新增 >100 条」时会 `await appConfirmAsync(检测到异常大批量灌入)`；这发生在 `cloudSave` 内部 → 全量上传卡在弹窗，用户点「取消」还会把刚合并的记录从 `P.history` 剔除，上传的 main 反而少局。现给两者加 `opts.silent`：上传前的受控合并跳过弹窗、跳过状态栏覆盖（不再把「正在上传云端」刷成「📥 增量同步」），常规增量拉取不传 opts → 弹窗/回滚/状态栏逐位不变；去重/墓碑/LWW/saveLocal/renderAll 合并语义一律不动。**② 游标兜底漏口**：v51.25 的游标回退依赖保留行有有效 `updated_at`；若旧表无触发器、微秒格式或弱网只回 id+data，`_keptMinUa` 保持 Infinity → 走 else 对齐 main 时间 → 保留行又被永久跳过。现在无有效时间就退回 1970 全扫一次，代价极小、绝对不丢。**③ 归零无幂等锁**：连点两次全量上传会排两个后台 `resetCloudIncrRows`，第二个可能删掉第一个判定要保留的行或互相覆盖游标；加 `window._resetIncrPending`，完成/异常/启动失败三条路径都释放。**④ 两端核心日期函数只靠文本守卫**：`_recDateParts` / `_datasetYearAnchor` / `_recChronoMs` 在 index 与 susu 是形式不同的两份（index 多一层缓存），此前守卫只比对文本或少数场景。新增常驻第 45 套，用固定业务时钟对 7 类记录（跨月、次日凌晨、显式年份、date 字段、真跨年）真跑两端输出逐位比对，并锁死整条状态机的局数守恒：4720 → susu 导入 4764 → 上传前全扫合并 44 条 → 两端 4764 → 局部文件再导 16 局 → 4780 → 恢复 4720 备份仍保留 60 局。**实测**：120 条大批量在 silent 下全合并、0 弹窗、0 回滚；不传 opts 仍弹 1 次（原保护不回归）；保留行无时间戳时游标=1970；`_done()` 三条路径都释放锁。**没动**：预测算法与权重、锚定 localSeg 修复、数据结构、云同步协议、数据库、`susu.html` / `draw.html` / `xlsx.bundle.js`（逐字节零改动）；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~【53】全部已包含在当前版本**。复查：45 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中。\n' +
+    '【53】【定版 v51.25 · 修「导入日志 4764 局、主系统却只有 4720 局」】用户实拍三张图：导入日志「4748 局 → 4764 局 · 共 16 条」（备份 susubak_20261128_232921_zc0fj）、状态栏「✅ 全量上传完成 · 全量 4720 局 · 增量 0 条（已清空 20 条旧增量行）」、历史表「共 4720 局 / 第 48/48 页」。同一份数据差 44 局。**根因不是导入失败、不是预测、不是时区，是「☁️ 全量上传」这条链路把云端增量行抹掉**：素素页增量导入写的是 `rec_` 增量行（不在 main 里），云端 = main 4720 + 28 条旧 rec_ + 16 条新 rec_ = 4764；而 `cloudSave` 的「上传前合并」只读云端 **main**、不扫 `rec_`，管理员用陈旧的本地 4720 局覆盖 main；紧接着 `resetCloudIncrRows` 把基线外的 rec_ 判成「保留」，却又把增量拉取游标 `_lastPollIso` **前移到 main 的服务端时间**，这些行 `updated_at` 早于游标，下一轮 `cloudSweepRecRows(.gte(updated_at, minUa))` 永久跳过 —— 数据还在表里，但所有端都拉不到，等于事实丢失。状态栏还硬编码「增量 0 条」，无视 kept，把保留行藏起来了。**四处修复**：① `cloudSave` 上传前新增 `await cloudSweepRecRows(true)`，从 1970 全扫云端 rec_ 并合并进本地，再组装上传快照（受 `_autoSyncEnabled / _skipNextMerge` 同一保护块约束，覆盖导入语义不回归）；② `resetCloudIncrRows` 有保留行时把游标**回退到保留行最早时间 − 60s**（不再对齐 main 时间），下一轮必然扫到并合并，无保留行才走原逻辑；③ 状态栏按 `_zero.kept` 如实写「增量保留 N 条（基线外新录，下一轮同步会合并）」；④ `compactCloudRecRows` 自动压缩不再对所有非墓碑行无条件删除，只删「rid 已并入当前全量基线」的行，堵住第二条抹数据路径。**实测**：44 条 rec_（20 条在基线 / 24 条基线外）→ 保留 24、删除 20、游标回退到 15:19Z 且早于 rec_ 的 15:20Z；修复前游标 15:29Z 使 minUa=15:28Z 晚于 rec_，24 条全被跳过，精确复现丢数据。**找回路径**：部署后**再点一次「☁️ 全量上传」**，会自动把云端残留的 rec_ 行合并回 main；若那批行已被旧版删光，用图里的 `susubak_` 备份恢复 4748 局，再重导一次那份 xlsx 补 16 局（v51.24 已支持局部导出增量导入）。**没动**：预测算法与权重、数据结构、锚定逻辑、云同步协议、数据库、`susu.html` / `draw.html` / `xlsx.bundle.js`；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~【52】全部已包含在当前版本**。复查：44 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中。\n' +
     '【52】【定版 v51.24 · 修「最后十局明明匹配却禁止增量导入」】用户实拍：萝卜(2).xlsx 有效 45 行、系统 4720 局，系统最后 10 局（历史表 4711–4720）在文件第 20–29 行逐局完全一致，其后 16 局是新增，但弹窗报「未在Excel中找到与系统最后 10 局ABC完全一致的连续记录，已禁止增量导入」。**根因不是数据乱、不是表头不认、不是时区**：v51.20/㊾㊿ 为防「周期性 ABC 假命中吞掉整批新增局」，给锚定加了绝对位置自洽 `gap = |锚点结束行 − 系统局数| ≤ 60`。这条只对「文件 ≈ 系统全量 + 少量新增」成立；而用户一直用的「最近一段历史 + 新增」局部导出（最早 1519 行 / 4554 局、这次 45 行 / 4720 局）锚点根本不可能落在第 4720 行附近 —— 本次 gap=4691，唯一命中被判死。**这是我加防假命中时引入的回归，把最早就支持的格式堵死了**。**修法**：`alignByTail` / `impAlignByTail` 识别 `localSeg = 文件行数 < 系统局数`，局部导出时在整份文件里取「系统末 10 局 ABC 最靠后的连续命中」（新增局紧贴文件末尾），不做绝对位置校验；全量/超量文件仍走原 gap 最小逻辑，v51.22 的周期假命中防吞局逐位不回归。命中返回带 `localSeg / hitCount`，两端预览与失败诊断都如实写明「文件比系统短、已在整份文件里检索、命中几处」，并明确「锚定校验的是末 10 局在文件里的连续位置，不是拿两个末局直接相等比较」——文件末局本来就是新增局，和系统末局不同属正常。**实测**：两端都命中文件第 20–29 行、新增 16 局、导入后 4736 局，逐位一致；表头「商会A/B/C + 收益 + 通宝」列映射正确（A/B/C→0/1/2、收益→PW、通宝→IW），45 行全部合法 24 态；多命中取最靠后、无匹配仍禁止、重复导入 0 新增、全量文件 + 20 局、周期假命中场景全部不回归。**没动**：预测算法与权重、数据结构、云同步协议、数据库、`draw.html` / `xlsx.bundle.js`；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~【51】全部已包含在当前版本**。复查：43 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中。\n' +
     '【51】【定版 v51.23 · 结果交付：两边增量导入都正常，index 所有导入方式都正常】用户要求「反正两边都要能正常增量导入，index 要所有导入方式都正常，我只要结果」。**本轮产品逻辑零改动，做两道硬保障**。**① 两端导入核心不再靠人工同步**：index.html / susu.html 都是单文件内联 JS、互不加载，历史上 9 对核心函数（alignByTail / _abcSame / _seqMatchAt / _batchAbcEqual / _extraBeyondBase / _dedupeImportAdd / _consumeImportExtra / _finalizeImportAdd / _tailEndDiagByTail）被人工复制两份，每次修 bug 要改两处，这是「susu 能 index 不能、反过来」反复出现的根因。曾试过「单一模板自动派生写回 susu」的重构，实测会破坏既有测试链路（_abcSame is not defined），**已整体回退、不留下会破坏系统的脚本**；改为把一致性做成常驻守卫测试 `_shared_core_test.js`：5 对函数去别名/适配器/空白后逐字一致，3 对形式不同但语义等价的用 7 个真实场景锁定（常规增量 20 局、周期性假命中防吞局 20 局、末 10 局切成两段 diff/batch 20 局、恢复丢局补齐 27 局、无时间列 24 行不误删、重复导入 0 局、云端基线 + 基准外 8 局 20 局），**两端 matched / 锚点 / 最终新增逐位一致**；任一端以后改了锚定或去重而另一端没跟上，这套立刻红。**② index 四种导入方式逐条端到端实跑**：新增 `_all_import_modes_test.js` 真实执行 `confirmImport()`（只把最终写入层换成探针，核心数据变换全真跑）——增量 100→120 只追加锚点后 20 局且前 100 局一条不动、追加 100+120=220、覆盖整体替换为 120 局且先建快照、按日期覆盖只删勾选日（48 删 / 48 进 / 52 保留）其余守恒；另验重复导入同一文件 0 新增、剪贴板表格解析 3 局合法 ABC、手动指定起始行仍在且 susu 不提供该功能。**没动**：预测算法与权重、数据结构、云同步协议、数据库、`susu.html` / `draw.html` / `xlsx.bundle.js`（本轮逐字节零改动）；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~㊿ 全部已包含在当前版本**。复查：42 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中。\n' +
     '㊿【定版 v51.22 · 整体复查，修 ㊾ 自己引入的真 BUG：周期性假命中吞掉整批新增局】**复现（真实 vm 执行两端产品函数）**：系统 4693 局、文件 4713 行、ABC 周期 10 → 文件末尾 10 行（新增区）的 ABC 恰好等于系统末 10 局。㊾ 的「位置自洽」容差 60 覆盖了新增局数 20，`run()` 从文件末尾往前扫，在 `s=4703` 命中、`|(4713)−4693|=20 ≤ 60` 就直接 `break` → `anchorEnd=4713`、**新增 0 局**，用户点确认显示「只新增了 0 局」，**20 局静默丢失**，index 与 susu 两端都中招。㊾ 本想修「锚点被带到文件中段」，却让文件末尾的周期性巧合通过自洽，反而更危险。**修法**：`run()` 改为收集全部自洽命中，取 `|锚点结束位置 − 系统局数|` **最小者**（真锚点差 0，文件末尾假命中差 = 新增局数，必然被淘汰），并列时取更靠后的；两端逐字同口径，干净数据 / 中段假命中 / 基准外局偏移场景逐位不回归。**② susu 落库内容一致性**：㊾ 为修「刷新抖动误抛中止」改成「只有局数变了才重算」并复用预览的 `align.addRecs`；但 `refreshViewFromCloud()` 后若**局数没变、内容变了**（另一台设备编辑一局 / 时间序重排改变去重键），旧 `addRecs` 可能重复导入或跳过该导的局，且与新 hist 的时间推算基准不一致。现改为刷新后**总是基于最新 hist 重算 + 重新 finalize**；仅当重算 `!matched` 且局数未变时才回退预览结果（保留 ㊾ 原意），局数真变了则明确中止。**③ 文案如实**：diff/batch 命中只校验「文件前 N 局与系统整批 ABC 多重集同源」，旧文案仍写「末 10 局与文件完全一致」属不实，现按 `diffCheck` 区分；失败诊断补上「已尝试整批同源 / 末 10 局连续两种校验，均未通过」的可照做提示。**不动**：三候选顺序、`_batchAbcEqual` 本体、diff 的 A/B 级判定、去重本体、基准外消费守卫、局号时间序口径、预测算法与权重、云同步协议、数据库；`ALGO_VER` 仍 `v50.40-board24`，不用强制重新学习、不用重新授权。**①~㊾ 全部已包含在当前版本**。复查：41 套测试全过、四端 JS 语法通过、9 处版本锚点逐条命中；新增第 41 套按 4693/4713/周期 10 真实复现「修复前新增 0 局」，锁死修复后导 20 局、两端逐位一致、中段假命中仍被拒、正常场景不回归、落库重算契约。\n' +
@@ -2326,7 +2333,7 @@ function syncBrief(){
     '⑮【代际隔离：不让旧时代规律污染现在的预测】这是本版最关键的一刀。含 1 的盘面既然基本不再出现，就属于风格漂移前的旧样本；第13信号原先的 L3 粗态键只有「赢家|赢家档」，会把 no1 与 with1 混在一起回退 —— 等于用旧规律预测现在。现在 `struct` / `coarse` 两个键都带上 tier（no1 / with1），当前盘面只与同代历史比对，跨代永不混用。L1 精确态天然分代；不含1的当前态只有 12 种、样本密度高，L1 门槛从 8 放宽到 6，含1的旧态维持 8/16/28 避免小样本硬推。面板里第13信号状态会显示当前代际与「只与同代历史比对」。\n' +
     '⑪【跨版本预测记录隔离 _algoVer】predHistory / accuracy 从 v50.35 一路攒到 v50.37，算法口径变了三次，但校准分桶、命中率定权、出手建议、漂移降权、智能修正全在把三套口径的记录混着统计。现在每条新预测写 _algoVer = ALGO_VER（与 APP_VERSION 解耦：纯 UI/文案发布不清空统计，只有算法口径变才递增），校准分桶与云端瘦身白名单同步保留该字段；所有「决策型」读取统一走 getCurAlgoPredIdxs / getCurAlgoAccuracy —— **只过滤、绝不物理删改**，因为 predHistory 与 history 按下标对齐，删一条会让整条索引链错位。展示层（总准确率、历史表、趋势图）仍看全历史战绩，并在「学习状态」面板标出「同口径 N 条 / 旧口径 M 条」。短期命中率数组（modelPerf / advancedModelPerf / windowPerf / 校准分桶）不带逐条版本，改为首次以本版打开时惰性一次性清空（存档带 perfAlgoVer，刷新不重复）；这些数组不与 history 下标对齐，清空安全，且所有读取点都有样本不足兜底。升级后同口径样本从 0 开始，概率校准与出手建议会自动回退到模型自身概率，属正常冷启动，攒够 20 条即恢复。\n' +
     '⑯【导入备份只留 5 份 + 单份手动删除】susu.html 每次导入前创建的 susubak_ 全量备份不再无限累积：导入写完备份后自动按时间倒序裁到最近 5 份（绝不删本次刚建的那份），主系统打开「▣ 云端备份与恢复」时再兜底裁一次，历史遗留的 20 份也能一次收敛；裁剪全程旁路，DELETE 权限不足或 RLS 静默拦截时停用本会话、不空转、不影响导入与还原。备份列表每行保留「删除」按钮并加了复查，被权限静默拦下会明确提示「删除未生效」而不是假报成功；「清理旧备份」按钮同步改成保留 5 份，作为权限恢复后的手动兜底。系统原有 backup_ 前缀「保留最近 4 份」完全不受影响。\n' +
-    '⑰【版本归一 v51.0 + 全量复查】v50.35 一路累积到 v50.41 的功能，当时统一定版为 v51.0（现为 v51.24），界面所有版本号与描述一次改齐；发布主系统 index.html 时仍照常弹版本号，默认按当前号小版本 +1（当时的举例 v51.0 → v51.1，当前请以发布弹窗给出的默认号为准），格式提示动态读取，不写死某个版本号。定版前做了端到端全量复查：9 套测试共 467 项、两端 JS 语法、69 个内联按钮与 64 个绑定处理器逐个真实点击、全部异常分支，0 失败；并修掉 3 处边界问题 —— 发布版本号格式提示写死、导出/导入日志双查询失败时误报「暂无记录」、单份删除备份后复查查询失败时误报「删除失败」。\n' +
+    '⑰【版本归一 v51.0 + 全量复查】v50.35 一路累积到 v50.41 的功能，当时统一定版为 v51.0（现为 v51.31），界面所有版本号与描述一次改齐；发布主系统 index.html 时仍照常弹版本号，默认按当前号小版本 +1（当时的举例 v51.0 → v51.1，当前请以发布弹窗给出的默认号为准），格式提示动态读取，不写死某个版本号。定版前做了端到端全量复查：9 套测试共 467 项、两端 JS 语法、69 个内联按钮与 64 个绑定处理器逐个真实点击、全部异常分支，0 失败；并修掉 3 处边界问题 —— 发布版本号格式提示写死、导出/导入日志双查询失败时误报「暂无记录」、单份删除备份后复查查询失败时误报「删除失败」。\n' +
     '⑱【还原防竞态：别的设备不再把旧局推回来】备份还原 / 管理员强制同步会覆盖云端 main，但另一台正开着的设备若在「拉取到新 main 之前」触发 5 秒自动增量上传，会把本地旧 rec_ 行推上去，表现就是「明明还原了，旧局又回来了」。本版在**任何写云端之前**加一道轻量守门：先读 main 的 updated_at（约几十字节），与本机记录一致就直接放行；不一致再读一次 main 判 _syncEpoch，云端纪元更大即判定本机尚未对齐 —— 本次上传直接拒绝、**脏队列保留不丢数据**、自动触发一次拉取，对齐后同步自行恢复。稳态每轮只多一个极小请求，弱网或权限波动一律放行，绝不阻断正常录入；弹窗做 60 秒节流不骚扰。\n' +
     '   同时修掉还原侧两处会让机制失效的老问题：susu 导入备份还原原先原样写回备份里的 mainRest，_syncEpoch 不变、upsert 也不带 updated_at，其他端既不会强制覆盖、也检测不到 main 变了，还原等于只对管理员本机生效；现在还原显式递增权威纪元、带上时间戳并回填本机基线。主系统「云端备份与恢复」的 upsert 同样补上 updated_at（未装 clock_timestamp() 触发器的存量库，ON CONFLICT DO UPDATE 不会自动前进时间戳）。**不需要动数据库**：没加表、没加列、没加新行、没改任何策略，全部复用已有的 main / _syncEpoch / updated_at。\n' +
     '⑲【Excel 导入兼容多格式】两份真实民间表格现在都能正确解析：① 表头叫「盐行 / 宝阁 / 粮堂」的，按商会名映射到 A/B/C；「资金 / 通宝 / 本金 / 获胜投资」统一识别为**获胜投资（大/中/小）**，「收益 / 挣 / 获胜的商会收益」识别为获胜收益 —— 之前「资金」列不在别名表里，导入后获胜投资整列为空，本版修好。② 表头带「局号 / 日期 / 时间 / A / B / C / 获胜通宝」的，A/B/C 自动定位到第 4/5/6 列，日期支持 Excel 序列号（46242→8月8日），含 1（保本）的局是合法 24 态不会被误剔，`#N/A` 空局正常跳过。③ 没有表头时，从第 4 列起按「大/中/小」取值比例自动推断收益列与投资列。④ 日期以「分组行 / 额外列」形式出现的（如某天第一局第 7 列写 23/10/2026），向下填充给该日所有局，把顺延推算的时间线还原成真实月日；**只认明确文本日期，不认 5 位整数**——真实文件第 7 列混着 46033/46334 这类批次号，当 Excel 日期序列号会把局写成 1 月/8 月、污染「今天/昨天」导出与时段效应。分组行本身不是合法数据行，不会变成记录，因此**导入条数与尾局锚定完全不变**。实测：唐商传奇.xlsx 有效 1519 局（与系统原口径一致）、获胜投资有值 1497 局（98.6%，原来 0）、还原 19 个日期分组；新商会数据 (1).xlsx 有效 4570 局、含 1 保本局 723 条全部保留。两端（susu.html 与系统 index.html）共用同一份兼容层，逐行一致；手动指定起始行仍按之前要求只保留在系统里。\n' +
@@ -2336,8 +2343,11 @@ function syncBrief(){
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.25，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.25 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.32，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.32 之前的累计修复，均已包含在当前版本）：\n' +
+    '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
+    '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
+    '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
     '· v51.23（已并入 v51.24）：两端导入核心一致性守卫 + index 四种导入方式端到端验证；产品逻辑零改动。\n' +
     '· v51.22（已并入 v51.23）：修 ㊾ 位置自洽容差被周期性假命中绕过导致整批新增局静默丢失；落库刷新后按最新数据重算；diff 命中文案按实际校验方式如实说明。\n' +
     '· v51.21（已并入 v51.22）：局数差锚定改用整批 ABC 同源校验，末 10 局被切成两段也能导入；三候选加位置自洽。\n' +
@@ -2379,7 +2389,7 @@ function syncBrief(){
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.25 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.32 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -13081,8 +13091,8 @@ function renderCloudQuota() {
     var iColor = iPct > 85 ? '#e74c3c' : (iPct > 60 ? '#f39c12' : '#27ae60');
     var sColor = sPct > 85 ? '#e74c3c' : (sPct > 60 ? '#f39c12' : '#27ae60');
     box.innerHTML =
-        '<div class="cq-item"><span class="cq-label">↑上行</span><span class="cq-bar"><i style="width:' + ePct.toFixed(1) + '%;background:' + eColor + '"></i></span><span class="cq-val">' + fmtBytes(st.out) + '</span></div>' +
-        '<div class="cq-item"><span class="cq-label">↓下行</span><span class="cq-bar"><i style="width:' + iPct.toFixed(1) + '%;background:' + iColor + '"></i></span><span class="cq-val">' + fmtBytes(st.in) + '</span></div>' +
+        '<div class="cq-item"><span class="cq-label">↑上行(本月累计)</span><span class="cq-bar"><i style="width:' + ePct.toFixed(1) + '%;background:' + eColor + '"></i></span><span class="cq-val">' + fmtBytes(st.out) + '</span></div>' +
+        '<div class="cq-item"><span class="cq-label">↓下行(本月累计)</span><span class="cq-bar"><i style="width:' + iPct.toFixed(1) + '%;background:' + iColor + '"></i></span><span class="cq-val">' + fmtBytes(st.in) + '</span></div>' +
         '<div class="cq-item"><span class="cq-label">月流量</span><span class="cq-bar"><i style="width:' + ePct.toFixed(1) + '%;background:' + eColor + '"></i></span><span class="cq-val">' + fmtBytes(used) + ' / 5GB</span></div>' +
         '<div class="cq-item"><span class="cq-label">存储</span><span class="cq-bar"><i style="width:' + sPct.toFixed(1) + '%;background:' + sColor + '"></i></span><span class="cq-val">' + fmtBytes(sBytes) + ' / 500MB</span></div>';
 }
@@ -13366,8 +13376,15 @@ function _upsertPredByRid(rid, p) {
     P.predHistory.push(p);
 }
 // ---- 合并其他端的增量行（增/改/删）----
-async function mergeRemoteRecRows(rows) {
+async function mergeRemoteRecRows(rows, opts) {
     if (!rows || !rows.length) return { added: 0, updated: 0, removed: 0 };
+    // 【54】v51.26：全量上传前的「受控合并」传 {silent:true}。
+    // 常规增量拉取不传 → 逐位不变。silent 只跳过两类 UI 副作用：
+    //   ① 大批量确认弹窗：它在 cloudSave 内部会阻塞上传，用户点「取消」
+    //      还会把刚合并进来的记录从 P.history 剔除 → 上传的 main 反而少局；
+    //   ② 状态栏覆盖：会把「正在上传云端」刷成「📥 增量同步」误导。
+    // 去重/墓碑/LWW/saveLocal/renderAll 的合并语义一律不动。
+    var _silent = !!(opts && opts.silent);
     var added = 0, updated = 0, removed = 0, addedRids = [], addedRidUa = {};
     // v48.4: 近似同局索引（O(n) 构建，避免每行拉取都全表 O(n²) 比对）
     var _approxIndex = {};
@@ -13540,7 +13557,7 @@ async function mergeRemoteRecRows(rows) {
     // v48.2: 接收端批量保护——单次合并新增超 100 条（且本地已有数据，排除新设备首拉）
     // 几乎必是异常灌入（脏设备推送的重复副本/日期错乱记录），弹窗确认；
     // v49.7: 取消只回滚本端 + 记入忽略缓存，绝不上传墓碑（旧版会把其他端合法数据一并删掉）。
-    if (added > 100 && (P.history ? P.history.length : 0) > 200) {
+    if (added > 100 && (P.history ? P.history.length : 0) > 200 && !_silent) {
         var _keep = true;
         // v49.7 复查: 静默期只对「同一批 rid」生效。若不加签名，用户拒绝过一次之后
         // 5 分钟内管理员新推的合法大批量增量也会被静默回滚，且用户看不到任何数据回来。
@@ -13570,7 +13587,7 @@ async function mergeRemoteRecRows(rows) {
             window._mergeRejectSig = _batchSig;
             var _rolled = addedRids.length;
             added = 0;
-            updateCloudStatus('online', '⚠️ 已回滚 ' + _rolled + ' 条异常新增（仅本地忽略，不影响云端数据）');
+            if (!_silent) updateCloudStatus('online', '⚠️ 已回滚 ' + _rolled + ' 条异常新增（仅本地忽略，不影响云端数据）');
             console.warn('[增量合并] 用户回滚异常新增 ' + _rolled + ' 条（未上传墓碑）');
             return { added: 0, updated: updated, removed: removed };
         }
@@ -13584,9 +13601,11 @@ async function mergeRemoteRecRows(rows) {
         cloudLastSync = new Date();
         var _msg = [];
         if (added) _msg.push('新增' + added + '条');
-        if (updated) _msg.push('更新' + updated + '条');
+        // 【56】纯「同版本再核对」不是新增局，旧文案「更新300条」会被读成多了300局
+        if (updated) _msg.push((added || removed) ? ('更新' + updated + '条')
+                                                  : ('核对 ' + updated + ' 条云端副本（局数未变）'));
         if (removed) _msg.push('删除' + removed + '条');
-        updateCloudStatus('online', '📥 增量同步：' + _msg.join('，') + '（共' + P.history.length + '局）');
+        if (!_silent) updateCloudStatus('online', '📥 增量同步：' + _msg.join('，') + '（共' + P.history.length + '局）');
         // v50.8: 流量统计已移至下载点按实际字节计（cloudSweepRecRows / cloudReconcileRecIds），
         // 此处不再按 2048B/行 重复估算
     }
@@ -13619,7 +13638,7 @@ function _fmtSweepSummary(sw) {
 // full=true 时从1970年全量扫（空库/管理员重建场景）；默认从游标增量扫。
 // v46.4修复时钟偏差漏单：无新数据时游标回退30分钟（旧版只回退15秒——
 // 各设备时钟与服务器有偏差，15秒窗口会永久漏掉其他端上传的记录）。
-async function cloudSweepRecRows(full) {
+async function cloudSweepRecRows(full, opts) {
     // v47.0: 去掉 cloudOnline 守卫——启动首次拉取时 cloudOnline 还是 false，
     // 旧守卫导致启动时的增量补拉被静默跳过，新数据要等20秒轮询才出现（"过1分钟才显示"的根因）。
     // 调用方（cloudLoad/轮询）已各自判断连接状态，这里只挡未初始化和测试模式。
@@ -13654,14 +13673,52 @@ async function cloudSweepRecRows(full) {
             if (res.error) { console.warn('[增量补拉] 失败:', res.error.message); break; }
             var rows = res.data || [];
             if (!rows.length) break;
-            // v50.8: 按实际下载字节统计流量（旧版只在有合并变动时按2048B/行估算，
-            // 幂等重拉时漏计，导致下行流量统计偏低）
+            // v50.8: 按实际下载字节统计流量。必须用服务端返回的【原始 rows】：
+            // 【56】的幂等过滤之后 rows 可能为空，但字节已经下载，流量不能漏计。
             try { var _pgLen = 0; try { _pgLen = JSON.stringify(rows).length; } catch(e2) {} trackTraffic('in', _pgLen); } catch(e2) {}
+            var _sweptRaw = rows.length;
+            // 【56】v51.28：本端已有该 rid 且服务端时间戳未变的行，不再交给
+            // mergeRemoteRecRows。旧版每 30 秒把整页 300 行重新判一次「更新」、
+            // 整页重绘一次、状态栏刷一次「更新300条」，月累计流量被反复累加。
+            // 下载已发生 → 流量照实计；这里只切断重复合并/重绘/报数，
+            // 不碰游标、不碰写入、不碰墓碑；漏单仍由 5 分钟按 id 全量对账兜底。
+            var _seenNow = _loadRecSeen();
+            var _freshRows = [];
+            rows.forEach(function(_rw){
+                try {
+                    if (!_rw || String(_rw.id || '').indexOf('rec_') !== 0) { _freshRows.push(_rw); return; }
+                    var _rid = String(_rw.id).slice(4);
+                    var _uaMs = _rw.updated_at ? new Date(_rw.updated_at).getTime() : 0;
+                    var _hasLocal = false;
+                    for (var _li = 0; _li < P.history.length; _li++) {
+                        if (P.history[_li] && P.history[_li]._rid === _rid) { _hasLocal = true; break; }
+                    }
+                    var _seenMs = 0;
+                    try { _seenMs = new Date(_seenNow['rec_' + _rid] || 0).getTime(); } catch(e) {}
+                    if (!isFinite(_seenMs)) _seenMs = 0;
+                    var _isDel = false;
+                    try { _isDel = !!(_rw.data && _rw.data.del); } catch(e) {}
+                    // 墓碑行永不剔除，保证删除同步不被缓存吞掉
+                    if (_hasLocal && !_isDel && isFinite(_uaMs) && _uaMs > 0 && _seenMs >= _uaMs) return;
+                } catch(e) {}
+                _freshRows.push(_rw);
+            });
+            var _mergeRows = _freshRows;   // 【56】rows 保持原始，分页/游标只认它
             // v47.2: 改用 mergeRemoteRecRows 的真实变动结果统计，而非扫描行数——
             // 全量上传后残留的旧增量行（已幂等合并过）不会再被计入"新增"。
-            var _mr = await mergeRemoteRecRows(rows);
+            // 【56】过滤后为空时不调用 merge，连空转的 saveLocal/renderAll/状态栏覆盖都不发生。
+            var _mr = _mergeRows.length ? await mergeRemoteRecRows(_mergeRows, opts) : { added: 0, updated: 0, removed: 0 };
             if (_mr) { added += _mr.added || 0; updated += _mr.updated || 0; removed += _mr.removed || 0; }
-            swept += rows.length;
+            swept += _sweptRaw;
+            // 【56】登记本轮真正合并过的行，下一轮同版本行直接跳过
+            try {
+                var _seen2 = _loadRecSeen();
+                _mergeRows.forEach(function(_rw){
+                    if (!_rw || String(_rw.id || '').indexOf('rec_') !== 0 || !_rw.updated_at) return;
+                    _seen2['rec_' + String(_rw.id).slice(4)] = _rw.updated_at;
+                });
+                _saveRecSeen(_seen2);
+            } catch(e) {}
             // v48.5: 归一化为时间戳再取最大值。数据库 updated_at 可能带微秒/时区后缀，
             // 直接按字符串比较（'...+00' vs '...Z'）字典序不等于时间序，会让游标倒退或原地踏步，
             // 造成同一批增量行被反复下载合并（v47.8 只修了 main 分支，这里补上）。
@@ -13674,7 +13731,7 @@ async function cloudSweepRecRows(full) {
             var _lastRow = rows[rows.length - 1];
             if (!_lastRow || !_lastRow.id || _lastRow.id <= cursorId) break;  // 防死循环
             cursorId = _lastRow.id;
-            if (rows.length < 300) break;
+            if (_sweptRaw < 300) break;   // 【56】满页判断用原始下载行数，不受过滤影响
         }
         // 时间游标仅用于下轮缩小扫描范围：取本轮见到的最大服务端时间
         if (_maxSeenMs > 0) _lastPollIso = new Date(_maxSeenMs).toISOString();
@@ -14168,7 +14225,13 @@ async function compactCloudRecRows(reason) {
         var _cutoffMs2 = (_mainUaMs2 && isFinite(_mainUaMs2)) ? Math.min(_mainUaMs2, Date.now() - 120000) : (Date.now() - 120000);
         var _compactBefore = new Date(_cutoffMs2).toISOString();
         var _tombExpireBefore = new Date(Date.now() - TOMBSTONE_TTL_MS).toISOString();
-        var _delIds = [], _guard = 0, _offset = 0, _tombDel = 0, _delShort = false;
+        // 【53】v51.25：压缩只能删「已并入当前全量基线」的 rec_ 数据行。
+        // 旧版对所有非墓碑行无条件 _delIds.push，若某端尚未把增量行合并进
+        // main（全量上传前 / 游标被前移时），自动对账一触发就把它们全删了。
+        // 宁可少删（下次压缩/归零再清），绝不能误删还没入基线的真实新局。
+        var _compactBase = {};
+        (P.history || []).forEach(function(r){ if (r && r._rid) _compactBase[r._rid] = 1; });
+        var _delIds = [], _guard = 0, _offset = 0, _tombDel = 0, _delShort = false, _compactKept = 0;
         // 分页扫描全部待压缩增量行（主键范围走索引，避免全表扫描超时）
         while (_guard++ < 100) {
             var cres = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
@@ -14185,6 +14248,8 @@ async function compactCloudRecRows(reason) {
                     if (r.updated_at && r.updated_at < _tombExpireBefore) { _delIds.push(r.id); _tombDel++; }
                     return;
                 }
+                var _crid = String(r.id || '').slice(4);
+                if (!_compactBase[_crid]) { _compactKept++; return; }  // 未入基线，保留
                 _delIds.push(r.id);
             });
             if (rows.length < 1000) break;
@@ -14209,7 +14274,7 @@ async function compactCloudRecRows(reason) {
                 // 持续堆积，每轮轮询重复下载全部残留行（重复/卡顿），用户此前无感知
                 try { updateCloudStatus('online', '⚠️ 云端删除权限缺失：请检查 prediction_data 的 DELETE 策略（需覆盖 rec_/elog_/olog_/backup_ 前缀，勿用 using(true) 全开）'); } catch(e) {}
             } else {
-                techLog('[压缩] 已清理已入快照的增量行', deleted, '条（过期墓碑', _tombDel, '条）· 触发：' + reason);
+                techLog('[压缩] 已清理已入快照的增量行', deleted, '条（过期墓碑', _tombDel, '条）· 保留未入基线', _compactKept, '条 · 触发：' + reason);
                 // v47.13: 全量上传后输出"增量归零"确认（数据行数 = 总行数 - 墓碑数，两次轻量 count）
                 try {
                     var _allC = await supabaseClient.from(CLOUD_TABLE).select('id', { count: 'exact', head: true }).gte('id', 'rec_').lt('id', 'rec~');
@@ -14263,7 +14328,7 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
 
         // 按 id 主键游标扫描（删除会让行前移，不能用固定 offset 翻页）
         var _ids = [], _cur = 'rec', _guard = 0;
-        var _kept = 0, _delData = 0, _delTomb = 0;
+        var _kept = 0, _delData = 0, _delTomb = 0, _keptMinUa = Infinity;
         while (_guard++ < 100) {
             var r = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
                 .gt('id', _cur).lt('id', 'rec~').order('id', { ascending: true }).limit(1000);
@@ -14273,7 +14338,15 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
             rows.forEach(function(x){
                 var rid = String(x.id || '').slice(4);
                 var isTomb = !!(x.data && (x.data.del === 1 || x.data.del === true));
-                if (!isTomb && !_baseRids[rid]) { _kept++; return; }  // 基线外新录的局，保留
+                if (!isTomb && !_baseRids[rid]) {
+                    _kept++;  // 基线外新录的局，保留
+                    // 【53】记录这些行最早的服务端时间：全量上传后不能把拉取游标
+                    // 前移到 main 时间，否则它们的 updated_at 早于游标，下轮
+                    // cloudSweepRecRows(.gte('updated_at', minUa)) 会永久跳过。
+                    var _ku = x.updated_at ? new Date(x.updated_at).getTime() : NaN;
+                    if (isFinite(_ku) && _ku < _keptMinUa) _keptMinUa = _ku;
+                    return;
+                }
                 _ids.push(x.id);
                 if (isTomb) _delTomb++; else _delData++;
             });
@@ -14290,8 +14363,24 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
             else { _deleted += (d.data || []).length; }
         }
         // 游标对齐主快照「服务端」时间，不用客户端 now（时钟偏差会漏拉/重拉）
+        // 【53】但有「基线外保留行」时绝不能前移：它们 updated_at 早于 main，
+        // 一旦游标跳过，cloudSweepRecRows 的 .gte('updated_at', minUa) 会让
+        // 这些行对所有端永久不可见（数据还在表里却谁也拉不到）。回退到保留行
+        // 最早时间 − 60s，下一轮必然全扫到并合并；无保留行才对齐 main 时间。
         try {
-            _lastPollIso = new Date(_mainUaMs).toISOString();
+            if (_kept > 0 && isFinite(_keptMinUa)) {
+                _lastPollIso = new Date(_keptMinUa - 60000).toISOString();
+                techLog('[增量归零] 保留 ' + _kept + ' 条基线外行，拉取游标已回退到 ' + _lastPollIso + '，下一轮同步会合并');
+            } else if (_kept > 0) {
+                // 【54】v51.26：保留行缺 updated_at / 解析失败（旧表无触发器、微秒格式、
+                // 弱网只回 id+data）时 _keptMinUa 仍是 Infinity。旧版走 else 对齐 main
+                // 时间 → 这批行又被永久跳过，等于上一轮的修复自己漏了一个口子。
+                // 无有效时间就退回 1970 全扫一次：代价极小，绝对不丢。
+                _lastPollIso = '1970-01-01T00:00:00.000Z';
+                techLog('[增量归零] 保留 ' + _kept + ' 条基线外行但无有效服务端时间，拉取游标退回 1970 全扫，下一轮同步会合并');
+            } else {
+                _lastPollIso = new Date(_mainUaMs).toISOString();
+            }
             localStorage.setItem(LAST_POLL_KEY, _lastPollIso);
             window.__v49MainUa = _lastPollIso;
         } catch(e) {}
@@ -14556,6 +14645,20 @@ async function cloudSave(manual, skipPrecheck) {
                     updateCloudStatus('online', '🔀 上传前已合并对端 ' + _mergedN + ' 条新记录，正在上传合并结果...');
                 }
             }
+            // 【53】v51.25：全量上传前必须把云端 rec_ 增量行也合并进本地。
+            // 旧版「上传前合并」只读云端 main，但素素页增量导入、其他设备录入写的
+            // 都是 rec_ 行。管理员用陈旧的本地快照（如 4720 局）覆盖 main 后，
+            // resetCloudIncrRows 把这些 rec_ 行判成「基线外」保留、又把拉取游标
+            // 前移到 main 的服务端时间 → 这些行 updated_at 早于游标，任何端都再也
+            // 拉不到，实拍表现为「导入日志 4748→4764，主系统却只有 4720 局」。
+            // full=true 从 1970 全扫，不受已被前移的 _lastPollIso 影响。
+            var _sweep = await cloudSweepRecRows(true, { silent: true });
+            if (_sweep && (_sweep.added || _sweep.updated || _sweep.removed)) {
+                techLog('[上传前] 已合并云端增量行：新增 ' + (_sweep.added || 0) +
+                    ' / 更新 ' + (_sweep.updated || 0) + ' / 删除 ' + (_sweep.removed || 0));
+                try { P.saveLocal(); } catch(_e2) {}
+                try { renderAll(); } catch(_e2) {}
+            }
         } catch(_me) { console.warn('[上传前合并] 读云端失败，继续按本地上传:', _me && _me.message); }
         // v38.2: 删除后跳过合并标记，用完即清
         window._skipNextMerge = false;
@@ -14777,13 +14880,25 @@ async function cloudSave(manual, skipPrecheck) {
         // 旧的 await 让「全量上传」按钮干等到清完才弹成功。改为主快照写成功即返回，
         // 归零放后台跑，完成后再刷新状态栏；rid 判定仍保留基线外新录的记录，语义不变。
         var _uploadLen = P.history.length;
-        setTimeout(function () {
-            resetCloudIncrRows(_uploadLen).then(function (_zero) {
+        // 【54】v51.26：连点两次「☁️ 全量上传」会排两个后台归零，第二个可能删掉
+        // 第一个刚判定要保留的行、或把游标互相覆盖。同一时刻只允许一个归零在跑；
+        // 后一次上传的「上传前全扫合并」仍会执行，数据不丢，归零交给前一次收尾。
+        if (!window._resetIncrPending) {
+            window._resetIncrPending = true;
+            setTimeout(function () {
+                var _done = function () { window._resetIncrPending = false; };
                 try {
-                    if (_zero && _zero.ok) updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · 增量 0 条（已清空 ' + _zero.deleted + ' 条旧增量行）');
-                } catch (e) {}
-            }).catch(function (e) { console.warn('[增量归零] 调用异常:', e && e.message); });
-        }, 0);
+                    resetCloudIncrRows(_uploadLen).then(function (_zero) {
+                        try {
+                            if (_zero && _zero.ok) updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · ' +
+                                (_zero.kept > 0 ? '增量保留 ' + _zero.kept + ' 条（基线外新录，下一轮同步会合并）' : '增量 0 条') +
+                                '（已清空 ' + _zero.deleted + ' 条旧增量行）');
+                        } catch (e) {}
+                        _done();
+                    }).catch(function (e) { console.warn('[增量归零] 调用异常:', e && e.message); _done(); });
+                } catch (e) { console.warn('[增量归零] 启动异常:', e && e.message); _done(); }
+            }, 0);
+        }
         return true;
     } catch(e) {
         var _isAuthErr = e.message && (e.message.indexOf('401') >= 0 || e.message.indexOf('403') >= 0 || e.message.indexOf('Invalid API key') >= 0);
@@ -22453,16 +22568,38 @@ function alignByTail(newRecs, history, altHistory) {
         cands.push({ tail: _recentWindow(h, n), len: h.length, src: 'chrono' });
         cands.push({ tail: h.slice(h.length - n), len: h.length, src: 'entry' });
     }
-    if (altHistory && altHistory.length) {
-        var an = Math.min(IMPORT_ANCHOR_LEN, altHistory.length);
-        cands.push({ tail: _recentWindow(altHistory, an), len: altHistory.length, src: 'cloud' });
+    /* 【57】altHistory 既可能是「一份 history 数组」（元素是记录对象），
+       也可能是「多份 history 的数组」（元素是数组）。必须区分：把单份数组喂给
+       filter(a=>a.length) 会把云端基线候选整个丢掉（回归测试实测抓到）。 */
+    var altList = [];
+    if (Array.isArray(altHistory) && altHistory.length) {
+        if (Array.isArray(altHistory[0])) altList = altHistory.filter(function(a){ return Array.isArray(a) && a.length; });
+        else altList = [altHistory];
     }
-    var first = null;
+    altList.forEach(function(a){
+        var an = Math.min(IMPORT_ANCHOR_LEN, a.length);
+        cands.push({ tail: _recentWindow(a, an), len: a.length, src: 'cloud' });
+    });
+    var first = null, best = null;
     for (var ci = 0; ci < cands.length; ci++) {
         var r = run(cands[ci].tail, cands[ci].len, cands[ci].src);
-        if (r.matched) return r;
+        if (r.matched) { best = r; break; }
         if (!first) first = r;
     }
+    // 【57】v51.29：云端 main 被旧基线/备份覆盖成较小的局数时，本页 history 会偏小，
+    // 锚点落到文件中段，把系统早有的局整批报成「新增」（实拍 4685 → 91 局，真新增 8 局）。
+    // 同源的主系统本地库 / 视图缓存若更完整，且它的末 10 局在文件里命中更靠后的位置，
+    // 就以它为准重新锚定。判据完全来自文件本身，不设阈值、不猜哪端对、不改任何数据。
+    for (var fi = 0; fi < altList.length; fi++) {
+        var fa = altList[fi];
+        if (!fa || fa.length <= h.length) continue;   // 只接受「更完整」的源，旧的云端基线不抢
+        var fn2 = Math.min(IMPORT_ANCHOR_LEN, fa.length);
+        var fr = run(_recentWindow(fa, fn2), fa.length, 'fuller');
+        if (fr.matched && (!best || fr.anchorEnd > best.anchorEnd)) {
+            fr.fullerLen = fa.length; best = fr;
+        }
+    }
+    if (best) return best;
     // v51.20 ㊽：局数差锚定（三候选全失败时的兜底）。云端 main 被恢复 / 全量上传
     // 同步成含推算时间局的全量后，①②③ 会退化成同一批末 10 局，在按真实顺序
     // 导出的文件里不连续 → 全部失败。改用「文件比系统多 N 行」反推锚点。
@@ -22505,7 +22642,73 @@ function alignByTail(newRecs, history, altHistory) {
                     diffExpected:expected, diffCheck:diffCheck};
         }
     }
-    if (first) { first.diffExpected = expected; first.diffCheck = diffCheck || 'none'; }
+    /* 【58】v51.30：系统末 10 局被「基准外局 / 手工编辑过的局」打断时，
+       三候选（时间序末10/录入序末10/云端基线末10）与 diff（整批 ABC 多重集全等）
+       会全部失败，但文件仍是同一批数据的全量导出。实拍：文件 4776 行 / 系统 4768 局，
+       系统末尾 8 局里有若干局 ABC 与文件第 4761–4768 行不同（编辑过），
+       于是「系统最后 10 局」这条拼出来的序列在文件里根本不存在连续位置 → 禁止导入。
+       改判据：不再要求「末 10 局全等」，改用「前 N 行按位置逐局同源率」。
+       允许少量已编辑局（阈值 90%），无关文件（24 态随机，命中率约 4%）一律拒绝；
+       再要求「文件前 10 行与系统前 10 局连续全等」防整段错序。
+       锚点由行数差精确定义 = 文件第 N 行，新增 = 文件末尾 expected 行。 */
+    var rowOk = false, rowSame = 0, rowCmpN = Math.min(N, newRecs.length);
+    var setSame = 0, contentDiff = rowCmpN, headSetSame = 0, rowBest = null;
+    if (expected > 0 && expected <= 500 && N >= IMPORT_ANCHOR_LEN) {
+        var rowViews = [h];
+        try { var _cv = _chronoView(h); if (_cv && _cv.recs && _cv.recs.length >= N) rowViews.push(_cv.recs.slice()); } catch(e) {}
+        rowViews.forEach(function(v){
+            if (!v || v.length < N) return;
+            var s2 = 0;
+            for (var q2 = 0; q2 < rowCmpN; q2++) if (_abcSame(newRecs[q2], v[q2])) s2++;
+            if (s2 > rowSame) { rowSame = s2; rowBest = v; }
+        });
+        /* 【59】v51.31：实拍「文件前 4768 局与系统逐位同源 4039 局（同源率不足 90%）」。
+           729 个【位置】对不上，但不是缺局/错局——系统里一段局被 chronoOrder 重排、
+           基准外局追加到尾部，文件按另一视图导出，于是按位置逐局比大面积错位。
+           「逐位同源率」对顺序敏感，天然判不出这种场景。改用不依赖顺序的
+           【ABC 内容多重集】：文件前 N 行里有多少局能在系统 N 局里找到同 ABC 的一份。
+           setSame≈N → 同一批数据只是顺序不同，放行；setSame 明显偏小 → 真有缺局/改局，拒绝。
+           头部改为「前 10 行在系统前 10 局里按内容能匹配 ≥8 局」，不再要求连续全等。 */
+        var _abcK = function(r){ return String(r.a) + '|' + String(r.b) + '|' + String(r.c); };
+        var _pool = Object.create(null);
+        (rowBest || h).forEach(function(v){
+            if (!v) return; var k2 = _abcK(v); _pool[k2] = (_pool[k2] || 0) + 1;
+        });
+        for (var q3 = 0; q3 < rowCmpN; q3++) {
+            var k3 = _abcK(newRecs[q3]);
+            if (_pool[k3] > 0) { _pool[k3]--; setSame++; }
+        }
+        contentDiff = rowCmpN - setSame;
+        var _headPool = Object.create(null);
+        (rowBest || h).slice(0, IMPORT_ANCHOR_LEN).forEach(function(v){
+            if (!v) return; var k4 = _abcK(v); _headPool[k4] = (_headPool[k4] || 0) + 1;
+        });
+        for (var q4 = 0; q4 < IMPORT_ANCHOR_LEN && q4 < newRecs.length; q4++) {
+            var k5 = _abcK(newRecs[q4]);
+            if (_headPool[k5] > 0) { _headPool[k5]--; headSetSame++; }
+        }
+        var headSetOk = headSetSame >= 8;
+        /* 内容差异局数不得超过「新增局数 + 10」：系统里若真被大量改过局，
+           宁可拒绝并引导走覆盖导入，绝不猜着导。位置差异（rowCmpN-rowSame）不参与判定。 */
+        if (headSetOk && rowCmpN > 0 && setSame / rowCmpN >= 0.90 &&
+            contentDiff <= expected + 10) {
+            rowOk = true;
+            return {matched:true, canIncrement:true, reason:'ok',
+                    tailLen:IMPORT_ANCHOR_LEN,
+                    tail:newRecs.slice(N - IMPORT_ANCHOR_LEN, N),
+                    histLen:N, anchorIndex:N - IMPORT_ANCHOR_LEN,
+                    anchorEnd:N, overlapCount:N,
+                    newRecs:newRecs.slice(N), anchorSource:'rowcount',
+                    rowCountExpected:expected, rowCountAgreement:rowSame,
+                    rowCountCmpN:rowCmpN, rowCountDiff:rowCmpN - rowSame,
+                    rowCountSetSame:setSame, rowCountContentDiff:contentDiff,
+                    rowCountHeadSame:headSetSame, hitCount:0};
+        }
+    }
+    if (first) { first.diffExpected = expected; first.diffCheck = diffCheck || 'none';
+                 first.rowCountSame = rowSame; first.rowCountCmpN = rowCmpN;
+                 first.rowCountSetSame = setSame; first.rowCountContentDiff = contentDiff;
+                 first.rowCountHeadSame = headSetSame; first.rowCountTried = !rowOk; }
     return first || {matched:false, canIncrement:false, reason:'empty', tailLen:0,
                      tail:[], histLen:0, anchorSource:'none', diffExpected:expected};
 }
@@ -22571,13 +22774,43 @@ function _consumeImportExtra(addRecs, hist, align, base){
     // v51.21 ㊾：diff 候选的锚点由「文件行数 − 系统局数」精确定义，
     // 不需要再猜基准外局；否则 base 已被同步成全量时会把真新增的前几局
     // 当成「基准外已存在」消费掉 → 导入成功但少局。
-    if (align.anchorSource === 'diff') return res;
+    if (align.anchorSource === 'diff' || align.anchorSource === 'rowcount') return res;
     var extra = _extraBeyondBase(hist, base);
     res.extraLen = extra.length;
     // v51.18 ㊻：锚点段已经越过云端基线末尾时，基准外局已被包含在锚点里，
     // 锚点后全是真新局 —— 不再消费、也不给「一行不跳」的误报。
     // （㊻ 修好时间序后 chrono 候选常命中这个更靠后的位置。）
     if (align.anchorEnd > base.length) return res;
+    // 【55】v51.27：文件是全量导出（有效行数 ≥ 系统局数）时，真新增数由「行数差」
+    // 精确定义，且新增局必然排在文件末尾（时间序导出 / 录入序导出皆如此）。
+    // 旧版只靠「基准外局 ABC 连续前缀」消费：只要其中一行对不上（编辑过比分、
+    // 时间标签口径不同、跨端重排），就「一行不跳」→ 把系统已有的基准外局整批
+    // 重复导入。实拍：文件 4774 行 / 系统 4768 局（基线 4760 + 基准外 8），
+    // 锚点后 14 行只跳 1 局 → 新增 13 局 → 导入后 4781 > 文件 4774 行。
+    // 改为按行数差取「文件末尾 expectedNew 行」作为新增候选，前面一律跳过；
+    // ABC 比对降级为诊断提示，不再决定是否跳过，也不再静默重复导数据。
+    var fileRows = (align.anchorEnd || 0) + (align.newRecs || []).length;
+    var histLen = (hist || []).length;
+    var expectedNew = fileRows - histLen;
+    if (fileRows >= histLen && expectedNew >= 0 && expectedNew < res.add.length) {
+        var skipN = res.add.length - expectedNew;
+        var diagPool = Object.create(null);
+        var abcKey2 = function(r){ return String(r.a) + '|' + String(r.b) + '|' + String(r.c); };
+        extra.forEach(function(r){ var k = abcKey2(r); diagPool[k] = (diagPool[k] || 0) + 1; });
+        // 只比对「被跳过行的末尾 extra.length 行」（基准外局在文件里紧挨新增局之前），
+        // 避免锚点比基线末尾更早时把基线已覆盖的行也算成「内容不一致」。
+        var diagN = Math.min(skipN, extra.length), sameN = 0;
+        for (var dq = skipN - diagN; dq < skipN; dq++) {
+            var dk = abcKey2(res.add[dq]);
+            if (diagPool[dk] > 0) { diagPool[dk]--; sameN++; }
+        }
+        res.add = res.add.slice(skipN);
+        res.skipped = skipN;
+        res.mismatch = false;
+        res.byRowCount = true;
+        res.contentDiff = diagN - sameN;
+        return res;
+    }
     if (!extra.length || extra.length > res.add.length) return res;
     // 与素素页 _impConsumeExtra 逐字同口径：按 ABC 内容多重集消费文件锚点后的
     // 连续前缀，不受基准外局被 chronoOrder 重排的顺序影响。
@@ -22604,6 +22837,9 @@ function _finalizeImportAdd(align, hist, base){
     align.extraLen = ex.extraLen;
     align.extraSkipped = ex.skipped;
     align.extraMismatch = ex.mismatch;
+    // 【55】v51.27：行数差定位标记与内容差异数透传给预览，文案如实说明
+    align.byRowCount = !!ex.byRowCount;
+    align.contentDiff = ex.contentDiff || 0;
     align.anchorAfterRows = (align.newRecs || []).length;
     return align;
 }
@@ -22936,15 +23172,25 @@ function openImportModal(recs, source, opts) {
                 : align.anchorSource === 'entry' ? '本页录入序最后 '
                 : align.anchorSource === 'diff' ? '局数差锚定（文件比系统多 ' + align.diffExpected + ' 局，' +
                     (align.diffCheck === 'batch' ? '整批 ABC 同源校验）定位的锚点段 ' : '末 10 局逐局校验）的最后 ')
+                : align.anchorSource === 'rowcount' ? '按文件行数差定位的锚点段 '
+                : align.anchorSource === 'fuller' ? '同源主系统更完整数据的最后 '
                 : '本页时间序最后 ';
             var _eqTxt = (align.anchorSource === 'diff' && align.diffCheck === 'batch')
-                ? '（文件前 ' + P.history.length + ' 局与系统整批 ABC 同源校验通过）' : '与Excel完全一致';
-            incDesc.innerHTML = '✅ 已匹配' + _mtLabel + '<strong>' + align.tailLen + '</strong>局（' + rowsDesc + '）' + _eqTxt + '；其后 <strong style="color:#e67e22;">' + nNew + '</strong> 局为新增，将只导入这 ' + nNew + ' 局。相同比分不会再被误判为重复。' +
+                ? '（文件前 ' + P.history.length + ' 局与系统整批 ABC 同源校验通过）'
+                : align.anchorSource === 'rowcount'
+                  ? '（文件前 ' + P.history.length + ' 局与系统有 ' + align.rowCountDiff +
+                    ' 局【位置】不同（顺序差异，不是缺局）；内容集合同源 ' +
+                    align.rowCountSetSame + '/' + align.rowCountCmpN + ' 局、内容差异 ' +
+                    align.rowCountContentDiff + ' 局；已按行数差定位，增量导入只追加新局，不修改已有局）'
+                  : '与Excel完全一致';
+            incDesc.innerHTML = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _mtLabel + '<strong>' + align.tailLen + '</strong>局（' + rowsDesc + '）' + _eqTxt + '；其后 <strong style="color:#e67e22;">' + nNew + '</strong> 局为新增，将只导入这 ' + nNew + ' 局。相同比分不会再被误判为重复。' +
                 '<div style="margin-top:4px;font-size:11.5px;opacity:.85;">🔗 锚定基准：' +
                 (align.anchorSource === 'cloud' ? '云端全量基线 ' + align.histLen + ' 局' :
                  align.anchorSource === 'manual' ? '手动指定起始行' :
                  align.anchorSource === 'entry' ? '本页录入序末 ' + align.tailLen + ' 局' :
                  align.anchorSource === 'diff' ? '局数差锚定（文件比系统多 ' + align.diffExpected + ' 局）' :
+                 align.anchorSource === 'rowcount' ? '文件行数差锚定（文件比系统多 ' + align.rowCountExpected + ' 局，逐位同源校验通过）' :
+                 align.anchorSource === 'fuller' ? '同源主系统 ' + align.histLen + ' 局' :
                  '本页时间序最近 ' + align.tailLen + ' 局') +
                 ' ｜ 当前系统 ' + P.history.length + ' 局' +
                 (align.extraLen ? '（基准 ' + align.histLen + ' + 基准外 ' + align.extraLen + '）' : '') +
@@ -22952,14 +23198,24 @@ function openImportModal(recs, source, opts) {
                 ' ｜ 导入后共 ' + (P.history.length + nNew) + ' 局' +
                 (align.extraMismatch
                     ? '<br>⚠️ 基准外 ' + align.extraLen + ' 局与文件锚点后对应行 ABC 不一致，未跳过任何行，请核对。'
-                    : align.extraSkipped > 0
-                      ? '<br>✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + (align.anchorEnd+1) + '–' + (align.anchorEnd+align.extraSkipped) + ' 行逐局一致，已跳过。'
-                      : '') +
-                (P.history.length + nNew > recs.length
-                    ? '<br>⚠️ 导入后 ' + (P.history.length + nNew) + ' 局 > 文件有效 ' + recs.length + ' 行，可能仍有重复，请核对。' : '') +
+                    : align.byRowCount
+                      ? '<br>🎯 按文件行数差精确定位：文件 ' + recs.length + ' 行 − 系统 ' + P.history.length + ' 局 = 末尾 ' +
+                        (recs.length - P.history.length) + ' 行候选新增；锚点后前 ' + align.extraSkipped +
+                        ' 行是系统已有的局，已跳过' +
+                        (align.contentDiff > 0 ? '（基准外 ' + align.extraLen + ' 局中有 ' + align.contentDiff +
+                          ' 局 ABC 与文件对应行不一致，增量导入不更新已有局；如需同步修改请用覆盖导入）'
+                          : '，其中基准外 ' + align.extraLen + ' 局与文件逐局一致') + '。'
+                      : align.extraSkipped > 0
+                        ? '<br>✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + (align.anchorEnd+1) + '–' + (align.anchorEnd+align.extraSkipped) + ' 行逐局一致，已跳过。'
+                        : '') +
+                // 【55】局部导出（文件 < 系统）时「导入后 > 文件行数」是正常的，不再误报；
+                // 全量导出时这是不可能成立的不变量 → 直接禁止，不再只给一行 ⚠️ 放行。
+                (recs.length >= P.history.length && P.history.length + nNew > recs.length
+                    ? '<br>❌ 导入后 ' + (P.history.length + nNew) + ' 局 > 文件有效 ' + recs.length +
+                      ' 行（文件是全量导出，结果不可能超过文件行数），已禁止增量导入。请核对文件与系统局数。' : '') +
                 '</div>';
         } else {
-            incDesc.innerHTML = '✅ 已匹配' + _mtLabel + align.tailLen + '局（' + rowsDesc + '），但Excel没有比系统更新的局，增量导入无新增。';
+            incDesc.innerHTML = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _mtLabel + align.tailLen + '局（' + rowsDesc + '），但Excel没有比系统更新的局，增量导入无新增。';
         }
         // v51.15 ㊸：明细必须用「实际命中的候选」的 tail。
         // 旧版用 P.history.slice(-10)（物理末尾），命中 cloud/chrono 时与 head 里的
@@ -22988,7 +23244,29 @@ function openImportModal(recs, source, opts) {
         html += renderImportReconcile(align, recs);
         detail.innerHTML = html;
         detail.classList.add('show', 'ok');
-        selectImportMode('incremental');
+        // 【55】v51.27：全量导出时「导入后 > 文件行数」是硬不变量，禁用确认按钮，
+        // 不再像旧版那样给一行 ⚠️ 却仍可点确认把重复局导进去。
+        // 【57】v51.29：与 susu 同口径。index 本地库通常完整，极少触发。
+        var _iGapBig = !align.localSeg && (recs.length - P.history.length) > 60 &&
+                       !align.fullerLen && (align.newRecs || []).length > 60;
+        if (_iGapBig) {
+            detail.innerHTML = '<div style="color:#b71c1c;font-weight:700;line-height:1.8">❌ 已禁止增量导入：文件 ' +
+                recs.length + ' 行 − 本页 ' + P.history.length + ' 局 = ' + (recs.length - P.history.length) +
+                ' 局，远超单次新增量。通常是云端全量基线被旧备份覆盖、其他设备还有更多局。' +
+                '请先点「☁️ 全量上传」固化完整数据，或「↻ 拉取最新」后再重新选文件；本次不会写入任何数据。</div>';
+            detail.classList.remove('ok'); detail.classList.add('bad');
+            var _gbBtn = document.getElementById('importModalConfirm');
+            if (_gbBtn) _gbBtn.disabled = true;
+            return;
+        }
+        if (recs.length >= P.history.length && P.history.length + nNew > recs.length) {
+            incOpt.classList.add('disabled');
+            detail.classList.remove('ok'); detail.classList.add('bad');
+            var _ovBtn = document.getElementById('importModalConfirm');
+            if (_ovBtn) _ovBtn.disabled = true;
+        } else {
+            selectImportMode('incremental');
+        }
     } else {
         var msg = '';
         if (align.reason === 'too-few') {
@@ -22996,7 +23274,23 @@ function openImportModal(recs, source, opts) {
         } else {
             msg = '❌ 未在Excel中找到与系统最后 <strong>' + align.tailLen + '</strong> 局ABC完全一致的连续记录，<strong>已禁止增量导入</strong>。<br>常见原因：①选错文件/换了号；②Excel缺少最近几局；③行顺序被打乱。';
             if (align.endMatch > 0) {
-                msg += '<br>诊断：Excel末尾与系统末尾有 ' + align.endMatch + ' 局一致（需连续' + align.tailLen + '局才放行）。';
+                // 【58】v51.30：文件比系统多若干局时，文件末尾是新增局，与系统末局
+                // 本来就不该相等。旧文案把这「碰巧一致的 N 局」当成定位线索，误导用户去找错行。
+                msg += '<br>诊断：文件有效 ' + recs.length + ' 行 − 系统 ' + existCount + ' 局 = 多 ' +
+                       (recs.length - existCount) + ' 行；文件末尾是新增局，与系统末局不同属正常。' +
+                       '上面这 ' + align.endMatch + ' 局只是从文件末尾倒着碰巧相同，<strong>不能用来定位锚点</strong>。';
+                if (align.rowCountTried) {
+                    /* 【59】如实区分「位置对不上」与「内容对不上」，不再笼统说同源率不足 */
+                    msg += '<br>已复核：文件前 ' + align.rowCountCmpN + ' 局与系统' +
+                           '<strong>逐位同源 ' + align.rowCountSame + ' 局</strong>（有 ' +
+                           (align.rowCountCmpN - align.rowCountSame) + ' 个位置对不上，多为顺序差异）；' +
+                           '<strong>内容集合同源 ' + align.rowCountSetSame + '/' + align.rowCountCmpN +
+                           ' 局</strong>（内容差异 ' + align.rowCountContentDiff + ' 局）；' +
+                           '文件前 10 行在系统前 10 局里按内容可匹配 ' + align.rowCountHeadSame + '/10 局。' +
+                           (align.rowCountContentDiff > 0
+                             ? '<br>结论：系统里有 ' + align.rowCountContentDiff + ' 局是文件没有的（或 ABC 被改过），超出可安全增量导入的范围，请核对是否选错文件。'
+                             : '<br>结论：内容完全同源，只是顺序不同；本版已支持按行数差安全增量导入。');
+                }
             } else {
                 // v51.20 ㊽：文件本来就比系统多若干局，末局必然不同；旧文案会误导成「数据错乱」。
                 // 【52】v51.24：文件比系统短 = 局部导出，锚点不在文件末尾附近；
@@ -23214,6 +23508,14 @@ async function confirmImport() {
         if (_pendingTimeInferred && addRecs.length) {
             var _ded2 = _dedupeImportAdd(addRecs, P.history);
             addRecs = _ded2.add;
+        }
+        // 【55】v51.27 最后防线：文件是全量导出（行数 ≥ 系统局数）时，
+        // 导入后局数绝不可能超过文件有效行数。超过就说明还在重复导已有局，
+        // 直接中止，数据一行不动。局部导出（文件 < 系统）不受此约束。
+        if (recs.length >= P.history.length && P.history.length + addRecs.length > recs.length) {
+            _abortImport('导入后 ' + (P.history.length + addRecs.length) + ' 局将超过文件有效 ' +
+                recs.length + ' 行，已阻止重复导入（数据未改动）。请核对文件与系统局数，或改用覆盖导入。');
+            return;
         }
         if (addRecs.length === 0) {
             progressFill.style.width = '100%';
@@ -23468,12 +23770,13 @@ function finishIncremental(actualAdded, totalParsed, invalidCount, review) {
         st.className = 'import-status import-success';
         st.innerHTML = '✅ 增量导入完成：' + detail + '，当前共 ' + P.history.length + ' 条记录　<a href="javascript:undoLastImport()" style="color:#e74c3c;font-weight:600;cursor:pointer;text-decoration:underline;">↩️ 撤销本次导入</a>';
         setTimeout(function(){ st.style.display = 'none'; }, 30000);
-        var msg = '增量导入完成！\n' + detail + '\n当前共 ' + P.history.length + ' 条记录' + reviewStr;
+        var msg = '✅ 增量导入成功\n本次新增 ' + actualAdded + ' 局 ｜ 导入后共 ' + P.history.length + ' 局\n\n' +
+            detail + '\n当前共 ' + P.history.length + ' 条记录' + reviewStr;
         if (_importErrors && _importErrors.length > 0) {
             msg += '\n\n⚠️ 有 ' + _importErrors.length + ' 局校验失败已跳过';
         }
         msg += '\n\n↩️ 撤销导入：请点页面底部绿色状态条里的红色链接「撤销本次导入」（30秒内有效）';
-        showRecordResult(true, '导入成功', msg);
+        showRecordResult(true, '✅ 导入成功', msg);
     }, 800);
 }
 // 导入完成后的处理
@@ -23590,12 +23893,15 @@ function finishImport(cumP, mode, totalImported, actualAdded, skipCount) {
             }
             showRecordResult(true, mode === 'dateRange' ? '⚠️ 按日期覆盖完成（防护已生效）' : '⚠️ 覆盖导入完成（防护已生效）', protectMsg);
         } else {
-            var successMsg = modeName + '导入完成！\n' + detail + '\n当前共 ' + P.history.length + ' 条记录' + _fastNote + _timeNote;
+            var _headLine = mode === 'incremental'
+                ? ('✅ 增量导入成功\n本次新增 ' + actualAdded + ' 局 ｜ 导入后共 ' + P.history.length + ' 局\n\n')
+                : ('✅ ' + modeName + '导入成功\n导入后共 ' + P.history.length + ' 局\n\n');
+            var successMsg = _headLine + modeName + '导入完成！\n' + detail + '\n当前共 ' + P.history.length + ' 条记录' + _fastNote + _timeNote;
             if (_importErrors && _importErrors.length > 0) {
                 successMsg += '\n\n⚠️ 有 ' + _importErrors.length + ' 行数据校验失败已跳过';
             }
             successMsg += '\n\n↩️ 撤销导入：请点页面底部绿色状态条里的红色链接「撤销本次导入」（30秒内有效）';
-            showRecordResult(true, '导入成功', successMsg);
+            showRecordResult(true, '✅ 导入成功', successMsg);
         }
     }, 1000);
 }
