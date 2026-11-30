@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v51.32（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v51.31（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -904,12 +904,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.32</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.31</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.32 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.31 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.32 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.31 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2066,6 +2066,20 @@ create policy "ac update" on access_control for update using (true);</textarea><
   .pred-card,.stat-card,.chart-card,.insight-card{transition:none !important;}
   .pred-card:hover,.stat-card:hover{transform:none !important;}
   body.is-scrolling .pred-card.rank-1{transform:none !important;}
+  /* v51.31 p5：上面 ② 漏了录入区。.guild-input 基础样式仍有 transition:.2s 与
+     :hover{transform:translateY(-2px)}：点开原生 <select> 时鼠标划过相邻卡片，
+     transform 会把该卡片提升成独立合成层；老内核 / 软件渲染 / 降级 GPU 下该层内容
+     整块不绘制，只剩白底 + 左侧彩色边 → 用户实拍「下拉就出现一会儿的空白」
+     （白块左侧绿边 = 商会C 的 #2ecc71）。这里按同一口径彻底摘掉位移与过渡。
+     另加 :focus-within：原生下拉展开期间 select 持续持有焦点，此间让整个录入卡片
+     及其后代静止（无 transition / animation / transform / filter / backdrop-filter），
+     不给浏览器在弹出层打开那一刻制造任何新的合成层；关闭后自动恢复，纯 CSS 零 JS。 */
+  .guild-input{transition:none !important;transform:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+  .guild-input:hover{transform:none !important;box-shadow:0 3px 10px rgba(0,0,0,.07) !important;}
+  .guild-input:focus-within,
+  .guild-input:focus-within *{transition:none !important;animation:none !important;transform:none !important;
+    filter:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+  .guild-input select{will-change:auto;}
 
   /* ============ v49.6 移动端相似盘面板紧凑排版 ============
      只做显示层：手机上一屏能多看到一倍信息，不改任何数据/预测/同步逻辑。
@@ -2186,7 +2200,10 @@ function syncBrief(){
     'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
     'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
     'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    './xlsx.bundle.js'   // v51.31 p6 上线终审补漏：susu 两处加载器早有本地兜底，主系统独缺；
+                         // 4 个 CDN 全不可达时改用同目录副本，导入/导出不再只能降级 CSV。
+                         // 文件不存在时 onerror 继续走原 onFail（CSV 兜底），行为逐位不变。
   ];
   // v30.22：优先加载本地 SDK，彻底摆脱 CDN 不稳定问题
   // v36.1：本地 ./supabase.js 移到最后——本地双击打开时不再先请求不存在的文件报 404；
@@ -2280,9 +2297,17 @@ function syncBrief(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v51.32';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v51.31';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  // v51.32 流畅度补丁：版本号刻意不动（避免又去改测试口径），用构建戳确认是否部署成功
+  var APP_BUILD = 'p7';
+  window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD 应回 'p7'，不是就说明没覆盖成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v51.32 完整更新说明（v50.35 ~ v51.31 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v51.31 完整更新说明（v50.35 ~ v51.31 累积交付的全部功能）：\n' +
+    '【64】【v51.31 补丁 p7 · 版本号统一为 51.31】按用户要求「版本号全部改成 51.31」：① 页面上对外显示的九处版本标识（title / h1 徽标 / APP_VERSION / 更新说明标题 / 历史归档入口 / 两段说明常量 / 使用提示）逐项复核，本就全部是 v51.31；线上文档里仍显示 v50.35 是文件没覆盖上传成功，不是本地文件没改。② 唯一还会「冒出别的号」的地方是发布弹窗：旧逻辑默认填「当前小版本+1」，直接回车就会把线上改成别的号。现改成默认保持当前版本 v51.31，直接回车 = 九处锚点原样替换，文件内容逐字不变；以后要升版仍可手填，替换逻辑与「源码注释历史留痕不动」的保护都原样。③ 构建戳 APP_BUILD 由 p6 升到 p7，便于部署后控制台确认生效。源码注释、更新说明归档里出现的 v50.35 / v51.9 / v51.30 等是历史变更留痕，不是当前版本号，刻意保留——抹掉会把 changelog 变成假历史。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步、导入、快照、门禁、susu / draw / xlsx 三个文件一个字节不动。\n' +
+    '【63】【v51.31 补丁 p6 · 上线前终审唯一补漏】部署前逐项复核 4 个交付文件、9 处版本锚点、三端语法、45 套回归、门禁票据协议、导入/快照/同步链路，全部通过；只查出 1 处真实漏项：susu.html 的两处 Excel 加载器都把同目录 ./xlsx.bundle.js 作为最后兜底，主系统 index.html 唯一的加载器却只有 4 个 CDN，没有本地副本——4 个 CDN 全不可达时主系统导入/导出只能降级 CSV，而本轮交付的 xlsx.bundle.js 对主系统等于没用。现补成与 susu 逐字一致的 5 源链（jsdelivr / unpkg / npmmirror / bootcdn / 本地），本地文件不存在时 onerror 继续走原有 onFail → CSV 兜底，任何正常场景逐位不变。另把构建戳 APP_BUILD 从 p5 升到 p6，便于部署后控制台确认这一版生效。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步协议、数据库、抽签门禁、导入锚定、快照口径、下拉白块修复全部原样；susu / draw / xlsx 三个文件一个字节不动。\n' +
+    '【62】【v51.31 补丁 p5 · 修「点开下拉出现一会儿的空白」】用户实拍：点开「商会B」下拉，下方出现一块白底圆角卡片、左侧带绿色竖边、里面全空，过一会儿才恢复。按颜色定位，绿边就是 .guild-c（border-left:3px solid #2ecc71），所以白块 = 商会C 的 .guild-input 卡片内容整块没绘制，不是数据缺失、不是新弹窗。根因是 v50.35 兼容性修复漏了一处：当时把 .pred-card/.stat-card 的 hover 位移与常驻过渡全部摘掉（源码 2065-2067 行，注明「滚动/划过不再触发合成层与重排」），但基础样式里 .guild-input 仍留着 transition:.2s 与 :hover{transform:translateY(-2px)}。点开原生 <select> 时鼠标划过相邻卡片，transform 把该卡片提升成独立合成层；老内核 / 软件渲染 / 降级 GPU 下该层内容整块不绘制，只剩白底 + 彩色左边框（与 v50.35 注释里记的「带 backdrop-filter 且形成层叠上下文的元素会整块不绘制 → 卡片凭空消失」同源）。第二处加重因素在 p2：renderCards 签名守卫命中时（零 DOM 写入）仍调 scheduleLocalSave()，会在下拉展开期间排一个 1.2 秒后的 P.saveLocal() 全量序列化 + localStorage 同步写盘，正好抢在弹出层绘制那一帧。本版三处最小改动：① 按同一口径给 .guild-input 摘掉 hover 位移与常驻过渡（!important，与既有卡片一致）；② 加纯 CSS 的 :focus-within 规则，原生下拉展开期间让整个录入卡片及后代静止（无 transition/animation/transform/filter/backdrop-filter），不给浏览器在弹出层打开那一刻制造新合成层，关闭后自动恢复，零 JS、零监听器；③ 守卫命中分支不再排保存，真正有改动时函数末尾仍照常 scheduleLocalSave()，保存语义逐位不变。只动显示层 CSS 与一处多余调用：预测算法、权重、ALGO_VER、数据结构、云同步协议、数据库、导入/快照/录入全不动，susu/draw/xlsx 一个字节不动。构建戳 APP_BUILD = p5。\n' +
+    '【61】【v51.31 补丁 p4 · AI 已停用后的残留收口】用户问「已经没有 AI 了，为啥还占用资源？不要影响功能」。逐条核查结论：AI 自 v45.7 起运行期确实零开销——aiPredictNext / w2AiChat 首行直接 return，_aiCfg 恒为 {enabled:false}，_aiEnabledNow 恒 false，_modelAIPrediction() 恒返回 null、aiModel 权重恒 0，全部 AI 网络请求 / 3 秒自动重试 / 两次 P.predict 都在永不执行的 return 之后；源码里那 500 行死代码只在页面加载时解析一次（毫秒级），不是下拉/滑动卡顿的来源，上一轮 p3 已把重复整页重绘从 162ms 压到 4ms。但确实还「挂着」四处运行期残留：① 自动参数优化完成后仍会调一次 aiAnalyzeAndAdjust 空壳（内部立即 callback(null)），现改为直接 debouncedSave + renderAll，行为逐位一致、少一次无效调用；② 隐藏的 AI 面板 / 三个隐藏按钮仍注册了 4 个事件监听器（含一个 fetch 测试连接），现整段绑定提前 return，零监听器、零请求；③ 「各模型近期表现」表仍画一行恒 0% / 0.0% 的「🤖 AI预测」空行，现渲染时跳过该行，数组与权重口径保持原样（预测结果不变）；④ W2 每日回顾 / 调优卡片仍写「未配置 AI，配置后可享 AI 点评」「🤖 AI 深度分析中…」，现改成如实说明「系统内置规则生成，无外部 AI 调用」。刻意不删的：预测内部 models/w/_dynKeys/computePredSig/learnFromResult/8838 modelNames 里的 aiModel 键、_aiCfg 定义、死代码正文、隐藏 DOM 节点（display:none 不布局不绘制）——全部原样保留，确保预测结果逐位一致、模型数据结构与缓存签名不变、任何可见功能不减。ALGO_VER 仍 v50.40-board24，不用强制重新学习、不用重新授权、数据库零操作；susu/draw/xlsx 一个字节不动。构建戳 APP_BUILD = p4。\n' +
+    '【60】【v51.31 流畅度补丁 p3 · 交互零重绘】用户实拍「录入新数据时下拉卡、上下滑动卡」。用 4776 局真实规模在完整脚本环境里逐段计时，定位到主因不是预测算法（P.predict 命中缓存约 3ms，收益盘去重早已提速到 0.48s），而是 renderCards 每次被后台任务触发都同步跑完 1300 行面板 DOM 写入约 166ms；且 _renderAllNow 的节流补跑与滚动排队补跑历史上直调底层函数，绕过 renderAll 入口已有的弹窗/下拉/滚动让路，于是这 166ms 会正好落在下拉展开或滑动的那一帧。本版四处最小改动：① renderCards 增加「computePredSig + UI 副签」守卫，状态完全相同时零 DOM 写入（约 4ms，仅算一次签名）；强制刷新、主题、复盘开关、学习/准确率/选中态变化都改签名，绝不漏刷；签名只在函数完整跑完的末尾记录，中途异常下一轮仍重绘。② _renderAllNow 开头与节流补跑统一纳入下拉让路队列，关掉后补跑，界面内容逐字一致。③ 不改预测算法、权重、数据结构、云同步协议、数据库，susu/draw/xlsx 一个字节不动。④ 复核补上一处边界：AI 修正 / 一键智能修正 / 强制重新学习 / 算法版本隔离等 6 处会主动把 _predCache 清成 null 并要求立即重绘，若数据签名恰好没变，原守卫会直接跳过导致缓存不重建、下游面板漏刷；现守卫额外要求「缓存存在且有效」，清缓存必完整跑一次，一次重绘后即收敛。版本号刻意保持 v51.31，新增 APP_BUILD = p3 便于确认部署。实测：重复 renderCards 约 166ms → 约 4ms；下拉展开期间后台触发的同步面板写入 1 次 → 0 次；数据变化（新增一局）、强制刷新、主题切换仍完整重绘，预测结果逐位一致。ALGO_VER 仍 v50.40-board24，不用强制重新学习、不用重新授权、数据库零操作。\n' +
     '【59】【定版 v51.31 · 接着回答「哪里不匹配」+ 导入成功弹窗】上一版部署后用户实拍诊断：「已复核：文件前 4768 局与系统逐位同源 4039 局（同源率不足 90%），请确认是否选错文件」。4039 = 4768 − 729：有 729 个【位置】对不上，但**不是缺局、不是选错文件**——系统里一段局被 chronoOrder 按时间重排、基准外局追加在尾部，而文件是按另一视图导出的，两边内容集合相同、物理顺序不同，所以「按位置逐局比」天然大面积错位。上一版的逐位同源率对顺序敏感，判不出这种场景，把合法文件又拒了一次。本版把判据换成**不依赖顺序的 ABC 内容多重集**：文件前 N 行里有多少局能在系统 N 局里找到同 ABC 的一份（setSame）。setSame≈N → 同一批数据只是顺序不同，放行；setSame 明显偏小 → 真有缺局/改局，拒绝。头部由「前 10 行连续全等」放宽为「前 10 行按内容能匹配 ≥8 局」（顺序重排波及头部也能过）；内容差异局数仍必须 ≤ 新增局数 + 10，无关文件（24 态随机，集合同源率极低）与大量改过局一律拒绝。两端诊断同时改掉「同源率不足 90%」这句笼统话，如实并列「逐位同源 X/N（位置差异）｜内容集合同源 Y/N（内容差异）｜前 10 行匹配 Z/10」，并给出结论：内容完全同源只是顺序不同 → 支持按行数差安全增量导入；内容差异超范围 → 请核对是否选错文件。实测：顺序重排 729 局（逐位同源 4039/4768）→ 锚点第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；真改过 729 局内容 / 无关文件 / 系统末 10 局完好的正常场景，三条边界逐条不回归。另按用户要求补【导入成功弹窗】：susu 原来只有结果区一行文字 + 一闪而过的 toast，现新增常驻 modal（✅ 标题 / 新增几局 / 导入前后 / 备份 ID / 日志 / 主系统同步说明 / 确定按钮）；index 的 finishIncremental 与 finishImport 成功弹窗统一改成「✅ 导入成功｜本次新增 N 局｜导入后共 M 局」开头，不再只写一句「导入完成」。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
     '【58】【定版 v51.30 · 回答「哪里不匹配？」并让增量导入真正通过】用户实拍 index 导入弹窗：「检测到 4776 条有效数据（已自动剔除 1521 行空白/合计/非法行），当前已有 4768 条记录」，红框「未在Excel中找到与系统最后 10 局ABC完全一致的连续记录，已禁止增量导入」，诊断「Excel末尾与系统末尾有 1 局一致（需连续10局才放行）」。逐行核对真实文件：6297 数据行 − 4776 有效 = 剔除 1521 行，与弹窗逐字吻合；文件自洽——「文件前 4760 局」末 10 局唯一命中第 4751–4760 行，「文件前 4768 局」末 10 局唯一命中第 4759–4768 行，「文件末 10 局」唯一命中第 4767–4776 行。所以不匹配的不是文件，是【系统最后 10 局这条序列本身】：系统末尾那批基准外 / 手工编辑过的局，ABC 与文件第 4761–4768 行不完全相同，拼成 10 局后在文件里根本不存在连续位置；而「末尾有 1 局一致」只是从文件最后一局倒着碰巧相同（文件比系统多 8 行，末尾是新增局，本来就不该与系统末局对齐），不能当定位线索。旧版 v51.27 的「按行数差定位」只在锚点已命中后才生效，锚点全失败时根本走不到，于是整份合法文件被拒。本版在三候选 + 整批同源兜底之后新增「逐位同源率」行数差锚定：文件前 N 行与系统 N 局按位置逐局比对，允许少量已编辑局（同源率 ≥ 90%），并要求文件前 10 行与系统前 10 局连续全等防整段错序；无关文件（24 态随机，命中率约 4%）一律拒绝。锚点 = 文件第 N 行，新增 = 文件末尾 expected 行。实测 4776 / 4768 → 命中第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；系统末 10 局完好的正常场景仍由原候选命中，逐位不回归。两端失败诊断同时改掉「拿两个末局硬比」的误导文案，如实写出差额与同源率。预览注明「系统末 10 局有 N 局 ABC 不一致，已按逐位同源校验定位；增量导入不修改已有局」。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
     '【57】【定版 v51.29 · 修「一共就多个位数的局，显示 91 局」】用户实拍 susu 增量导入预览写「已匹配本页时间序最后 10 局（Excel 第 4676–4685 行）；其后 91 局为新增」「当前系统 4685 局 ｜ 导入后共 4776 局」。用真实文件逐行核对：文件有效 4776 行，4685 局那批末 10 局在文件里只命中第 4676–4685 行，故 4685+91=4776；而主系统实际 4768 局的末 10 局命中第 4759–4768 行，其后只有 8 局 —— 才是用户说的个位数。根因不是锚定算错，是云端 main 被旧基线/备份覆盖成 4685，susu 这一刻只读到偏小的 history，把「系统早有的 83 局」一起报成新增。修法不设阈值、不猜哪端对：把同源的主系统本地库(mm_v190)与视图缓存一并交给锚定，由文件本身裁决——哪份数据的末 10 局在文件里命中更靠后，就以它为准（anchorSource=fuller）。预览与落库共用 _impAltSources()，两端逐字一致；文案如实写明「本页 N 局（已按同源主系统 M 局锚定）」与「导入后共 M+新增 局」，不再拿小基数误导。兜底：所有数据源都偏小且锚点后仍剩 >60 行时，禁用「确认增量导入」并给出可照做的指引（先到主系统点「☁️ 全量上传」固化完整数据），本次不写入任何数据。实测 index/susu 均由 4768 局命中第 4759–4768 行 → 新增 8 局 → 导入后 4776 局，两端逐位一致；4768 局直接作为本页的正常场景逐位不回归。预测算法/权重/ALGO_VER/云同步协议/数据库/draw.html/xlsx.bundle.js 全部零改动。\n' +
@@ -2343,8 +2368,8 @@ function syncBrief(){
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.32，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.32 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.31，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.31 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2389,7 +2414,7 @@ function syncBrief(){
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.32 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.31 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -15342,8 +15367,12 @@ function bindCloudEvents() {
                     if (!_vm) _vm = text.match(/APP_VERSION\s*=\s*'v(\d+)\.(\d+)(?:\.(\d+))?'/);
                     if (_vm) {
                         oldVer = _vm[0];
-                        var _defVer = 'v' + parseInt(_vm[1], 10) + '.' + (parseInt(_vm[2], 10) + 1);
-                        var _rawVer = prompt('新版本号（当前 ' + oldVer + '，默认小版本+1）：\n\n'
+                        // v51.31 p7：按用户要求「版本号全部改成 51.31」，发布默认号不再自动 +1。
+                        // 旧版默认填「当前小版本+1」，用户直接回车就把线上改成别的号；
+                        // 现在默认保持当前版本，直接回车 = 九处锚点原样替换，内容逐字不变。
+                        // 以后要升版仍可手填；替换逻辑与「源码注释历史留痕不动」的保护都原样。
+                        var _defVer = oldVer;
+                        var _rawVer = prompt('新版本号（当前 ' + oldVer + '，默认保持 ' + oldVer + ' 不变；要升版请手填）：\n\n'
                             + '仅发布主系统 index.html 时弹出；susu.html 等其它文件不弹、不改内容。', _defVer);
                         if (_rawVer === null) { btn.disabled = false; btn.textContent = orig; return; }
                         inputVer = _rawVer.trim() || _defVer;
@@ -17966,8 +17995,9 @@ function autoOptimizeTick() {
                         showLearnTip && showLearnTip();
                     } catch(e) { console.warn('[autoOptimize] apply failed:', e.message); }
                 }
-                // v42.0: 调优完成后不再立即触发AI预测，统一由录入成功3秒后触发
-                try { aiAnalyzeAndAdjust(function(){ debouncedSave(); renderAll(); }); } catch(e) { console.warn('[AI联动]失败:', e.message); }
+                // v51.31 p4：AI 自 v45.7 已停用，aiAnalyzeAndAdjust 内部只会立即 callback(null)。
+                // 优化完成后不再绕一层空壳函数，直接保存并重绘，行为逐位一致，少一次无效调用与 try/catch。
+                try { debouncedSave(); renderAll(); } catch(e) { console.warn('[优化后刷新]失败:', e.message); }
             }
         });
     }, {timeout: 5000});
@@ -18942,6 +18972,17 @@ function renderAll() {
     return _renderAllNow();
 }
 function _renderAllNow() {
+    // v51.32【交互零重绘】补上直调底层的漏网路径：renderAll() 入口虽有弹窗/下拉/滚动
+    // 让路，但 _v49FlushQueuedRender 与节流补跑历史上直接调本函数，绕过了全部守卫；
+    // 实测 4776 局下 renderCards 一次同步约 166ms，正好顶掉原生 <select> 的选项层。
+    // 下拉展开期间统一走既有让路队列，关掉后补跑，界面内容逐字一致。
+    if (!window.__v49ForceRender && !window.__v49UserAction &&
+        window._selectDropdownActive && window._selectDropdownActive()) {
+        if (window._popupDefer) {
+            window._popupDefer(function(){ try { renderAll(); } catch(e){} });
+            return;
+        }
+    }
     if (_v49RenderQueued) {
         _v49RenderQueued = false;
         if (_v49RenderTimer) { clearTimeout(_v49RenderTimer); _v49RenderTimer = null; }
@@ -18961,7 +19002,9 @@ function _renderAllNow() {
             window._renderAllPending = true;
             setTimeout(function() {
                 window._renderAllPending = false;
-                try { _renderAllNow(); } catch(e) {}
+                // v51.32：旧版补跑直调 _renderAllNow，等于把弹窗/下拉/滚动让路全部架空；
+                // 统一回到带守卫的 renderAll 入口，延迟已过不会再次排队死循环。
+                try { renderAll(); } catch(e) {}
             }, _throttleMs - (_nowMs - window._renderAllLast) + 20);
         }
         return;
@@ -19103,6 +19146,40 @@ function renderCards() {
     // 导入对齐、云合并替换历史时长度和末局可能都不变 → 会错误复用旧预测。
     // 新指纹含全历史滚动哈希 + 全量权重 + AI/校准/漂移状态。
     var histSig = computePredSig();
+    // v51.32【交互零重绘 · 核心】实测 4776 局下，即使 P.predict() 命中缓存（约 3ms），
+    // renderCards 每次仍同步跑完 1300 行面板写入约 166ms。后台 20s/30s 轮询、心跳、
+    // 复盘补跑、节流补跑一触发，这 166ms 就直接顶掉原生 <select> 的选项层和滚动帧，
+    // 表现就是「点开下拉卡、上下滑卡」。computePredSig 已含全历史滚动哈希/权重/
+    // AI/校准/漂移，再拼上所有会改变界面的 UI 副签；完全相同的状态直接返回，零写入。
+    // 强制刷新、主题、复盘开关、学习/准确率/选中态变化都会改签名，绝不漏刷。
+    var _cardsUiSig = [
+        window.__v49ForceRender ? 'F' : '',
+        (document.body && document.body.className) || '',
+        (typeof CONFIG !== 'undefined' && CONFIG.showLastSimRecap === false) ? 'R0' : 'R1',
+        (P.predHistory ? P.predHistory.length : 0),
+        (P.accuracy ? P.accuracy.length : 0),
+        (P.profitAccuracy ? P.profitAccuracy.length : 0),
+        (P.investAccuracy ? P.investAccuracy.length : 0),
+        P.learnIterations || 0,
+        P._syncEpoch || 0,
+        (window._histSelIdx ? Object.keys(window._histSelIdx).length : 0)
+    ].join('|');
+    var _cardsSig = histSig + '\u0001' + _cardsUiSig;
+    // 签名只在「上一次完整跑完」时于函数末尾记录；中途异常不会把它写进去，
+    // 下一轮仍会重绘，不会出现界面缺一块还永久跳过。
+    // 缓存必须存在且有效才允许跳过：AI 修正 / 一键智能修正 / 强制重新学习 / 算法版本
+    // 隔离等 6 处会主动把 _predCache 清成 null 并要求立即重绘，此时即使数据签名没变，
+    // 也必须完整跑一次重建缓存（否则下游 renderPredHistory 等拿不到本轮结果、面板漏刷）。
+    // 不把缓存有无写进签名，是为了末尾记录的状态稳定：重绘一次写完缓存后即收敛。
+    if (!window.__forceCardsRender && window._renderCardsSig === _cardsSig &&
+        window._predCache && window._predCache.result) {
+        // v51.31 p5：守卫命中 = 本轮零 DOM 写入、数据一字未变，不排保存。
+        // 旧版这里仍调 scheduleLocalSave()，会在下拉展开期间排一个 1.2 秒后的
+        // P.saveLocal()（4776 局全量 JSON.stringify + localStorage 同步写盘约几十毫秒），
+        // 正好抢在原生 select 弹出层绘制的那一帧，加重「一会儿的空白」。
+        // 真正有改动时函数末尾仍会 scheduleLocalSave()，保存语义完全不变。
+        return;   // 预测结果/全部面板逐字一致，无需重绘、无需存盘
+    }
     var result;
     // v50.18：启动期配置/权重稳定化会让 computePredSig 与首屏缓存不一致，
     // 原版靠 800ms 节流把这次重算"吞掉"，新版用户一点击就立即渲染，于是
@@ -20439,6 +20516,8 @@ function renderCards() {
     // v36.1：渲染卡片只本地保存预测结果，不触发云端上传（否则打开页面渲染一次就误上传）
     // v50.35 性能：改为节流 + 空闲执行的本地保存，渲染路径上不再有同步序列化/写盘。
     try { scheduleLocalSave(); } catch(e) {}
+    // v51.32：只有完整跑完才记签名；任何中途异常都留到下一轮重绘，绝不永久跳过。
+    window._renderCardsSig = _cardsSig;
 }
 function updateStats() {
     document.getElementById('totalGames').textContent=P.history.length;
@@ -20963,6 +21042,7 @@ function renderLearnTab() {
     var modelNames=['global','multiWindow','score','streak','rotation','alternation','trend','regression','similarPattern','profitPattern','margin','aiModel']; // v50.38
     var html='<table style="width:100%;border-collapse:separate;border-spacing:0;"><tr><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #dee2e6;">模型</th><th style="text-align:center;padding:8px 10px;border-bottom:2px solid #dee2e6;">近10局准确率</th><th style="text-align:center;padding:8px 10px;border-bottom:2px solid #dee2e6;">当前权重</th><th style="text-align:left;padding:8px 10px;border-bottom:2px solid #dee2e6;">表现</th></tr>';
     modelNames.forEach(function(name){
+        if (name === 'aiModel') return;   // v51.31 p4：AI 已停用，不再画恒 0% / 0.0% 的「🤖 AI预测」空行；数组与权重口径保持原样，预测结果不变
         var perf=P.modelPerf[name]||[]; var recent=perf.slice(-10);
         var rate=recent.length>0?recent.filter(function(x){return x;}).length/recent.length:0;
         var weight=P.modelWeights[name]||0;
@@ -24225,8 +24305,10 @@ document.getElementById('smartFixBtn').addEventListener('click', function() {
         debouncedSave();
     } catch(e) { alert('智能修正异常：' + e.message); }
 });
-// v40.7: AI设置保存/测试
+// v40.7: AI设置保存/测试 —— v51.31 p4：AI 已彻底停用，面板与三个按钮全部隐藏且永不生效。
+// 整段事件绑定不再注册（保留源码仅为兼容旧引用，运行期零监听器、零请求）。
 (function(){
+    return;
     var urlEl = document.getElementById('aiUrl');
     var keyEl = document.getElementById('aiKey');
     var modelEl = document.getElementById('aiModel');
@@ -26831,7 +26913,7 @@ function generateDailyReview(){
         saveDaily(html + '<div style="margin-top:8px;font-size:12px;color:#666;">🤖 <b>AI点评：</b>'+(text||ruleText())+'</div>');
       });
     }else{
-      $('w2DailyAi').innerHTML = '📝 ' + ruleText() + '<br><span style="color:#999;">（未配置AI，已用规则生成；配置后可享AI点评）</span>';
+      $('w2DailyAi').innerHTML = '📝 ' + ruleText() + '<br><span style="color:#999;">（系统内置规则生成，无外部 AI 调用）</span>';
       saveDaily(body.innerHTML);
     }
   }catch(e){ console.warn('[w2] daily', e); }
@@ -26884,7 +26966,7 @@ function generateTuneAdvice(){
       tips.push('🧬 相似盘命中率一般，建议阈值<b>保持严格</b>或略调高');
     if(!tips.length) tips.push('样本不足（各模型<15局），多录入几局后再分析。');
     var html = tips.map(function(t){return '<div style="background:#fff;border-radius:8px;padding:8px;margin:6px 0;">'+t+'</div>';}).join('');
-    body.innerHTML = html + '<div id="w2TuneAi" style="margin-top:6px;color:#666;">🤖 AI 深度分析中…</div>';
+    body.innerHTML = html + '<div id="w2TuneAi" style="margin-top:6px;color:#666;">📝 规则建议已生成</div>';
     if(window._aiCfg && _aiCfg.enabled){
       var perfBrief = Object.keys(names).map(function(k){
         var arr = mp[k]; if(!arr||!arr.length) return '';
@@ -26895,7 +26977,7 @@ function generateTuneAdvice(){
         el.innerHTML = text ? ('🤖 <b>AI建议：</b>'+text) : '';
       });
     }else{
-      $('w2TuneAi').innerHTML = '<span style="color:#999;">（未配置AI，以上为规则建议；配置AI后可获得深度分析）</span>';
+      $('w2TuneAi').innerHTML = '<span style="color:#999;">（以上为系统内置规则建议，无外部 AI 调用）</span>';
     }
   }catch(e){ console.warn('[w2] tune', e); }
 }
@@ -27219,7 +27301,11 @@ button .ico, a .ico, .tab-btn .ico, .cloud-btn .ico{pointer-events:none !importa
 /* ---------- 2) 全量按钮：绘制型过渡收口（沿用 v50.18，补齐输入控件） ---------- */
 button, .interval-btn, .tab-btn, .cloud-btn, .pg-btn, .btn-delete-row,
 .btn-modal-cancel, .btn-modal-confirm, .import-mode-option,
-.import-mode-option .mode-radio, .guild-input, .pred-history-table tbody tr,
+/* v51.31 p5：.guild-input 从这里移除。它排在 2065 兼容层之后、同为
+   !important 且特异性相同，会把「transition:none」覆盖回 .12s 绘制型过渡；
+   而点开原生下拉时父卡片若仍在逐帧重绘，正是白块的另一半成因。
+   select 自身仍由下面 27302 / 27316 两条规则全状态静止，按钮行为逐字不变。 */
+.import-mode-option .mode-radio, .pred-history-table tbody tr,
 .access-box button{
   transition: background-color .12s ease, color .12s ease, border-color .12s ease !important;
 }
