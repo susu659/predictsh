@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v51.31（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v51.35（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -904,12 +904,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.31</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v51.35</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.31 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v51.35 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.31 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v51.35 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1089,6 +1089,7 @@ create policy "ac update" on access_control for update using (true);</textarea><
 </div>
 <div class="btn-group">
 <button class="btn-primary" id="btnAddRecord">✅ 录入并预测</button>
+<button class="btn-secondary" id="btnCleanDupMain" style="background:#c0392b;color:#fff;border-color:#c0392b;" title="检测到重复局时这里会显示条数；点一下清理，删除会同步到云端">🧹 清理重复局<span id="dupBadgeMain" style="font-weight:800;"></span></button>
 <button class="btn-secondary" id="btnUndo">↩️ 撤销</button>
 <button class="btn-danger" id="btnClear"><span class="ico" aria-hidden="true" style="background-color:#D84315">✖</span>️ 清空</button>
 <button class="btn-excel" id="btnImport"><span class="ico" aria-hidden="true" style="background-color:#0277BD">↓</span> 导入数据</button>
@@ -1207,6 +1208,7 @@ create policy "ac update" on access_control for update using (true);</textarea><
 <button class="hist-batch-btn" id="btnHistSelectNone" style="background:#eceff1;color:#455a64;" title="清空所有已勾选记录">☐ 清空选择</button>
 <button class="hist-batch-btn" id="btnHistBatchDelete" style="background:#e74c3c;color:#fff;" disabled title="删除所有已勾选记录（自动建快照、同步墓碑）">🗑 删除选中<span class="hist-sel-count" id="histSelCount">0</span></button>
 <button class="hist-batch-btn" id="btnRepairHistory" style="background:linear-gradient(90deg,#11998e,#38ef7d);color:#fff;" title="按时间重排物理顺序让局号连续，并检测覆盖导入后混入的旧批次记录">🧹 修复局号 / 清理混入</button>
+<button class="hist-batch-btn" id="btnCleanDup" style="background:linear-gradient(90deg,#c0392b,#e74c3c);color:#fff;" title="按「时段+ABC」清理同一局的多余副本；收益/投资填得不同、或两端写成两套时段（10:50:30 与 11:00）也能认出；同设备连录的合法多局保留；删除写墓碑同步到云端">🧹 清理重复局<span id="dupBadgeHist" style="font-weight:800;"></span></button>
 <button class="hist-batch-btn" id="btnStampOrder" style="background:linear-gradient(90deg,#3949ab,#5c6bc0);color:#fff;" title="把本端当前展示顺序写成随记录同步的录入序号；用于修复其它端同一时间段多局上下颠倒，执行后需全量上传一次">🔢 固化跨端顺序</button>
 <button class="hist-batch-btn" id="btnInsertRecord" style="background:linear-gradient(90deg,#7B1FA2,#a450d0);color:#fff;" title="在任意两局之间补录一局（或末尾追加）" onclick="openInsertRecord(-1)">➕ 插入一局</button>
 </div>
@@ -2297,12 +2299,12 @@ function syncBrief(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v51.31';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v51.35';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // v51.32 流畅度补丁：版本号刻意不动（避免又去改测试口径），用构建戳确认是否部署成功
-  var APP_BUILD = 'p7';
+  var APP_BUILD = 'p11';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD 应回 'p7'，不是就说明没覆盖成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v51.31 完整更新说明（v50.35 ~ v51.31 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v51.35 完整更新说明（v50.35 ~ v51.31 累积交付的全部功能）：\n' +
     '【64】【v51.31 补丁 p7 · 版本号统一为 51.31】按用户要求「版本号全部改成 51.31」：① 页面上对外显示的九处版本标识（title / h1 徽标 / APP_VERSION / 更新说明标题 / 历史归档入口 / 两段说明常量 / 使用提示）逐项复核，本就全部是 v51.31；线上文档里仍显示 v50.35 是文件没覆盖上传成功，不是本地文件没改。② 唯一还会「冒出别的号」的地方是发布弹窗：旧逻辑默认填「当前小版本+1」，直接回车就会把线上改成别的号。现改成默认保持当前版本 v51.31，直接回车 = 九处锚点原样替换，文件内容逐字不变；以后要升版仍可手填，替换逻辑与「源码注释历史留痕不动」的保护都原样。③ 构建戳 APP_BUILD 由 p6 升到 p7，便于部署后控制台确认生效。源码注释、更新说明归档里出现的 v50.35 / v51.9 / v51.30 等是历史变更留痕，不是当前版本号，刻意保留——抹掉会把 changelog 变成假历史。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步、导入、快照、门禁、susu / draw / xlsx 三个文件一个字节不动。\n' +
     '【63】【v51.31 补丁 p6 · 上线前终审唯一补漏】部署前逐项复核 4 个交付文件、9 处版本锚点、三端语法、45 套回归、门禁票据协议、导入/快照/同步链路，全部通过；只查出 1 处真实漏项：susu.html 的两处 Excel 加载器都把同目录 ./xlsx.bundle.js 作为最后兜底，主系统 index.html 唯一的加载器却只有 4 个 CDN，没有本地副本——4 个 CDN 全不可达时主系统导入/导出只能降级 CSV，而本轮交付的 xlsx.bundle.js 对主系统等于没用。现补成与 susu 逐字一致的 5 源链（jsdelivr / unpkg / npmmirror / bootcdn / 本地），本地文件不存在时 onerror 继续走原有 onFail → CSV 兜底，任何正常场景逐位不变。另把构建戳 APP_BUILD 从 p5 升到 p6，便于部署后控制台确认这一版生效。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步协议、数据库、抽签门禁、导入锚定、快照口径、下拉白块修复全部原样；susu / draw / xlsx 三个文件一个字节不动。\n' +
     '【62】【v51.31 补丁 p5 · 修「点开下拉出现一会儿的空白」】用户实拍：点开「商会B」下拉，下方出现一块白底圆角卡片、左侧带绿色竖边、里面全空，过一会儿才恢复。按颜色定位，绿边就是 .guild-c（border-left:3px solid #2ecc71），所以白块 = 商会C 的 .guild-input 卡片内容整块没绘制，不是数据缺失、不是新弹窗。根因是 v50.35 兼容性修复漏了一处：当时把 .pred-card/.stat-card 的 hover 位移与常驻过渡全部摘掉（源码 2065-2067 行，注明「滚动/划过不再触发合成层与重排」），但基础样式里 .guild-input 仍留着 transition:.2s 与 :hover{transform:translateY(-2px)}。点开原生 <select> 时鼠标划过相邻卡片，transform 把该卡片提升成独立合成层；老内核 / 软件渲染 / 降级 GPU 下该层内容整块不绘制，只剩白底 + 彩色左边框（与 v50.35 注释里记的「带 backdrop-filter 且形成层叠上下文的元素会整块不绘制 → 卡片凭空消失」同源）。第二处加重因素在 p2：renderCards 签名守卫命中时（零 DOM 写入）仍调 scheduleLocalSave()，会在下拉展开期间排一个 1.2 秒后的 P.saveLocal() 全量序列化 + localStorage 同步写盘，正好抢在弹出层绘制那一帧。本版三处最小改动：① 按同一口径给 .guild-input 摘掉 hover 位移与常驻过渡（!important，与既有卡片一致）；② 加纯 CSS 的 :focus-within 规则，原生下拉展开期间让整个录入卡片及后代静止（无 transition/animation/transform/filter/backdrop-filter），不给浏览器在弹出层打开那一刻制造新合成层，关闭后自动恢复，零 JS、零监听器；③ 守卫命中分支不再排保存，真正有改动时函数末尾仍照常 scheduleLocalSave()，保存语义逐位不变。只动显示层 CSS 与一处多余调用：预测算法、权重、ALGO_VER、数据结构、云同步协议、数据库、导入/快照/录入全不动，susu/draw/xlsx 一个字节不动。构建戳 APP_BUILD = p5。\n' +
@@ -2368,8 +2370,8 @@ function syncBrief(){
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.31，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.31 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v51.35，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v51.35 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2414,7 +2416,7 @@ function syncBrief(){
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.31 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v51.35 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -3820,7 +3822,7 @@ function _crossDeviceDupIdx(hist) {
     for (var i = 0; i < (hist || []).length; i++) {
         var r = hist[i];
         if (!r || _recInsSeq(r) === null || !r._dev) continue;
-        var k = _recKey(r);
+        var k = _recIdentityKey(r);   // 身份键不含收益/投资：同局两栏填得不同也归到一组
         if (!k) continue;
         var g = groups[k] || (groups[k] = {});
         var d = String(r._dev);
@@ -3837,8 +3839,16 @@ function _crossDeviceDupIdx(hist) {
         for (var t = 0; t < devs.length; t++) {
             if (groups[k][devs[t]].idx.length !== 1) return;
         }
+        // 与 _gameVerdict 同口径：_ua 相等时按 rid 字典序小者胜。
+        // 否则 A/B 两端各自挑中自己那条，第三端仍会看到两份。
         var win = devs[0];
-        devs.forEach(function(d) { if (groups[k][d].score > groups[k][win].score) win = d; });
+        devs.forEach(function(d) {
+            var a = groups[k][d], b = groups[k][win];
+            if (a.score > b.score) { win = d; return; }
+            if (a.score < b.score) return;
+            var ra = String((hist[a.idx[0]] || {})._rid || ''), rb = String((hist[b.idx[0]] || {})._rid || '');
+            if (ra && rb && ra < rb) win = d;
+        });
         devs.forEach(function(d) {
             if (d === win) return;
             groups[k][d].idx.forEach(function(i) { drop[i] = 1; });
@@ -4829,6 +4839,13 @@ function getTailStreak(records) {
 // 连胜：该商会连续赢（getWinner=该商会）的局数
 // 不胜：该商会连续没赢（getWinner≠该商会）的局数
 function calcStreaksByGuild(history) {
+    /* 统计必须按【真实开奖时间序】，不能用 P.history 的物理下标序。
+       跨端合并 / 中间补录会把时间更早的局放在数组末尾，物理序末尾一出现
+       某商会获胜的旧局，就会把「当前连续不胜」清零（实拍：B 实际连不胜几十局，
+       卡片只显示 B:5）。_chronoView 带缓存，无该函数的测试桩自动退回原数组。 */
+    if (typeof _chronoView === 'function') {
+        try { history = _chronoView(history || []).recs || history; } catch (e) {}
+    }
     var result = {
         A: { winMax: 0, winCur: 0, loseMax: 0, loseCur: 0 },
         B: { winMax: 0, winCur: 0, loseMax: 0, loseCur: 0 },
@@ -4857,8 +4874,16 @@ function isNoWin(rec) {
     var maxV = Math.max(rec.a || 0, rec.b || 0, rec.c || 0);
     return maxV <= 1; // 最高不超过1分（0/0.5/1）= 不胜
 }
+// 统计统一按时间序（与 calcStreaksByGuild 同一把尺子）
+function _statChrono(history) {
+    if (typeof _chronoView === 'function') {
+        try { return _chronoView(history || []).recs || history; } catch (e) {}
+    }
+    return history;
+}
 // v35.6: 计算最长连续"不胜"局数
 function calcMaxNoWinStreak(history) {
+    history = _statChrono(history);
     var maxS = 0, cur = 0;
     for (var i = 0; i < history.length; i++) {
         if (isNoWin(history[i])) {
@@ -4872,6 +4897,7 @@ function calcMaxNoWinStreak(history) {
 }
 // v35.6: 当前连续"不胜"局数
 function calcCurNoWinStreak(history) {
+    history = _statChrono(history);
     var cur = 0;
     for (var i = history.length - 1; i >= 0; i--) {
         if (isNoWin(history[i])) cur++;
@@ -4880,6 +4906,7 @@ function calcCurNoWinStreak(history) {
     return cur;
 }
 function calcMaxStreak(history) {
+    history = _statChrono(history);
     var maxS = 0, cur = 0, curG = null;
     for (var i = 0; i < history.length; i++) {
         var w = getWinner(history[i]);
@@ -10883,6 +10910,61 @@ function _recKey(rec) {
     var _s = function(v){ return (v === null || v === undefined) ? '' : String(v); };
     return sk + '|' + _s(rec.a) + '|' + _s(rec.b) + '|' + _s(rec.c) + '|' + _s(rec.profitWinner) + '|' + _s(rec.investWinner);
 }
+/* 同局「身份键」：日期/时段归一化 + ABC，不含收益/投资。
+   只用于跨端 / 云端残留增量行的重复收敛，不替换 _recKey 本体
+   （导入去重、恢复差集、快照筛选、录入判重仍逐字沿用 _recKey）。
+   实拍 4815 → 4823：同一局一端收益「小」一端「大」，含收益的 _recKey 生成两个键，
+   精确查重落空 → 退化到近似匹配 → 被「两端上传相隔>10分钟」当成独立合法局 append。 */
+function _recIdentityKey(rec) {
+    if (!rec) return null;
+    var sk = _slotKeyPart(rec);
+    if (!sk) return null;
+    var _s = function(v){ return (v === null || v === undefined) ? '' : String(v); };
+    return sk + '|' + _s(rec.a) + '|' + _s(rec.b) + '|' + _s(rec.c);
+}
+/* ============ 同局收敛：全项目唯一裁决层 ============
+   以前判「是不是同一局」散在增量合并、主快照合并、上传前兜底、一键清理、素素页
+   五处，各写一份 LWW，改一处漏一处。现在只认这一份规则，五处都来问它。
+
+   规则（按序）：
+     1) rid 相同            → same-rid   同一条记录，按内容新旧更新，不增局
+     2) 身份键不同/缺       → distinct   铁定是两局，都保留
+     3) 同设备且都带录入序号 → both-keep  同设备连续补录的合法多局，一条不删
+     4) 其余 = 同一局的两份副本（A/B 端差几分钟各录一次、老数据、云端残留行）
+        → 确定性 LWW：本地未上传修改优先；否则服务端时间 _ua 新者胜；
+          _ua 完全相同时按 rid 字典序小者胜。
+          这一条是「两端一致」的关键：旧版 ua 相等时各端都判「本地胜」，
+          A 留 A 的、B 留 B 的，谁也不收敛，第三端就看到两条。
+*/
+function _gameVerdict(localRec, remoteRec, opts) {
+    var L = localRec || {}, R = remoteRec || {};
+    if (L._rid && R._rid && L._rid === R._rid) return 'same-rid';
+    var lk = _recIdentityKey(L), rk = _recIdentityKey(R);
+    /* opts.fuzzy：调用方（增量合并的近似匹配）已按「同一天 + 同 ABC + 起始差 ≤15 分钟」
+       确认是同一局，只是被两套时间口径写成了 10:50:30 / 11:00。此时身份键必然不同，
+       不能判 distinct 直接 return，否则重复局永远收敛不掉（实拍 4809/4810）。
+       其余调用点不传第三参，行为逐字不变。 */
+    if (!(opts && opts.fuzzy) && (!lk || !rk || lk !== rk)) return 'distinct';
+    var ls = _recInsSeq(L), rs = _recInsSeq(R);
+    if (ls !== null && rs !== null && L._dev && R._dev && String(L._dev) === String(R._dev)) return 'both-keep';
+    if (L._dirtyLocal) return 'local';
+    var lua = Number(L._ua) || 0, rua = Number(R._ua) || 0;
+    if (rua > lua) return 'remote';
+    if (lua > rua) return 'local';
+    // 平局：rid 字典序小者胜，保证 A/B 两端对同一对记录得出同一个结论
+    var lrid = String(L._rid || ''), rrid = String(R._rid || '');
+    if (lrid && rrid && lrid !== rrid) return lrid < rrid ? 'local' : 'remote';
+    return 'local';   // 无 rid 的老数据：保本地，不制造新副本
+}
+/* 收敛后补齐可选字段：胜出那局若收益/投资为空，从落败副本补上。
+   只补空、绝不覆盖，避免「一端填小一端填大」时丢信息。 */
+function _mergeGameFields(win, lose) {
+    if (!win || !lose) return win;
+    ['profitWinner', 'investWinner'].forEach(function(f) {
+        if ((win[f] === undefined || win[f] === null || win[f] === '') && lose[f]) win[f] = lose[f];
+    });
+    return win;
+}
 // v48.4: 近似同局键——按「日期+比分(A/B/C)」分组并记录起始分钟数。
 // 用于抓 timeSlot 被时间编辑顺延几十秒、或收益/投资字段被改写造成的同局不同 key，
 // 也是「云端残留旧 rid 行」与本地记录收敛的依据。不含收益/投资，避免字段修正被当成两局。
@@ -10968,13 +11050,14 @@ function _mergeRemoteHistoryIntoLocal(remoteData) {
         // 旧版只按业务键查重会把它当新记录 append 成双份（局数虚增根因之一）。
         var seen = {}, seenRid = {}, localIdxByRid = {}, seenDevByKey = {};
         localHist.forEach(function(r, i){
-            var k = _recKey(r);
+            var k = _recKey(r);              // 老数据去重口径不变（含收益/投资）
+            var ik = _recIdentityKey(r);     // 跨端收敛用身份键（不含收益/投资）
             // v50.35: 带录入序号的独立局不写业务键索引，避免把同一时段连录的两局判成同一条
             if (_recInsSeq(r) === null && k) seen[k] = 1;
             // v50.35: 带序号+设备指纹的本地局另建一份「按设备」索引，专用于收敛
             // 「两台设备各录同一局」。同设备连录的多局落在同一 dev 分组内，照常全部放行。
-            if (r && k && _recInsSeq(r) !== null && r._dev) {
-                var g = seenDevByKey[k] || (seenDevByKey[k] = {});
+            if (r && ik && _recInsSeq(r) !== null && r._dev) {
+                var g = seenDevByKey[ik] || (seenDevByKey[ik] = {});
                 var d = String(r._dev);
                 var sc = (r._dirtyLocal ? 1e15 : 0) + (r._ua || 0);
                 if (!g[d] || sc > g[d].score) g[d] = { idx: i, score: sc, ua: r._ua || 0, dirty: r._dirtyLocal ? 1 : 0 };
@@ -11005,21 +11088,25 @@ function _mergeRemoteHistoryIntoLocal(remoteData) {
                 }
                 return;
             }
-            var k = _recKey(r);
+            var k = _recKey(r);              // 老数据去重口径不变
+            var ik = _recIdentityKey(r);     // 跨端收敛用身份键
             // v50.35: 不同设备在同一时段录了完全相同的一局 → 双端重复，按 LWW 收敛成一条。
             // 同设备（dev 分组已存在）表示这是那台设备连录的另一个合法局，走下面的 v50.35 放行路径。
-            if (r && r._dev && _recInsSeq(r) !== null && k && seenDevByKey[k] && !seenDevByKey[k][String(r._dev)]) {
-                var _devCells = seenDevByKey[k], _bestCell = null;
+            if (r && r._dev && _recInsSeq(r) !== null && ik && seenDevByKey[ik] && !seenDevByKey[ik][String(r._dev)]) {
+                var _devCells = seenDevByKey[ik], _bestCell = null;
                 Object.keys(_devCells).forEach(function(dk){ if (!_bestCell || _devCells[dk].score > _bestCell.score) _bestCell = _devCells[dk]; });
                 var _lm2 = _bestCell ? localHist[_bestCell.idx] : null;
-                var _remoteWins = !_lm2 || (!_lm2._dirtyLocal && (r._ua || 0) > (_lm2._ua || 0));
+                // 全项目唯一裁决层：ua 相等时按 rid 字典序定胜负，A/B 两端结论一致
+                var _vd2 = _lm2 ? _gameVerdict(_lm2, r) : 'remote';
+                if (_vd2 === 'distinct' || _vd2 === 'both-keep' || _vd2 === 'same-rid') return;
+                var _remoteWins = (_vd2 === 'remote');
                 if (_remoteWins) {
                     if (_lm2) {
                         if (_lm2._rid && _lm2._rid !== r._rid) {
                             try { _removePredArr(P.predHistory || [], _lm2._rid); } catch(e) {}
                             try { markDirtyRid(_lm2._rid); _tombAdd('rec_' + _lm2._rid); } catch(e) {}
                         }
-                        P.history[_bestCell.idx] = r;
+                        P.history[_bestCell.idx] = _mergeGameFields(r, _lm2);
                         var _rp2 = null;
                         if (Array.isArray(remoteData.predHistory)) {
                             for (var _rj2 = 0; _rj2 < remoteData.predHistory.length; _rj2++) {
@@ -11128,6 +11215,157 @@ window.dedupeLocalHistory = async function(strong) {
     debouncedSave();
     techLog('[去重] 已删除 ' + removed + ' 条重复记录（墓碑已排队上传），剩余 ' + P.history.length + ' 条');
     alert('已删除 ' + removed + ' 条重复记录，剩余 ' + P.history.length + ' 条。\n\n删除墓碑已排队自动上传，其他端会同步删除。\n建议等墓碑传完后再点一次「上传云端」全量固化。');
+};
+/* 一键清理「同一局的多余副本」。与 dedupeLocalHistory 分开，不动它原有口径。
+   判据、按钮角标、清理动作共用下面 _collectDupGroups 这一份，不再两处各写一套。
+   第一轮：_recIdentityKey（日期+时段 HH:MM+ABC，不含收益/投资）；
+   第二轮：同一天同 ABC、起始时间相差 ≤15 分钟 = 同一局被两套时间口径写成两个时段
+           （导入推算逐局 +30 秒漂成 10:50:30 / 11:21:00，补录对齐成 11:00 / 11:30，
+           实拍 4809/4810、4811/4812）。半小时一局时相邻真实局必差 30 分钟，
+           ≤15 分钟只可能是口径漂移。
+   保护：缺日期/时段整组跳过、同设备连录的合法多局整组保留、一次删除 >50 条中止。 */
+window._collectDupGroups = function() {
+    var h = (P && P.history) || [];
+    if (!Array.isArray(h) || !h.length) return [];
+    var out = [], covered = new Set();
+    function _eligible(idxs) {
+        if (!idxs || idxs.length < 2) return false;
+        var noDay = idxs.some(function(i){
+            var t = String((h[i] && h[i].timeSlot) || '');
+            return !t || !_slotDayPart(t);
+        });
+        if (noDay) return false;
+        var allSeq = idxs.every(function(i){ return _recInsSeq(h[i]) !== null; });
+        var dev0 = h[idxs[0]] && h[idxs[0]]._dev;
+        var sameDev = !!dev0 && idxs.every(function(i){ return h[i] && String(h[i]._dev || '') === String(dev0); });
+        return !(allSeq && sameDev);
+    }
+    var exact = Object.create(null);
+    h.forEach(function(r, i) {
+        if (!r) return;
+        var k = _recIdentityKey(r);
+        if (!k) return;                       // 无时段旧数据不参与自动清理
+        (exact[k] = exact[k] || []).push(i);
+    });
+    Object.keys(exact).forEach(function(k) {
+        var g = exact[k];
+        if (g.length < 2) return;
+        g.forEach(function(i){ covered.add(i); });   // 第二轮不再重复处理
+        if (_eligible(g)) out.push(g);
+    });
+    var fuzzy = Object.create(null);
+    h.forEach(function(r, i) {
+        if (!r || covered.has(i)) return;
+        var ak = _recApproxKey(r);
+        if (!ak || !ak.day) return;
+        var fk = ak.day + '|' + ak.content;
+        (fuzzy[fk] = fuzzy[fk] || []).push({ i: i, mins: ak.mins });
+    });
+    Object.keys(fuzzy).forEach(function(k) {
+        var arr = fuzzy[k].sort(function(a, b){ return a.mins - b.mins; });
+        var cluster = [];
+        var flush = function(){
+            var idxs = cluster.map(function(o){ return o.i; });
+            if (_eligible(idxs)) out.push(idxs);
+            cluster = [];
+        };
+        for (var q = 0; q < arr.length; q++) {
+            if (cluster.length && arr[q].mins - cluster[cluster.length - 1].mins > 15) flush();
+            cluster.push(arr[q]);
+        }
+        flush();
+    });
+    return out;
+};
+window._countDupExtra = function() {
+    try {
+        return window._collectDupGroups().reduce(function(s, g){ return s + g.length - 1; }, 0);
+    } catch (e) { return 0; }
+};
+/* 按钮角标：让用户一眼看见「现在有 N 条重复」以及入口在哪。
+   带签名缓存，数据不变时零计算，不占下拉/滑动的交互帧。 */
+var _dupBadgeCache = { sig: '', n: -1 }, _dupBadgePending = false;
+function _dupBadgeSig() {
+    var h = (P && P.history) || [];
+    if (!h.length) return '0';
+    var a = h[0] || {}, z = h[h.length - 1] || {};
+    return h.length + '|' + (a._rid || '') + '|' + (z._rid || '') + '|' + (z.timeSlot || '');
+}
+function _dupBadgeApply(sig, n) {
+    _dupBadgeCache = { sig: sig, n: n };
+    ['dupBadgeMain', 'dupBadgeHist'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = n > 0 ? ' (' + n + ')' : '';
+    });
+    ['btnCleanDupMain', 'btnCleanDup'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.style.boxShadow = n > 0 ? '0 0 0 2px #ff5252, 0 0 10px rgba(255,82,82,.55)' : 'none';
+    });
+}
+window._updateDupBadge = function(force) {
+    try {
+        var sig = _dupBadgeSig();
+        if (!force && sig === _dupBadgeCache.sig && _dupBadgeCache.n >= 0) return;
+        if (force) { _dupBadgeApply(sig, window._countDupExtra()); return; }
+        // 4800 局全表建键约 40ms：让出当前帧，别落在下拉/滑动/录入那一下
+        if (_dupBadgePending) return;
+        _dupBadgePending = true;
+        setTimeout(function() {
+            _dupBadgePending = false;
+            try {
+                var s2 = _dupBadgeSig();
+                if (s2 !== _dupBadgeCache.sig || _dupBadgeCache.n < 0)
+                    _dupBadgeApply(s2, window._countDupExtra());
+            } catch (e) {}
+        }, 0);
+    } catch (e) {}
+};
+window.cleanDupNow = function() {
+    if (!P || !Array.isArray(P.history) || !P.history.length) { alert('当前没有历史记录'); return 0; }
+    var drop = [], removedRids = [];
+    var _score = function(x){ return (x && x._dirtyLocal ? 1e15 : 0) + (Number(x && x._ua) || 0); };
+    function _handleGroup(idxs) {
+        if (!idxs || idxs.length < 2) return;
+        var best = idxs[0];
+        idxs.forEach(function(i){
+            var a = P.history[i], b = P.history[best];
+            var sa = _score(a), sb = _score(b);
+            if (sa > sb) { best = i; return; }
+            if (sa < sb) return;
+            var ra = String((a || {})._rid || ''), rb = String((b || {})._rid || '');
+            if (ra && rb && ra < rb) best = i;   // 与 _gameVerdict 同口径
+        });
+        idxs.forEach(function(i){
+            if (i === best) return;
+            _mergeGameFields(P.history[best], P.history[i]);  // 胜者缺收益/投资时从副本补上
+            drop.push(i);
+            if (P.history[i] && P.history[i]._rid) removedRids.push(P.history[i]._rid);
+        });
+    }
+    window._collectDupGroups().forEach(_handleGroup);
+    if (!drop.length) { alert('没有发现重复局，数据已是干净的。'); window._updateDupBadge(true); return 0; }
+    // 硬保护：一次回流最多多出几十条。若同键记录成百上千，几乎必是旧数据缺日期/时段
+    // 导致的误判，宁可不删也不批量误删（不改动任何数据，直接中止）。
+    if (drop.length > 50) {
+        alert('⚠️ 检测到 ' + drop.length + ' 条同键记录，远超一次同步回流可能产生的数量，已中止清理，未删除任何数据。\n\n这通常是部分旧数据缺少日期/时段造成的同键，请手动核对，不要批量删。');
+        return 0;
+    }
+    var dropMap = Object.create(null); drop.forEach(function(i){ dropMap[i] = 1; });
+    P.history = P.history.filter(function(r, i){ return !dropMap[i]; });
+    var keepRids = Object.create(null);
+    P.history.forEach(function(r){ if (r && r._rid) keepRids[r._rid] = 1; });
+    if (Array.isArray(P.predHistory)) {
+        P.predHistory = P.predHistory.filter(function(ph){ return !ph || !ph.rid || keepRids[ph.rid]; });
+    }
+    removedRids.forEach(function(rid){ try { markDirtyRid(rid); _tombAdd('rec_' + rid); } catch(e) {} });
+    try { P._rebuildStatsFromPred(); } catch(e) {}
+    try { P.maxStreakEver = calcMaxStreak(P.history); } catch(e) {}
+    try { P.saveLocal(); } catch(e) {}
+    try { window._historyRenderSig = null; renderAll(); } catch(e) {}
+    try { debouncedSave(); } catch(e) {}
+    try { window._updateDupBadge(true); } catch(e) {}
+    alert('已清理 ' + drop.length + ' 条重复局，当前共 ' + P.history.length + ' 局。\n\n删除墓碑已排队上传，其他端会同步删除；\n建议等传完后再点一次「☁️ 全量上传」固化。');
+    return drop.length;
 };
 // v39.8：清理"重构污染翻倍"产生的存量重复。
 // 成因：addRecord 旧版把 date 强制写成当天，重构/重算后本地记录 date=操作日，
@@ -13413,6 +13651,25 @@ async function mergeRemoteRecRows(rows, opts) {
     var added = 0, updated = 0, removed = 0, addedRids = [], addedRidUa = {};
     // v48.4: 近似同局索引（O(n) 构建，避免每行拉取都全表 O(n²) 比对）
     var _approxIndex = {};
+    /* 精确身份键索引：实测 4800 局下拉 300 条增量行时，旧版「每行线性扫全表 +
+       每行重算带正则的身份键」要 2138ms，整段占死主线程（下拉/滑动卡的第二大根因）。
+       改成本次合并开始时建一次索引，之后每行只查自己的桶（通常 0~2 条）。
+       与 _approxIndex 同样持有【记录对象引用】而非数组下标：本批里墓碑 splice 删除、
+       远端胜出替换 P.history[i] 都会让下标失效（v48.5 的教训）。
+       用 _idRemoved 做 O(1) 判活：被删/被替换的旧对象当场标记，查桶时直接跳过；
+       绝不能对每个候选都 P.history.indexOf —— 那是 O(n)，同键副本一多就退化回
+       几百毫秒（实测 792 次全表 indexOf = 500ms）。只在最终命中时取一次下标。
+       规则（命中条件、同设备连录豁免、LWW、墓碑）逐字不变，只换查找实现。 */
+    var _idIndex = Object.create(null), _idRemoved = new Set(), _ridIndex = new Map();
+    function _idAdd(_r) {
+        var _k = _recIdentityKey(_r);
+        if (_k) (_idIndex[_k] = _idIndex[_k] || []).push(_r);
+    }
+    (P.history || []).forEach(function(_r) {
+        _idAdd(_r);
+        // rid 是唯一主键：保留第一个，与旧版「线性扫描取第一个命中」完全等价
+        if (_r && _r._rid && !_ridIndex.has(_r._rid)) _ridIndex.set(_r._rid, _r);
+    });
     // v48.5 回归修复：索引必须持有「记录对象容器」而非数组下标。
     // 同一次 rows 合并里若先有墓碑 splice 删除、或远端胜出替换了 P.history[i]，
     // 旧下标会指向别的记录甚至越界，导致误合并/重复；用容器引用 + indexOf 才稳。
@@ -13427,9 +13684,12 @@ async function mergeRemoteRecRows(rows, opts) {
         if (!_ak || !_ak.day) return null;
         var _arr = _approxIndex[_ak.day + '|' + _ak.content] || [];
         for (var _q = 0; _q < _arr.length; _q++) {
-            // 起始时间相差 5 分钟内视为同一局（覆盖秒级漂移/时间编辑顺延）
-            // v49.7 P1-4: 容差 5 分钟 → 1.5 分钟，只覆盖秒级漂移；同时段补录的独立合法局不再被误判重复
-            if (Math.abs(_arr[_q].mins - _ak.mins) <= 1.5) {
+            /* 容差 15 分钟：半小时一局时相邻两局必差 30 分钟，≤15 分钟只可能是
+               「同一局的两套时间口径」——导入推算逐局 +30 秒漂移（10:50:30 / 11:21:00）
+               与补录对齐整点半点（11:00 / 11:30），实拍 4809/4810、4811/4812 两对。
+               旧版 1.5 分钟只认秒级漂移，把这两对全放行成独立局。
+               同设备连录的合法多局仍由下面 _sameEntryDevice 豁免，不受影响。 */
+            if (Math.abs(_arr[_q].mins - _ak.mins) <= 15) {
                 // v50.35: 同一 30 分钟区间内比分相同的两条独立局，不该被 1.5 分钟容差吞掉。
                 // v50.35: 再加一条——必须是「同一台设备」连录的才算两局；不同设备各录一份是重复，照常收敛。
                 var _lr = _arr[_q].r;
@@ -13459,6 +13719,8 @@ async function mergeRemoteRecRows(rows, opts) {
                 for (var i = P.history.length - 1; i >= 0; i--) {
                     if (P.history[i] && P.history[i]._rid === rid) {
                         if (!P.history[i]._dirtyLocal && ua > (P.history[i]._ua || 0)) {
+                            _idRemoved.add(P.history[i]);
+                            _ridIndex.delete(rid);
                             P.history.splice(i, 1);
                             for (var j = P.predHistory.length - 1; j >= 0; j--) {
                                 if (P.predHistory[j] && P.predHistory[j].rid === rid) { P.predHistory.splice(j, 1); break; }
@@ -13480,10 +13742,11 @@ async function mergeRemoteRecRows(rows, opts) {
             // v49.7 P0-2: 清洗历史污染——旧版把 _dirtyLocal:1 上传，其他端收到后记录被永久锁死
             delete rec._dirtyLocal;
             if (d.h) rec._h = d.h;   // v49.7 复查: 新增时也缓存指纹，避免同版本行被反复判为「更新」
-            var idx = -1;
-            for (var k = 0; k < P.history.length; k++) {
-                if (P.history[k] && P.history[k]._rid === rid) { idx = k; break; }
-            }
+            // 旧版每行都按 rid 线性扫全表（4800 局下拉 300 行 = 144 万次比较，实测约 500ms），
+            // 是「增量合并占死主线程」的最大一块。改成 O(1) Map 查找：新 rid 直接 -1，
+            // 只有 rid 真已存在（编辑同步）时才取一次下标；失效对象不复活。
+            var _ridObj = rid ? _ridIndex.get(rid) : null;
+            var idx = (_ridObj && !_idRemoved.has(_ridObj)) ? P.history.indexOf(_ridObj) : -1;
             if (idx >= 0) {
                 // 已有：仅当远端更新时替换内容（编辑同步）
                 // v47.1: 本地有未上传的修改(_dirtyLocal)时优先保留本地，
@@ -13494,29 +13757,42 @@ async function mergeRemoteRecRows(rows, opts) {
                 var _fpDiff = d.h && d.h !== P.history[idx]._h;
                 if (ua > (P.history[idx]._ua || 0) || (_fpDiff && ua >= (P.history[idx]._ua || 0))) {
                     if (d.h) rec._h = d.h;
+                    _idRemoved.add(P.history[idx]);   // 被替换的旧对象失效
                     P.history[idx] = rec;
+                    _ridIndex.set(rid, rec);
+                    _idAdd(rec);
                     if (d.p && d.p.rid === rid) _upsertPredByRid(rid, d.p);
                     updated++;
                 }
                 return;
             }
-            // 本地没有：先按规范化业务键查重（防止两端录入同一局重复）
-            // v48.4: _recKey 已忽略秒/结束时间差异；再用近似同局索引兜底，
-            // 覆盖时间编辑顺延、收益/投资字段修正造成的同局不同 key，并把多余 rid 墓碑化收敛。
-            var nk = _recKey(rec);
+            // 本地没有：先按「同局身份键」精确查重（防止两端录入同一局重复）
+            // 收益/投资是可编辑字段：同一局一端填「小」一端填「大」时 _recKey 会生成两个键，
+            // 精确查重落空 → 退化到近似匹配 → 被「两端上传相隔>10分钟」判成独立合法局 append
+            // （实拍：还原 4804 → 导入 11 = 4815 → 2 分钟后 4823，多出 8 条全是重复对）。
+            // 这里改用不含收益/投资的 _recIdentityKey；同设备连录豁免原样保留。
+            var nk = _recIdentityKey(rec);
             var _dupIdx = -1;
             if (nk) {
-                for (var m = 0; m < P.history.length; m++) {
-                    if (_recKey(P.history[m]) === nk) {
-                        // v50.35: 两条都带录入序号且 rid 不同 = 同一时段连录的独立两局，
-                        // 不能按「同比分+同时段」收敛成一条（对端「录了不认」的根因）。
-                        // v50.35: 限定同设备；不同设备各录一份属跨端重复，落到下面的 LWW 收敛 + 墓碑。
-                        var _lm = P.history[m];
-                        if (_recInsSeq(_lm) !== null && _recInsSeq(rec) !== null &&
-                            _lm._rid && rec._rid && _lm._rid !== rec._rid &&
-                            _sameEntryDevice(_lm, rec)) continue;
-                        _dupIdx = m; break;
-                    }
+                // 只查本键的桶：桶内按 P.history 初始物理顺序 push，与旧版全表扫描的
+                // 「取第一个命中」完全等价。判活用 _idRemoved.has()（O(1)），下标只在
+                // 最终命中那一条上取一次；对每个候选都 indexOf 会退化成 O(桶大小×总局数)。
+                var _bucket = _idIndex[nk] || [], _hitObj = null;
+                for (var m = 0; m < _bucket.length; m++) {
+                    var _cand = _bucket[m];
+                    if (_idRemoved.has(_cand)) continue;
+                    // v50.35: 两条都带录入序号且 rid 不同 = 同一时段连录的独立两局，
+                    // 不能按「同比分+同时段」收敛成一条（对端「录了不认」的根因）。
+                    // v50.35: 限定同设备；不同设备各录一份属跨端重复，落到下面的 LWW 收敛 + 墓碑。
+                    var _lm = _cand;
+                    if (_recInsSeq(_lm) !== null && _recInsSeq(rec) !== null &&
+                        _lm._rid && rec._rid && _lm._rid !== rec._rid &&
+                        _sameEntryDevice(_lm, rec)) continue;
+                    _hitObj = _cand; break;
+                }
+                if (_hitObj) {
+                    var _ci = P.history.indexOf(_hitObj);   // 每行最多一次
+                    if (_ci >= 0) _dupIdx = _ci;            // 防御：-1 就当没命中
                 }
             }
             var _dupCell = null;
@@ -13525,31 +13801,35 @@ async function mergeRemoteRecRows(rows, opts) {
                 if (_dupCell) _dupIdx = P.history.indexOf(_dupCell.r);
             }
             if (_dupIdx >= 0 && !P.history[_dupIdx]) _dupIdx = -1;
-            // v49.0 S4: 只对「近似同局(5分钟容差)」加保护，精确 _recKey 命中仍按
-            // v48.4 口径收敛（那是修格式漂移重复的正解，不能放宽）。
-            // 近似容差最容易误伤同时段补录的两条独立合法局：若两条都已由服务器确认
-            // (_ua) 且上传时间相隔 >10 分钟 = 不同批次各自录入，保留为两条。
+            // v49.0 S4: 只对「真·同一时段连录」加保护：两条时间几乎相同（≤1.5 分钟）、
+            // 都已由服务器确认且上传相隔 >10 分钟 = 不同批次各自录的独立合法局，保留两条。
+            // 时间差 >1.5 分钟的是「同一局被两套时间口径写成两个时段」，必须收敛，
+            // 否则 10:50:30 与 11:00 会永远各留一份（实拍重复对）。
+            // 精确身份键命中（_dupCell 为空）不受此规则影响，照常收敛。
             if (_dupIdx >= 0 && _dupCell) {
                 var _dupLocal = P.history[_dupIdx];
-                if (_dupLocal && _dupLocal._rid !== rec._rid && _dupLocal._ua && rec._ua &&
-                    Math.abs(_dupLocal._ua - rec._ua) > 10 * 60 * 1000) {
+                var _driftMins = (function(){
+                    try { var _rk = _recApproxKey(rec); return _rk ? Math.abs((_dupCell.mins || 0) - _rk.mins) : 999; }
+                    catch (e) { return 999; }
+                })();
+                if (_driftMins <= 1.5 && _dupLocal && _dupLocal._rid !== rec._rid &&
+                    _dupLocal._ua && rec._ua && Math.abs(_dupLocal._ua - rec._ua) > 10 * 60 * 1000) {
                     _dupIdx = -1; _dupCell = null;
-                    techLog('[增量合并] 保留独立合法局 rid=' + rec._rid + '（近似匹配但两端上传时间相隔>10分钟）');
+                    techLog('[增量合并] 保留独立合法局 rid=' + rec._rid + '（同时段连录且两端上传相隔>10分钟）');
                 }
             }
             if (_dupIdx >= 0) {
-                var _lm = P.history[_dupIdx];
-                // v47.9修复: 本地有未上传的修改（_dirtyLocal）时不被远端行覆盖
-                // v48.6: 但必须把远端这条重复副本收敛掉，否则对账每轮重拉它 → 反复 renderAll
-                if (_lm._dirtyLocal) {
-                    if (rid) { try { markDirtyRid(rid); _tombAdd('rec_' + rid); } catch(e) {} }
-                    return;
-                }
-                var _oldRid2 = _lm._rid;
-                if (ua > (_lm._ua || 0)) {
+                var _lm = P.history[_dupIdx], _oldRid2 = _lm._rid;
+                var _vd = _gameVerdict(_lm, rec, { fuzzy: !!_dupCell });
+                if (_vd === 'distinct' || _vd === 'both-keep' || _vd === 'same-rid') return;
+                if (_vd === 'remote') {
                     // 远端胜出：本地旧副本替换为远端内容，并墓碑化本地旧rid
-                    P.history[_dupIdx] = rec;
-                    if (_dupCell) _dupCell.r = rec; // 容器同步，后续同批行仍能命中正确对象
+                    _idRemoved.add(_lm);          // 旧对象失效，后续同批行不再命中它
+                    if (_oldRid2) _ridIndex.delete(_oldRid2);
+                    P.history[_dupIdx] = _mergeGameFields(rec, _lm);
+                    _ridIndex.set(rid, P.history[_dupIdx]);
+                    _idAdd(P.history[_dupIdx]);   // 新对象入桶
+                    if (_dupCell) _dupCell.r = P.history[_dupIdx]; // 容器同步，后续同批行仍能命中正确对象
                     if (_oldRid2 && _oldRid2 !== rid) {
                         _removePredArr(P.predHistory, _oldRid2);
                         markDirtyRid(_oldRid2);
@@ -13558,8 +13838,8 @@ async function mergeRemoteRecRows(rows, opts) {
                     if (d.p && d.p.rid === rid) _upsertPredByRid(rid, d.p);
                     updated++;
                 } else {
-                    // v47.15: 本地胜出——墓碑化远端旧rid，删除远端同一局的旧副本。
-                    // 否则两端各自保留不同rid的同一局，第三端会同时收到两条（跨端重复）。
+                    // 本地胜出：墓碑化远端旧rid，其他端/第三端不再拉到这条副本
+                    _mergeGameFields(_lm, rec);
                     if (rid && _oldRid2 && _oldRid2 !== rid) {
                         markDirtyRid(rid);
                         _tombAdd('rec_' + rid);
@@ -13573,6 +13853,8 @@ async function mergeRemoteRecRows(rows, opts) {
             // 追加新记录 + 对应预测快照
             P.history.push(rec);
             _indexAdd(rec);
+            _idAdd(rec);
+            if (rid) _ridIndex.set(rid, rec);
             if (d.p && d.p.rid === rid) _upsertPredByRid(rid, d.p);
             addedRids.push(rid);
             addedRidUa[rid] = String(row.updated_at || '');
@@ -19023,6 +19305,8 @@ function _renderAllNow() {
     });
     // v50.3: 录入/合并/刷新后走一次一致性自检（内部 60 秒节流，只报告不阻断）
     try { runIntegrityCheck(); } catch(e) {}
+    // 重复局角标：签名不变时零计算，数据变了才重数一次（不占下拉/滑动的帧）
+    try { if (window._updateDupBadge) window._updateDupBadge(); } catch(e) {}
     // 延迟层1：历史表格等重DOM渲染，用setTimeout让出主线程
     if (window._renderRaf) cancelAnimationFrame(window._renderRaf);
     window._renderRaf = requestAnimationFrame(function() {
@@ -22988,18 +23272,69 @@ function manualImportAlign() {
 }
 // 基于系统最后一局时间，顺延生成第 roundsAfter 局（1起）的时间段
 // 每局间隔 = 局时长(gameIntervalMinutes) + 局间休息(gameBreakSeconds)
+/* 把 "M月D日 HH:MM:SS" 当成【UTC+8 墙钟】解析成 UTC 毫秒，与 getTimeSlot()/bizDayParts()
+   严格互逆，且完全不受设备所在时区影响。
+   真跑发现的 bug：parseTimeSlot 用 new Date(y,m,d,h,mi,s) 本地构造，在罗马/洛杉矶设备上
+   同一串「11月30日 08:00」会被算成另一个 UTC 绝对值；再喂回按 UTC+8 取字段的 getTimeSlot，
+   补录顺延直接失效（4 局全打成当前时段），无时间列的 Excel 导入推算也会整体错位。
+   这里不改动 parseTimeSlot 本体（10 处调用含编辑/插入/预测窗口，风险大），
+   只给「顺延 / 推算」这条链路换用本函数。UTC+8 设备上与原结果逐位相同。 */
+function _bizSlotMs(str, nowMs) {
+    var s = String(str || '');
+    var m = s.match(/(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return null;
+    var now = new Date(nowMs === undefined ? Date.now() : nowMs);
+    var y = now.getUTCFullYear();
+    var mo = parseInt(m[1], 10) - 1, da = parseInt(m[2], 10);
+    var hh = parseInt(m[3], 10), mi = parseInt(m[4], 10), se = m[5] ? parseInt(m[5], 10) : 0;
+    var ms = Date.UTC(y, mo, da, hh - 8, mi, se);   // UTC+8 墙钟 → UTC 绝对值
+    // 与 parseTimeSlot 一致的跨年修正，Date.UTC 会自动归一化跨月/跨日边界
+    if (ms - now.getTime() > 300 * 24 * 3600 * 1000) ms = Date.UTC(y - 1, mo, da, hh - 8, mi, se);
+    return ms;
+}
 function getTimeSlotAfterLast(roundsAfter) {
-    var baseStart = new Date();
+    var nowMs = Date.now();
+    var baseMs = nowMs;
     // v51.16 ㊹：基准必须是【时间序末局】，不是 P.history 的物理最后一条。
     // 旧版用物理末局：跨端合并/中间补录把时间更晚的局放到数组中间后，
     // 推算基准反而更早，新导入的局时间就会落在历史中间（用户实拍的根因）。
     var _cvL = _chronoView(P.history || []);
     if (_cvL.recs.length) {
-        var p = parseTimeSlot(_cvL.recs[_cvL.recs.length - 1].timeSlot);
-        if (p) baseStart = p;
+        var _bm = _bizSlotMs(_cvL.recs[_cvL.recs.length - 1].timeSlot, nowMs);
+        if (_bm !== null) baseMs = _bm;
     }
-    var perGameMs = (gameIntervalMinutes * 60 + gameBreakSeconds) * 1000;
-    return getTimeSlot(new Date(baseStart.getTime() + roundsAfter * perGameMs), false);
+    /* 每局严格 gameIntervalMinutes 分钟、且对齐整点/半点，不再累加 30 秒局间休息。
+       旧版 +30 秒/局会逐局漂移（10:50:30 → 11:21:00 → 11:51:30 …），而手动补录
+       走 _pickEntryTimeSlot 时已对齐到 11:00 / 11:30，同一批局在两端生成两套时段，
+       身份键不同 → 重复局（实拍 4809/4810、4811/4812 两对）。基准先对齐再推进，
+       保证「末局 10:50:30」也回到 10:30 线上，下一局 11:00。正常数据逐位不变。 */
+    var _alignedMs = baseMs;
+    try { _alignedMs = _bizSlotMs(getTimeSlot(new Date(baseMs), true), nowMs); } catch (e) {}
+    if (_alignedMs === null || _alignedMs === undefined) _alignedMs = baseMs;
+    var perGameMs = gameIntervalMinutes * 60 * 1000;
+    return getTimeSlot(new Date(_alignedMs + roundsAfter * perGameMs), true);
+}
+/* 手动录入的时段顺延（补录场景）。
+   旧版 addRecord 传 null → 一律打「当前对齐时段」：最后记录是 8:00、10 点起床
+   连补 4 局，4 条全标 10:00-10:30，身份键全相同，跨端一比就判成重复/连录，
+   时间线也全乱。现在末局落后 ≥1 局时按时间序末局顺延：
+     8:00 末局 → 8:30 / 9:00 / 9:30 / 10:00，每局各占一个真实时段。
+   实时录入（末局+1局 ≈ 当前时段）返回 null，沿用原 getTimeSlot()，逐位不回归。 */
+function _pickEntryTimeSlot() {
+    try {
+        var nowSlot = getTimeSlot(), nextSlot = getTimeSlotAfterLast(1);
+        var a = _bizSlotMs(nowSlot), b = _bizSlotMs(nextSlot);
+        if (a === null || b === null) return null;
+        // 只要「末局的下一局」还早于当前时段，就一路顺延。
+        // 不能用「落后 ≥1 局」当门槛：连补 4 局时第 3 局只剩 28 分钟差距，
+        // 会被判成实时录入突然跳回当前时段，前两局顺延、后两局又挤在一起。
+        if (a - b <= 0) return null;
+        // 必须对齐回整点/半点：getTimeSlotAfterLast 每局累加 30 秒局间休息，
+        // 连补会漂成 09:01 / 09:31，与 Excel 导入的 09:00 / 09:30 身份键对不上，
+        // 一端手动补录、一端导入时就会被判成两局（跨端去重的隐藏漏口）。
+        return getTimeSlot(new Date(b), true);
+    } catch(e) {}
+    return null;
 }
 // ==================== v50.35：按日期覆盖导入 ====================
 // 日期键统一带「相对数据集年份锚点的偏移」，跨年时 12月/1月 不会混成同一天。
@@ -24088,7 +24423,8 @@ function _doAddRecord(_btn, a, b, c, pW, iW, _guard) {
         var _committed = false;
         try {
             var _lenBefore = P.history.length, _addErr = null;
-            try { P.addRecord(a, b, c, null, pW, '', '', '', iW); }
+            var _entrySlot = _pickEntryTimeSlot();   // 补录按末局顺延；实时录入为 null
+            try { P.addRecord(a, b, c, _entrySlot, pW, '', '', '', iW); }
             catch(e) { _addErr = e; console.error('[录入]addRecord失败:', e.message); }
             if (_addErr || P.history.length !== _lenBefore + 1) {
                 showRecordResult(false, '录入失败', '本局未能保存（' + (_addErr ? _addErr.message : '记录未写入') + '），请再点一次录入。', 4000);
@@ -24099,8 +24435,11 @@ function _doAddRecord(_btn, a, b, c, pW, iW, _guard) {
             // ★ 成功反馈最先给。后续每一项独立 try，任何异常都不得把「成功」改写成「请再点一次」
             var profitTxt = pW ? ('，获胜收益：' + pW) : '';
             var investTxt = iW ? ('，获胜投资：' + iW) : '';
+            var _slotTxt = _entrySlot
+                ? ('\n⏱️ 本局时间 ' + _entrySlot + '（按上局顺延补录）')
+                : ('\n⏱️ 本局时间 ' + (P.history[P.history.length - 1] || {}).timeSlot);
             showRecordResult(true, '录入成功', '第' + P.history.length + '局已录入\nA：' + a + '分 B：' + b + '分 C：' + c + '分' + profitTxt + investTxt +
-                '\n\n⏱️ 停手5秒后自动上传云端（连续录入会重新计时）...', 4000);
+                _slotTxt + '\n\n停手5秒后自动上传云端（连续录入会重新计时）...', 4000);
             _lastRecordTime = Date.now();
             try {
                 var _ipw = document.getElementById('inputProfitWinner'); if (_ipw) _ipw.value = '';
@@ -25888,6 +26227,10 @@ async function repairHistoryOrder() {
 window.repairHistoryOrder = repairHistoryOrder;
 var _btnRepair = document.getElementById('btnRepairHistory');
 if (_btnRepair) _btnRepair.onclick = repairHistoryOrder;
+var _btnCleanDup = document.getElementById('btnCleanDup');
+if (_btnCleanDup) _btnCleanDup.onclick = function(){ try { window.cleanDupNow(); } catch(e) { alert('清理失败：' + (e && e.message)); } };
+var _btnCleanDupMain = document.getElementById('btnCleanDupMain');
+if (_btnCleanDupMain) _btnCleanDupMain.onclick = function(){ try { window.cleanDupNow(); } catch(e) { alert('清理失败：' + (e && e.message)); } };
 // ==================== /v50.23 ====================
 
 var clearFilterBtn = document.getElementById('btnClearFilter');
