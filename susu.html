@@ -226,6 +226,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
     <!-- 阶段 4：功能 -->
     <div class="stage" id="stageMain">
       <div class="sync-pill" id="syncPill">⏳ 正在同步系统数据…</div>
+      <div id="tzNote" style="display:flex;width:fit-content;align-items:center;gap:5px;margin:0 auto 14px;padding:4px 11px;border-radius:999px;background:#eef3ff;color:#3a4a8c;font-size:12px;font-weight:600;line-height:1.4;text-align:left;">🌏 本页所有时间均为北京时间 UTC+8，与设备所在时区无关</div>
       <button class="act-btn btn-export" id="btnExport"><span class="ico">↑</span> 导出数据</button>
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
@@ -260,7 +261,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
       <strong style="font-size:14px;color:#333;">≡ 导出列（勾选要导出的字段）</strong>
       <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="date" checked> 日期</label>
-        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="time" checked> 时间</label>
+        <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="time" checked> 时间（北京时间）</label>
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="a" checked> A</label>
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="b" checked> B</label>
         <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:12px;"><input type="checkbox" class="export-col" value="c" checked> C</label>
@@ -305,7 +306,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
     <div class="ds-summary" id="dsSummary">—</div>
     <div class="ds-table-wrap">
       <table class="ds-table">
-        <thead><tr><th style="width:50px;">局号</th><th style="width:90px;">时间</th><th>A收分</th><th>B收分</th><th>C收分</th><th style="width:60px;">获胜方</th><th style="width:55px;">收益</th><th style="width:55px;">投资</th></tr></thead>
+        <thead><tr><th style="width:50px;">局号</th><th style="width:90px;">时间<br><span style="font-weight:400;font-size:10px;">北京时间</span></th><th>A收分</th><th>B收分</th><th>C收分</th><th style="width:60px;">获胜方</th><th style="width:55px;">收益</th><th style="width:55px;">投资</th></tr></thead>
         <tbody id="dsTableBody"></tbody>
       </table>
       <div class="ds-empty" id="dsEmpty" style="display:none;">当天暂无记录</div>
@@ -687,6 +688,41 @@ function bizDayParts(d){
            label:m + '月' + da + '日',
            ymd:y + '-' + ('0' + m).slice(-2) + '-' + ('0' + da).slice(-2) };
 }
+/* =====================================================================
+ * 只读页统一「显示时区」：所有给人看的时间一律北京时间 UTC+8。
+ * 国外设备只看 susu.html、不录入；它自己的本地时区（罗马/洛杉矶/夏令时）
+ * 不能出现在界面上，否则会与业务时间（记录里的 M月D日 HH:MM）对不上，
+ * 看起来像「数据乱了」。这里只做显示，不动任何数据、排序、同步、解析口径：
+ * 存储与云端仍用 UTC ISO 时间戳（保证跨端排序一致），显示时才折算。
+ * bizDayParts 本来就是 UTC+8，下面全部复用它，国内设备结果与改动前逐位相同。
+ * ===================================================================== */
+var TZ_LABEL = '北京时间 UTC+8';
+function bjParts(ms){
+  var d = (ms === undefined || ms === null || ms === 0) ? new Date() : new Date(ms);
+  return bizDayParts(d);
+}
+function bjClock(ms){                       // HH:MM 或 HH:MM:SS
+  var p = bjParts(ms);
+  return pad2(p.hh) + ':' + pad2(p.mm);
+}
+function bjClockFull(ms){
+  var p = bjParts(ms);
+  return pad2(p.hh) + ':' + pad2(p.mm) + ':' + pad2(p.ss);
+}
+function bjYMD(ms){                         // YYYYMMDD
+  var p = bjParts(ms);
+  return '' + p.y + pad2(p.m) + pad2(p.d);
+}
+function bjStamp(ms){                       // YYYYMMDD_HHMMSS
+  var p = bjParts(ms);
+  return bjYMD(ms) + '_' + pad2(p.hh) + pad2(p.mm) + pad2(p.ss);
+}
+function bjReadable(iso){                  // 把云端 UTC ISO 时间戳显示成北京时间
+  var t = Date.parse(iso);
+  if (!isFinite(t)) return String(iso || '');
+  var p = bjParts(t);
+  return p.y + '-' + pad2(p.m) + '-' + pad2(p.d) + ' ' + bjClockFull(t) + '（' + TZ_LABEL + '）';
+}
 /* 两端共用的「这一局属于哪个 M月D日」：优先 timeSlot，其次 date 字段。
    逐字一致，保证主系统当日快照与素素页当日快照筛出完全相同的行。 */
 function _dsRowDate(rec){
@@ -770,6 +806,36 @@ function recKey(r){
   var s = function(v){ return (v===null||v===undefined) ? '' : String(v); };
   return s(r.timeSlot) + '|' + s(r.a) + '|' + s(r.b) + '|' + s(r.c) + '|' + s(r.profitWinner) + '|' + s(r.investWinner);
 }
+/* 时段键：与主系统 _slotDayPart / _slotKeyPart 逐字同源。
+   两端必须用同一把尺子算「同一局」，否则 index 收敛了、susu 还各算一份。 */
+function slotDayPart(t){
+  var s = String(t || '');
+  var dm = s.match(/(\d{1,2})月(\d{1,2})日/);
+  if (dm) return parseInt(dm[1], 10) + '月' + parseInt(dm[2], 10) + '日';
+  var iso = s.match(/(?:\d{4}[-/.])?(\d{1,2})[-/.](\d{1,2})(?=\s|T|$)/);
+  if (iso) {
+    var mo = parseInt(iso[1], 10), da = parseInt(iso[2], 10);
+    if (mo >= 1 && mo <= 12 && da >= 1 && da <= 31) return mo + '月' + da + '日';
+  }
+  return '';
+}
+function slotKeyPart(rec){
+  var t = (rec && rec.timeSlot) ? String(rec.timeSlot) : '';
+  if (!t) return '';
+  var tm = t.match(/(\d{1,2}):(\d{2})(?::\d{2})?/);
+  var hm = tm ? (('0' + parseInt(tm[1], 10)).slice(-2) + ':' + tm[2]) : t.trim().replace(/\s+/g, '');
+  return slotDayPart(t) + hm;
+}
+/* 同局内容键：时段键 + ABC，不含收益/投资。
+   同一局两端收益/投资填得不同时 recKey 会生成两个键，内容归并认不出，
+   素素页就会把同一局算两遍。只用于 buildView 的 contentOwner，recKey 本体不动。 */
+function contentKey(r){
+  if (!r) return '';
+  var s = function(v){ return (v===null||v===undefined) ? '' : String(v); };
+  var sk = slotKeyPart(r);
+  if (!sk) return '';
+  return sk + '|' + s(r.a) + '|' + s(r.b) + '|' + s(r.c);
+}
 function mergeKey(r){ return r && r._rid ? ('rid:' + r._rid) : ('key:' + recKey(r)); }
 function recScore(r){ return (r && r._dirtyLocal ? 1e15 : 0) + (Number(r && r._ua) || 0); }
 
@@ -834,7 +900,7 @@ function buildView(local, cached, cloud){
   function put(r, rank){
     if (!r || typeof r !== 'object') return;
     var k = mergeKey(r);
-    var ck = String(r.timeSlot || '') ? recKey(r) : '';   // 无 timeSlot 的内容不参与归并，避免误合补录局
+    var ck = String(r.timeSlot || '') ? contentKey(r) : '';   // 无 timeSlot 的内容不参与归并，避免误合补录局
     if (ck){
       var prev = contentOwner[ck];
       if (prev && prev !== k){
@@ -922,11 +988,12 @@ function updateSyncPill(extra){
   var el = document.getElementById('syncPill');
   if (extra !== undefined) _pillOverride = extra || '';   // 无参调用（如每秒刷新）不清除临时文案
   if (_pillOverride){ el.className = 'sync-pill warn'; el.textContent = _pillOverride; return; }
-  var c = countTodayYesterday(), _bp = bizDayParts();   var hh = pad2(_bp.hh) + ':' + pad2(_bp.mm) + ':' + pad2(_bp.ss);
-  var nx = _nextPullAt
-    ? ' · 每5分钟自动同步（下次 ' + pad2(new Date(_nextPullAt).getHours()) + ':' + pad2(new Date(_nextPullAt).getMinutes()) + '）'
-    : '';
-  var body = '昨天 ' + c.yest + ' 局 · 今天 ' + c.today + ' 局 · 当前 ' + hh + '（北京时间）' + nx;
+  var c = countTodayYesterday();
+  // 旧版「下次同步」用 getHours/getMinutes = 设备本地时区；国外设备会显示罗马/洛杉矶时间，
+  // 和前面的「当前（北京时间）」并列看着像数据错乱。当前与下次统一走北京时间。
+  var hh = bjClockFull();
+  var nx = _nextPullAt ? ' · 下次同步 ' + bjClock(_nextPullAt) : '';
+  var body = '昨天 ' + c.yest + ' 局 · 今天 ' + c.today + ' 局 · ' + TZ_LABEL + ' ' + hh + nx;
   el.className = 'sync-pill ' + (_lastPullFailed ? 'warn' : 'ok');
   el.textContent = (_lastPullFailed ? '⚠️ 上次云端同步失败 · ' : '☁️ ' + VIEW.source + ' · ') + body;
 }
@@ -1058,6 +1125,20 @@ function _impParseTimeSlot(str){
   if (d.getTime() - now.getTime() > 300*24*3600*1000) d.setFullYear(d.getFullYear()-1);
   return d;
 }
+/* 与 index 的 _bizSlotMs 逐字同源：把「M月D日 HH:MM:SS」当 UTC+8 墙钟解析成 UTC 毫秒。
+   _impParseTimeSlot 用本地时区构造 Date，在罗马/洛杉矶设备上换算回 UTC+8 会整体偏移，
+   无时间列的导入推算就会生成另一套时段。推算链路统一改用本函数。 */
+function _impBizSlotMs(str){
+  var s = String(str || '');
+  var m = s.match(/(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return null;
+  var now = Date.now(), y = new Date(now).getUTCFullYear();
+  var mo = parseInt(m[1],10)-1, da = parseInt(m[2],10);
+  var hh = parseInt(m[3],10), mi = parseInt(m[4],10), se = m[5] ? parseInt(m[5],10) : 0;
+  var ms = Date.UTC(y, mo, da, hh-8, mi, se);
+  if (ms - now > 300*24*3600*1000) ms = Date.UTC(y-1, mo, da, hh-8, mi, se);
+  return ms;
+}
 function _impGetTimeSlot(date, align){
   date = date || new Date();
   align = (align === undefined) ? true : align;
@@ -1071,21 +1152,32 @@ function _impGetTimeSlot(date, align){
   return mo + '月' + da + '日 ' + p2(hh)+':'+p2(sm)+':'+p2(sSec) + '-' +
          p2(Math.floor(end/3600)%24) + ':' + p2(Math.floor((end%3600)/60)) + ':' + p2(end%60);
 }
+/* 统一口径：每局严格 _impGameInterval() 分钟、对齐整点/半点，不再累加 30 秒/局。
+   旧版逐局漂移（10:50:30 / 11:21:00）与主系统补录的 11:00 / 11:30 是两套时段，
+   身份键不同 → 同一局留两份（实拍 4809/4810、4811/4812）。基准先对齐再推进。 */
+function _impAlignedBaseMs(baseDate, ts){
+  if (ts){ var bm = _impBizSlotMs(ts); if (bm !== null) return bm; }
+  var d = baseDate || new Date();
+  return d.getTime ? d.getTime() : Date.now();
+}
+function _impSlotFromAligned(baseMs, roundsAfter){
+  // 先把基准对齐到整点/半点，再按局间隔推进，最后仍按 UTC+8 墙钟格式化
+  var _aligned = _impBizSlotMs(_impGetTimeSlot(new Date(baseMs), true));
+  if (_aligned === null) _aligned = baseMs;
+  return _impGetTimeSlot(new Date(_aligned + roundsAfter * _impGameInterval()*60*1000), true);
+}
 function _impGetTimeSlotHoursAgo(roundsAgo, baseDate){
-  baseDate = baseDate || new Date();
-  var per = (_impGameInterval()*60 + 30) * 1000;
-  return _impGetTimeSlot(new Date(baseDate.getTime() - roundsAgo*per), false);
+  return _impSlotFromAligned(_impAlignedBaseMs(baseDate), -roundsAgo);
 }
 function _impGetTimeSlotAfterLast(roundsAfter, hist){
-  var base = new Date();
+  var baseMs = Date.now(), lastTs = null;
   // v51.16 ㊹：基准必须是【时间序末局】，不是数组物理最后一条（与主系统同口径）
   if (hist && hist.length){
     var ord = (typeof chronoOrder === 'function') ? chronoOrder(hist) : null;
     var last = (ord && ord.length) ? hist[ord[ord.length-1]] : hist[hist.length-1];
-    if (last){ var p = _impParseTimeSlot(last.timeSlot); if (p) base = p; }
+    if (last) lastTs = last.timeSlot;
   }
-  var per = (_impGameInterval()*60 + 30) * 1000;
-  return _impGetTimeSlot(new Date(base.getTime() + roundsAfter*per), false);
+  return _impSlotFromAligned(_impAlignedBaseMs(new Date(), lastTs), roundsAfter);
 }
 function _impExcelSerialToDateStr(serial){
   if (typeof serial !== 'number' || isNaN(serial) || serial < 1) return '';
@@ -1871,12 +1963,15 @@ function _impRowsToRecs(json){
   if (timeInferred){
     // 以系统末局为基准顺延推算（半小时一局 ≈ 48 局/天）。
     // 文件里的历史日期标注不参与：本次导入只接「尾 10 局锚定之后」的新局。
-    var base = new Date();
+    var _baseMs = Date.now();
     if (VIEW.history && VIEW.history.length){
-      var lt = _impParseTimeSlot(VIEW.history[VIEW.history.length-1].timeSlot);
-      if (lt) base = lt;
+      var _ord = (typeof chronoOrder === 'function') ? chronoOrder(VIEW.history) : null;
+      var _lt = (_ord && _ord.length) ? VIEW.history[_ord[_ord.length-1]]
+                                      : VIEW.history[VIEW.history.length-1];
+      if (_lt){ var _bm = _impBizSlotMs(_lt.timeSlot); if (_bm !== null) _baseMs = _bm; }
     }
-    for (var ti=0;ti<recs.length;ti++) recs[ti].timeSlot = _impGetTimeSlotHoursAgo(recs.length-1-ti, base);
+    for (var ti=0;ti<recs.length;ti++)
+      recs[ti].timeSlot = _impSlotFromAligned(_baseMs, -(recs.length-1-ti));
   }
   var diag = {
     A:_built.labels.A||'', B:_built.labels.B||'', C:_built.labels.C||'',
@@ -1918,9 +2013,9 @@ async function parseImportFile(file){
 
 /* ---------- 云端全量备份 / 还原 ---------- */
 function _impStamp(){
-  var d = new Date(), p2=function(x){ return (x<10?'0':'')+x; };
-  return '' + d.getFullYear() + p2(d.getMonth()+1) + p2(d.getDate()) + '_' +
-         p2(d.getHours()) + p2(d.getMinutes()) + p2(d.getSeconds());
+  // 备份 ID 里的时间也是「给人看的」：统一北京时间，管理员在国内核对时不用再换算；
+  // 格式仍是 YYYYMMDD_HHMMSS，按 id 字典序排序的语义逐位不变，只把时区钉死。
+  return bjStamp();
 }
 async function createFullBackup(reason, extra){
   var cloud = await refreshViewFromCloud();            // main + 全部 rec_ 行，并刷新 VIEW
@@ -2996,8 +3091,8 @@ function doCustomExport(){
     // XLSX 由 CDN 异步加载；刚打开页面就点导出时别让用户卡在报错上，自动改出 CSV
     var xlsxFallback = false;
     if (fmt === 'excel' && !window.XLSX){ fmt = 'csv'; xlsxFallback = true; }
-    var now = new Date();
-    var dstr = '' + now.getFullYear() + ('0'+(now.getMonth()+1)).slice(-2) + ('0'+now.getDate()).slice(-2);
+    // 文件名里的日期也统一北京时间（国外只读设备导出时不再带本地日历日）
+    var dstr = bjYMD();
     var n = info.indices.length;
     if (fmt === 'excel'){
       try{
@@ -3006,7 +3101,8 @@ function doCustomExport(){
         writeExportLog(info, cols, 'Excel', fname, false);
         closeExportModal();
         showToast(true,'导出成功','已导出 ' + n + ' 条记录到Excel\n范围：' + info.desc +
-          '' + '\n列：' + cols.length + ' 列\n文件名：' + fname);
+          '' + '\n列：' + cols.length + ' 列\n文件名：' + fname +
+          '\n导出时间：' + bjReadable(new Date().toISOString()));
       }catch(e){ showToast(false,'导出失败','Excel导出出错：' + e.message); }
     } else {
       var csv = cols.map(function(c){ return csvCell(COL_NAMES[c] || c); }).join(',') + '\n';
@@ -3024,7 +3120,8 @@ function doCustomExport(){
       closeExportModal();
       showToast(true,'导出成功','已导出 ' + n + ' 条记录\n范围：' + info.desc +
         '' + '\n列：' + cols.length + ' 列\n请检查浏览器下载栏' +
-        (xlsxFallback ? '\n（Excel 组件尚未加载完成，已自动改用 CSV）' : ''));
+        (xlsxFallback ? '\n（Excel 组件尚未加载完成，已自动改用 CSV）' : '') +
+        '\n导出时间：' + bjReadable(new Date().toISOString()));
     }
   }catch(e){
     showToast(false,'导出失败', e.message || String(e));
