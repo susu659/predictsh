@@ -1543,64 +1543,49 @@ function _impExtraBeyondBase(hist, base){
    并标记 mismatch，由预览给可见 ⚠️ —— 绝不靠猜静默删数据。 */
 function _impConsumeExtra(addRecs, hist, align, base){
   var res = { add: addRecs || [], skipped: 0, extraLen: 0, mismatch: false };
-  // v51.18 ㊻：与主系统同口径——差集与锚定候选无关，有云端基线就消费。
-  if (!align || !base || !base.length) return res;
-  // v51.21 ㊾：与主系统同口径，diff 命中时锚点已精确定义，不再消费基准外局。
-  if (align.anchorSource === 'diff' || align.anchorSource === 'rowcount') return res;
-  var extra = _impExtraBeyondBase(hist, base);
+  if (!align) return res;
+  /* 【60】v51.31-p12：与主系统逐字同口径——锚点之后 = 新增，
+     废除「基准外局 ABC 多重集消费前缀」。ABC 只有 24 种，四千多局里必然撞车，
+     真新增局会被当成「系统已有」跳过（实拍 增量导入 3 局 → 2 局）。
+     锚定本身已完成去重；只有全量导出且锚点偏早时才用行数差截掉多带出来的行。 */
+  var extra = [];
+  if (base && base.length) {
+    try { extra = _impExtraBeyondBase(hist, base); } catch(e) {}
+  }
   res.extraLen = extra.length;
-  // v51.18 ㊻：与主系统逐字同口径——锚点已覆盖基准外局时不消费、不误报。
-  if (align.anchorEnd > base.length) return res;
-  // 【55】v51.27（与主系统逐字同口径）：文件是全量导出（有效行数 ≥ 系统局数）时，
-  // 真新增数由「行数差」精确定义，新增局必然排在文件末尾。旧版只靠「基准外局
-  // ABC 连续前缀」消费，一行对不上就「一行不跳」→ 把系统已有的基准外局整批
-  // 重复导入（实拍 4768 局 + 13 局 = 4781 > 文件 4774 行）。改为按行数差取
-  // 文件末尾 expectedNew 行作为新增候选；ABC 比对降级为诊断，不再决定跳过。
+  if (align.anchorSource === 'diff' || align.anchorSource === 'rowcount') return res;
   var fileRows = (align.anchorEnd || 0) + (align.newRecs || []).length;
   var histLen = (hist || []).length;
-  var expectedNew = fileRows - histLen;
-  if (fileRows >= histLen && expectedNew >= 0 && expectedNew < res.add.length) {
-    var skipN = res.add.length - expectedNew;
-    var diagPool = Object.create(null);
-    var abcKey2 = function(r){ return String(r.a)+'|'+String(r.b)+'|'+String(r.c); };
-    extra.forEach(function(r){ var k=abcKey2(r); diagPool[k]=(diagPool[k]||0)+1; });
-    // 只比对「被跳过行的末尾 extra.length 行」，避免锚点比基线末尾更早时误报
-    var diagN = Math.min(skipN, extra.length), sameN = 0;
-    for (var dq=skipN-diagN; dq<skipN; dq++){
-      var dk = abcKey2(res.add[dq]);
-      if (diagPool[dk] > 0){ diagPool[dk]--; sameN++; }
+  if (fileRows >= histLen) {
+    var expectedNew = fileRows - histLen;
+    if (expectedNew >= 0 && expectedNew <= res.add.length) {
+      var skipN = res.add.length - expectedNew;
+      if (skipN > 0) {
+        // 纯诊断：只用于预览文案，绝不决定是否跳过（与主系统逐字同口径）
+        var diagPool = Object.create(null);
+        var abcKey2 = function(r){ return String(r.a)+'|'+String(r.b)+'|'+String(r.c); };
+        extra.forEach(function(r){ var k=abcKey2(r); diagPool[k]=(diagPool[k]||0)+1; });
+        var diagN = Math.min(skipN, extra.length), sameN = 0;
+        for (var dq=skipN-diagN; dq<skipN; dq++){
+          var dk = abcKey2(res.add[dq]);
+          if (diagPool[dk] > 0){ diagPool[dk]--; sameN++; }
+        }
+        res.contentDiff = diagN - sameN;
+        res.add = res.add.slice(skipN);
+        res.skipped = skipN;
+        res.byRowCount = true;
+      }
+      return res;
     }
-    res.add = res.add.slice(skipN);
-    res.skipped = skipN;
-    res.mismatch = false;
-    res.byRowCount = true;
-    res.contentDiff = diagN - sameN;
-    return res;
   }
-  if (!extra.length || extra.length > res.add.length) return res;
-  // 只看 ABC 三项（与 _impAbcSame / 锚定口径一致），收益投资可能为空不参与。
-  // 用「多重集消费前缀」而不是逐行对齐：基准外局常被 chronoOrder 重排过，
-  // 顺序与文件不一致，但内容就是文件锚点后的头几局；只要这些局的 ABC
-  // 能在 addRecs 的【连续前缀】里被逐个消费掉，就说明它们已经导入过。
-  var pool = Object.create(null);
-  var abcKey = function(r){ return String(r.a) + '|' + String(r.b) + '|' + String(r.c); };
-  extra.forEach(function(r){ var k = abcKey(r); pool[k] = (pool[k] || 0) + 1; });
-  var out = [], skipped = 0, prefix = true;
-  for (var q = 0; q < res.add.length; q++){
-    var k = abcKey(res.add[q]);
-    if (prefix && pool[k] > 0){ pool[k]--; skipped++; continue; }
-    prefix = false; out.push(res.add[q]);
-  }
-  // 只要 extra 里有一局在文件锚点后的前缀里找不到，就【一行不跳】，
-  // 并标记 mismatch 由预览给可见 ⚠️ —— 绝不靠猜静默删数据。
-  var leftover = 0; for (var pk in pool) leftover += pool[pk];
-  if (leftover > 0 || skipped !== extra.length){ res.mismatch = true; return res; }
-  res.add = out; res.skipped = skipped;
+  // 局部导出（文件行数 < 系统局数）：锚点后一行不动，全是真新增
   return res;
 }
 /* v51.17 ㊺：预览与落库共用的唯一入口，两处 / 两端必然同一套数字。 */
-function _impFinalizeAdd(align, hist, base){
+function _impFinalizeAdd(align, hist, base, allRecs){
   var ex = _impConsumeExtra(align.newRecs || [], hist, align, base);
+  /* 【60】与主系统逐字同口径：只保留【精确去重】ABC + 完整 timeSlot，
+     废除的是 _impConsumeExtra 里「只看 ABC」的多重集猜测（3 局变 2 局的元凶）。 */
   var ded = _impDedupeAdd(ex.add, hist);
   align.addRecs = ded.add;
   align.dupSkipped = ded.skipped + ex.skipped;
@@ -1611,6 +1596,22 @@ function _impFinalizeAdd(align, hist, base){
   align.byRowCount = !!ex.byRowCount;
   align.contentDiff = ex.contentDiff || 0;
   align.anchorAfterRows = (align.newRecs || []).length;
+    /* 【68】带「局号」列的文件：局号是权威，覆盖锚定/去重的结果。
+       只在这种文件上生效；无关文件、无局号列文件逐字走原路径。 */
+    if(!allRecs && typeof window !== 'undefined') allRecs = window._impAllRecs;
+    var _bn = (typeof _impByNoAdds === 'function') ? _impByNoAdds(allRecs, hist) : null;
+    if(_bn){
+        var _prevN = (align.addRecs && align.addRecs.length) || 0;
+        align.byNo = { sysN:_bn.sysN, minNo:_bn.minNo, maxNo:_bn.maxNo,
+                       fileRows:_bn.fileRows, checked:_bn.checked, same:_bn.same,
+                       nos:_bn.adds.map(function(r){ return r._srcNo; }) };
+        align.byNoCorrected = (_prevN !== _bn.adds.length);
+        // 局号只用于裁决，不写进历史记录
+        align.addRecs = _bn.adds.map(function(r){ var _x=Object.assign({},r); delete _x._srcNo; return _x; });
+        align.dupSkipped = 0;
+        align.extraSkipped = 0;
+        align.anchorAfterRows = align.addRecs.length;
+    }
   return align;
 }
 
@@ -1740,10 +1741,82 @@ var IMP_ALIASES = {
   'PA': ['a收益','商会a收益','商會a收益','profita','profit_a'],
   'PB': ['b收益','商会b收益','商會b收益','profitb','profit_b'],
   'PC': ['c收益','商会c收益','商會c收益','profitc','profit_c'],
+  'NO': ['局号','序号','编号','期号','场次','局序','局数','no','index','#'],
   'IW': ['获胜投资','获胜商会投资','获胜通宝','通宝','投资','winnerinvest','invest_winner',
          '资金','获胜资金','获胜的资金','本金','本钱','获胜本钱','押注','下注','投入',
          '获胜投入','投资额','下注额','fund','capital','invest','investment','stake','bet']
 };
+/* 【68】文件自带「局号」列时，用局号权威裁决新增局，不再靠 ABC 尾锚定猜位置。
+   24 态 ABC 在四千多局里必然重复；系统里混了两套时间口径（15:30 对齐 vs 15:25:30 漂移）
+   时 _chronoView 的时间序会与文件局号序不一致，锚点命中偏前/偏后，
+   行数差再把真新增行截掉 → 用户看到的「导入还是会少」。
+   判据：文件每行都有合法局号且严格连续递增；文件局号 N 的行与系统第 N 局 ABC
+   逐位比对（同时试物理序与时间序，取更好的一份），一致率 ≥80%（容忍少量编辑 / 局部错位）；
+   无关文件 24 态随机约 4% → 一律拒绝。新增 = 局号 > 系统局数的行，按局号升序。
+   只影响带「局号」列的文件，其它文件逐字不回归。 */
+function _impByNoAdds(allRecs, hist){
+  if(!allRecs || !allRecs.length || !hist || !hist.length) return null;
+  // 允许「局部导出」从任意局号开始，只要彼此严格连续（+1）
+  var prev = (allRecs[0] && allRecs[0]._srcNo) ? allRecs[0]._srcNo - 1 : -1;
+  if(prev < 0) return null;
+  for(var i=0;i<allRecs.length;i++){
+    var no = allRecs[i] && allRecs[i]._srcNo;
+    if(!no || no !== prev+1) return null;
+    prev = no;
+  }
+  var sysN = hist.length, views = [hist];
+  try { if(typeof _chronoView === 'function'){ var cv=_chronoView(hist); if(cv && cv.recs && cv.recs.length>=sysN) views.push(cv.recs.slice()); } } catch(e){}
+  var checked = 0, bestSame = 0;
+  views.forEach(function(v){
+    if(!v || v.length < sysN) return;
+    var same = 0;
+    allRecs.forEach(function(r){
+      var n = r._srcNo;
+      if(n > sysN || n > v.length || !v[n-1]) return;
+      var x = v[n-1];
+      if(String(x.a)===String(r.a) && String(x.b)===String(r.b) && String(x.c)===String(r.c)) same++;
+    });
+    if(same > bestSame) bestSame = same;
+  });
+  allRecs.forEach(function(r){ if(r._srcNo <= sysN) checked++; });
+  if(checked < 10 || bestSame / checked < 0.8) return null;
+  var adds = allRecs.filter(function(r){ return r._srcNo > sysN; })
+                    .sort(function(x,y){ return x._srcNo - y._srcNo; });
+  return { adds: adds, sysN: sysN, minNo: allRecs[0]._srcNo, maxNo: prev,
+           fileRows: allRecs.length, checked: checked, same: bestSame };
+}
+/* 【68】把「被剔除的行」逐条摊开：用户看到文件局号到 N、导入只认 M 行时，
+   能一眼看出是哪几行的 A/B/C 是 #N/A / 空白，而不是笼统一句「已剔除 N 行」。 */
+function _impSkippedHtml(){
+  var d = (typeof window !== 'undefined' && window._importSkippedDetail) || [];
+  if(!d.length) return '';
+  var e = function(v){ return String(v===null||v===undefined?'':v).replace(/[&<>"]/g,function(x){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]; }); };
+  var h = '<br>⚠️ 有 <b>' + d.length + '</b> 行未计入（A/B/C 不是合法分数：#N/A / 空白 / 公式错误）；这些行有局号和时间但不能构成一局：';
+  d.slice(0,20).forEach(function(x){
+    h += '<br>　第 ' + x.row + ' 行：A=' + e(x.a) + '　B=' + e(x.b) + '　C=' + e(x.c);
+  });
+  if(d.length>20) h += '<br>　…另有 ' + (d.length-20) + ' 行';
+  h += '<br><span style="color:#666;font-size:12px;">补上 A/B/C 分数后重新导入即可；增量导入不会把缺分数的行当成局。</span>';
+  return h;
+}
+/* 【68】带局号列时的预览说明 */
+function _impByNoHtml(align){
+  if(!align || !align.byNo) return '';
+  var b = align.byNo;
+  return '<br>🎯 按文件「局号」列权威对齐：文件局号 ' + b.minNo + '–' + b.maxNo +
+    '（有效 ' + b.fileRows + ' 行），系统 ' + b.sysN + ' 局 → 新增 <b>' +
+    (align.addRecs ? align.addRecs.length : 0) + '</b> 局' +
+    (b.nos && b.nos.length ? '（局号 ' + b.nos.join('、') + '）' : '') +
+    (align.byNoCorrected ? '，已纠正锚点猜测造成的少局' : '') +
+    '。<br><span style="color:#666;font-size:12px;">不再用「末 10 局 ABC 连续命中」猜位置；局号比系统大的行才是新增。</span>';
+}
+/* 【68】读取文件自带的「局号」列，作为导入的权威对齐依据。 */
+function _impReadSrcNo(v){
+  if(v===null||v===undefined||v==='') return 0;
+  var n = parseInt(String(v).trim(),10);
+  return (isFinite(n) && n>0 && n<1000000) ? n : 0;
+}
 function _impIsScore(v){
   if (v===null||v===undefined||v==='') return false;
   var n = (typeof v==='number') ? v : Number(String(v).trim());
@@ -1930,6 +2003,8 @@ function _impRowsToRecs(json){
   var hasProfitCols = (colMap.PW !== undefined) || (colMap.PA !== undefined);
   var groups = _impScanGroups(json, colMap, start);
   var recs = [], skipped = 0, skippedRows = [], recRowIdx = [];
+  window._importSkippedDetail = [];
+  window._impAllRecs = null;
   for (var i=start;i<json.length;i++){
     var row = json[i];
     if (!row || row.every(function(c){ return c === null || c === undefined || c === ''; })){
@@ -1937,7 +2012,11 @@ function _impRowsToRecs(json){
     }
     var a = _impParseCell(row[colMap.A]), b = _impParseCell(row[colMap.B]), c = _impParseCell(row[colMap.C]);
     if (![a,b,c].every(function(v){ return VALID_VALUES_IMP.indexOf(v) >= 0; })){
-      skipped++; skippedRows.push(i+1); continue;
+      skipped++; skippedRows.push(i+1);
+      try { (window._importSkippedDetail = window._importSkippedDetail || []).push({row:i+1,
+        a:row[colMap.A], b:row[colMap.B], c:row[colMap.C],
+        why:'A/B/C 不是合法分数（含 #N/A / 空白 / 公式错误）'}); } catch(e){}
+      continue;
     }
     if (_impValidateRecord({a:a,b:b,c:c}).length){ skipped++; skippedRows.push(i+1); continue; }
     var rec = {a:a,b:b,c:c}, slotD = '';
@@ -1957,8 +2036,10 @@ function _impRowsToRecs(json){
     }
     // 获胜投资：表头别名（资金/通宝/本金…）或位置推断，不再依赖单一叫法
     rec.investWinner = colMap.IW !== undefined ? _impCleanWinValue(row[colMap.IW]) : '';
+    if (colMap.NO !== undefined) { var _sn = _impReadSrcNo(row[colMap.NO]); if (_sn) rec._srcNo = _sn; }
     recs.push(rec); recRowIdx.push(i);
   }
+  window._impAllRecs = recs;   // 【68】完整有效行（含局号列），供 byNo 权威裁决
   var timeInferred = (!hasTimeCol && !hasSeparateCols);
   if (timeInferred){
     // 以系统末局为基准顺延推算（半小时一局 ≈ 48 局/天）。
@@ -2227,6 +2308,26 @@ function renderImportPreview(){
               ' 局 > 文件有效 ' + recs.length + ' 行（文件是全量导出，结果不可能超过文件行数），已禁止增量导入。请核对文件与系统局数。';
     }
     head += '\n　末10局：' + align.tail.map(function(r){return r.a + ',' + r.b + ',' + r.c;}).join(' → ');
+    // 【68】带局号列时如实说明「新增由局号裁决」，不再让用户拿锚点行号猜
+    if (align.byNo){
+      var _b = align.byNo;
+      head += '\n🎯 按文件「局号」列权威对齐：文件局号 ' + _b.minNo + '-' + _b.maxNo +
+        '（有效 ' + _b.fileRows + ' 行），系统 ' + _b.sysN + ' 局 → 新增 ' +
+        (align.addRecs ? align.addRecs.length : 0) + ' 局' +
+        (_b.nos && _b.nos.length ? '（局号 ' + _b.nos.join('、') + '）' : '') +
+        (align.byNoCorrected ? '，已纠正锚点猜测造成的少局' : '') +
+        '。局号比系统大的行才是新增，不再用末 10 局 ABC 猜位置。';
+    }
+  }
+  // 【68】被剔除的行逐条列出：文件局号到 N、导入只认 M 行时能一眼看出原因
+  var _sk = (typeof window !== 'undefined' && window._importSkippedDetail) || [];
+  if (_sk.length){
+    head += '\n⚠️ 有 ' + _sk.length + ' 行未计入（A/B/C 不是合法分数：#N/A / 空白 / 公式错误），这些行有局号和时间但不能构成一局：';
+    _sk.slice(0,20).forEach(function(x){
+      head += '\n　第 ' + x.row + ' 行：A=' + (x.a==null?'':x.a) + ' B=' + (x.b==null?'':x.b) + ' C=' + (x.c==null?'':x.c);
+    });
+    if (_sk.length > 20) head += '\n　…另有 ' + (_sk.length - 20) + ' 行';
+    head += '\n补上 A/B/C 分数后重新导入即可；增量导入不会把缺分数的行当成局。';
   }
   if (_impState.timeInferred) head += '\n⚠️ 文件没有日期/时间列：新增局的时间按系统末局顺延推算（与系统导入口径一致），非真实开奖时间。';
   var _cd = (typeof window !== 'undefined' && window.__impLastDiag) || _impState.colDiag;
@@ -2398,7 +2499,7 @@ async function doImport(){
       addRecs = addRecs.map(function(r, i){
         return Object.assign({}, r, {timeSlot:_impGetTimeSlotAfterLast(i+1, hist)});
       });
-      // 推算过 timeSlot 后再复核一次，避免去重键失效
+      // 推算过 timeSlot 后再复核一次（精确键 ABC + 完整 timeSlot，不因 ABC 撞车误删）
       if (addRecs.length) addRecs = _impDedupeAdd(addRecs, hist).add;
     }
     // 【55】v51.27 最后防线：文件是全量导出（行数 ≥ 系统局数）时，
