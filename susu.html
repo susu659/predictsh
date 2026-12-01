@@ -6,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v2.0</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -179,7 +179,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统</div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v2.0</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -231,7 +231,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用</div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v2.0 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -370,6 +370,12 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
 </div>
 
 <script>
+/* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
+   发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
+var SUSU_APP_VERSION = 'v2.0';
+var SUSU_BUILD = 'p19';
+window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
+window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
  * 独立只读页：导出数据 / 当日快照
  * · 数据来自主系统同一份 localStorage（mm_v190）+ 同一套云端（prediction_data）
@@ -1596,21 +1602,26 @@ function _impFinalizeAdd(align, hist, base, allRecs){
   align.byRowCount = !!ex.byRowCount;
   align.contentDiff = ex.contentDiff || 0;
   align.anchorAfterRows = (align.newRecs || []).length;
-    /* 【68】带「局号」列的文件：局号是权威，覆盖锚定/去重的结果。
-       只在这种文件上生效；无关文件、无局号列文件逐字走原路径。 */
+    /* 【71】局号列只作辅助核对，绝不覆盖锚定结果。
+       【68】曾在此用「局号 > 系统局数」直接重写 addRecs，隐含假设文件是全量；
+       局部导出 / 局号重新编号 / 还原后局数错位时会重复导或整批漏导，已废除。
+       现在 addRecs / dupSkipped / extraSkipped / anchorAfterRows 一律以
+       「末 10 局 ABC 连续命中 → 锚点之后即新增」的结果为准，局号只读。 */
     if(!allRecs && typeof window !== 'undefined') allRecs = window._impAllRecs;
-    var _bn = (typeof _impByNoAdds === 'function') ? _impByNoAdds(allRecs, hist) : null;
+    var _bn = (typeof _impByNoVerify === 'function') ? _impByNoVerify(allRecs, hist, align) : null;
     if(_bn){
-        var _prevN = (align.addRecs && align.addRecs.length) || 0;
-        align.byNo = { sysN:_bn.sysN, minNo:_bn.minNo, maxNo:_bn.maxNo,
-                       fileRows:_bn.fileRows, checked:_bn.checked, same:_bn.same,
-                       nos:_bn.adds.map(function(r){ return r._srcNo; }) };
-        align.byNoCorrected = (_prevN !== _bn.adds.length);
-        // 局号只用于裁决，不写进历史记录
-        align.addRecs = _bn.adds.map(function(r){ var _x=Object.assign({},r); delete _x._srcNo; return _x; });
-        align.dupSkipped = 0;
-        align.extraSkipped = 0;
-        align.anchorAfterRows = align.addRecs.length;
+        align.byNo = _bn;              // 纯诊断字段
+        align.byNoCorrected = false;   // 【71】不再有「按局号纠正锚点」这回事，恒 false
+    }
+    // 【71】局号是文件的元数据，只用于上面的辅助核对，不写进历史记录。
+    // 【68】旧路径会在覆盖 addRecs 时 delete；现在主锚定路径同样要剥掉，
+    // 避免带局号列的 Excel 把多余字段落进 P.history / 云端 rec_。
+    // 用副本，不改动 recs 原对象（预览对账表与诊断仍要读同一批行）。
+    if(align.addRecs && align.addRecs.length){
+        align.addRecs = align.addRecs.map(function(r){
+            if(r && r._srcNo !== undefined){ var _x = Object.assign({}, r); delete _x._srcNo; return _x; }
+            return r;
+        });
     }
   return align;
 }
@@ -1746,27 +1757,32 @@ var IMP_ALIASES = {
          '资金','获胜资金','获胜的资金','本金','本钱','获胜本钱','押注','下注','投入',
          '获胜投入','投资额','下注额','fund','capital','invest','investment','stake','bet']
 };
-/* 【68】文件自带「局号」列时，用局号权威裁决新增局，不再靠 ABC 尾锚定猜位置。
-   24 态 ABC 在四千多局里必然重复；系统里混了两套时间口径（15:30 对齐 vs 15:25:30 漂移）
-   时 _chronoView 的时间序会与文件局号序不一致，锚点命中偏前/偏后，
-   行数差再把真新增行截掉 → 用户看到的「导入还是会少」。
-   判据：文件每行都有合法局号且严格连续递增；文件局号 N 的行与系统第 N 局 ABC
-   逐位比对（同时试物理序与时间序，取更好的一份），一致率 ≥80%（容忍少量编辑 / 局部错位）；
-   无关文件 24 态随机约 4% → 一律拒绝。新增 = 局号 > 系统局数的行，按局号升序。
-   只影响带「局号」列的文件，其它文件逐字不回归。 */
-function _impByNoAdds(allRecs, hist){
+/* 【71】文件「局号」列只做辅助核对，绝不裁决哪些行是新增。
+   主锚定永远是「系统末 10 局 ABC 在文件里连续命中」：alignByTail 三候选 +
+   局数差兜底 + 逐位/集合同源兜底 + 局部导出分支，锚点之后 = 新增（【60】已收口）。
+   局号最多用于事后核对三件事，全部只写进预览诊断：
+     ① 文件局号是否连续递增；② 文件局号 N 的行与系统第 N 局 ABC 是否同源
+     （据此判断「是否全量导出且局号体系与系统一致」）；③ 锚点结束行对应的
+     文件局号，与系统局数是否吻合。
+   【68】的「按局号权威裁决」已废除：它隐含假设「文件是全量、局号 == 系统位次」，
+   一旦上传的不是全量（局部导出 / 局号重新编号 / 还原或去重后局数错位），
+   就会把系统已有的局重复导、或把新增局整批丢掉。真跑复现：系统本页 4685 局 /
+   主系统完整 4768 局 / 文件 4776 行局号 1–4776 → 旧逻辑裁定新增 91 局（正确 8 局）。
+   本函数不返回任何记录、不改 addRecs / dupSkipped / anchorAfterRows，也不拒绝导入。 */
+
+function _impByNoVerify(allRecs, hist, align){
   if(!allRecs || !allRecs.length || !hist || !hist.length) return null;
-  // 允许「局部导出」从任意局号开始，只要彼此严格连续（+1）
-  var prev = (allRecs[0] && allRecs[0]._srcNo) ? allRecs[0]._srcNo - 1 : -1;
-  if(prev < 0) return null;
-  for(var i=0;i<allRecs.length;i++){
+  var minNo = allRecs[0] && allRecs[0]._srcNo;
+  if(!minNo) return null;
+  var maxNo = minNo, contiguous = true;
+  for(var i=1;i<allRecs.length;i++){
     var no = allRecs[i] && allRecs[i]._srcNo;
-    if(!no || no !== prev+1) return null;
-    prev = no;
+    if(!no || no !== maxNo+1){ contiguous = false; break; }
+    maxNo = no;
   }
-  var sysN = hist.length, views = [hist];
+  var sysN = hist.length, checked = 0, bestSame = 0;
+  var views = [hist];
   try { if(typeof _chronoView === 'function'){ var cv=_chronoView(hist); if(cv && cv.recs && cv.recs.length>=sysN) views.push(cv.recs.slice()); } } catch(e){}
-  var checked = 0, bestSame = 0;
   views.forEach(function(v){
     if(!v || v.length < sysN) return;
     var same = 0;
@@ -1779,11 +1795,14 @@ function _impByNoAdds(allRecs, hist){
     if(same > bestSame) bestSame = same;
   });
   allRecs.forEach(function(r){ if(r._srcNo <= sysN) checked++; });
-  if(checked < 10 || bestSame / checked < 0.8) return null;
-  var adds = allRecs.filter(function(r){ return r._srcNo > sysN; })
-                    .sort(function(x,y){ return x._srcNo - y._srcNo; });
-  return { adds: adds, sysN: sysN, minNo: allRecs[0]._srcNo, maxNo: prev,
-           fileRows: allRecs.length, checked: checked, same: bestSame };
+  // 「全量导出且局号体系与系统一致」只是诊断结论，不参与任何裁决
+  var fullExport = !!(contiguous && minNo === 1 && checked >= 10 && bestSame / checked >= 0.8);
+  var anchorEnd = align && align.anchorEnd;
+  var anchorNo = (anchorEnd > 0 && allRecs[anchorEnd-1]) ? allRecs[anchorEnd-1]._srcNo : null;
+  var consistent = !!(fullExport && anchorNo !== null && Math.abs(anchorNo - sysN) <= 2);
+  return { minNo:minNo, maxNo:maxNo, fileRows:allRecs.length, sysN:sysN,
+           contiguous:contiguous, checked:checked, same:bestSame,
+           fullExport:fullExport, anchorNo:anchorNo, consistent:consistent };
 }
 /* 【68】把「被剔除的行」逐条摊开：用户看到文件局号到 N、导入只认 M 行时，
    能一眼看出是哪几行的 A/B/C 是 #N/A / 空白，而不是笼统一句「已剔除 N 行」。 */
@@ -1800,18 +1819,19 @@ function _impSkippedHtml(){
   h += '<br><span style="color:#666;font-size:12px;">补上 A/B/C 分数后重新导入即可；增量导入不会把缺分数的行当成局。</span>';
   return h;
 }
-/* 【68】带局号列时的预览说明 */
+/* 【71】带局号列时的预览说明：只核对、不裁决。 */
 function _impByNoHtml(align){
   if(!align || !align.byNo) return '';
   var b = align.byNo;
-  return '<br>🎯 按文件「局号」列权威对齐：文件局号 ' + b.minNo + '–' + b.maxNo +
-    '（有效 ' + b.fileRows + ' 行），系统 ' + b.sysN + ' 局 → 新增 <b>' +
-    (align.addRecs ? align.addRecs.length : 0) + '</b> 局' +
-    (b.nos && b.nos.length ? '（局号 ' + b.nos.join('、') + '）' : '') +
-    (align.byNoCorrected ? '，已纠正锚点猜测造成的少局' : '') +
-    '。<br><span style="color:#666;font-size:12px;">不再用「末 10 局 ABC 连续命中」猜位置；局号比系统大的行才是新增。</span>';
+  return '<br>🔎 局号辅助核对：文件局号 ' + b.minNo + '–' + b.maxNo +
+    '（有效 ' + b.fileRows + ' 行），系统 ' + b.sysN + ' 局；' +
+    (b.fullExport ? '看起来是全量导出' : '不是全量导出（局部 / 局号重新编号 / 局数错位）') +
+    '。锚点结束行对应局号 ' + (b.anchorNo === null ? '未知' : b.anchorNo) +
+    (b.consistent ? '，与系统局数吻合' : '，与系统局数不吻合') +
+    '。<br><span style="color:#666;font-size:12px;">局号只用于核对和诊断，<b>不参与判定哪些行是新增</b>；新增一律由「系统末 10 局 ABC 连续命中」的锚点决定。</span>';
 }
-/* 【68】读取文件自带的「局号」列，作为导入的权威对齐依据。 */
+
+/* 【68】读取文件自带的「局号」列；【71】起仅用于辅助核对，不参与裁决。 */
 function _impReadSrcNo(v){
   if(v===null||v===undefined||v==='') return 0;
   var n = parseInt(String(v).trim(),10);
@@ -2039,7 +2059,7 @@ function _impRowsToRecs(json){
     if (colMap.NO !== undefined) { var _sn = _impReadSrcNo(row[colMap.NO]); if (_sn) rec._srcNo = _sn; }
     recs.push(rec); recRowIdx.push(i);
   }
-  window._impAllRecs = recs;   // 【68】完整有效行（含局号列），供 byNo 权威裁决
+  window._impAllRecs = recs;   // 【68】完整有效行（含局号列）；【71】起仅供局号辅助核对
   var timeInferred = (!hasTimeCol && !hasSeparateCols);
   if (timeInferred){
     // 以系统末局为基准顺延推算（半小时一局 ≈ 48 局/天）。
@@ -2308,15 +2328,15 @@ function renderImportPreview(){
               ' 局 > 文件有效 ' + recs.length + ' 行（文件是全量导出，结果不可能超过文件行数），已禁止增量导入。请核对文件与系统局数。';
     }
     head += '\n　末10局：' + align.tail.map(function(r){return r.a + ',' + r.b + ',' + r.c;}).join(' → ');
-    // 【68】带局号列时如实说明「新增由局号裁决」，不再让用户拿锚点行号猜
+    // 【71】局号仅作辅助核对，不再声称「新增由局号裁决」
     if (align.byNo){
       var _b = align.byNo;
-      head += '\n🎯 按文件「局号」列权威对齐：文件局号 ' + _b.minNo + '-' + _b.maxNo +
-        '（有效 ' + _b.fileRows + ' 行），系统 ' + _b.sysN + ' 局 → 新增 ' +
-        (align.addRecs ? align.addRecs.length : 0) + ' 局' +
-        (_b.nos && _b.nos.length ? '（局号 ' + _b.nos.join('、') + '）' : '') +
-        (align.byNoCorrected ? '，已纠正锚点猜测造成的少局' : '') +
-        '。局号比系统大的行才是新增，不再用末 10 局 ABC 猜位置。';
+      head += '\n🔎 局号辅助核对：文件局号 ' + _b.minNo + '-' + _b.maxNo +
+        '（有效 ' + _b.fileRows + ' 行），系统 ' + _b.sysN + ' 局；' +
+        (_b.fullExport ? '看起来是全量导出' : '不是全量导出（局部 / 局号重新编号 / 局数错位）') +
+        '。锚点结束行对应局号 ' + (_b.anchorNo === null ? '未知' : _b.anchorNo) +
+        (_b.consistent ? '，与系统局数吻合' : '，与系统局数不吻合') +
+        '。局号只用于核对和诊断，不参与判定哪些行是新增；新增一律由末 10 局 ABC 连续命中的锚点决定。';
     }
   }
   // 【68】被剔除的行逐条列出：文件局号到 N、导入只认 M 行时能一眼看出原因
