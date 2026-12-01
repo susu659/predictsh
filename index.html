@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v52.0（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v52.1（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -911,12 +911,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v52.0</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v52.1</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v52.0 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v52.1 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v52.0 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v52.1 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2323,12 +2323,15 @@ function syncBrief(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v52.0';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v52.1';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p16';
+  var APP_BUILD = 'p19';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v52.0 完整更新说明（v50.35 ~ v52.0 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v52.1 完整更新说明（v50.35 ~ v52.0 累积交付的全部功能）：\n' +
+    '【72】【v52.1 · 版本号每次都要改 + 素素页独立版本 v2.0】用户要求「版本号每次都要改。全部改。susu也加入版本号从2.0开始」。此前十几轮一直锁 v52.0、只用 p7~p18 构建戳区分交付，页面和线上版本号十几个补丁都不变，分不清哪版生效，这是这轮要纠正的交付纪律。① 主系统对外版本由 v52.0 升为 **v52.1**，九处当前版本标识（title / h1 徽标 / APP_VERSION / 更新说明标题 / 历史归档入口 / RECENT 与 HISTORY 开头 / V484 占位 / 使用提示）一次全改；以后每轮交付版本号 +1，构建戳同步 +1。更新说明里【69】【70】【71】等条目标题的「v52.0」是变更留痕，原样保留不改成假历史。② 点「▲ 发布到GitHub」选 index.html 时，默认号恢复为「当前版本自动 +1」（动态计算，不写死），直接回车即升一版，9 处一起替换；发布成功后当前页面 title / 徽标 / APP_VERSION 同步改，「检查更新」不会因线上比本地新而误报。③ susu.html 新增独立版本号 **v2.0**：title、首屏 brand 徽标、SUSU_APP_VERSION 常量、页脚「本页版本 v2.0」四处，控制台可输 SUSU_APP_VERSION / APP_BUILD_SUSU 查询；国外只读设备一眼能确认自己打开的是哪版。发布目标选 susu.html 时同样弹默认 +1 的版本号并精准替换这四处，与主系统 v52.x 序列互不干扰；draw.html / xlsx.bundle.js 仍不弹、内容原样上传。④ 全部回归测试里写死 v52.0 的断言改成从产品动态读当前版本，以后升版只改产品、卷子自动跟随，不再「改产品顺便改卷子」。ALGO_VER 仍 v50.40-board24，预测算法、数据结构、云同步协议、导入口径一律未动。\n' +
+    '【71】【v52.0 补丁 p18 · 局号列废除「权威裁决」，降为只读辅助核对】用户明确纠正：「导入怎么能用局号呢？就按最后 10 局去匹配，局号最多只是辅助验证。我要是上传的文档本来就不是全量你不炸了？」这个判断是对的，【68】p15 把「文件局号 > 系统局数」当成新增局的裁决依据，隐含假设「文件是全量导出、局号 == 系统位次」。真跑复现：系统本页 4685 局 / 主系统完整 4768 局 / 文件 4776 行局号 1–4776 → 旧逻辑裁定新增 91 局（正确 8 局），会把系统已有的 83 局重复灌一遍；局部导出、局号在文件内重新编号、还原或去重后局数错位时同样会误裁或整批漏导。本轮把两端 _impByNoAdds 整段换成 _impByNoVerify：只读，只核对三件事（局号是否连续、局号 N 的行与系统第 N 局 ABC 是否同源、锚点结束行对应局号与系统局数是否吻合），结论只写进预览诊断，绝不返回记录、绝不改 addRecs / dupSkipped / extraSkipped / anchorAfterRows，也不拒绝导入。主锚定恢复为唯一权威：系统末 10 局 ABC 在文件里连续命中（三候选 + 局数差兜底 + 逐位/集合同源兜底 + 局部导出分支），锚点之后 = 新增（【60】口径）。_finalizeImportAdd 里那段无条件覆盖 addRecs 的代码已删除；byNoCorrected 恒 false；预览文案改成「🔎 局号辅助核对…不参与判定哪些行是新增」。【68】的「剔除行逐条列出」保留（用户未反对、且有用）；【68】更新说明条目作为变更留痕原样保留，不改成假历史。index / susu 两端核心函数与预览逐字同源，真跑验证。版本仍 v52.0，构建戳 p17 → p18；ALGO_VER、预测算法、数据结构、云同步协议一律未动。susu.html 本轮同步改动（需一并重传），draw.html / xlsx.bundle.js 零改动。\n' +
+    '【70】【v52.0 补丁 p17 · 控制台刷屏与卡顿收口】用户实拍控制台：同一分钟里「[数据自检] 预测历史与历史局数错位：history 4828 / predHistory 92（差 4736）」反复弹黄字、「[录入诊断] 数据充足但收益/投资预测为空（profit样本:1787 invest样本:4）」每录一局刷一条、「✅ 同步正常 / 🔄 同步中」每轮交替打印，DevTools 累计 91 issues，下拉和滑动跟着顿。逐条查清三处都是误报/空转，不是数据错乱：① 自检按「history 与 predHistory 总数差 0~1」判对齐，但 Excel 导入 / 备份还原 / 中间补录的历史局本来就不产生逐局预测记录，4800 局配 90 条是正常态；改判真异常（预测记录多于历史、预测条目 rid 在历史里找不到），dup rid / 缺 guild 两项原样保留，正常差额只记 techLog（需 setVerboseLog(true)）。② _predictInvest 在合法样本 < 最小相似窗口+1 （即需 ≥6 条）时按设计返回 null，旧诊断阈值写死 4，正好把「样本 4 条、不该出预测」报成故障；现在按真实门槛判，样本不足静默、样本充足仍为空才一次性 warn 并给可操作下一步。③ 同一组自检结论只 warn 一次（异常消失后复位，真问题仍会再报）；updateCloudStatus 加「状态+文案+局数」签名幂等，全同则零 DOM 写入、零 console，syncing 瞬态只更新状态栏不打印，error/off/connecting/online 原样可见；runIntegrityCheck 增数据签名并复用既有下拉/滚动让路。cloudOnline 每次必赋值（20+ 处上传守门依赖），同步协议、预测算法、ALGO_VER、数据结构一律未动。构建戳 p16 → p17，版本号仍 v52.0。只改 index.html，susu/draw/xlsx 零改动。\n' +
     '【69】【v52.0 · 版本号统一为 52】按用户要求「版本号全部改成 52」：页面上九处对外版本标识（title / h1 徽标 / APP_VERSION / 更新说明标题 / 历史归档入口 / 两段说明常量 / V484 占位 / 使用提示）统一为 v52.0。沿用项目一贯的「v主版本.次版本」格式，而不是纯 v52：纯 v52 会让「检查更新」读云端版本时用 /v\d+\.\d+/ 取不到值、每次误报「发现新版本」，也会让发布弹窗的格式校验判为不合法。沿用格式后这两处逻辑一行未动，零新风险。发布弹窗默认号仍动态取当前版本，直接回车就是 v52.0，不会再冒出别的号。更新说明里各条「v51.31 补丁 pN」是变更留痕（写明这一条是哪一版修的），按上一轮已确认的口径原样保留，不改成假历史。ALGO_VER 仍 v50.40-board24（算法口径标识，不是对外版本号），不用重新学习、不用重新授权、数据库零操作。构建戳 p15 → p16 仅用于部署验收。只改 index.html，susu.html / draw.html / xlsx.bundle.js 零改动。\n' +
     '【64】【v51.31 补丁 p7 · 版本号统一为 51.31】按用户要求「版本号全部改成 51.31」：① 页面上对外显示的九处版本标识（title / h1 徽标 / APP_VERSION / 更新说明标题 / 历史归档入口 / 两段说明常量 / 使用提示）逐项复核，本就全部是 v51.31；线上文档里仍显示 v50.35 是文件没覆盖上传成功，不是本地文件没改。② 唯一还会「冒出别的号」的地方是发布弹窗：旧逻辑默认填「当前小版本+1」，直接回车就会把线上改成别的号。现改成默认保持当前版本 v51.31，直接回车 = 九处锚点原样替换，文件内容逐字不变；以后要升版仍可手填，替换逻辑与「源码注释历史留痕不动」的保护都原样。③ 构建戳 APP_BUILD 由 p6 升到 p7，便于部署后控制台确认生效。源码注释、更新说明归档里出现的 v50.35 / v51.9 / v51.30 等是历史变更留痕，不是当前版本号，刻意保留——抹掉会把 changelog 变成假历史。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步、导入、快照、门禁、susu / draw / xlsx 三个文件一个字节不动。\n' +
     '【63】【v51.31 补丁 p6 · 上线前终审唯一补漏】部署前逐项复核 4 个交付文件、9 处版本锚点、三端语法、45 套回归、门禁票据协议、导入/快照/同步链路，全部通过；只查出 1 处真实漏项：susu.html 的两处 Excel 加载器都把同目录 ./xlsx.bundle.js 作为最后兜底，主系统 index.html 唯一的加载器却只有 4 个 CDN，没有本地副本——4 个 CDN 全不可达时主系统导入/导出只能降级 CSV，而本轮交付的 xlsx.bundle.js 对主系统等于没用。现补成与 susu 逐字一致的 5 源链（jsdelivr / unpkg / npmmirror / bootcdn / 本地），本地文件不存在时 onerror 继续走原有 onFail → CSV 兜底，任何正常场景逐位不变。另把构建戳 APP_BUILD 从 p5 升到 p6，便于部署后控制台确认这一版生效。其余零改动：预测算法、权重、ALGO_VER、数据结构、云同步协议、数据库、抽签门禁、导入锚定、快照口径、下拉白块修复全部原样；susu / draw / xlsx 三个文件一个字节不动。\n' +
@@ -2376,7 +2379,7 @@ function syncBrief(){
     '①【四盘一致 / 三盘一致最近不太准】定位到四条根因：四盘高度共线（同一段历史被数四次）、②③④ 严格口径丢掉了新近度、长度权重超线性让单条长片段独裁、命中率定权偏短期。现把 simLenExp 2.6→1.8、simQualityBlend 0.30→0.50、fourWayPriorN 6→20、fourWayConsensusMin 0.60→0.75，并新增 fourWayMinTopProb=0.42：每盘 Top 概率低于 42% 记「弃权」，不再进共识、不再凑出假的「四盘一致」，融合权重压到 35%。②③④ 补齐质量票，让时间新近度真正进概率；只剩 1 张有效票时四盘占比上限再压到 0.20。「四盘协同分析」面板摊开各盘 Top 概率、有效票 N/4、门槛值、弃权盘名单。\n' +
     '②【管理员可查导出日志】独立页 susu.html 每次导出会写一行 elog_ 记录，主系统「管理员面板 → 查看导出记录」显示：谁（设备备注+设备号）、什么时间、导出了什么（今天/昨天/两天、条数、昨今分项、勾选的列、Excel 还是 CSV、完整文件名、Excel 组件未就绪自动降级 CSV 的标记）。日志只保留最近 100 条，导出页写完即裁、管理员打开面板时兜底再裁一次；删除权限不足时静默降级，不影响导出，也不误报「上报失败」。支持「刷新日志 / 清空日志」，清空后会复查，避免假报成功。\n' +
     '③【发布时可明确选更新到哪个文件】点「▲ 发布到GitHub」先弹窗选目标：index.html / susu.html / draw.html / xlsx.bundle.js，也可手填任意根目录静态文件，并记住上次选择。本机文件名可以与目标不同、可以是中文；.js/.css 等也能发。成功提示写明「目标文件 + 本机来源」，防止把 index 的内容误发到 susu。\n' +
-    '④【发布版本号只对主系统生效 / token 失效可自愈】发布目标选 index.html 时仍按老习惯弹「新版本号」窗口，默认小版本+1；只精准替换主系统当前版本标识（title、h1 徽标、APP_VERSION、更新说明标题与常量、使用提示），不再做全文 split/join，源码注释里的历史版本留痕一律保留。选 susu.html / draw.html / xlsx.bundle.js 或任意其它目标时完全不弹版本号、内容原样上传。目标选择弹窗新增「🔑 更换 Token」；遇到 Bad credentials 自动清除失效 token 并给出可执行指引，不用再手动去 localStorage 删配置。\n' +
+    '④【发布版本号只对主系统生效 / token 失效可自愈】发布目标选 index.html 时仍按老习惯弹「新版本号」窗口，默认小版本+1；只精准替换主系统当前版本标识（title、h1 徽标、APP_VERSION、更新说明标题与常量、使用提示），不再做全文 split/join，源码注释里的历史版本留痕一律保留。选 draw.html / xlsx.bundle.js 或任意其它目标时完全不弹版本号、内容原样上传（【72】起 susu.html 已有独立版本号，也会弹，见置顶说明）。目标选择弹窗新增「🔑 更换 Token」；遇到 Bad credentials 自动清除失效 token 并给出可执行指引，不用再手动去 localStorage 删配置。\n' +
     '⑤【操作日志也只保留近 100 条】旧版云端留 500 条、本地留 200 条、面板能一直翻页，三者口径不一致，而且打开面板时 syncLocalToCloud() 会把本地全量 upsert 回云端，只裁云端会被立刻推回来。现在云端 / 本地 / 面板统一 100 条：每次上传日志后自动裁（分批删除、循环到干净、历史遗留 500 条也能一次收敛），打开面板与点「刷新」再兜底裁一次；面板状态栏、底部、首页小组件都标明「只保留最近 100 条」。清理全程旁路：DELETE 被权限策略拦截时静默停用并自愈重试，不影响录入、回滚与快照生成；清空日志后会复查，不再假报「已清空」。与导出日志 elog_ 是两套独立前缀，互不影响。\n' +
     '⑥【安全加固：操作日志字段全部转义】prediction_data 的 anon 策略允许公开写入，而旧版「操作日志」表格与首页小组件把 reason / count / 非法 time 直接拼进 innerHTML（devCell 早有转义，这几处漏了），构造一条 olog_ 行即可注入脚本。现在时间、备注、局数、设备名统一转义 + 数字规范化；导出日志面板本来已转义。同时把「清空导出日志」等 6 处引导执行 using(true) 全开删除权限的提示改成按前缀收窄的安全指引 —— 全开会让任何人删掉 id=main 主快照。\n' +
     '⑦【新增功能复查加固】修掉「主盘弃权把整份四盘结论带崩」「一致徽标绑死概率第一名」「提交授权后回读失败会停掉 5 秒轮询」「设备记录被删后重新申请空转」「管理员撤销/拒绝收回权限」「刷新导出日志不自愈」「连点打开操作日志重复发几百个幂等 upsert」「清空日志假报成功」「DELETE 被 RLS 静默拦截时空转」「同步兜底 timer 累积」等边界问题；导出列只留 8 项、快速预设隐藏、导出范围三选默认今天、胶囊显示昨天/今天局数与当前时间，均按约定实现。\n' +
@@ -2399,8 +2402,8 @@ function syncBrief(){
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v52.0，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v52.0 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v52.1，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v52.1 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2445,7 +2448,7 @@ function syncBrief(){
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v52.0 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v52.1 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -9873,7 +9876,11 @@ class Predictor {
         // 不再push录入后的result，下一局录入时会重新计算prevPrediction
         this.lastPrediction = prevPrediction ? prevPrediction.predictedGuild : null;
         if (!this._fastRebuild) this.maxStreakEver = calcMaxStreak(this.history); // v50.22：导入结束后统一算一次，不再每局全表扫描
-        // v46.3诊断：有收益/投资数据但预测字段缺失时打印告警，便于远程定位横杠根因
+        // 【70】v46.3 诊断收口：_predictInvest / _predictProfit 在合法样本不足时本来就返回
+        //    null（最小相似窗口 5，至少 6 条合法样本才可能出预测）。旧版阈值写死 4，
+        //    恰好卡在门槛 →「invest样本 4、按设计不给预测」被误报成「数据充足但预测为空」，
+        //    连补几局就刷几条黄字。现在：样本不足=正常静默；样本充足仍为空=真异常，
+        //    且同一结论整会话只报一次，文案给可操作下一步而不是「请截图反馈」。
         try {
             if (prevPrediction && (!prevPrediction.profitPrediction || !prevPrediction.investPrediction) && this.history.length > 10) {
                 var _pc = 0, _ic = 0;
@@ -9881,7 +9888,17 @@ class Predictor {
                     var _pr = this.history[_di].profitWinner; if (_pr === '大' || _pr === '中' || _pr === '小') _pc++;
                     var _ir = this.history[_di].investWinner; if (_ir === '大' || _ir === '中' || _ir === '小') _ic++;
                 }
-                if (_pc >= 4 && _ic >= 4) console.warn('[录入诊断] 数据充足但收益/投资预测为空（profit样本:' + _pc + ' invest样本:' + _ic + '），请截图控制台此条反馈');
+                var _minDiagSample = (typeof SIM_WINDOW_LENS !== 'undefined' && SIM_WINDOW_LENS && SIM_WINDOW_LENS.length)
+                    ? (SIM_WINDOW_LENS[0] + 1) : 6;
+                if (_pc >= _minDiagSample && _ic >= _minDiagSample) {
+                    var _dsig = 'profit样本:' + _pc + ' invest样本:' + _ic;
+                    if (this._lastPredDiagSig !== _dsig) {
+                        this._lastPredDiagSig = _dsig;
+                        console.warn('[录入诊断] 样本已充足但收益/投资预测仍为空（' + _dsig + '）：请检查导入列是否识别为「获胜收益 / 获胜通宝」，或用「✚ 回填预测字段」重建');
+                    }
+                } else {
+                    techLog('[录入诊断] 收益/投资样本不足（' + _pc + '/' + _ic + '，需各 ≥' + _minDiagSample + '），按设计不出预测，非异常');
+                }
             }
         } catch(e) {}
         // v46.0: 直接对全局P调用addRecord（录入/批量导入）时，标记该局待增量上传。
@@ -9999,10 +10016,32 @@ class Predictor {
         var issues = [];
         var hist = this.history || [];
         var pred = this.predHistory || [];
-        // 1) predHistory 与 history 对齐：允许最后一局尚未预测（差 0~1）
+        // 1) predHistory 与 history 对齐。Excel 增量导入 / 备份还原 / 中间补录的历史局
+        //    本来就不产生逐局预测记录，4800 局配 90 条 predHistory 是正常态；旧版按
+        //    「差 0~1」判，每 60 秒误报一次黄字「差 4735」，看着像数据坏了。
+        //    现在只报真异常：预测记录比历史还多、预测条目的 rid 在历史里找不到。
         var diff = hist.length - pred.length;
-        if (diff < 0 || diff > 1) {
-            issues.push('预测历史与历史局数错位：history ' + hist.length + ' 条 / predHistory ' + pred.length + ' 条（差 ' + diff + '）');
+        if (diff < 0) {
+            issues.push('预测历史多于历史局数：history ' + hist.length + ' 条 / predHistory ' + pred.length + ' 条（差 ' + diff + '）');
+        }
+        var _orphanPred = 0;
+        try {
+            var _histRids = {};
+            for (var _hri = 0; _hri < hist.length; _hri++) {
+                var _hrid = hist[_hri] && hist[_hri]._rid;
+                if (_hrid) _histRids[_hrid] = 1;
+            }
+            for (var _opi = 0; _opi < pred.length; _opi++) {
+                var _prid = pred[_opi] && pred[_opi].rid;
+                if (_prid && !_histRids[_prid]) _orphanPred++;
+            }
+        } catch (e) {}
+        if (_orphanPred > 0) {
+            issues.push('预测历史中有 ' + _orphanPred + ' 条的 rid 在历史记录里找不到（还原/跨版本残留）');
+        }
+        if (diff > 1) {
+            // 正常态只记技术日志（需 setVerboseLog(true) 才可见），不再 console.warn 刷屏
+            techLog('[数据自检] 历史 ' + hist.length + ' 局 / 逐局预测 ' + pred.length + ' 条（差 ' + diff + '）：导入或还原的历史局不产生预测记录，属正常态');
         }
         // 2) rid 唯一
         var ridSeen = {}, dupRids = [];
@@ -10034,10 +10073,16 @@ class Predictor {
                 prevMs = ms;
             }
         } catch (e) {}
+        // 【70】同一组异常只报一次；异常消失后复位，下次再出现仍能报出（不隐藏真问题）
+        var _igSig = issues.join('|');
         if (issues.length > 0) {
-            console.warn('[数据自检] 发现 ' + issues.length + ' 项：' + issues.join('；'));
-            techLog('[数据自检]', issues.join('；'));
+            if (this._lastIntegritySig !== _igSig) {
+                this._lastIntegritySig = _igSig;
+                console.warn('[数据自检] 发现 ' + issues.length + ' 项：' + _igSig);
+                techLog('[数据自检]', _igSig);
+            }
         } else {
+            if (this._lastIntegritySig) this._lastIntegritySig = '';
             techLog('[数据自检] 一致：局数 ' + hist.length + '，rid 唯一，预测历史对齐');
         }
         if (_orderInv > 0) {
@@ -12711,11 +12756,19 @@ function updateCloudStatus(status, info) {
     var statusText = document.getElementById('cloudStatusText');
     var infoText = document.getElementById('cloudInfoText');
     if (!bar) return;
+    // 【70】cloudOnline 被 20+ 处上传/拉取守门依赖，必须每次赋值，不能因幂等提前 return 漏掉。
+    cloudOnline = (status === 'online');
+    var _warnBar = !!(info && (info.indexOf('覆盖导入') >= 0 || info.indexOf('未自动同步') >= 0 || info.indexOf('已取消同步') >= 0));
+    var _briefNow = '';
+    try { _briefNow = syncBrief(); } catch (e) {}
+    var _barSig = status + '\u0001' + (info === undefined ? '' : info) + '\u0001' + _warnBar + '\u0001' + _briefNow;
+    if (window._cloudBarSig === _barSig) return;   // 状态/文案/局数全没变：零 DOM 写入、零控制台输出
+    window._cloudBarSig = _barSig;
     bar.className = 'cloud-bar';
     if (status === 'off') bar.classList.add('cloud-off');
     if (status === 'error') bar.classList.add('cloud-error');
     // 防护：本地与云端不一致时（覆盖导入后未同步），用警告色标记
-    if (info && (info.indexOf('覆盖导入') >= 0 || info.indexOf('未自动同步') >= 0 || info.indexOf('已取消同步') >= 0)) {
+    if (_warnBar) {
         bar.style.background = 'linear-gradient(90deg,#fff3e0,#ffe0b2)';
         bar.style.borderColor = '#ff9800';
         if (statusText) statusText.style.color = '#e65100';
@@ -12729,13 +12782,15 @@ function updateCloudStatus(status, info) {
     // 其后的 cloudOnline 也不会更新，云端状态永远停留在"未连接"。
     if (statusText) statusText.textContent = map[status] || status;
     if (info !== undefined && infoText) infoText.textContent = info;
-    cloudOnline = (status === 'online');
-    // v49.5 ①: 控制台默认只留一句人话，相同状态不重复打印
+    // 【70】syncing 是每轮轮询的瞬态，只更新状态栏文字、不往控制台打印；
+    //    error / off / connecting / online 仍原样打印（真错误不会被藏），并沿用 _lastBrief 幂等。
     try {
-        var _brief = (status === 'error' ? '❌ 同步失败' : status === 'syncing' ? '🔄 同步中'
-                      : status === 'online' ? '✅ 同步正常' : '☁️ ' + (map[status] || status)) +
-                     ' · ' + syncBrief().replace(/^已录入 /, '已录入 ');
-        if (window._lastBrief !== _brief) { window._lastBrief = _brief; console.info(_brief); }
+        if (status !== 'syncing') {
+            var _brief = (status === 'error' ? '❌ 同步失败'
+                          : status === 'online' ? '✅ 同步正常' : '☁️ ' + (map[status] || status)) +
+                         ' · ' + _briefNow;
+            if (window._lastBrief !== _brief) { window._lastBrief = _brief; console.info(_brief); }
+        }
     } catch(e) {}
 }
 // v26.4：管理员模式切换
@@ -15989,13 +16044,15 @@ function bindCloudEvents() {
                     if (!_vm) _vm = text.match(/APP_VERSION\s*=\s*'v(\d+)\.(\d+)(?:\.(\d+))?'/);
                     if (_vm) {
                         oldVer = _vm[0];
-                        // v51.31 p7：按用户要求「版本号全部改成 51.31」，发布默认号不再自动 +1。
-                        // 旧版默认填「当前小版本+1」，用户直接回车就把线上改成别的号；
-                        // 现在默认保持当前版本，直接回车 = 九处锚点原样替换，内容逐字不变。
-                        // 以后要升版仍可手填；替换逻辑与「源码注释历史留痕不动」的保护都原样。
-                        var _defVer = oldVer;
-                        var _rawVer = prompt('新版本号（当前 ' + oldVer + '，默认保持 ' + oldVer + ' 不变；要升版请手填）：\n\n'
-                            + '仅发布主系统 index.html 时弹出；susu.html 等其它文件不弹、不改内容。', _defVer);
+                        // 【72】按用户要求「版本号每次都要改」：发布默认号恢复为「当前版本自动 +1」，
+                        // 用 oldVer 动态算，不写死任何具体版本；直接回车即升一版，手填可指定或固定。
+                        // 替换时 9 处当前标识一起改，发布成功后当前页面 title/徽标/APP_VERSION 同步改，
+                        // 所以「检查更新」不会因线上比本地新而误报。源码注释里的历史留痕一律不碰。
+                        var _vm2 = oldVer.match(/^v(\d+)\.(\d+)(?:\.(\d+))?$/);
+                        var _defVer = _vm2 ? ('v' + _vm2[1] + '.' + (parseInt(_vm2[2], 10) + 1)) : oldVer;
+                        var _rawVer = prompt('新版本号（当前 ' + oldVer + '，默认自动顺延为 ' + _defVer + '）：\n\n'
+                            + '直接回车 = 升一版；要固定当前号或跳版请手填。\n'
+                            + '仅发布 index.html / susu.html 时弹出；draw.html、xlsx.bundle.js 等不弹、不改内容。', _defVer);
                         if (_rawVer === null) { btn.disabled = false; btn.textContent = orig; return; }
                         inputVer = _rawVer.trim() || _defVer;
                         if (!/^v\d+\.\d+(?:\.\d+)?$/.test(inputVer)) {
@@ -16021,6 +16078,38 @@ function bindCloudEvents() {
                             var _a = _pairs[_pi][0], _b = _pairs[_pi][1];
                             var _cnt = text.split(_a).length - 1;
                             if (_cnt > 0) { text = text.split(_a).join(_b); verHits += _cnt; }
+                        }
+                    }
+                } else if (targetPath.toLowerCase() === 'susu.html') {
+                    // 【72】susu 从 v2.0 起有独立版本号，发布时同样「每次都要改」。
+                    // 只读 SUSU_APP_VERSION 常量，不猜 title；只精准替换 4 处当前标识，
+                    // 注释里的「与主系统 v51.xx 同口径」等历史留痕一字不动。
+                    var _sm = text.match(/var SUSU_APP_VERSION\s*=\s*'(v\d+\.\d+(?:\.\d+)?)'/);
+                    if (_sm) {
+                        var _sOld = _sm[1];
+                        var _sm2 = _sOld.match(/^v(\d+)\.(\d+)(?:\.(\d+))?$/);
+                        var _sDef = _sm2 ? ('v' + _sm2[1] + '.' + (parseInt(_sm2[2], 10) + 1)) : _sOld;
+                        var _sRaw = prompt('素素页新版本号（当前 ' + _sOld + '，默认自动顺延为 ' + _sDef + '）：\n\n'
+                            + '直接回车 = 升一版；要固定请手填当前号。\n'
+                            + '从 v2.0 起独立编号，与主系统 v52.x 互不干扰。', _sDef);
+                        if (_sRaw === null) { btn.disabled = false; btn.textContent = orig; return; }
+                        var _sVer = _sRaw.trim() || _sDef;
+                        if (!/^v\d+\.\d+(?:\.\d+)?$/.test(_sVer)) {
+                            showRecordResult(false, '发布失败', '版本号格式不合法：' + _sVer + '\n请填 ' + _sDef + ' 这种格式（v + 数字.数字）。');
+                            btn.disabled = false; btn.textContent = orig; return;
+                        }
+                        var _sPairs = [
+                            ['导出数据 · 当日快照 · Excel 增量导入 ' + _sOld + '</title>',
+                             '导出数据 · 当日快照 · Excel 增量导入 ' + _sVer + '</title>'],
+                            ["var SUSU_APP_VERSION = '" + _sOld + "'", "var SUSU_APP_VERSION = '" + _sVer + "'"],
+                            ['id="susuVerChip" class="ver-chip">' + _sOld + '</span>',
+                             'id="susuVerChip" class="ver-chip">' + _sVer + '</span>'],
+                            ['本页版本 ' + _sOld, '本页版本 ' + _sVer]
+                        ];
+                        for (var _si = 0; _si < _sPairs.length; _si++) {
+                            var _sa = _sPairs[_si][0], _sb = _sPairs[_si][1];
+                            var _sc = text.split(_sa).length - 1;
+                            if (_sc > 0) { text = text.split(_sa).join(_sb); verHits += _sc; }
                         }
                     }
                 }
@@ -16065,6 +16154,16 @@ function bindCloudEvents() {
                 }
 
                 if (putRes.ok) {
+                    // 【72】index 升版发布后，把当前已打开页面的版本显示同步到新号：
+                    // 否则「检查更新」读 document.title 仍是旧号、云端是新号，会误报「发现新版本」。
+                    try {
+                        if (isMainIndex && inputVer && oldVer && inputVer !== oldVer) {
+                            document.title = document.title.replace(oldVer, inputVer);
+                            var _vchip = document.querySelector('.ver-chip');
+                            if (_vchip) _vchip.textContent = inputVer;
+                            if (typeof APP_VERSION !== 'undefined') APP_VERSION = inputVer;
+                        }
+                    } catch (e) {}
                     showRecordResult(true, '发布成功',
                         '已推送到 GitHub！\n\n目标文件：' + targetPath
                       + '\n本机来源：' + f.name + '（' + (f.size/1024).toFixed(0) + ' KB）'
@@ -18648,27 +18747,32 @@ var IMP_ALIASES = {
          '资金','获胜资金','获胜的资金','本金','本钱','获胜本钱','押注','下注','投入',
          '获胜投入','投资额','下注额','fund','capital','invest','investment','stake','bet']
 };
-/* 【68】文件自带「局号」列时，用局号权威裁决新增局，不再靠 ABC 尾锚定猜位置。
-   24 态 ABC 在四千多局里必然重复；系统里混了两套时间口径（15:30 对齐 vs 15:25:30 漂移）
-   时 _chronoView 的时间序会与文件局号序不一致，锚点命中偏前/偏后，
-   行数差再把真新增行截掉 → 用户看到的「导入还是会少」。
-   判据：文件每行都有合法局号且严格连续递增；文件局号 N 的行与系统第 N 局 ABC
-   逐位比对（同时试物理序与时间序，取更好的一份），一致率 ≥80%（容忍少量编辑 / 局部错位）；
-   无关文件 24 态随机约 4% → 一律拒绝。新增 = 局号 > 系统局数的行，按局号升序。
-   只影响带「局号」列的文件，其它文件逐字不回归。 */
-function _impByNoAdds(allRecs, hist){
+/* 【71】文件「局号」列只做辅助核对，绝不裁决哪些行是新增。
+   主锚定永远是「系统末 10 局 ABC 在文件里连续命中」：alignByTail 三候选 +
+   局数差兜底 + 逐位/集合同源兜底 + 局部导出分支，锚点之后 = 新增（【60】已收口）。
+   局号最多用于事后核对三件事，全部只写进预览诊断：
+     ① 文件局号是否连续递增；② 文件局号 N 的行与系统第 N 局 ABC 是否同源
+     （据此判断「是否全量导出且局号体系与系统一致」）；③ 锚点结束行对应的
+     文件局号，与系统局数是否吻合。
+   【68】的「按局号权威裁决」已废除：它隐含假设「文件是全量、局号 == 系统位次」，
+   一旦上传的不是全量（局部导出 / 局号重新编号 / 还原或去重后局数错位），
+   就会把系统已有的局重复导、或把新增局整批丢掉。真跑复现：系统本页 4685 局 /
+   主系统完整 4768 局 / 文件 4776 行局号 1–4776 → 旧逻辑裁定新增 91 局（正确 8 局）。
+   本函数不返回任何记录、不改 addRecs / dupSkipped / anchorAfterRows，也不拒绝导入。 */
+
+function _impByNoVerify(allRecs, hist, align){
   if(!allRecs || !allRecs.length || !hist || !hist.length) return null;
-  // 允许「局部导出」从任意局号开始，只要彼此严格连续（+1）
-  var prev = (allRecs[0] && allRecs[0]._srcNo) ? allRecs[0]._srcNo - 1 : -1;
-  if(prev < 0) return null;
-  for(var i=0;i<allRecs.length;i++){
+  var minNo = allRecs[0] && allRecs[0]._srcNo;
+  if(!minNo) return null;
+  var maxNo = minNo, contiguous = true;
+  for(var i=1;i<allRecs.length;i++){
     var no = allRecs[i] && allRecs[i]._srcNo;
-    if(!no || no !== prev+1) return null;
-    prev = no;
+    if(!no || no !== maxNo+1){ contiguous = false; break; }
+    maxNo = no;
   }
-  var sysN = hist.length, views = [hist];
+  var sysN = hist.length, checked = 0, bestSame = 0;
+  var views = [hist];
   try { if(typeof _chronoView === 'function'){ var cv=_chronoView(hist); if(cv && cv.recs && cv.recs.length>=sysN) views.push(cv.recs.slice()); } } catch(e){}
-  var checked = 0, bestSame = 0;
   views.forEach(function(v){
     if(!v || v.length < sysN) return;
     var same = 0;
@@ -18681,11 +18785,14 @@ function _impByNoAdds(allRecs, hist){
     if(same > bestSame) bestSame = same;
   });
   allRecs.forEach(function(r){ if(r._srcNo <= sysN) checked++; });
-  if(checked < 10 || bestSame / checked < 0.8) return null;
-  var adds = allRecs.filter(function(r){ return r._srcNo > sysN; })
-                    .sort(function(x,y){ return x._srcNo - y._srcNo; });
-  return { adds: adds, sysN: sysN, minNo: allRecs[0]._srcNo, maxNo: prev,
-           fileRows: allRecs.length, checked: checked, same: bestSame };
+  // 「全量导出且局号体系与系统一致」只是诊断结论，不参与任何裁决
+  var fullExport = !!(contiguous && minNo === 1 && checked >= 10 && bestSame / checked >= 0.8);
+  var anchorEnd = align && align.anchorEnd;
+  var anchorNo = (anchorEnd > 0 && allRecs[anchorEnd-1]) ? allRecs[anchorEnd-1]._srcNo : null;
+  var consistent = !!(fullExport && anchorNo !== null && Math.abs(anchorNo - sysN) <= 2);
+  return { minNo:minNo, maxNo:maxNo, fileRows:allRecs.length, sysN:sysN,
+           contiguous:contiguous, checked:checked, same:bestSame,
+           fullExport:fullExport, anchorNo:anchorNo, consistent:consistent };
 }
 /* 【68】把「被剔除的行」逐条摊开：用户看到文件局号到 N、导入只认 M 行时，
    能一眼看出是哪几行的 A/B/C 是 #N/A / 空白，而不是笼统一句「已剔除 N 行」。 */
@@ -18702,18 +18809,19 @@ function _impSkippedHtml(){
   h += '<br><span style="color:#666;font-size:12px;">补上 A/B/C 分数后重新导入即可；增量导入不会把缺分数的行当成局。</span>';
   return h;
 }
-/* 【68】带局号列时的预览说明 */
+/* 【71】带局号列时的预览说明：只核对、不裁决。 */
 function _impByNoHtml(align){
   if(!align || !align.byNo) return '';
   var b = align.byNo;
-  return '<br>🎯 按文件「局号」列权威对齐：文件局号 ' + b.minNo + '–' + b.maxNo +
-    '（有效 ' + b.fileRows + ' 行），系统 ' + b.sysN + ' 局 → 新增 <b>' +
-    (align.addRecs ? align.addRecs.length : 0) + '</b> 局' +
-    (b.nos && b.nos.length ? '（局号 ' + b.nos.join('、') + '）' : '') +
-    (align.byNoCorrected ? '，已纠正锚点猜测造成的少局' : '') +
-    '。<br><span style="color:#666;font-size:12px;">不再用「末 10 局 ABC 连续命中」猜位置；局号比系统大的行才是新增。</span>';
+  return '<br>🔎 局号辅助核对：文件局号 ' + b.minNo + '–' + b.maxNo +
+    '（有效 ' + b.fileRows + ' 行），系统 ' + b.sysN + ' 局；' +
+    (b.fullExport ? '看起来是全量导出' : '不是全量导出（局部 / 局号重新编号 / 局数错位）') +
+    '。锚点结束行对应局号 ' + (b.anchorNo === null ? '未知' : b.anchorNo) +
+    (b.consistent ? '，与系统局数吻合' : '，与系统局数不吻合') +
+    '。<br><span style="color:#666;font-size:12px;">局号只用于核对和诊断，<b>不参与判定哪些行是新增</b>；新增一律由「系统末 10 局 ABC 连续命中」的锚点决定。</span>';
 }
-/* 【68】读取文件自带的「局号」列，作为导入的权威对齐依据。 */
+
+/* 【68】读取文件自带的「局号」列；【71】起仅用于辅助核对，不参与裁决。 */
 function _impReadSrcNo(v){
   if(v===null||v===undefined||v==='') return 0;
   var n = parseInt(String(v).trim(),10);
@@ -19629,10 +19737,26 @@ function _v49DeferRender(){
 }
 // v50.3: 一致性自检入口，60 秒节流，避免每次渲染都扫描全历史；只报告不阻断
 var _lastIntegrityCheck = 0;
+var _lastIntegrityDataSig = '';
 function runIntegrityCheck() {
     var now = Date.now();
     if (now - _lastIntegrityCheck < 60000) return;
+    // 【70】下拉展开 / 正在滚动时不跑 4800 局全表扫描，停手后下一轮 renderAll 自然补跑，不丢检查。
+    try {
+        if (!window.__v49ForceRender && !window.__v49UserAction &&
+            ((typeof _v49IsScrolling === 'function' && _v49IsScrolling()) ||
+             (window._selectDropdownActive && window._selectDropdownActive()))) return;
+    } catch (e) {}
+    // 【70】数据没变（局数 / 预测条数 / 末局标识）就不重复全表扫描。
+    var _ds = '';
+    try {
+        var _h = (window.P && P.history) || [], _pd = (window.P && P.predHistory) || [];
+        var _lh = _h.length ? _h[_h.length - 1] : null;
+        _ds = _h.length + '|' + _pd.length + '|' + ((_lh && (_lh._rid || _lh.timeSlot)) || '');
+    } catch (e) {}
+    if (_ds && _ds === _lastIntegrityDataSig) return;
     _lastIntegrityCheck = now;
+    _lastIntegrityDataSig = _ds;
     try { if (P && P.checkDataIntegrity) P.checkDataIntegrity(); } catch (e) {}
 }
 function _v49FlushQueuedRender(){
@@ -23138,7 +23262,7 @@ document.getElementById('excelInput').addEventListener('change',function(e){
                 rec.investWinner=colMap.IW!==undefined?cleanWinValue(row[colMap.IW]):'';
                 recs.push(rec);recRowIdx.push(i);
             }
-            window._impAllRecs = recs;   // 【68】完整有效行（含局号列），供 byNo 权威裁决
+            window._impAllRecs = recs;   // 【68】完整有效行（含局号列）；【71】起仅供局号辅助核对
             if(recs.length===0)throw new Error('未识别到有效数据（跳过 '+(window._importParseSkipped||0)+' 行）。\n'+_impDiagLine(window._importLastDiag));
             // v24: 无时间列时，以导入时间为准自动往前推算（按当前局间隔：半小时/一小时）
             window._importTimeInferred = (!hasTimeCol && !hasSeparateCols);
@@ -23626,21 +23750,26 @@ function _finalizeImportAdd(align, hist, base, allRecs){
     align.byRowCount = !!ex.byRowCount;
     align.contentDiff = ex.contentDiff || 0;
     align.anchorAfterRows = (align.newRecs || []).length;
-    /* 【68】带「局号」列的文件：局号是权威，覆盖锚定/去重的结果。
-       只在这种文件上生效；无关文件、无局号列文件逐字走原路径。 */
+    /* 【71】局号列只作辅助核对，绝不覆盖锚定结果。
+       【68】曾在此用「局号 > 系统局数」直接重写 addRecs，隐含假设文件是全量；
+       局部导出 / 局号重新编号 / 还原后局数错位时会重复导或整批漏导，已废除。
+       现在 addRecs / dupSkipped / extraSkipped / anchorAfterRows 一律以
+       「末 10 局 ABC 连续命中 → 锚点之后即新增」的结果为准，局号只读。 */
     if(!allRecs && typeof window !== 'undefined') allRecs = window._impAllRecs;
-    var _bn = (typeof _impByNoAdds === 'function') ? _impByNoAdds(allRecs, hist) : null;
+    var _bn = (typeof _impByNoVerify === 'function') ? _impByNoVerify(allRecs, hist, align) : null;
     if(_bn){
-        var _prevN = (align.addRecs && align.addRecs.length) || 0;
-        align.byNo = { sysN:_bn.sysN, minNo:_bn.minNo, maxNo:_bn.maxNo,
-                       fileRows:_bn.fileRows, checked:_bn.checked, same:_bn.same,
-                       nos:_bn.adds.map(function(r){ return r._srcNo; }) };
-        align.byNoCorrected = (_prevN !== _bn.adds.length);
-        // 局号只用于裁决，不写进历史记录
-        align.addRecs = _bn.adds.map(function(r){ var _x=Object.assign({},r); delete _x._srcNo; return _x; });
-        align.dupSkipped = 0;
-        align.extraSkipped = 0;
-        align.anchorAfterRows = align.addRecs.length;
+        align.byNo = _bn;              // 纯诊断字段
+        align.byNoCorrected = false;   // 【71】不再有「按局号纠正锚点」这回事，恒 false
+    }
+    // 【71】局号是文件的元数据，只用于上面的辅助核对，不写进历史记录。
+    // 【68】旧路径会在覆盖 addRecs 时 delete；现在主锚定路径同样要剥掉，
+    // 避免带局号列的 Excel 把多余字段落进 P.history / 云端 rec_。
+    // 用副本，不改动 recs 原对象（预览对账表与诊断仍要读同一批行）。
+    if(align.addRecs && align.addRecs.length){
+        align.addRecs = align.addRecs.map(function(r){
+            if(r && r._srcNo !== undefined){ var _x = Object.assign({}, r); delete _x._srcNo; return _x; }
+            return r;
+        });
     }
     return align;
 }
