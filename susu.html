@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -7,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v2.10</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v2.16</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -130,9 +129,24 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
   /* ===== 🎲 商会抽签系统 · 入口与跳转窗口（v51.7 配套） ===== */
   .btn-draw{background:linear-gradient(90deg,#f7b733,#fc4a1a);box-shadow:0 8px 22px rgba(252,74,26,.3)}
   .btn-draw:hover{box-shadow:0 12px 30px rgba(252,74,26,.48);transform:translateY(-2px)}
+  /* 【85】与 index 同口径：全屏遮罩的 backdrop-filter 会在弹窗滑动时逐帧重采样
+     整屏背景（老内核 / 降级 GPU 下必掉帧）。加深底色保持观感，不做模糊。 */
   .jump-overlay{position:fixed;inset:0;z-index:13000;display:none;align-items:center;justify-content:center;padding:20px;
-    background:rgba(8,6,26,.72);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+    background:rgba(8,6,26,.86);overscroll-behavior:contain}
   .jump-overlay.open{display:flex}
+/* 【85】所有内部滚动容器禁止滚动穿透到整页，弹窗内滑动不带动背景重绘。 */
+.import-modal,.ds-modal,.ds-table-wrap,.ib-detail,.jump-overlay{overscroll-behavior:contain}
+/* 【87】弹窗内滑动：零过渡零动画（不碰 transform，避免破坏居中），
+   所有内部滚动容器禁滚动穿透。停手即恢复，纯 CSS 零 JS 每帧开销。 */
+body.is-scrolling .import-modal *,body.is-scrolling .ds-modal *,
+body.is-scrolling .ds-table-wrap *,body.is-scrolling .ib-detail *,
+body.is-scrolling .jump-overlay *,body.is-scrolling .toast *{
+  transition:none !important;animation:none !important;
+}
+body.is-scrolling .ds-table tr:hover,body.is-scrolling .import-modal button:hover{
+  transition:none !important;transform:none !important;
+}
+.ds-table-wrap,.ib-detail,.picked-list,.history-list,.round-list{overscroll-behavior:contain}
   .jump-card{width:100%;max-width:430px;border-radius:26px;padding:30px 28px 24px;text-align:center;color:#fff;
     background:linear-gradient(160deg,rgba(72,58,140,.96),rgba(28,22,66,.97));
     border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
@@ -180,7 +194,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v2.10</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v2.16</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -232,7 +246,7 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v2.10 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v2.16 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -373,8 +387,8 @@ h1{font-size:27px;font-weight:800;color:#2c2559;letter-spacing:1px;margin-bottom
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v2.10';
-var SUSU_BUILD = 'p27';
+var SUSU_APP_VERSION = 'v2.16';
+var SUSU_BUILD = 'p34';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -539,7 +553,75 @@ var _pillOverride = '';
 
 /* ---------------- 基础工具（与主系统同源复刻） ---------------- */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+/* ========== 【87】点开即流畅（素素页版，与主系统同口径） ==========
+   按钮只负责显示容器，重活按 key 合并后推到 16ms 后的下一帧；
+   原生下拉展开时让路，最多 16×120ms 兜底强跑。不用 rAF / bind。 */
+var _deferUiQueue = Object.create(null);
+var _deferUiTimer = 0;
+var _deferUiTries = 0;
+function _deferUIWork(key, fn) {
+  _deferUiQueue[key] = fn;
+  if (_deferUiTimer) return;
+  var tick = function(){
+    _deferUiTimer = 0;
+    var _busy = false;
+    try { var ae = document.activeElement; _busy = !!(ae && ae.tagName === 'SELECT'); } catch(e){}
+    if (_busy && _deferUiTries < 16) { _deferUiTries++; _deferUiTimer = setTimeout(tick, 120); return; }
+    _deferUiTries = 0;
+    var q = _deferUiQueue; _deferUiQueue = Object.create(null);
+    for (var k in q) { try { q[k](); } catch(e){ if(window.console) console.warn('[deferUI] '+k, e && e.message); } }
+  };
+  _deferUiTimer = setTimeout(tick, 16);
+}
+function _deferUIFlushNow(key) {
+  /* 【88】可选 key：只 flush 指定任务，返回「该 key 是否确实被代跑」。
+     loadCompareTables 用它避免「用户 16ms 内点按钮 → flush 触发推帧回调
+     又调一次渲染 → 外层再渲染一次」的重复全表计算。其它 key 保留并挂
+     16ms 兜底定时器，绝不丢任务。无参调用 = 全部 flush（旧行为不变）。 */
+  if (_deferUiTimer) { clearTimeout(_deferUiTimer); _deferUiTimer = 0; }
+  _deferUiTries = 0;
+  var q = _deferUiQueue; _deferUiQueue = Object.create(null);
+  var had = false;
+  for (var k in q) {
+    if (key && k !== key) { _deferUiQueue[k] = q[k]; continue; }
+    had = true;
+    try { q[k](); } catch (e) {}
+  }
+  for (var k2 in _deferUiQueue) {
+    _deferUiTimer = setTimeout(function(){
+      _deferUiTimer = 0;
+      var r = _deferUiQueue; _deferUiQueue = Object.create(null);
+      for (var k3 in r) { try { r[k3](); } catch (e) {} }
+    }, 16);
+    break;
+  }
+  return had;
+}
 function techLog(){}
+/* 【87】滚动期间零过渡零动画的状态位：只在「进入滚动 / 停手」两个边界各写一次
+   classList，整段滚动零 DOM 写入；单个定时器复用停手复查，不新增每帧定时器。 */
+var _susuScrollClsOn = false, _susuScrollTimer = 0, _susuScrollAt = 0;
+function _susuSetScrollingCls(on){
+  if (on === _susuScrollClsOn) return;
+  _susuScrollClsOn = on;
+  try { document.body.classList[on ? 'add' : 'remove']('is-scrolling'); } catch(e){}
+}
+function _susuOnScroll(){
+  _susuScrollAt = Date.now();
+  _susuSetScrollingCls(true);
+  if (_susuScrollTimer) return;
+  var check = function(){
+    var gap = Date.now() - _susuScrollAt;
+    if (gap < 120) { _susuScrollTimer = setTimeout(check, Math.max(16, 120 - gap)); return; }
+    _susuScrollTimer = 0; _susuScrollAt = 0;
+    _susuSetScrollingCls(false);
+  };
+  _susuScrollTimer = setTimeout(check, 120);
+}
+if (typeof window !== 'undefined' && window.addEventListener) {
+  try { window.addEventListener('scroll', _susuOnScroll, { passive:true }); } catch(e){}
+  try { document.addEventListener('scroll', _susuOnScroll, true); } catch(e){}
+}
 
 function xorDecrypt(encStr, pwd){
   try{
@@ -1328,29 +1410,16 @@ function impAlignByTail(newRecs, history, altHistory){
     var tailLen = tail.length;
     if (histLen < IMPORT_MIN_ANCHOR) return {matched:false, canIncrement:false,
       reason:'too-few', tailLen:tailLen, tail:tail, histLen:histLen, anchorSource:src};
-    var found = -1, bestGap = Infinity, hitCount = 0;
-    // v51.21 ㊾：跳过「位置不自洽」的周期性假命中。
-    // v51.22 ㊿（与主系统逐字同口径）：容差 60 会覆盖新增局数，文件末尾
-    // 新增区的周期性巧合仍会通过自洽 → 新增 0 局、整批静默丢失。
-    // 收集全部自洽命中，取 |锚点结束位置 − 系统局数| 最小者；并列取更靠后的。
-    // 【52】v51.24（与主系统逐字同口径）：文件比系统短 = 「最近一段历史 + 新增」
-    // 的局部导出，锚点不可能落在第 histLen 行附近，绝对 gap≤60 会把唯一命中判死
-    // （45 行 / 4720 局，命中第 20–29 行，gap=4691）。局部片段改取最靠后完整命中。
+    var found = -1, hitCount = 0;
+    /* 【84】与主系统逐字同口径：导入文件【不必比历史记录长】。
+       文件里出现「系统末 10 局连续 ABC」片段时一律取【最靠后 / 最后一个】命中，
+       其后即新增；不再用 文件长度 / gap≤60 / bestGap / 行数差 改判锚点。
+       localSeg 只是显示信息，不参与裁决。 */
     var localSeg = newRecs.length < histLen;
     for (var s = newRecs.length - tailLen; s >= 0; s--){
       if (!_impSeqMatchAt(newRecs, s, tail)) continue;
       hitCount++;
-      if (localSeg) {
-        if (s > found) { found = s; bestGap = 0; }
-        continue;
-      }
-      var gap = Math.abs((s + tailLen) - histLen);
-      if (gap > 60) continue;
-      // 【72】多个匹配时以「最后一个（最靠后）」为准向下增量：
-      // 循环从文件末尾往前，第一个满足自洽(gap≤60)的命中即最靠后的完整匹配，
-      // 直接作为锚点，不再被更靠前但 gap 更小的匹配覆盖（旧逻辑 gap<bestGap
-      // 会让偏早的命中获胜，导致锚点偏早、多导若干局）。
-      if (s > found) { found = s; bestGap = gap; }
+      if (s > found) found = s;   // 最后一个（最靠后）命中
     }
     if (found < 0) return {matched:false, canIncrement:false, reason:'no-anchor', tailLen:tailLen,
                             endMatch:_impTailEndDiagByTail(newRecs, tail), tail:tail,
@@ -1389,9 +1458,11 @@ function impAlignByTail(newRecs, history, altHistory){
     cands.push({ tail: _impRecentWindow(a, an), len: a.length, src: 'cloud' });
   });
   var first = null, best = null;
+  /* 【84】与主系统逐字同口径：多个候选 / 多个命中一律取文件里【锚点结束位置最靠后】
+     的那个，不再「第一个命中即用」。 */
   for (var ci=0; ci<cands.length; ci++){
     var r = run(cands[ci].tail, cands[ci].len, cands[ci].src);
-    if (r.matched) { best = r; break; }
+    if (r.matched && (!best || r.anchorEnd > best.anchorEnd)) best = r;
     if (!first) first = r;
   }
   // 【57】v51.29：与 index alignByTail 逐字同口径。同源主系统本地库/视图缓存更完整时，
@@ -1565,31 +1636,72 @@ function _impConsumeExtra(addRecs, hist, align, base){
   }
   res.extraLen = extra.length;
   if (align.anchorSource === 'diff' || align.anchorSource === 'rowcount') return res;
-  var fileRows = (align.anchorEnd || 0) + (align.newRecs || []).length;
-  var histLen = (hist || []).length;
-  if (fileRows >= histLen) {
-    var expectedNew = fileRows - histLen;
-    if (expectedNew >= 0 && expectedNew <= res.add.length) {
-      var skipN = res.add.length - expectedNew;
-      if (skipN > 0) {
-        // 纯诊断：只用于预览文案，绝不决定是否跳过（与主系统逐字同口径）
-        var diagPool = Object.create(null);
-        var abcKey2 = function(r){ return String(r.a)+'|'+String(r.b)+'|'+String(r.c); };
-        extra.forEach(function(r){ var k=abcKey2(r); diagPool[k]=(diagPool[k]||0)+1; });
-        var diagN = Math.min(skipN, extra.length), sameN = 0;
-        for (var dq=skipN-diagN; dq<skipN; dq++){
-          var dk = abcKey2(res.add[dq]);
-          if (diagPool[dk] > 0){ diagPool[dk]--; sameN++; }
-        }
-        res.contentDiff = diagN - sameN;
-        res.add = res.add.slice(skipN);
-        res.skipped = skipN;
-        res.byRowCount = true;
+  /* 【84】与主系统逐字同口径：废除「文件行数 ≥ 系统局数 → 行数差截断」。
+     导入文件不必比历史记录长；锚点之后即新增，文件长度不参与裁决。
+     只保留【83】内容核对与精确去重。 */
+  /* 【83】与主系统逐字同口径：cloud 锚定 + 局部导出时，云端全量基线比本页落后
+     N 局（基准外局），文件锚点后的头几行就是这些「本页已有、云端基线没有」的局。
+     旧版在「文件行数 < 系统局数」时一行不跳，整段重新导一遍（实拍锚点后 22 行
+     全报新增，实际只该 1 局）。判据用「ABC + 收益 + 投资三项逐位完全一致才算
+     同一局」，只在 cloud 候选 + 确有基准外局时启用；逐行核对锚点后的连续前缀，
+     命中就从池里扣一个并跳过，第一个不命中立即停止，其后全按新增保留。
+     连续命中 < 2 行时一行不跳，防「3 局变 2 局」单行内容撞车误删真新局。 */
+  if (extra.length && res.add.length &&
+      align.anchorSource !== 'diff' && align.anchorSource !== 'rowcount') {
+    var _hasPI = function(r){ return !!(r && ((r.profitWinner || r.profit) || (r.investWinner || r.invest))); };
+    /* 与主系统逐字同口径：两边都有收益 / 投资 → 五项逐位一致；缺列退 ABC 档。 */
+    var _cmStrict = res.add.some(_hasPI) && extra.some(_hasPI);
+    var _cmKey = function(r){
+      return String(r.a) + '|' + String(r.b) + '|' + String(r.c) +
+             (_cmStrict ? '|' + String(r.profitWinner || r.profit || '') + '|' +
+                          String(r.investWinner || r.invest || '') : '');
+    };
+    var _mkPool = function(){
+      var p = Object.create(null);
+      extra.forEach(function(r){ if (r) { var k = _cmKey(r); p[k] = (p[k] || 0) + 1; } });
+      return p;
+    };
+    /* 【84】① 整段前缀：锚点后行数 > 基准外局数时，前 extraLen 行是
+       「本页已有、云端基线没有」的局；允许个别行被编辑过，同源率 ≥80% 即整段跳过。
+       判据只用基准外局数量，不用文件长度 / 系统局数。 */
+    if (res.add.length > extra.length && extra.length >= 2) {
+      var _pn = extra.length, _ph = 0, _pool2 = _mkPool();
+      var _lead = 0, _leadBroken = false;
+      for (var _pi = 0; _pi < _pn; _pi++) {
+        var _pk = _cmKey(res.add[_pi] || {});
+        if (_pool2[_pk] > 0) {
+          _pool2[_pk]--; _ph++;
+          if (!_leadBroken) _lead++;
+        } else _leadBroken = true;
       }
-      return res;
+      /* 与主系统逐字同口径：≥2 个基准外局 + 开头连续两行都命中 + 同源率 ≥80%
+         才整段跳过，防「3 局变 2 局」单行内容撞车误删真新局。 */
+      if (_ph / _pn >= 0.8 && _lead >= 2) {
+        res.add = res.add.slice(_pn);
+        res.skipped = _pn;
+        res.byContentMatch = true;
+        res.contentStrict = _cmStrict;
+        res.contentMatchTotal = extra.length;
+        res.contentWholePrefix = true;
+        return res;
+      }
     }
+    /* 【83】② 逐行连续前缀，命中 ≥2 行才跳，防单行撞车误删真新局。 */
+    var _cmPool = _mkPool(), _cmHit = 0;
+    for (var _cmi = 0; _cmi < res.add.length; _cmi++) {
+      var _ck = _cmKey(res.add[_cmi] || {});
+      if (_cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
+      break;
+    }
+    if (_cmHit >= 2) {
+      res.add = res.add.slice(_cmHit);
+      res.skipped = _cmHit;
+      res.byContentMatch = true;
+      res.contentStrict = _cmStrict;
+      res.contentMatchTotal = extra.length;
+    }
+    return res;
   }
-  // 局部导出（文件行数 < 系统局数）：锚点后一行不动，全是真新增
   return res;
 }
 /* v51.17 ㊺：预览与落库共用的唯一入口，两处 / 两端必然同一套数字。 */
@@ -1606,6 +1718,11 @@ function _impFinalizeAdd(align, hist, base, allRecs){
   // 【55】v51.27（与主系统逐字同口径）
   align.byRowCount = !!ex.byRowCount;
   align.contentDiff = ex.contentDiff || 0;
+  // 【83】与主系统逐字同口径：内容核对跳过行数透传给预览
+  align.byContentMatch = !!ex.byContentMatch;
+  align.contentStrict = !!ex.contentStrict;
+  align.contentMatchTotal = ex.contentMatchTotal || 0;
+  align.contentWholePrefix = !!ex.contentWholePrefix;
   align.anchorAfterRows = (align.newRecs || []).length;
     /* 【71】局号列只作辅助核对，绝不覆盖锚定结果。
        【68】曾在此用「局号 > 系统局数」直接重写 addRecs，隐含假设文件是全量；
@@ -2288,9 +2405,10 @@ function renderImportPreview(){
       : align.anchorSource === 'diff' ? '局数差锚定（文件比系统多 ' + align.diffExpected + ' 局，' +
         (align.diffCheck === 'batch' ? '前 ' + hist.length + ' 局与系统整批同源，已按 ABC 多重集校验' : '末 10 局已按 ABC 逐局校验') + '）'
       : '本页时间序最近 ' + align.tailLen + ' 局';
-    // 【52】局部导出：说明锚点为何不在文件末尾附近，多命中时提醒核对
-    if (align.localSeg) _srcTxt += '（局部导出：文件 ' + recs.length + ' 行 < 系统 ' + hist.length +
-      ' 局，已取文件里最靠后的连续命中' + (align.hitCount > 1 ? '，共 ' + align.hitCount + ' 处命中请核对' : '') + '）';
+    // 【84】不按文件长度裁决：统一写明命中处数与「取最后一处」
+    _srcTxt += '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
+      (align.localSeg ? '（文件比系统短，属局部导出，不影响裁决）' : '') +
+      ((align.hitCount || 1) > 1 ? '（⚠️ 多处命中：请核对上方行号；若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导）' : '');
     head += '\n🔗 锚定基准：' + _srcTxt + ' = 文件第 ' +
       (align.anchorIndex + 1) + '-' + align.anchorEnd + ' 行，其后 ' +
       align.newRecs.length + ' 行';
@@ -2301,6 +2419,13 @@ function renderImportPreview(){
       (align.dupSkipped ? '跳过 ' + align.dupSkipped + ' 局已存在，' : '无重复，') +
       '实际新增 ' + align.addRecs.length + ' 局 ｜ 导入后共 ' +
       ((align.fullerLen || hist.length) + align.addRecs.length) + ' 局';
+    if (align.byContentMatch){
+      head += '\n🔎 云端基线比本页落后 ' + align.contentMatchTotal + ' 局：锚点后 ' + align.anchorAfterRows +
+        ' 行里前 ' + align.extraSkipped + ' 行与本页已有局重复（' +
+        (align.contentStrict ? 'ABC / 收益 / 投资逐项一致' : '文件未提供收益 / 投资列，按 ABC 逐局核对') +
+        (align.contentWholePrefix ? '，整段前缀核对' : '，逐行连续核对') +
+        '），已跳过；实际新增 ' + align.addRecs.length + ' 局。';
+    }
     if (align.extraMismatch){
       head += '\n⚠️ 基准外 ' + align.extraLen + ' 局与文件锚点后对应行 ABC 不一致，未跳过任何行，请核对后再导入。';
     } else if (align.byRowCount){
@@ -2318,20 +2443,11 @@ function renderImportPreview(){
     // 【55】v51.27：局部导出（文件 < 系统）时「导入后 > 文件行数」是正常的，不再误报；
     // 全量导出时这是硬不变量，直接禁止，不再只给一行 ⚠️ 放行。
     // 【57】v51.29：所有源都偏小、锚点后仍剩几十行 → 那是补历史不是本次新增，禁止写入。
-    var _baseForCheck = align.fullerLen || hist.length;
-    var _gapBig = !align.localSeg && (recs.length - _baseForCheck) > 60 &&
-                  !align.fullerLen && align.newRecs.length > 60;
-    if (_gapBig){
-      head += '\n❌ 已禁止增量导入：文件 ' + recs.length + ' 行 − 本页 ' + _baseForCheck +
-              ' 局 = ' + (recs.length - _baseForCheck) +
-              ' 局，远超单次新增量。通常是云端全量基线被旧备份/全量上传覆盖，主系统本地还有更多局。' +
-              '请先到主系统点一次「☁️ 全量上传」把完整数据固化到云端，再回来重新选文件；本次不会写入任何数据。';
-      align.bigGapBlocked = true;
-    }
-    if (recs.length >= hist.length && hist.length + align.addRecs.length > recs.length){
-      head += '\n❌ 导入后 ' + (hist.length + align.addRecs.length) +
-              ' 局 > 文件有效 ' + recs.length + ' 行（文件是全量导出，结果不可能超过文件行数），已禁止增量导入。请核对文件与系统局数。';
-    }
+    /* 【84】废除「文件行数 − 系统局数 > 60」与「导入后 > 文件行数」两道长度拦截：
+       导入文件不必比历史记录长，局部导出时导入后局数大于文件行数本就正常。
+       防重复导由 锚定（取最后一个命中）+【83】内容核对 + 精确去重 保证。 */
+    head += '\nℹ️ 文件 ' + recs.length + ' 行 / 当前系统 ' + hist.length +
+            ' 局；锚点之后即新增，不按文件长度截断。';
     head += '\n　末10局：' + align.tail.map(function(r){return r.a + ',' + r.b + ',' + r.c;}).join(' → ');
     // 【71】局号仅作辅助核对，不再声称「新增由局号裁决」
     if (align.byNo){
@@ -2387,10 +2503,15 @@ function renderImportPreview(){
           ? '\n结论：系统里有 ' + align.rowCountContentDiff + ' 局是文件没有的（或 ABC 被改过），超出安全范围，请核对是否选错文件。'
           : '\n结论：内容完全同源，只是顺序不同；本版已支持按行数差安全增量导入。');
       // v51.21 ㊾：把兜底候选到底为什么没过说清楚，别再让用户只看到一句「找不到」。
-      if (align.diffExpected !== undefined){
+      /* 【86】局部导出（文件比系统短）时 diffExpected 是负数，旧版会打出
+         「期望新增 -38 局」这种荒谬文案。按符号如实说明，不误导用户。 */
+      if (align.diffExpected !== undefined && align.diffExpected > 0){
         why += '\n兜底：局数差锚定期望新增 ' + align.diffExpected + ' 局，' +
           (align.diffCheck === 'none' ? '文件与系统前 ' + hist.length + ' 局内容不同源（或系统不足 10 局），未放行。'
            : '校验未通过（' + align.diffCheck + '），未放行。');
+      } else if (align.diffExpected !== undefined){
+        why += '\n兜底：文件比系统还少 ' + (-align.diffExpected) +
+          ' 局，属局部导出，未启用「文件比系统多几局」的局数差锚定。';
       }
       // v51.22 ㊿：给出可照做的下一步，而不只是「不匹配」。
       if (align.anchorSource === 'diff' || align.diffCheck) {
@@ -2453,15 +2574,12 @@ function renderImportPreview(){
   html += impReconcileHtml(align, recs);
   d.className = 'ib-detail show ok';
   d.innerHTML = html;
-  // 【55】v51.27：全量导出时「导入后 > 文件行数」是硬不变量 → 禁用确认按钮
-  var _over = recs.length >= VIEW.history.length &&
-              VIEW.history.length + nNew > recs.length;
+  /* 【84】禁用条件只保留「无新增」，不再用文件长度禁用。 */
   var _ibOk = document.getElementById('importConfirmBtn');
-  var _bigGap = !!(_impState.align && _impState.align.bigGapBlocked);
-  _ibOk.disabled = (nNew === 0) || _over || _bigGap;
-  _ibOk.style.opacity = _over ? '0.45' : '';
-  _ibOk.style.cursor = _over ? 'not-allowed' : '';
-  if (_over) { d.className = 'ib-detail show bad'; }
+  var _noNew = (nNew === 0);
+  _ibOk.disabled = _noNew;
+  _ibOk.style.opacity = _noNew ? '0.45' : '';
+  _ibOk.style.cursor = _noNew ? 'not-allowed' : '';
 }
 function _impBuildRows(addRecs, hist){
   var batchId = 'si_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,6);
@@ -2527,12 +2645,7 @@ async function doImport(){
       // 推算过 timeSlot 后再复核一次（精确键 ABC + 完整 timeSlot，不因 ABC 撞车误删）
       if (addRecs.length) addRecs = _impDedupeAdd(addRecs, hist).add;
     }
-    // 【55】v51.27 最后防线：文件是全量导出（行数 ≥ 系统局数）时，
-    // 导入后局数绝不可能超过文件有效行数；超过说明仍在重复导已有局，直接中止。
-    // 局部导出（文件 < 系统）不受此约束。
-    if (recs.length >= hist.length && hist.length + addRecs.length > recs.length)
-      throw new Error('导入后 ' + (hist.length + addRecs.length) + ' 局将超过文件有效 ' +
-        recs.length + ' 行，已阻止重复导入（数据未改动）。请核对文件与系统局数，或到主系统改用覆盖导入。');
+    /* 【84】已废除「导入后 ≤ 文件有效行数」硬拦截：导入文件不必比历史记录长。 */
     if (!addRecs.length) throw new Error('系统已有全部数据，无需导入（数据未改动）');
     _impSetProgress('② 正在创建云端全量备份…', 25);
     var _before = hist.length, _added = addRecs.length, _after = _before + _added;
@@ -2948,8 +3061,11 @@ function openExportModal(){
   _logPruneDisabled = false;   // 管理员后来补了 DELETE 权限时，下次导出能自动恢复裁剪
   var def = document.querySelector('input[name="exportScope"][value="today"]');
   if (def) def.checked = true;                       // 每次打开都默认今天
-  document.getElementById('exportCount').textContent = resolveExportIndices().indices.length;
   document.getElementById('exportModal').classList.add('open');
+  /* 【87】全表扫描推到下一帧，弹窗先秒出、16ms 后填计数。 */
+  _deferUIWork('exportCount', function(){
+    document.getElementById('exportCount').textContent = resolveExportIndices().indices.length;
+  });
 }
 
 var COL_NAMES = { index:'局号', date:'日期', time:'时间', a:'A', b:'B', c:'C',
@@ -3206,6 +3322,8 @@ function writeImportLog(info){
 }
 
 function doCustomExport(){
+  /* 【87】兜底：计数由 _deferUIWork 推帧，极快点确认时先 flush 保证就绪。 */
+  try{ if(typeof _deferUIFlushNow === 'function') _deferUIFlushNow(); }catch(e){}
   try{
     if (!VIEW.history.length){ showToast(false,'导出失败','当前没有数据可导出'); return; }
     var info = resolveExportIndices();
@@ -3259,10 +3377,11 @@ var _dsZoom = null;
 function openDailySnapshot(){
   var ymd = bizDayParts().ymd;   // v51.10：与主系统一致，统一北京时间
   var inp = document.getElementById('dsDateInput');
-  inp.value = ymd; inp.onchange = renderDailySnapshot;
+  inp.value = ymd;
+  inp.onchange = function(){ _deferUIWork('dailySnapshot', renderDailySnapshot); };
   _dsZoom = null;
   document.getElementById('dailySnapshotOverlay').classList.add('open');
-  renderDailySnapshot();
+  _deferUIWork('dailySnapshot', renderDailySnapshot);
 }
 function closeDailySnapshot(){ document.getElementById('dailySnapshotOverlay').classList.remove('open'); }
 function applyDsAutoZoom(rowCount){
