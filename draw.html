@@ -165,9 +165,11 @@ html.draw-locked #app{display:none!important}
   background:radial-gradient(circle at 50% 30%,#3b2f7a 0%,#191436 48%,#0c0a1e 100%);
   font-family:'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;color:#fff;overflow:auto}
 #drawGateUI .dg-card{width:100%;max-width:430px;text-align:center;padding:38px 30px 28px;border-radius:26px;
-  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.16);
+  /* 【87】全屏遮罩的 backdrop-filter 会在滑动时逐帧重采样整屏背景（老内核 /
+     降级 GPU 必掉帧）。加深底色保持观感，不做模糊；index / susu 早已同口径移除。 */
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
   box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:dgIn .5s cubic-bezier(.2,.9,.3,1)}
+  animation:dgIn .5s cubic-bezier(.2,.9,.3,1)}
 @keyframes dgIn{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
 #drawGateUI .dg-orb{position:relative;width:92px;height:92px;margin:0 auto 22px}
 #drawGateUI .dg-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;
@@ -302,11 +304,12 @@ html.draw-locked #app{display:none!important}
             display: flex;
             width: 95%;
             max-width: 1180px;
-            background: rgba(25, 25, 70, 0.5);
+            /* 【87】容器高 82vh、左右两列各自内部滚动：backdrop-filter 会让每一帧
+               滚动都对整屏背景重新采样 + 模糊，是抽签页滑动掉帧的主因。 */
+            background: rgba(25, 25, 70, 0.78);
             border-radius: 25px;
             overflow: hidden;
             box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
             position: relative;
             z-index: 1;
             /* 锁定视口高度，左右两列各自内部滚动，避免左侧长内容把主舞台撑高、结果球被挤出可视区 */
@@ -915,6 +918,23 @@ html.draw-locked #app{display:none!important}
             .particle, .ball, .current-ball { animation: none !important; opacity: 1 !important; transform: none !important; }
             * { transition-duration: 0.01ms !important; }
         }
+
+        /* ========== 【87】全站滑动流畅（抽签页） ==========
+           只在整段滚动期间生效，停手即恢复。刻意不禁用 .ball / .current-ball 的
+           appearBall / pulse 动画 —— 它们的 forwards 终态依赖动画，禁掉会让球消失。
+           只关掉背景粒子的无限动画、所有过渡与 hover 位移。 */
+        .container, .control-panel, .main-panel, .picked-list, .history-list,
+        .round-list, .results-container, #drawGateUI { overscroll-behavior: contain; }
+        body.is-scrolling .particle,
+        body.is-scrolling .dg-ring { animation: none !important; }
+        body.is-scrolling .control-panel *,
+        body.is-scrolling .main-panel *,
+        body.is-scrolling .results-container *,
+        body.is-scrolling #drawGateUI * { transition: none !important; }
+        body.is-scrolling .ball:hover,
+        body.is-scrolling .action-btn:hover,
+        body.is-scrolling .dg-btn:hover { transform: none !important; transition: none !important; }
+        body.is-scrolling .current-ball { box-shadow: 0 0 40px rgba(255,255,255,.25) !important; }
     </style>
 </head>
 <body>
@@ -1409,19 +1429,27 @@ html.draw-locked #app{display:none!important}
         }
 
         function renderHistory() {
+            /* 【87】名单几百人时，旧版每次揭示都 innerHTML='' 再逐条 appendChild，
+               连续触发几百次重排。改：内容签名不变直接跳过；变化时用
+               DocumentFragment 攒齐后一次插入（DOM 写入从 N 次降到 1 次）。 */
             const entries = Object.entries(state.history).sort((a, b) => b[1] - a[1]);
+            const sig = entries.map(([n, c]) => n + ':' + c).join('\u0001');
+            if (renderHistory.__sig === sig) return;
+            renderHistory.__sig = sig;
             const totalPeople = entries.length;
             const totalTimes = entries.reduce((s, [, c]) => s + c, 0);
             els.historySummary.textContent = totalPeople
                 ? `共 ${totalPeople} 人被抽过，累计 ${totalTimes} 人次`
                 : '暂无历史记录';
-            els.historyList.innerHTML = '';
+            const frag = document.createDocumentFragment();
             entries.forEach(([name, count]) => {
                 const row = document.createElement('div');
                 row.className = 'history-row';
                 row.innerHTML = `<span class="name">${escapeHtml(name)}</span><span class="count">${count} 次</span>`;
-                els.historyList.appendChild(row);
+                frag.appendChild(row);
             });
+            els.historyList.innerHTML = '';
+            els.historyList.appendChild(frag);
         }
 
         // 本轮出现统计：次数 + 概率（本轮次数 ÷ 本轮总抽取次数）
@@ -1954,6 +1982,32 @@ html.draw-locked #app{display:none!important}
             saveState();
         }
         document.addEventListener('DOMContentLoaded', init);
+
+        /* ========== 【87】滚动状态位（与 index / susu 同款） ==========
+           capture 阶段监听所有内部滚动容器；只在「进入滚动 / 停手」两个边界
+           各写一次 classList，整段滚动零 DOM 写入；单个定时器复用停手复查，
+           不新增每帧定时器，也不干扰抽签节奏。 */
+        var DRAW_BUILD = 'p34';
+        var _drawScrollClsOn = false, _drawScrollTimer = 0, _drawScrollAt = 0;
+        function _drawSetScrollingCls(on) {
+            if (on === _drawScrollClsOn) return;
+            _drawScrollClsOn = on;
+            try { document.body.classList[on ? 'add' : 'remove']('is-scrolling'); } catch (e) {}
+        }
+        function _drawOnScroll() {
+            _drawScrollAt = Date.now();
+            _drawSetScrollingCls(true);
+            if (_drawScrollTimer) return;
+            var check = function () {
+                var gap = Date.now() - _drawScrollAt;
+                if (gap < 120) { _drawScrollTimer = setTimeout(check, Math.max(16, 120 - gap)); return; }
+                _drawScrollTimer = 0; _drawScrollAt = 0;
+                _drawSetScrollingCls(false);
+            };
+            _drawScrollTimer = setTimeout(check, 120);
+        }
+        try { window.addEventListener('scroll', _drawOnScroll, { passive: true }); } catch (e) {}
+        try { document.addEventListener('scroll', _drawOnScroll, true); } catch (e) {}
     </script>
 </body>
 </html>
