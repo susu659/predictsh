@@ -1,3 +1,8 @@
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v53.6（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v53.12（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -906,12 +911,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.6</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.12</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.6 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.12 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.6 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.12 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2052,6 +2057,10 @@ create policy "ac update" on access_control for update using (true);</textarea><
      老内核/3x DPR 下远超 GPU 纹理上限）提升成巨型合成层，显存换页时正是「滑动白屏」
      的典型成因；v48.6 的闪动问题已由 renderHistory 的 DOM 签名守卫根治，不再需要建层兜底。 */
   .history-table-container{-webkit-overflow-scrolling:touch;}
+  /* 【85】弹窗 / 长列表滚到底不把滚动传给整页：避免带动背景整页重绘与
+     弹窗内滑动时的连锁掉帧；不动布局，不影响定位。 */
+  .import-modal,.ds-modal,.ds-table-wrap,.ib-detail,.w2-modal,.jump-overlay,
+  .import-anchor-detail,.pred-history-panel,.reflection-log{overscroll-behavior:contain;}
   .history-table th,.pred-history-table th{backface-visibility:hidden;-webkit-backface-visibility:hidden;}
   /* ========== v49.0: 滚动零重绘 ==========
      玻璃拟态 backdrop-filter 在滚动时需要逐帧重采样背景，是移动端/低端机
@@ -2064,6 +2073,20 @@ create policy "ac update" on access_control for update using (true);</textarea><
   body.is-scrolling .pred-card.rank-1{transform:none;}
   body.is-scrolling .history-table tr:hover td,
   body.is-scrolling .pred-history-table tr:hover td{transition:none !important;}
+  /* 【87】弹窗 / 子页内部滑动同样零过渡零动画：只在整段滚动期间生效，
+     停手即恢复。不用 transform:none（弹窗居中可能依赖 transform，不能碰）。 */
+  body.is-scrolling .import-modal *,body.is-scrolling .ds-modal *,
+  body.is-scrolling .modal-overlay *,body.is-scrolling .access-box *,
+  body.is-scrolling .w2-modal *,body.is-scrolling .ib-detail *,
+  body.is-scrolling .pred-history-panel *,body.is-scrolling .reflection-log *{
+    transition:none !important;animation:none !important;
+  }
+  /* 【87】所有内部滚动容器禁止滚动穿透到整页，弹窗内滑到底不带动背景重绘。 */
+  .import-modal,.ds-modal,.ds-table-wrap,.modal-overlay,.access-box,.w2-modal,
+  .ib-detail,.import-anchor-detail,.pred-history-panel,.reflection-log,
+  .dup-clean-list,.anchor-rows,.anchor-new-list,#ologTableWrap,#onlineTableWrap{
+    overscroll-behavior:contain;
+  }
   #inputGameCount{box-shadow:0 2px 8px rgba(79,140,255,.12);}
   /* ============ v49.3 ① 静态大金边 ============
      原来第一名是「3px #ffd76a 外发光 + goldRing 呼吸」。v48.4 关动画时只把 box-shadow
@@ -2087,6 +2110,19 @@ create policy "ac update" on access_control for update using (true);</textarea><
   .pred-card,.stat-card,.chart-card,.insight-card{transition:none !important;}
   .pred-card:hover,.stat-card:hover{transform:none !important;}
   body.is-scrolling .pred-card.rank-1{transform:none !important;}
+  /* 【89】真机长滑掉帧收口：100 行历史表 / 预测历史表的视口外行跳过 layout+paint。
+     DOM 节点仍在，querySelectorAll / 定位 / 全选 / 导出 / 统计全部不受影响；
+     浏览器不支持时自动降级为正常渲染，零功能风险。
+     overflow-anchor:none 防云端合并/重绘时浏览器滚动锚定把视图拽跳。
+     滚动期间全局暂停动画（用 paused 而非 none，不破坏 forwards 终态与弹窗居中）、
+     停手即恢复；表格行不吃指针事件，避免每帧 hover 重算样式。 */
+  .history-table tbody tr,.pred-history-table tbody tr{content-visibility:auto;contain-intrinsic-size:auto 38px}
+  .history-table-wrap,.pred-history-panel,#historyContainer{overflow-anchor:none}
+  body.is-scrolling *{transition:none !important;animation-play-state:paused !important}
+  body.is-scrolling .history-table tbody tr,
+  body.is-scrolling .pred-history-table tbody tr{pointer-events:none}
+  body.is-scrolling .pred-card:hover,body.is-scrolling .stat-card:hover,
+  body.is-scrolling .guild-input:hover{transform:none !important;box-shadow:none !important}
   /* v51.31 p5：上面 ② 漏了录入区。.guild-input 基础样式仍有 transition:.2s 与
      :hover{transform:translateY(-2px)}：点开原生 <select> 时鼠标划过相邻卡片，
      transform 会把该卡片提升成独立合成层；老内核 / 软件渲染 / 降级 GPU 下该层内容
@@ -2318,12 +2354,19 @@ function syncBrief(){
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v53.6';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v53.12';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p28';
+  var APP_BUILD = 'p35';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v53.6 完整更新说明（v50.35 ~ v52.0 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v53.12 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
+    '【89】【v53.11 · 真机滑动掉帧 + 「预测不准」实证修复】用户上线前最后反馈「滑动掉帧、预测不准」。**① 预测显示不准（真 bug，已修）**：`renderCards` 有个「用户点击后 500ms 内用上一份预测立即渲染、把重算推到空闲期」的快路径，但它判「数据没变」只比 `computePredSig` 的前 5 段（局数 / 全历史哈希 / 末局 / predHistory 长度 / accuracy 长度）。而 CONFIG 参数、模型权重、高级模型表现、窗口表现、AI 强度、校准系数、漂移状态全在第 6 段之后 —— 点「✅ 应用参数」「◆ 一键智能修正」「↻ 强制重新学习」后，界面用新签名完整重绘，预测数字却仍是旧参数算出来的，表现为「改了没用 / 预测不准」。现收紧为：只有启动期 2 秒内且前 9 段（已含参数与权重）一致才允许复用，其余一律即时 `P.predict()` 重算。预测算法、十模型权重、`ALGO_VER`、学习口径一行未动 —— **模型本身的命中率是固有水平，不在本轮修改范围**。**② 真机长滑掉帧**：三端历史表 / 快照表 / 统计名单的视口外行加 `content-visibility:auto` + `contain-intrinsic-size`（DOM 节点仍在，定位 / 全选 / 导出 / 统计不受影响，浏览器不支持自动降级）；滚动容器 `overflow-anchor:none` 防重绘时视图被拽跳；`body.is-scrolling` 全局暂停动画（用 `animation-play-state:paused` 而非 `none`，不破坏 forwards 终态与弹窗居中）、禁过渡、表格行不吃指针事件避免每帧 hover 重算；抽签页 `current-ball` 的 2s `pulse` 无限呼吸动画滚动时暂停（旧版一直在重绘 40px 模糊阴影），`.ball` 的 appearBall 入场动画不受影响。全部为纯 CSS 合成层优化，零业务逻辑改动、零数据结构改动。`xlsx.bundle.js` 逐字节未动。\n' +
+    '【87】【v53.10 · 全站「点开即流畅」：所有按钮、弹窗、子页、滑动统一收口】用户要求「所有按钮点开滑动都要流畅，任何页面子页面等」。这一轮把三个页面里所有「按钮点下去那一帧同步跑重活」的路径全部找出来并推帧，业务口径零改动。**① 主系统 6 类点开重活**：当日快照 `renderDailySnapshot()`（打开 + 改日期）、两日对比 `P.history.forEach` 全历史日期扫描 + 两次 `_chronoView` + 两张表拼接、导出弹窗遍历 4800 局构建日期下拉（几百个 `<option>`）、切「学习与反思」同步跑 264 行 `renderLearnTab` / 切「回测分析」跑全表 `renderBacktestTab`、备份弹窗连发 3 个列表加载、清理重复弹窗逐行标红。统一走 `_deferUIWork(key, fn)`：按钮只负责把容器显示出来（纯样式零计算），重活按 key 合并后推到 16ms 后的下一帧；同类连点只跑最后一次；正在滚动 / 下拉展开时让路，最多 16×120ms 兜底强跑，绝不永久空着；用户主动点击时不让路，点按钮立刻出内容。刻意不用 rAF / `Function.prototype.bind`，老内核与降级环境行为与桌面端逐字一致。**② 素素页同口径**：当日快照渲染、导出弹窗 `resolveExportIndices()` 全表扫描同样推帧；susu 版调度器判 `document.activeElement` 是否下拉，不依赖主系统的滚动工具。**③ 抽签页（draw.html）首次纳入流畅度治理**：主容器 `.container` 的 `backdrop-filter:blur(10px)` 与门禁卡片 `blur(18px)` 移除（与 index 早已移除的同款卡顿源：内部两列滚动时逐帧重采样整屏背景）；加深底色保持观感。所有内部滚动容器补 `overscroll-behavior:contain`。新增与 index 同款的 `body.is-scrolling` 状态位：只在「进入滚动 / 停手」两个边界各写一次 classList，整段滚动零 DOM 写入、零新增每帧定时器；滚动期间禁用粒子 `float` 无限动画、结果球 `pulse`、hover 位移与 `transition:all`，停手即恢复。累计统计 `renderHistory` 改用 DocumentFragment 一次插入 + 内容签名守卫，名单几百人时不再逐条 appendChild 触发连续重排。**④ 两端弹窗 CSS 补强**：`body.is-scrolling` 规则扩展到所有弹窗 / 子页内部（只禁 transition / animation，不碰 transform，避免破坏弹窗居中），所有内部滚动容器禁滚动穿透。预测算法 / 权重 / ALGO_VER / 导入锚定 / 内容判据 / 云同步协议 / 数据结构 / 抽签随机性与概率口径全部零改动。index v53.10 / susu v2.15 / draw `DRAW_BUILD=p34`；xlsx.bundle.js 逐字节零改动。\n' +
+    '【86】【v53.9 · 全面代码审查：查出并修掉 6 个回归测试没覆盖的 bug】本轮不改任何业务口径：预测算法 / 权重 / ALGO_VER / 导入锚定规则 / 内容判据 / 云同步协议 / 数据结构零改动。**①【P0·最严重】两个全局函数都叫 `_histFingerprint`**：数组版（历史集合指纹，给 `_idbSaveProtected` / `_predHistReadyMatches` / `restoreFromData` 用）被单记录版（表格行身份校验，与 `data-chk` 同口径）覆盖——浏览器多个 `<script>` 共享全局作用域，后声明者生效。实测传数组进去恒返回 `undefined|undefined|undefined|`，任意两份数据指纹都相等，导致「残缺 predHistory 覆盖 IndexedDB 完整副本」「旧预测快照被拼到新历史」的保护形同虚设。单记录版改名 `_recChk`（2 个调用点同步），数组版恢复生效。**②【P1】index 导入方式弹窗残留两条长度硬拦截**：【84】只删了 susu 侧和 index 的预览文案 / 落库 abort，这里还留着「文件行数 − 系统局数 > 60 → 禁止」与「导入后 > 文件有效行数 → 禁用确认按钮」，既违背用户定版（导入文件不必比历史记录长、不按长度裁决），又造成两端同口径漂移。全部删除，统一 `selectImportMode(\'incremental\')`。**③【P2】让路队列满 8 槽且全是无 key 保存任务时，新的 render 请求被静默丢弃却返回 true**：弹窗一直开着时界面会停在旧数据。新增独立待补渲染槽，flush 末尾一定补跑，且不覆盖任何保存任务。**④【P2】筛选 / 标签下拉的 rAF 降级路径裸调全局 `cancelAnimationFrame`**：缺该 API 的老内核直接抛 TypeError；即使存在，用 rAF 取消函数去取消 setTimeout 返回的 id 也无效，旧回调仍多渲染一次。两处改成「添加 / 取消」成对绑定，缺任一 API 整条走 setTimeout + clearTimeout。**⑤【P3】Excel 单元格值未转义进 index 导入预览 innerHTML**（对账表 / 锚点明细 / 将新增列表 3 处）：susu 侧早已用 `esc()`，这里补 `escHtml()`，显示内容不变。**⑥【P3】局部导出导入失败时诊断打出「期望新增 -38 局」**：`diffExpected` 为负时按符号如实说明「文件比系统还少 N 局，属局部导出，未启用局数差锚定」。另做一处提示增强（非 bug）：文件里命中处数 > 1 时，预览明确写出「⚠️ 多处命中：若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导，请核对行号」——规则仍是「取最后一处」，只是不再让用户自己猜。**全面复核已验证无误的部分**：diff / rowcount 兜底在「文件 < 系统局数」时被 `expected > 0` 守着，不会算负 expected 去错误定位；局部导出 / 无关短文件拒绝 / 截图58 五局 / 【83】一局四个实拍场景逐位不回归；9+4 处版本锚点一致；重复 DOM id 全部是互斥模板或替换，不会同屏并存；`btnClearFilter` 程序化清值后直调 renderHistory 不触发 change 属设计；susu 预览全程 `esc()` + `textContent` 无 XSS；draw.html（抽签系统）与 xlsx.bundle.js 零重复 id / 零 eval / 定时器配对，逐字节零改动。新增常驻专项把这 6 条锁死。index v53.9 / susu v2.14，构建戳 p33。\n' +
+    '【85】【v53.8 · 流畅度：下拉框 / 滑动卡顿收口】这一轮只动 UI 调度与渲染时序，预测算法 / 权重 / ALGO_VER / 导入锚定 / 云同步协议 / 数据结构全部零改动。①【让路请求合并，松手不再连跑 8 次全量渲染】下拉或弹窗打开期间，20 秒轮询、心跳、状态栏、节流补跑会连发多次 renderAll；旧版 `_popupDefer` 最多堆 8 个，guard 一解除就一次性连跑 8 次（同步层 renderCards 实测约 166ms/次），表现就是「点完下拉顿一下 / 松手卡一下」。现在带 key=`render` 的请求只保留最后一次（界面最终结果逐字一致），`_doSave` 等无 key 任务仍逐个保留、一轮不漏。②【下拉取消不再滞留 8 秒】旧版 guard 只在 change / ESC / Enter 结束，点空白处取消下拉（无 change）会残留 4 秒，被让路的渲染只能等 8 秒兜底 flush；现在 `pointerdown` 到非 SELECT/OPTION 立即结束 guard，并在 120ms 后主动补跑（避开点选那一帧），4 秒窗口自然到期也挂 4100ms 补跑。③【延迟面板队列补上下拉让路】`_runDeferQueue` 原来只判滚动，下拉展开时 10 个面板照样逐帧跑、`renderHistory` 写 100 行表格 DOM，顶掉原生 `<select>` 选项层；现在并列检查 `_selectDropdownActive()`，让路并保留进度，解除后不重复不丢。④【滚动停手补跑统一守卫】`_v49FlushQueuedRender` 旧版直调 `_renderAllNow()`，绕过 renderAll 入口的弹窗 / 下拉让路，滚动刚停那一帧同步整页重绘；改回 `renderAll()`，所有守卫统一生效。⑤【筛选 / 搜索下拉不当帧全表扫描】`historySearch` 每次 input、`filterWinner`/`filterProfit` 每次选值都同步跑一次 `renderHistory`（4800 局全表扫描 + 100 行 HTML 拼接）。改成 90ms 合并 + 下一帧执行，一整串输入只算一次；select 改用 `change`（一次选择只触发一次），标签下拉 `extTagFilter` 从「change 当帧全量 renderAll」改为 60ms 合并后推到下一帧。渲染内容、筛选口径、页号复位逐字不变。⑥【滚动 CSS 真正生效】样式表里 8 条 `body.is-scrolling` 规则（滚动时禁用 backdrop-filter / hover transform / transition）旧版 JS 从未加过这个类，一直空转；现在只在「进入滚动 / 停手」两个边界各写一次 classList，用状态位保证整段滚动零 DOM 写入、零新增定时器（复用已有停手复查）。⑦【susu 与 index 同口径去掉全屏遮罩模糊】`.jump-overlay` 残留 `backdrop-filter:blur(9px)`，index 早已因「每帧重采样整屏背景导致弹窗内滑动掉帧」移除；现加深底色保持观感、不做模糊。两端所有内部滚动容器补 `overscroll-behavior:contain`，滚到底不带动背景整页重绘。index v53.8 / susu v2.13，构建戳 p32；draw.html / xlsx.bundle.js 逐字节零改动。\n' +
+    '【84】【v53.7 · 导入锚定回到一条规则：文件里多处命中末 10 局，取最后一处往下增量】用户明确：「导入文件不用比历史记录长！如果导入文件里有多个与历史记录最后 10 局匹配的记录，以最后一个为准往下增量。」**收掉的四条旧裁决**：① `localSeg`（文件行数 < 系统局数才走「取最靠后命中」）；② 非局部文件按 `|锚点结束位置 − 系统局数|` 最小 + `gap≤60` 自洽筛选（会用系统局数改判锚点位置）；③ `_consumeImportExtra` 里「文件行数 ≥ 系统局数 → 按行数差把锚点后多带出来的行截掉」（byRowCount）；④ 预览 / 落库里「导入后局数 > 文件有效行数 → 硬禁止」与 susu 的「文件行数 − 系统局数 > 60 → 禁止」。这些全都建立在「导入文件应该比历史记录长 / 是全量导出」这个用户否掉的假设上，局部导出片段、云端基线落后、文件末尾新增区出现周期巧合时都会误裁。**现在**：三候选（本页时间序末 10 局 / 录入序末 10 局 / 云端全量基线末 10 局）各自在整份文件里找所有连续 ABC 命中，一律取【最后一个 / 最靠后】的命中，anchorEnd 之后即新增；文件长度与系统局数的差不再参与任何裁决、截断、拦截。预览如实写「文件内共 K 处连续命中，按最后一处定位；其后即新增」「文件 N 行 / 当前系统 H 局；锚点之后即新增，不按文件长度截断」。**保留**：三候选全失败时的 diff / rowcount 兜底（否则这类文件完全导不进去，预览注明是兜底）、【83】云端基线落后本页时的内容核对（ABC + 收益 + 投资三项逐位一致才跳，防止把基准外已有局重复导）、精确去重（ABC + 完整 timeSlot）、局号只读。**边界如实说**：若文件末尾的新增区里恰好又出现一段与系统末 10 局全等的 ABC 序列，按「最后一个命中」会被当成锚点、其后 0 新增；预览会显示命中处数 K 和行号，一眼可核对，不再静默。内容核对同时统一成两档、不再限定 cloud 候选：锚点后行数多于基准外局数且前缀同源率 ≥80% 时按【基准外局数量】整段跳过（允许个别行被编辑过），否则逐行连续核对；两档都只用「本页比云端基线多几局」，不用文件长度 / 系统局数，历史实拍「4774 行 / 4768 局 → 新增 5 局」仍逐位成立。index / susu 逐字同口径；预测算法 / 权重 / ALGO_VER / 云同步协议 / 数据结构零改动。\n' +
+    '【83】【v53.6 · 增量导入不再把「云端基线落后本页的那几局」重新导一遍】用户实拍增量导入预览：「已匹配锚定基准（云端全量基线 4943 局）最后 10 局（Excel 第 1888–1897 行）…其后 22 局为新增｜当前系统 4966 局（基准 4943 + 基准外 23）｜导入后共 4988 局」，用户纠正「应该只新增一条才对」。**用产品函数真跑复现**：本页时间序 / 录入序末 10 局在文件里都不连续命中，锚定退到第三候选「云端全量基线」（比本页落后 23 局）；「文件行数 < 系统局数」的局部导出分支旧版一行不跳，锚点后 22 行全收，而 ABC + 完整 timeSlot 的精确去重又因为文件行是无时间列推算的时段、与本页真实时段对不上，一条也跳不掉 → 22 局全报新增。这 22 行里 21 行就是本页已有、云端基线没有的「基准外局」，只有 1 行是真新局。**修法**（index / susu 逐字同源）：只在 cloud 锚定 + 局部导出 + 确有基准外局这一种组合下，用基准外局建内容池，键按用户定的「ABC + 收益 + 投资三项逐位完全一致才算同一局」（不含推算的 timeSlot）；逐行核对锚点后的【连续前缀】，命中就从池里扣一个并跳过，第一个不命中立即停止、其后全部按新增保留；连续命中不足 2 行时一行不跳，防「3 局变 2 局」那种单行内容撞车误删真新局。其它候选（chrono / entry / diff / rowcount / fuller / manual）与全量导出行数差分支逐字不动，局号仍只作辅助核对、不裁决。**真跑**：修复前两端都 22 局 → 修复后两端都 1 局、跳过 21 行、导入后 4967 局；历史导入场景、45 行局部导出、3 局变 2 局、局号重编、全量导出硬不变量逐位不回归。预览如实写「云端基线比本页落后 23 局，锚点后 22 行里前 21 行与本页已有局重复，已跳过；实际新增 1 局｜导入后共 4967 局」，不再拿旧基线的数字误导；文件若未带收益 / 投资列则退到 ABC 逐局核对并在预览注明，不静默。预测算法 / 权重 / ALGO_VER / 云同步协议 / 数据结构零改动。\n' +
+    '【82】【v53.5 · 流畅度总账：后台没变化时整页一个字节都不重画】用户连续强调「流畅度啊 流畅度啊」。前几轮只修了局部（重复检索分桶、下拉让路、状态栏刷屏、自动重算改空闲），但没查整条渲染链。**真跑基线**（4800 局，产品 _renderAllNow 原样注入）：数据一字未变时，连续 10 轮后台 renderAll → renderCards / updateStats / renderHistory / renderPredHistory / renderModelAccuracy / renderJointSignal / renderLossSimPanel / renderLearnTab / autoBacktestTick / autoOptimizeTick / renderPieCharts / renderInsightPanel **共被调用 120 次**；updateStats 单次 7.09ms（accuracy 两次 filter、predHistory 两趟全量遍历、Brier / 垫底方 / 连胜连败 / 智能诊断）。根因：v51.32 只给 renderCards 加了签名守卫，**延迟层那 10 个面板一个守卫都没有** —— 20 秒轮询、心跳、状态栏、节流补跑每次都把整页面板全跑一遍，正好顶在滑动和下拉那一帧。本轮三处收口，不动任何面板函数本体、不动预测算法与权重：· **整轮签名守卫** _renderAllSig = 数据签名（全历史哈希/权重/校准/漂移）+ UI 副签（主题、复盘开关、三项筛选、当前页、选中态、重复预览标红、诊断态）。完全相同 → 12 个面板函数零调用；自检与重复角标仍每轮照常执行（自带节流，不会漏跑）。签名不含「强制刷新」标志，强制跑完记录的是同一份普通签名，后续后台照样能跳过。· **updateStats 补上同步层第二道守卫**：数据没变直接 return，10 次调用只真正执行 1 次（4800 局真跑 120 次 → 1 次）；强制刷新、数据变化仍完整执行。· **延迟层改成一帧一个面板**：原来是 4 层嵌套（rAF→setTimeout→setTimeout→rAF），一帧同步跑 4 个、下一帧再 3 个，录入/导入/云合并时照样卡。现在 10 个函数排一条队列，每个浏览器空闲帧只执行一个；用户开始滚动就暂停并**保留进度**，停手接着续跑，不重复不丢；新一轮 renderAll 用 token 作废旧队列；中途任一个抛异常就不记签名，下一轮重跑，绝不永久漏刷。**该重刷的一定重刷**（逐条真跑）：强制刷新、数据签名变化、主题、筛选、翻页、选中态、诊断态、重复预览标红、复盘开关 —— 九种都会重新全跑。**如实说明**：数据真变了（录入/导入/云合并）仍要把 10 个面板刷一遍，这是必要的；改善是摊到 10 个空闲帧，单帧最长只有一个面板，点按钮那一刻不再被整页重绘堵住。首屏冷启动的 P.predict() 约 1.8 秒、真机弱网与浏览器合成层仍不在静态测试覆盖范围内。susu 只读页不参与这套渲染，本轮只按「每次都要改」升到 v2.10；draw.html / xlsx.bundle.js 逐字节未动。验证：新增常驻专项 _render_fluidity_test.js（46 项，真跑 10 轮零调用、九种重刷、逐帧与让路续跑、token 作废、异常降级、updateStats 4800 局守卫、静态契约）；全量回归 0 失败，三端语法全过。\n' +
     '【81】【v53.4 · 刚打开绝不补齐，等没人用了再悄悄补】用户反馈：「刚打开不要补齐啊 很卡啊 打开30秒后 如果没有在补起」。**查到的真因（不是错觉）**：【79】的 15 秒看门狗会提前把 _firstCloudSyncDone 置 true，而【80】的自动重算守卫正是拿它当「首次云拉取已结束」的判据 —— 于是 30 秒一到，真实的云端拉取 / 增量补拉 / 全量对账还在后台跑，重算照样开跑，再叠加首屏渲染、IDB 补全、近 5000 局前置历史 addRecord 和 13 秒逐局 predict，用户感知就是「刚打开就补齐，很卡」。本轮把 30 秒从「到点必跑」改成「**最早检查点**」：· 打开 30 秒后每 2 秒检查一次，只有「启动重建结束 + 真正的云端拉取锁空闲 + 用户连续 15 秒没动 + 无弹窗/滚动」才补起；一直有人用就一直不补，到打开 10 分钟仍没等到空闲就本轮放弃、下次打开重新评估，绝不永远挂着。· 守卫改看 _cloudPullRunning（真实拉取锁），不再用会被看门狗提前置位的 _firstCloudSyncDone。· 计算改为机会主义：requestIdleCallback 只在浏览器空闲帧跑，批次 5→2 局；近 5000 局的前置历史 addRecord 也拆成每批 200 局，不再在调用栈里同步跑完。· 补的过程中用户一动（点击/按键/滚轮/触摸/滚动）、弹窗打开、又启动拉取或重建，**暂停排队、零写回、不丢进度**，闲下来从第 i 局续跑，不是中止重来。· 若数据签名在期间变化仍按【80】立刻中止且不改动任何数据。判缺口径、共享落库、7 天节流、手动「⚡ 最近 100 局」弹窗、ALGO_VER、预测算法与权重全部未动；正常打开（近 100 局都有预测）依旧零计算。**如实说明**：真需要补齐时总耗时还是约 13 秒，但被摊进几十个空闲碎片，且只在你不操作的时候进行；如果你一直在用，本轮可能直接不补（下次打开再评估）。这正是「不要刚打开就卡我」的代价 —— 补齐不再是准时任务，而是不打扰的后台机会任务。susu 只读页不参与，本轮只按「每次都要改」升到 v2.9；draw.html / xlsx.bundle.js 逐字节未动。验证：_auto_recalc_test.js 扩到 77 项（真跑空闲门槛、暂停/续跑、超时放弃、大库前置装载分片、看门狗耦合）；全量回归 0 失败，三端语法全过。\n' +
     '【80】【v53.3 · 打开页面 30 秒后自动补齐最近 100 局预测】用户实拍「🔄 重新计算预测快照」弹窗（共 4941 局、当前 501 条历史预测快照，默认「⚡ 最近 100 局（推荐）— 约 13 秒」），要求：「每次打开页面30秒后如果近100局没有预测，就自动跑一遍最近100局」。实现：初始化段挂 30 秒定时器，条件满足时静默执行与手动「最近 100 局」完全同口径的重算，不弹确认框、不弹结果框，完成后右上角一个 2.5 秒自动消失的小角标提示。「没有预测」的判定：最近 100 局里任一条找不到有效快照（guild / probs 缺失）就算缺；predHistory 按 rid 对齐，整批都是无 rid 的旧数据时才退回既有的索引偏移；旧口径（缺 _algoVer）的快照照样算「有预测」，不会因此反复重算；第 1 局没有前置历史、本来就不产生逐局预测，不计入缺失。**口径只有一份**：把手动弹窗里的快照构造与落库对齐逻辑抽成 _makeSnapFromPred / _applyRecalcSnaps，手动和自动共用 —— 不再出现「index 改了 susu 没改」那种两套实现漂移。手动弹窗的四档选项、进度条、取消按钮、结果弹窗逐字保留，只多了一条「重算期间数据变化则中止、零写回」的保护。守卫（任一不满足就每 5 秒重试、最多到 90 秒）：本会话已跑过 / 正在跑 / 手动重算弹窗开着 / 启动重建 P._rebuildPending 未结束 / 首次云端拉取未结束 / 有弹窗打开或正在滚动；每批（5 局，比手动的 10 局更小，主动让出主线程）开头核对数据签名，录入、导入、云合并改了 history 立刻中止且不改动任何数据。跑完写 7 天节流标记，同一份数据若仍补齐不了不会每次打开都白跑 13 秒；数据变了签名变，会重新评估。正常打开（近 100 局都有预测）**不会多跑一次计算**。如实说明代价：真需要补齐时会占用约 13 秒分批计算，期间页面可能有轻微顿感（已把批次缩到 5 局）；结果只写本地 debouncedSave + renderAll，不排队云上传、不改 ALGO_VER、不动预测算法与权重。susu 只读页不参与（没有 Predictor 重算），本轮只按「每次都要改」升到 v2.8；draw.html / xlsx.bundle.js 逐字节未动。验证：新增常驻专项 _auto_recalc_test.js（58 项，真跑判缺 / 共享落库 / 自动触发 / 守卫 / 节流 / 数据变化中止 / 静态契约）；全量回归 0 失败，三端语法全过。\n' +
     '【79】【v53.2 · 状态栏「同步中...」不再假死，录入不会被卡住不上传】用户实拍状态栏一直显示「同步中... 正在从云端拉取最新数据（仅拉取，暂不上传）…」。读源码逐条定位，不是死循环、也不是请求没发出去：① main 主快照行 GET 超时放宽到 60 秒；② 网络类失败最多自动重试 5 次（1.5/3/4.5/6/7.5 秒退避），最坏 5 分钟以上；③ 拿到主快照后还要 await cloudSweepRecRows（增量行最多 60 页）与 cloudReconcileRecIds；④ 这整段状态栏都是 syncing，而 _firstCloudSyncDone 只在 cloudLoad(true).finally() 里置 true ——**首拉取没结束，录入的新局就永远不上传**，用户看到的「一直同步不了」其实是这两件事叠在一起。本轮不动网络层、不缩短任何超时（弱网下载几 MB 确实需要时间），只补状态机：· 启动拉取挂 15 秒硬看门狗，到点强制把状态栏复位成 online 并写明「响应过慢 / 可点↻拉取最新重试」，同时解除首次上传保护、释放同步锁，让 20 秒轮询和手动按钮能重新发起；· 若主快照已经拉到（_cloudBarLastStatus === online），文案改成中性的「主数据已拉取，增量行仍在后台核对」，不误报响应过慢；· 主快照到手就先把「同步中」摘掉，不再等后面几十个增量请求全跑完；· cloudLoad 改用代次锁，看门狗作废旧轮后，旧轮迟到的完成不会把新轮的锁清掉（避免两轮并发）；· 已正常结束的拉取，看门狗返回 false、零状态写入，不覆盖 ✅。后台请求若随后成功仍会自己把状态栏改成 ✅，rid 幂等合并不会重复计局。**如实说明**：这是状态机兜底，不是把弱网/海外 Supabase 变快；真正的网络问题仍要看 F12 → Network 里有没有 pending 的 prediction_data 请求、Supabase 免费版是否 7 天无活动被暂停、URL / anon key 是否填对。上线前先点「↑ 导出数据」存一份 Excel 保底（看门狗触发前录入的局可能还没上传）。susu 只读不录入，本轮只按「每次都要改」升版本号到 v2.7，网络逻辑零改动；draw.html / xlsx.bundle.js 逐字节未动；ALGO_VER 仍 v50.40-board24，预测、导入、去重、快照全部一行没动。验证：新增常驻专项 _sync_watchdog_test.js（31 项，真跑看门狗三种分支 + 代次锁并发 + 正常/异常释放锁 + 静态契约确认五个网络超时常量一字未改）；全量回归 0 失败，三端语法全过。\n' +
@@ -2406,8 +2449,8 @@ function syncBrief(){
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.6，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.6 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.12，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.12 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2452,7 +2495,7 @@ function syncBrief(){
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.6 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.12 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -2542,6 +2585,24 @@ function syncBrief(){
   });
 
   var _popupDeferred = [], _popupFlushTimer = 0;
+  /* 【85】下拉/弹窗让路期间，20 秒轮询、心跳、状态栏、节流补跑会连发多次
+     renderAll；旧版最多堆 8 个，解除后一次性连跑 8 次全量渲染（每次同步层
+     renderCards 约 166ms），表现就是「松手卡一下 / 点完下拉顿一下」。
+     带 key 的请求只保留最后一次（界面最终结果完全一致），_doSave 之类的
+     无 key 任务仍逐个保留、一轮不漏。 */
+  var _popupDeferKeys = [];
+  /* 【86】8 个槽全被 _doSave 之类的无 key 任务占满时，新的 render 请求既不能
+     覆盖保存任务、又不该被静默丢弃（旧版返回 true 是假成功，弹窗一直开着时
+     界面会停在旧数据）。单独挂一个待补渲染槽，flush 末尾一定补跑。 */
+  var _popupPendingRender = null;
+  var _guardFlushTimer = 0, _guardExpireTimer = 0;
+  function _scheduleGuardFlush() {
+    if (_guardFlushTimer) return;
+    _guardFlushTimer = setTimeout(function () {
+      _guardFlushTimer = 0;
+      _popupFlush();
+    }, 120);
+  }
   // v51.0：录入区下拉框展开期间也让后台渲染让路。
   // v50.35 的通道只认弹窗，但录入表单在主页面上：5s 增量同步 / 30s 对账 /
   // 自动补传一旦触发 renderAll 就同步整页重绘，原生 <select> 的选项层被顶掉
@@ -2554,10 +2615,27 @@ function syncBrief(){
       return !!ae && ae.tagName === 'SELECT';
     } catch (e) { return false; }
   }
-  function _selectGuardBegin() { _selectGuardUntil = Date.now() + 4000; }
-  function _selectGuardEnd() { _selectGuardUntil = 0; }
+  function _selectGuardBegin() {
+    _selectGuardUntil = Date.now() + 4000;
+    /* 【85】4 秒窗口自然到期也要补跑：旧版只有「弹窗按钮点击」和 8 秒兜底
+       两条 flush 路径，下拉框打开又取消时，被让路的后台渲染最长滞留 8 秒。 */
+    if (_guardExpireTimer) clearTimeout(_guardExpireTimer);
+    _guardExpireTimer = setTimeout(function () {
+      _guardExpireTimer = 0;
+      _scheduleGuardFlush();
+    }, 4100);
+  }
+  function _selectGuardEnd() {
+    if (_guardExpireTimer) { clearTimeout(_guardExpireTimer); _guardExpireTimer = 0; }
+    _selectGuardUntil = 0;
+    _scheduleGuardFlush();   // 推迟 120ms，避开「点选选项」那一帧，不抢主线程
+  }
   document.addEventListener('pointerdown', function (e) {
-    try { if (e.target && e.target.tagName === 'SELECT') _selectGuardBegin(); } catch (x) {}
+    try {
+      var _t = e.target && e.target.tagName;
+      if (_t === 'SELECT' || _t === 'OPTION') _selectGuardBegin();
+      else if (_selectGuardUntil) _selectGuardEnd();  // 点空白处/别的控件：原生下拉已收起
+    } catch (x) {}
   }, true);
   document.addEventListener('focusin', function (e) {
     try { if (e.target && e.target.tagName === 'SELECT') _selectGuardBegin(); } catch (x) {}
@@ -2583,9 +2661,24 @@ function syncBrief(){
       return !!any;
     } catch (e) { return false; }
   }
-  function _popupDefer(fn) {
+  function _popupDefer(fn, key) {
     if (!_popupGuardOpen()) { try { fn(); } catch (e) {} return false; }
-    if (_popupDeferred.length < 8) _popupDeferred.push(fn);   // 合并，防重复堆积
+    if (key) {
+      for (var _ki = 0; _ki < _popupDeferKeys.length; _ki++) {
+        if (_popupDeferKeys[_ki] === key) { _popupDeferred[_ki] = fn; return true; }
+      }
+    }
+    if (_popupDeferred.length < 8) { _popupDeferred.push(fn); _popupDeferKeys.push(key || ''); }
+    else if (key) {
+        /* 队列满：优先覆盖已有的同类渲染槽；全是保存任务时把本次渲染记入
+           独立待补槽（最后一次覆盖），flush 末尾补跑，不覆盖任何保存任务。 */
+        var _kReplaced = false;
+        for (var _kf = 0; _kf < _popupDeferKeys.length; _kf++) {
+            if (_popupDeferKeys[_kf]) { _popupDeferred[_kf] = fn; _popupDeferKeys[_kf] = key; _kReplaced = true; break; }
+        }
+        if (!_kReplaced) _popupPendingRender = fn;
+    }
+    // 无 key 且队列满：保留已有任务，不覆盖（一轮不漏）
     // 兜底：万一弹窗没走关闭路径，8 秒后也让后台补跑，绝不永久不刷新
     if (!_popupFlushTimer) _popupFlushTimer = setTimeout(function () {
       _popupFlushTimer = 0; _popupFlush();
@@ -2602,6 +2695,12 @@ function syncBrief(){
       return;
     }
     var q = _popupDeferred.splice(0);
+    _popupDeferKeys.length = 0;
+    /* 【86】补上「队列满时被让路」的那一次渲染，保证一轮不漏。 */
+    if (_popupPendingRender) {
+        q.push(_popupPendingRender);
+        _popupPendingRender = null;
+    }
     // 关闭后推到空闲期，用户点完「确定」完全无感
     var run = function () { for (var i = 0; i < q.length; i++) { try { q[i](); } catch (e) {} } };
     if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 600 });
@@ -11979,7 +12078,7 @@ window._dupOpenModal = function() {
         if (okBtn) okBtn.textContent = '✅ 确认删除 ' + totalDel + ' 条';
         var el = _dupModalEl();
         if (el) el.classList.add('open');
-        window._applyDupHighlight();
+        _deferUIWork('dupHighlight', function(){ window._applyDupHighlight(); });
         // 自动定位到第一组里第一条「将被删除」的行
         var firstDel = -1;
         rich.some(function(g){ var d = g.idxs.filter(function(i){ return i !== g.best; }); if (d.length) { firstDel = d[0]; return true; } return false; });
@@ -16617,9 +16716,12 @@ function openBackupModal() {
         document.getElementById("backupActionArea").style.display = "block";
         document.getElementById("backupStatusMsg").textContent = "";
         document.getElementById("backupModalOverlay").classList.add("open");
-        loadLocalBackupList();
-        loadBackupList(); // v50.28: 管理员免密进入时也要刷新云端备份列表（原版一直停在「加载中...」）
-        loadSusuBakList(true); // susu.html 导入备份（独立前缀；打开面板时兜底收敛到最近 5 份）
+        /* 【87】三个列表加载合并推帧，弹窗先秒出（含「加载中...」占位）。 */
+        _deferUIWork('backupLists', function() {
+            loadLocalBackupList();
+            loadBackupList(); // v50.28: 管理员免密进入时也要刷新云端备份列表
+            loadSusuBakList(true); // susu.html 导入备份（独立前缀；兜底收敛到最近 5 份）
+        });
         return;
     }
     // 本地备份不需要云端，直接打开；云端备份仍需密码验证
@@ -16629,7 +16731,7 @@ function openBackupModal() {
     document.getElementById("backupPwdError").style.display = "none";
     document.getElementById("backupStatusMsg").textContent = "";
     document.getElementById("backupModalOverlay").classList.add("open");
-    loadLocalBackupList();
+    _deferUIWork('backupLists', loadLocalBackupList);
 }
 function closeBackupModal() {
     document.getElementById('backupModalOverlay').classList.remove('open');
@@ -16975,10 +17077,10 @@ function openDailySnapshot() {
     var dateInput = document.getElementById('dsDateInput');
     // 默认今天
     dateInput.value = bizDayParts().ymd;   // v51.10：统一北京时间，所有设备默认同一天
-    dateInput.onchange = renderDailySnapshot;
+    dateInput.onchange = function(){ _deferUIWork('dailySnapshot', renderDailySnapshot); };
     _dsZoom = null;
     overlay.classList.add('open');
-    renderDailySnapshot();
+    _deferUIWork('dailySnapshot', renderDailySnapshot);
 }
 function closeDailySnapshot() {
     document.getElementById('dailySnapshotOverlay').classList.remove('open');
@@ -17022,17 +17124,27 @@ function openCompareModal() {
     var today = new Date();
     var todayStr = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
     document.getElementById('compareDateA').value = todayStr;
-    var dates = {};
-    P.history.forEach(function(h) { var d = _getRecDate(h); if (d) dates[d] = true; });
-    var sortedDates = Object.keys(dates).sort().reverse();
-    if (sortedDates.length >= 2) {
-        var prevDate = sortedDates.find(function(d){ return d < todayStr; });
-        document.getElementById('compareDateB').value = prevDate || sortedDates[0];
-    }
     document.getElementById('compareResult').innerHTML = '';
-    loadCompareTables();
+    /* 【87】整批日期扫描 + 两次 _chronoView 全历史 + 两日表格拼接推到下一帧，
+       弹窗先可见、后填内容，点开不再顿。口径与结果逐字不变。 */
+    _deferUIWork('compareTables', function() {
+        var dates = {};
+        P.history.forEach(function(h) { var d = _getRecDate(h); if (d) dates[d] = true; });
+        var sortedDates = Object.keys(dates).sort().reverse();
+        if (sortedDates.length >= 2) {
+            var prevDate = sortedDates.find(function(d){ return d < todayStr; });
+            document.getElementById('compareDateB').value = prevDate || sortedDates[0];
+        }
+        loadCompareTables();
+    });
 }
 function loadCompareTables() {
+    /* 【88】上线前终检：弹窗的「对比日」默认值由 _deferUIWork 推帧填充，
+       用户若在 16ms 内直接点「≡ 加载表格」，会读到空日期。
+       按 key flush：若推帧回调已代跑过渲染，本次直接 return，不重复全表计算。 */
+    var _cmpFlushed = false;
+    try { if (typeof _deferUIFlushNow === 'function') _cmpFlushed = _deferUIFlushNow('compareTables'); } catch (e) {}
+    if (_cmpFlushed) return;
     var da = document.getElementById('compareDateA').value;
     var db = document.getElementById('compareDateB').value;
     [['A',da],['B',db]].forEach(function(pair) {
@@ -17075,6 +17187,8 @@ function loadCompareTables() {
     });
 }
 function runCompare() {
+    /* 【88】同上：一键分析也直接读 compareDateB.value，按 key flush 兜底。 */
+    try { if (typeof _deferUIFlushNow === 'function') _deferUIFlushNow('compareTables'); } catch (e) {}
     var da = document.getElementById('compareDateA').value;
     var db = document.getElementById('compareDateB').value;
     var result = document.getElementById('compareResult');
@@ -18367,8 +18481,10 @@ document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn) {
         // v50.19：容器缺失时不再抛错（防御未来新增 Tab / 动态移除容器）。
         var _tabEl = document.getElementById('tab-'+tab);
         if (_tabEl) _tabEl.style.display='block';
-        if (tab==='backtest') renderBacktestTab();
-        if (tab==='learn') renderLearnTab();
+        /* 【87】子页切换只做 display 切换（同步、零计算）；重面板推到下一帧。
+           renderLearnTab 264 行 / renderBacktestTab 全表回测，旧版压在点击那一帧。 */
+        if (tab==='backtest') _deferUIWork('tab:backtest', renderBacktestTab);
+        if (tab==='learn') _deferUIWork('tab:learn', renderLearnTab);
     });
 });
 // v18.0新增：批量重新计算所有历史局的预测快照（回填predSnap）
@@ -20233,33 +20349,91 @@ window.__v49BootRenderUntil = Date.now() + 2000;
     // 真轻点的 touchend 后浏览器会派发 click，click 监听会重新 mark。
 })();
 var _v49ScrollTimer = null, _v49RenderQueued = false, _v49RenderTimer = null;
-// v52.0【滚动降级真正生效】body.is-scrolling 的 CSS 规则早就写好（滚动期间禁用
-// transition / hover 位移 / backdrop-filter），但历史上从未有 JS 给它加/摘 class，
-// 导致这些降级优化整段失效：滚动时鼠标经过的行仍在触发 transition 重绘、
-// hover 位移仍在制造合成层。这里用单一标记去重，滚动事件里加上、停手判定时摘下。
-function _v49SetScrolling(on){
-    try {
-        if (!document.body) return;
-        if (on) {
-            if (!window.__v49ScrollBodyOn) { document.body.classList.add('is-scrolling'); window.__v49ScrollBodyOn = true; }
-        } else {
-            if (window.__v49ScrollBodyOn) { document.body.classList.remove('is-scrolling'); window.__v49ScrollBodyOn = false; }
+/* ========== 【87】全站「点开即流畅」统一调度 ==========
+   问题：十几个弹窗 / 子页的打开回调里同步跑重活 —— 当日快照渲染全表、
+   两日对比两次 _chronoView 全历史、导出弹窗遍历 4800 局构建日期下拉、
+   切「学习与反思」同步跑 264 行 renderLearnTab、备份弹窗连发 3 个列表加载。
+   这些全部压在「按钮点下去那一帧」，表现就是弹窗先白一下 / 点开顿一下。
+   规则：按钮只负责把容器显示出来（CSS open / display 切换，纯样式零计算），
+   重活按 key 合并后推到 16ms 后的下一帧执行；同类连点只跑最后一次。
+   正在滚动 / 下拉展开时让路，最多 16×120ms 兜底强跑，绝不永久空着。
+   用户主动点击（__v49UserAction）不让路 —— 点按钮本来就该立刻出内容。
+   不用 rAF / bind，老内核与降级环境行为一致（【86】教训）。 */
+var _deferUiQueue = Object.create(null);
+var _deferUiTimer = 0;
+var _deferUiTries = 0;
+function _deferUIWork(key, fn) {
+    _deferUiQueue[key] = fn;                 // 同类 key 只保留最后一次
+    if (_deferUiTimer) return;
+    var tick = function() {
+        _deferUiTimer = 0;
+        var _busy = false;
+        try {
+            _busy = ((typeof _v49IsScrolling === 'function' && _v49IsScrolling()) ||
+                     (window._selectDropdownActive && window._selectDropdownActive())) &&
+                    !window.__v49UserAction && !window.__v49ForceRender;
+        } catch (e) {}
+        if (_busy && _deferUiTries < 16) {
+            _deferUiTries++;
+            _deferUiTimer = setTimeout(tick, 120);
+            return;
         }
-    } catch(e) {}
+        _deferUiTries = 0;
+        var q = _deferUiQueue; _deferUiQueue = Object.create(null);
+        for (var k in q) {
+            try { q[k](); }
+            catch (e) { if (window.console) console.warn('[deferUI] ' + k, e && e.message); }
+        }
+    };
+    _deferUiTimer = setTimeout(tick, 16);
+}
+function _deferUIFlushNow(key) {
+  /* 【88】可选 key：只 flush 指定任务，返回「该 key 是否确实被代跑」。
+     loadCompareTables 用它避免「用户 16ms 内点按钮 → flush 触发推帧回调
+     又调一次渲染 → 外层再渲染一次」的重复全表计算。其它 key 保留并挂
+     16ms 兜底定时器，绝不丢任务。无参调用 = 全部 flush（旧行为不变）。 */
+  if (_deferUiTimer) { clearTimeout(_deferUiTimer); _deferUiTimer = 0; }
+  _deferUiTries = 0;
+  var q = _deferUiQueue; _deferUiQueue = Object.create(null);
+  var had = false;
+  for (var k in q) {
+    if (key && k !== key) { _deferUiQueue[k] = q[k]; continue; }
+    had = true;
+    try { q[k](); } catch (e) {}
+  }
+  for (var k2 in _deferUiQueue) {
+    _deferUiTimer = setTimeout(function(){
+      _deferUiTimer = 0;
+      var r = _deferUiQueue; _deferUiQueue = Object.create(null);
+      for (var k3 in r) { try { r[k3](); } catch (e) {} }
+    }, 16);
+    break;
+  }
+  return had;
+}
+/* 【85】CSS 里有 8 条 body.is-scrolling 规则（滚动时禁用 backdrop-filter、
+   hover transform / transition），但旧版 JS 从来没加过这个类，规则一直空转。
+   这里只在「进入滚动 / 停手」两个边界各写一次 classList，滚动过程中零 DOM
+   写入，也不新增定时器（复用已有的 _v49ScrollTimer 停手复查）。 */
+var _scrollClsOn = false;
+function _setScrollingCls(on) {
+    if (on === _scrollClsOn) return;
+    _scrollClsOn = on;
+    try { document.body.classList[on ? 'add' : 'remove']('is-scrolling'); } catch (e) {}
 }
 // v50.30：旧版每个 scroll 事件都 clearTimeout + setTimeout（60fps 下每秒 60 次
 // 定时器创建/销毁）。改成「事件只刷时间戳，单个定时器每 120ms 自复查一次」：
 // 滚动期间定时器总量从每秒 60 个降到 8 个，停手判定与渲染排队行为完全不变。
 function _v49OnScroll(e){
     window.__v49LastScrollAt = Date.now();
-    _v49SetScrolling(true);
+    _setScrollingCls(true);                  // 状态位：整段滚动只写 1 次 DOM
     if (_v49ScrollTimer) return;              // 已有停手检测在跑，本次事件不碰定时器
     var check = function(){
         var gap = Date.now() - window.__v49LastScrollAt;
         if (gap < 120) { _v49ScrollTimer = setTimeout(check, Math.max(16, 120 - gap)); return; }
         _v49ScrollTimer = null;
         window.__v49LastScrollAt = 0;
-        _v49SetScrolling(false);
+        _setScrollingCls(false);             // 停手后恢复过渡/阴影，不新增定时器
         if (_v49RenderQueued) _v49FlushQueuedRender();
     };
     _v49ScrollTimer = setTimeout(check, 120);
@@ -20311,14 +20485,16 @@ function _v49FlushQueuedRender(){
     }
     _v49RenderQueued = false;
     if (_v49RenderTimer) { clearTimeout(_v49RenderTimer); _v49RenderTimer = null; }
-    try { _renderAllNow(); } catch(e) { if(window.console) console.warn('[renderAll.queue]', e && e.message); }
+    /* 【85】回到带守卫的 renderAll 入口：旧版直调 _renderAllNow 会绕过弹窗 /
+       下拉让路，滚动刚停那一帧同步整页重绘，顶掉原生选项层。 */
+    try { renderAll(); } catch(e) { if(window.console) console.warn('[renderAll.queue]', e && e.message); }
 }
 function renderAll() {
     // v50.35：结果/确认类弹窗打开期间，后台重渲染让路。
     // 弹窗是全屏遮罩，后台刷新不可见；让出主线程后「确定」按钮点下去立刻有反应。
     // 关闭后由 _popupFlush 补跑一次，界面内容完全一致（只是晚几百毫秒）。
     if (window._popupGuardOpen && _popupGuardOpen()) {
-      if (window._popupDefer) { _popupDefer(function () { try { renderAll(); } catch (e) {} }); return; }
+      if (window._popupDefer) { _popupDefer(function () { try { renderAll(); } catch (e) {} }, 'render'); return; }
     }
     // v50.18：用户刚点过按钮 → 立即渲染，绝不排队。旧版在停手 180ms 内直接 return，
     // 只挂一个靠 scroll 定时器消费的标记，表现就是「按了没反应」，用户往往会再点一次。
@@ -20329,21 +20505,89 @@ function renderAll() {
     }
     return _renderAllNow();
 }
+/* 【82】整轮渲染签名。
+   为什么需要：v51.32 只给 renderCards 加了签名守卫，可 _renderAllNow 的延迟层还有
+   10 个面板函数（历史表、预测历史、模型表现、联合信号、血本、学习、回测、优化、饼图、洞察）
+   **一个守卫都没有**。后台 20 秒轮询 / 心跳 / 状态栏 / 节流补跑每次都把它们全跑一遍，
+   真跑基线：数据一字未变时连续 10 轮 renderAll = 12 个面板函数被调用 120 次。
+   用户感受到的「滑动卡、下拉卡、录入顿」正是这一批同步/近同步的全量面板写入。
+   这里把「数据 + 所有会改变界面的 UI 状态」合成一个签名，整轮完全相同就直接返回。
+   签名不含「强制刷新」标志：强制跑完记录的是同一份普通签名，后续后台轮询照样能跳过。 */
+function _renderAllSig() {
+    try {
+        var s = computePredSig();
+        var _g = function(id){ try { var e = document.getElementById(id); return e ? String(e.value === undefined ? '' : e.value) : ''; } catch(e){ return ''; } };
+        var _page = '';
+        try { var hc = document.getElementById('historyContainer'); _page = hc && hc.getAttribute ? (hc.getAttribute('data-page') || '') : ''; } catch(e) {}
+        var ui = [
+            (document.body && document.body.className) || '',
+            (typeof CONFIG !== 'undefined' && CONFIG.showLastSimRecap === false) ? 'R0' : 'R1',
+            _g('filterWinner'), _g('filterProfit'), _g('historySearch'), _page,
+            (window._histSelIdx ? Object.keys(window._histSelIdx).length : 0),
+            window._dupPreviewOpen ? 'D1' : 'D0',
+            (typeof P !== 'undefined' && P.consecutiveErrors) || 0
+        ].join('|');
+        return s + '\u0001' + ui;
+    } catch(e) {
+        return 'err:' + Date.now() + ':' + Math.random();   // 出错绝不复用旧签名
+    }
+}
+/* 【82】延迟层改成「一帧只跑一个面板」。
+   原来是 4 层嵌套（rAF → setTimeout → setTimeout → rAF），一帧里同步跑 4 个、
+   下一帧再 3 个，数据真变了（录入/导入/云合并）照样卡。
+   现在 10 个函数排成一条队列，每个空闲帧只执行一个；用户开始滚动就暂停并保留进度，
+   停手后续跑，不重复、不丢。全部跑完且无异常才记录签名 —— 中途出错下一轮重跑。 */
+var _renderDeferFns = [
+    ['renderHistory', function(){ return renderHistory(); }],
+    ['renderPredHistory', function(){ return renderPredHistory(); }],
+    ['renderModelAccuracy', function(){ return renderModelAccuracy(); }],
+    ['renderJointSignal', function(){ return renderJointSignal(); }],
+    ['renderLossSimPanel', function(){ return renderLossSimPanel(); }],
+    ['renderLearnTab', function(){ return renderLearnTab(); }],
+    ['autoBacktestTick', function(){ return autoBacktestTick(); }],
+    ['autoOptimizeTick', function(){ return autoOptimizeTick(); }],
+    ['renderPieCharts', function(){ return renderPieCharts(); }],
+    ['renderInsightPanel', function(){ return renderInsightPanel(); }]
+];
+window._renderDeferToken = 0;
+window._renderDeferIdx = -1;
+window._renderDeferFailed = false;
+function _runDeferQueue(token, sig) {
+    if (token !== window._renderDeferToken) return;        // 新一轮已开始，旧队列作废
+    var i = window._renderDeferIdx;
+    if (i < 0) return;
+    if (i >= _renderDeferFns.length) {
+        window._renderDeferIdx = -1;
+        if (!window._renderDeferFailed) window._renderAllSigDone = sig;
+        return;
+    }
+    /* 【85】下拉展开期间也让延迟队列让路：旧版只判滚动，10 个面板仍逐帧跑
+       （renderHistory 会写 100 行表格 DOM），原生 <select> 的选项层被顶掉 /
+       点选时掉帧。并列的 120ms 复查保留进度，解除后不重复不丢。 */
+    if ((_v49IsScrolling() ||
+         (window._selectDropdownActive && window._selectDropdownActive())) &&
+        !window.__v49ForceRender && !window.__v49UserAction) {
+        setTimeout(function(){ _runDeferQueue(token, sig); }, 120);   // 让路，保留进度
+        return;
+    }
+    window._renderDeferIdx = i + 1;
+    try { _renderDeferFns[i][1](); }
+    catch(e) { window._renderDeferFailed = true; console.error('[renderAll.defer] ' + _renderDeferFns[i][0] + ' error:', e.message); }
+    if (window.requestIdleCallback) {
+        window.requestIdleCallback(function(){ _runDeferQueue(token, sig); }, { timeout: 400 });
+    } else {
+        setTimeout(function(){ _runDeferQueue(token, sig); }, 0);
+    }
+}
 function _renderAllNow() {
     // v51.32【交互零重绘】补上直调底层的漏网路径：renderAll() 入口虽有弹窗/下拉/滚动
     // 让路，但 _v49FlushQueuedRender 与节流补跑历史上直接调本函数，绕过了全部守卫；
     // 实测 4776 局下 renderCards 一次同步约 166ms，正好顶掉原生 <select> 的选项层。
     // 下拉展开期间统一走既有让路队列，关掉后补跑，界面内容逐字一致。
-    // v52.0：去掉 !window.__v49UserAction 条件。用户点开原生 <select> 的那一刻
-    // pointerdown/click 会触发 mark() 把 __v49UserAction 置 true（500ms 窗口），
-    // 旧条件要求「非交互」才让路，恰好把「刚点开下拉」这个最需要让路的窗口漏掉：
-    // 后台 20s/30s 轮询撞上这 500ms，renderCards 的 166ms 同步写入仍会顶掉选项层。
-    // _selectDropdownActive() 内部已有 4 秒守卫 + activeElement 判定，本身足够精确，
-    // 无需再叠加 __v49UserAction 条件。用户选完值(change)后 guard 立即归零，不影响反馈。
-    if (!window.__v49ForceRender &&
+    if (!window.__v49ForceRender && !window.__v49UserAction &&
         window._selectDropdownActive && window._selectDropdownActive()) {
         if (window._popupDefer) {
-            window._popupDefer(function(){ try { renderAll(); } catch(e){} });
+            window._popupDefer(function(){ try { renderAll(); } catch(e){} }, 'render');
             return;
         }
     }
@@ -20374,6 +20618,13 @@ function _renderAllNow() {
         return;
     }
     window._renderAllLast = _nowMs;
+    /* 【82】整轮签名守卫：数据 + UI 状态一字未变 → 12 个面板函数零调用。
+       两个轻量例程照常执行（内部自带节流/签名），不因整轮跳过而漏跑。 */
+    var _mySig = _renderAllSig();
+    var _forced = !!(window.__v49ForceRender || window.__v49UserAction || window.__forceCardsRender);
+    try { runIntegrityCheck(); } catch(e) {}
+    try { if (window._updateDupBadge) window._updateDupBadge(); } catch(e) {}
+    if (!_forced && window._renderAllSigDone === _mySig) return;
     // v34.2性能优化：分四层渲染——关键路径同步，重操作分批异步，图表再延迟
     var syncFns = [
         // v44.30-fix3: 血本面板已移到 renderCards 末尾（同源刷新），此处不再单独同步渲染，
@@ -20385,47 +20636,19 @@ function _renderAllNow() {
         try { item[1](); }
         catch(e) { console.error('[renderAll.sync] '+item[0]+' error:', e.message); }
     });
-    // v50.3: 录入/合并/刷新后走一次一致性自检（内部 60 秒节流，只报告不阻断）
-    try { runIntegrityCheck(); } catch(e) {}
-    // 重复局角标：签名不变时零计算，数据变了才重数一次（不占下拉/滑动的帧）
-    try { if (window._updateDupBadge) window._updateDupBadge(); } catch(e) {}
-    // 延迟层1：历史表格等重DOM渲染，用setTimeout让出主线程
-    if (window._renderRaf) cancelAnimationFrame(window._renderRaf);
-    window._renderRaf = requestAnimationFrame(function() {
-        // v49.0: 渲染跨 4 帧执行，若期间用户又开始滚动，本轮剩余写入全部让位
-        if (_v49IsScrolling() && !window.__v49ForceRender && !window.__v49UserAction) { _v49DeferRender(); return; }
-        // 第一批：历史记录表格（最重的DOM操作）
-        try { renderHistory(); } catch(e) { console.error('[renderHistory]', e.message); }
-        // 第二批：其他面板，用setTimeout 0 分批，避免一帧内做太多
-        setTimeout(function() {
-            if (_v49IsScrolling() && !window.__v49ForceRender && !window.__v49UserAction) { _v49DeferRender(); return; }
-            var deferFns = [
-                ['renderPredHistory', renderPredHistory],
-                ['renderModelAccuracy', renderModelAccuracy],
-                ['renderJointSignal', renderJointSignal],
-                ['renderLossSimPanel', renderLossSimPanel]
-            ];
-            deferFns.forEach(function(item) {
-                try { item[1](); }
-                catch(e) { console.error('[renderAll.defer] '+item[0]+' error:', e.message); }
-            });
-            // 第三批：学习面板和自动回测/优化
-            setTimeout(function() {
-                if (_v49IsScrolling() && !window.__v49ForceRender && !window.__v49UserAction) { _v49DeferRender(); return; }
-                try { renderLearnTab(); } catch(e) { console.error('[renderLearnTab]', e.message); }
-                try { autoBacktestTick(); } catch(e) { console.error('[autoBacktestTick]', e.message); }
-                try { autoOptimizeTick(); } catch(e) { console.error('[autoOptimizeTick]', e.message); }
-                // 图表层：饼图和洞察面板最后渲染
-                if (window._pieRaf) cancelAnimationFrame(window._pieRaf);
-                window._pieRaf = requestAnimationFrame(function() {
-                    if (_v49IsScrolling() && !window.__v49ForceRender && !window.__v49UserAction) { _v49DeferRender(); return; }
-                    try { renderPieCharts(); } catch(e) { console.error('[renderPieCharts]', e.message); }
-                    try { renderInsightPanel(); } catch(e) { console.error('[renderInsightPanel]', e.message); }
-                });
-            }, 0);
-        }, 0);
-    });
+    // 自检与角标已上移到签名守卫之前（内部自带节流，整轮跳过时照常执行）
+    // 延迟层：历史表格等重 DOM 渲染，逐帧铺开
+    var _token = ++window._renderDeferToken;      // 作废旧队列，避免并发渲染互相覆盖
+    window._renderDeferIdx = 0;
+    window._renderDeferFailed = false;
+    if (window.requestAnimationFrame) {
+        if (window._renderRaf) cancelAnimationFrame(window._renderRaf);
+        window._renderRaf = requestAnimationFrame(function(){ _runDeferQueue(_token, _mySig); });
+    } else {
+        _runDeferQueue(_token, _mySig);
+    }
 }
+
 // ========== v49.3 三盘一致跨端统一（纯函数，不改预测算法） ==========
 // 历史指纹：O(1) 取「局数 + 末局 rid/时段/比分」。重建循环里每局 predict 都会调用，
 // 不能做全历史 O(n) 哈希；末尾局与局数变化足以覆盖跨端同步、增量合并、重建追加。
@@ -20553,12 +20776,24 @@ function renderCards() {
     // 时先用上一份权威结果立即渲染，把重算排队到浏览器空闲期。
     // 数据段 = 局数 / 全历史哈希 / 末局 / predHistory 长度 / accuracy 长度，
     // 录入、编辑、删除、导入、云合并都会让它变化，不会误复用旧预测。
-    var _dataSeg = function(s){ try { return String(s).split('|').slice(0,5).join('|'); } catch(e){ return ''; } };
-    var _sameData = window._predCache && window._predCache.result &&
-                    _dataSeg(histSig) === _dataSeg(window._predCache.sig);
+    /* 【89】「预测不准」实证修复：旧版 _sameData 只比 computePredSig 的前 5 段
+       （局数 / 全历史哈希 / 末局 / predHistory 长度 / accuracy 长度）。
+       但 CONFIG 参数、模型权重、高级模型表现、窗口表现、AI 强度、校准系数、
+       漂移状态全在第 6 段之后。用户点「✅ 应用参数」「◆ 一键智能修正」
+       「↻ 强制重新学习」「◉ 手动AI预测」后的 500ms 内 __v49UserAction=true，
+       会命中这个快路径：界面用新签名完整重绘，但显示的预测数字仍是旧参数 /
+       旧权重算出来的 → 改了没反应、看着就是「预测不准」。
+       现改为：只有启动期（2 秒内）配置稳定化时仍允许「前 9 段一致」的妥协
+       （保留原意：避免点击路径上 200~300ms 整算），且这 9 段已含参数与权重；
+       其余任何时候一律走 P.predict() 重算。算法口径一行未动。 */
+    var _bootTolerate = !!(window.__v49BootRenderUntil &&
+        Date.now() < window.__v49BootRenderUntil &&
+        window._predCache && window._predCache.result &&
+        String(histSig).split('|').slice(0,9).join('|') ===
+        String(window._predCache.sig).split('|').slice(0,9).join('|'));
     if (window._predCache && window._predCache.sig === histSig) {
         result = window._predCache.result;
-    } else if (window.__v49UserAction && _sameData) {
+    } else if (window.__v49UserAction && _bootTolerate) {
         result = window._predCache.result;
         window.__v49DeferRecalc = histSig;
         (function(){
@@ -21886,6 +22121,12 @@ function renderCards() {
     window._renderCardsSig = _cardsSig;
 }
 function updateStats() {
+    /* 【82】同步层第二道守卫：renderCards 有自己的签名，updateStats 以前没有 ——
+       4800 局真跑单次约 7ms（accuracy 两次 filter、predHistory 两趟全量遍历、
+       Brier / 垫底方 / 连胜连败 / 智能诊断），后台轮询每轮都白跑一次。 */
+    var _usSig = computePredSig();
+    var _usForced = !!(window.__v49ForceRender || window.__v49UserAction || window.__forceCardsRender);
+    if (!_usForced && window._updateStatsSig === _usSig) return;
     document.getElementById('totalGames').textContent=P.history.length;
     // v49.0: 录入区标题右侧的实时局数（与统计卡片同源，内容相同由 DOM 守卫自动跳过写入）
     var _igc = document.getElementById('inputGameCount');
@@ -22074,6 +22315,8 @@ function updateStats() {
             diagEl.innerHTML = '<b>🎯 智能诊断：</b>' + diag.join('　｜　');
         }
     } catch(e) { console.warn('[诊断]失败:', e.message); }
+    window._updateStatsSig = _usSig;   // 【82】完整跑完才记录，中途异常下一轮仍重算
+
 }
 function renderHistory() {
     var tb=document.getElementById('historyBody');
@@ -22946,37 +23189,39 @@ function _bindExportDataBtn() {
             // 避免「历史表格里看得到、导出下拉里却没有」的日期漏项。
             var dateStartSel = document.getElementById('exportDateStart');
             var dateEndSel = document.getElementById('exportDateEnd');
-            if (dateStartSel && dateEndSel && P.history) {
-                var dateMap = {};
-                _buildExportDateOffsetMap(P.history);   // v50.20：建立跨年偏移表
-                for (var di = 0; di < P.history.length; di++) {
-                    var dn = _exportRecDateNum(P.history[di]);
-                    if (dn !== null) dateMap[dn] = _exportDateLabel(dn);
+            /* 【87】打开导出弹窗时遍历全部历史构建日期下拉（4800 局时同步拼几百个
+               <option>），是「点 ↑导出数据 顿一下」的主因。推到下一帧，弹窗先出，
+               16ms 后下拉填好 —— 用户不可能在 16ms 内点「开始导出」。 */
+            _deferUIWork('exportDates', function() {
+                if (dateStartSel && dateEndSel && P.history) {
+                    var dateMap = {};
+                    _buildExportDateOffsetMap(P.history);   // v50.20：建立跨年偏移表
+                    for (var di = 0; di < P.history.length; di++) {
+                        var dn = _exportRecDateNum(P.history[di]);
+                        if (dn !== null) dateMap[dn] = _exportDateLabel(dn);
+                    }
+                    // v50.20：按跨年感知键排序。非跨年数据偏移全 0，与旧版数值升序完全一致。
+                    var dateNums = Object.keys(dateMap).map(Number).sort(function(a,b){
+                        var ka = _exportDateKey(dateMap[a]), kb = _exportDateKey(dateMap[b]);
+                        return (ka === null ? a : ka) - (kb === null ? b : kb);
+                    });
+                    var dates = dateNums.map(function(n){ return dateMap[n]; });
+                    var _dateOpts = '';
+                    for (var dsi = 0; dsi < dates.length; dsi++) {
+                        _dateOpts += '<option value="'+dates[dsi]+'">'+dates[dsi]+'</option>';
+                    }
+                    dateStartSel.innerHTML = '<option value="">开始日期</option>' + _dateOpts;
+                    dateEndSel.innerHTML = '<option value="">结束日期</option>' + _dateOpts;
+                    // v50.7：默认只选「数据中最新的一天」
+                    if (dates.length > 0) {
+                        var _now = new Date();
+                        var _today = (_now.getMonth()+1) + '月' + _now.getDate() + '日';
+                        var _defaultDate = dates.indexOf(_today) >= 0 ? _today : dates[dates.length-1];
+                        dateStartSel.value = _defaultDate;
+                        dateEndSel.value = _defaultDate;
+                    }
                 }
-                // v50.20：按跨年感知键排序。非跨年数据偏移全 0，与旧版数值升序完全一致。
-                var dateNums = Object.keys(dateMap).map(Number).sort(function(a,b){
-                    var ka = _exportDateKey(dateMap[a]), kb = _exportDateKey(dateMap[b]);
-                    return (ka === null ? a : ka) - (kb === null ? b : kb);
-                });
-                var dates = dateNums.map(function(n){ return dateMap[n]; });
-                var _dateOpts = '';
-                for (var dsi = 0; dsi < dates.length; dsi++) {
-                    _dateOpts += '<option value="'+dates[dsi]+'">'+dates[dsi]+'</option>';
-                }
-                dateStartSel.innerHTML = '<option value="">开始日期</option>' + _dateOpts;
-                dateEndSel.innerHTML = '<option value="">结束日期</option>' + _dateOpts;
-                // v50.7：默认只选「数据中最新的一天」，不再一上来就跨整段日期，
-                // 这样点开导出直接确认，默认就是当天，不会把别的日期一起带出来。
-                if (dates.length > 0) {
-                    var _now = new Date();
-                    var _today = (_now.getMonth()+1) + '月' + _now.getDate() + '日';
-                    // v50.20：dates 已按跨年感知键排序，末项即真正最新的一天；
-                    // 旧版取末项会选中去年 12月31日。若数据里确有今天则仍优先今天。
-                    var _defaultDate = dates.indexOf(_today) >= 0 ? _today : dates[dates.length-1];
-                    dateStartSel.value = _defaultDate;
-                    dateEndSel.value = _defaultDate;
-                }
-            }
+            });
             toggleExportRange();
         });
         techLog('[导出] btnExportData 绑定成功');
@@ -23126,6 +23371,9 @@ function applyExportPreset(type) {
 
 // 自定义导出
 function doCustomExport() {
+    /* 【87】兜底：导出弹窗的日期下拉 / 计数由 _deferUIWork 推帧填充；
+       用户若在 16ms 内直接确认，先同步 flush 一次，保证选项已就绪。 */
+    try { if (typeof _deferUIFlushNow === 'function') _deferUIFlushNow(); } catch (e) {}
     try {
         if (!P.history || P.history.length === 0) {
             showRecordResult(false, '导出失败', '当前没有数据可导出');
@@ -23991,33 +24239,17 @@ function alignByTail(newRecs, history, altHistory) {
         var tailLen = tail.length;
         if (histLen < IMPORT_MIN_ANCHOR) return {matched:false, canIncrement:false,
             reason:'too-few', tailLen:tailLen, tail:tail, histLen:histLen, anchorSource:src};
-        var found = -1, bestGap = Infinity, hitCount = 0;
-        // v51.21 ㊾：ABC 只有 24 态，文件里常存在与末 10 局全等的周期性片段，
-        // 旧版取「从后往前第一个命中」会把锚点带到文件中段。
-        // v51.22 ㊿：但容差 60 会覆盖「新增局数」（实测 20 局），文件末尾新增区
-        // 的周期性巧合仍通过自洽并被当成锚点 → 新增 0 局、20 局静默丢失。
-        // 改为收集全部自洽命中，取 |锚点结束位置 − 系统局数| 最小者：
-        // 真锚点差 0，文件末尾假命中差 = 新增局数，必然被淘汰；并列取更靠后的。
-        // 【52】v51.24：文件比系统短时，它是「最近一段历史 + 新增」的局部导出
-        // （最早 1519 行 / 4554 局、这次 45 行 / 4720 局都是这种），锚点根本
-        // 不可能落在「第 histLen 行」附近。绝对 gap≤60 会把唯一命中也判死：
-        // 实测末 10 局命中文件第 20–29 行，gap=4691 → 禁止导入。局部片段改为
-        // 在整份文件里取最靠后的完整命中（新增局紧贴文件末尾），不做绝对位置校验。
+        var found = -1, hitCount = 0;
+        /* 【84】用户定版：导入文件【不必比历史记录长】。
+           文件里只要出现「系统末 10 局连续 ABC」片段，一律取【最靠后 / 最后一个】
+           命中作锚点，其后即新增；命中多处也不猜哪个更「自洽」。
+           不再用 文件行数 vs histLen、gap≤60、bestGap、行数差 去改判锚点位置。
+           localSeg 退化成纯显示信息（预览里说明文件比系统短），不参与裁决。 */
         var localSeg = newRecs.length < histLen;
         for (var s = newRecs.length - tailLen; s >= 0; s--) {
             if (!_seqMatchAt(newRecs, s, tail)) continue;
             hitCount++;
-            if (localSeg) {
-                if (s > found) { found = s; bestGap = 0; }
-                continue;
-            }
-            var gap = Math.abs((s + tailLen) - histLen);
-            if (gap > 60) continue;
-            // 【72】多个匹配时以「最后一个（最靠后）」为准向下增量：
-            // 循环从文件末尾往前，第一个满足自洽(gap≤60)的命中即最靠后的完整匹配，
-            // 直接作为锚点，不再被更靠前但 gap 更小的匹配覆盖（旧逻辑 gap<bestGap
-            // 会让偏早的命中获胜，导致锚点偏早、多导若干局）。
-            if (s > found) { found = s; bestGap = gap; }
+            if (s > found) found = s;   // 最后一个（最靠后）命中
         }
         if (found < 0) return {matched:false, canIncrement:false, reason:'no-anchor',
             tailLen:tailLen, endMatch:_tailEndDiagByTail(newRecs, tail), tail:tail,
@@ -24250,37 +24482,82 @@ function _consumeImportExtra(addRecs, hist, align, base){
         try { extra = _extraBeyondBase(hist, base); } catch (e) {}
     }
     res.extraLen = extra.length;
-    // v51.21 ㊾ / 【55】v51.27：diff、rowcount 候选的锚点已由行数差精确定义，
-    // newRecs 就是真新增，不再二次截断。
+    // v51.21 ㊾ / 【55】v51.27：diff、rowcount 是「文件里找不到末 10 局连续命中」
+    // 时的兜底，锚点已由行数差精确定义，不再二次截断。
     if (align.anchorSource === 'diff' || align.anchorSource === 'rowcount') return res;
-    var fileRows = (align.anchorEnd || 0) + (align.newRecs || []).length;
-    var histLen = (hist || []).length;
-    if (fileRows >= histLen) {
-        var expectedNew = fileRows - histLen;
-        if (expectedNew >= 0 && expectedNew <= res.add.length) {
-            var skipN = res.add.length - expectedNew;
-            if (skipN > 0) {
-                // 纯诊断：被跳过的行里有多少 ABC 能在基准外局里找到。
-                // 【60】只用于预览文案说明「哪几局内容对不上」，绝不决定是否跳过。
-                var diagPool = Object.create(null);
-                var abcKey2 = function(r){ return String(r.a) + '|' + String(r.b) + '|' + String(r.c); };
-                extra.forEach(function(r){ var k = abcKey2(r); diagPool[k] = (diagPool[k] || 0) + 1; });
-                var diagN = Math.min(skipN, extra.length), sameN = 0;
-                for (var dq = skipN - diagN; dq < skipN; dq++) {
-                    var dk = abcKey2(res.add[dq]);
-                    if (diagPool[dk] > 0) { diagPool[dk]--; sameN++; }
-                }
-                res.contentDiff = diagN - sameN;
-                res.add = res.add.slice(skipN);   // 只截「锚点偏早多带出来的系统已有行」
-                res.skipped = skipN;
-                res.byRowCount = true;
+    /* 【84】废除旧版「文件行数 ≥ 系统局数 → 按行数差把锚点后多带出来的行截掉」。
+       用户明确：导入文件不必比历史记录长，锚点之后即新增；文件行数与系统局数
+       的差不再参与任何裁决、截断或拦截。只保留【83】内容核对（同一局不重复导）
+       与 _dedupeImportAdd 精确去重。 */
+    /* 【83】cloud 锚定 + 局部导出：云端全量基线比本页落后 N 局（基准外局），
+       文件锚点后的头几行其实就是这些「本页已有、云端基线没有」的局。
+       旧版在「文件行数 < 系统局数」时一行不跳，把整段重新导一遍：实拍
+       基线 4943 / 本页 4966（基准外 23）/ 锚点后 22 行 → 全报新增，
+       实际只该新增 1 局。不是局号问题，也不是「按 ABC 猜」——判据用
+       用户定的「ABC + 收益 + 投资三项逐位完全一致才算同一局」，
+       且只在 cloud 候选、确有基准外局时启用；其它候选、全量导出分支一律不动。
+       逐行核对锚点后的【连续前缀】：命中就从池里扣一个并跳过，
+       第一个不命中立即停止，其后全部按新增保留（不猜、不跨行乱扣）。
+       连续命中 < 2 行时一行不跳 —— 防 p12「3 局变 2 局」单行内容撞车误删真新局。 */
+    if (extra.length && res.add.length &&
+        align.anchorSource !== 'diff' && align.anchorSource !== 'rowcount') {
+        var _hasPI = function(r){ return !!(r && ((r.profitWinner || r.profit) || (r.investWinner || r.invest))); };
+        /* 两边都有收益 / 投资 → 五项逐位一致（用户定的判据）；文件没带这两列时
+           退到 ABC 逐局核对，预览如实写明用了哪一档，不静默、不猜。 */
+        var _cmStrict = res.add.some(_hasPI) && extra.some(_hasPI);
+        var _cmKey = function(r){
+            return String(r.a) + '|' + String(r.b) + '|' + String(r.c) +
+                   (_cmStrict ? '|' + String(r.profitWinner || r.profit || '') + '|' +
+                                String(r.investWinner || r.invest || '') : '');
+        };
+        var _mkPool = function(){
+            var p = Object.create(null);
+            extra.forEach(function(r){ if (r) { var k = _cmKey(r); p[k] = (p[k] || 0) + 1; } });
+            return p;
+        };
+        /* 【84】① 整段前缀：锚点后行数 > 基准外局数时，前 extraLen 行应是
+           「本页已有、云端基线没有」的局。允许个别行被编辑过（ABC 不一致），
+           只要同源率 ≥80% 就整段跳过。判据只用【基准外局数量】，不用文件长度 /
+           系统局数，符合「导入文件不必比历史记录长」。 */
+        if (res.add.length > extra.length && extra.length >= 2) {
+            var _pn = extra.length, _ph = 0, _pool2 = _mkPool();
+            var _lead = 0, _leadBroken = false;
+            for (var _pi = 0; _pi < _pn; _pi++) {
+                var _pk = _cmKey(res.add[_pi] || {});
+                if (_pool2[_pk] > 0) {
+                    _pool2[_pk]--; _ph++;
+                    if (!_leadBroken) _lead++;
+                } else _leadBroken = true;
             }
-            return res;
+            /* 至少 2 个基准外局、且【开头连续两行】都在池里才允许整段跳过：
+               防 p12「3 局变 2 局」——只有第 1 行内容撞车时不许跳。 */
+            if (_ph / _pn >= 0.8 && _lead >= 2) {
+                res.add = res.add.slice(_pn);
+                res.skipped = _pn;
+                res.byContentMatch = true;
+                res.contentStrict = _cmStrict;
+                res.contentMatchTotal = extra.length;
+                res.contentWholePrefix = true;
+                return res;
+            }
         }
-        // expectedNew > addRecs.length：锚点太靠后或局数口径不一致，不猜不截，
-        // 交给落库的「导入后 ≤ 文件有效行数」硬不变量处理。
+        /* 【83】② 逐行连续前缀：命中就从池里扣一个并跳过，第一个不命中立即停，
+           其后全部按新增保留；连续命中 < 2 行时一行不跳，防「3 局变 2 局」。 */
+        var _cmPool = _mkPool(), _cmHit = 0;
+        for (var _cmi = 0; _cmi < res.add.length; _cmi++) {
+            var _ck = _cmKey(res.add[_cmi] || {});
+            if (_cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
+            break;
+        }
+        if (_cmHit >= 2) {
+            res.add = res.add.slice(_cmHit);
+            res.skipped = _cmHit;
+            res.byContentMatch = true;
+            res.contentStrict = _cmStrict;
+            res.contentMatchTotal = extra.length;
+        }
+        return res;
     }
-    // 局部导出（文件行数 < 系统局数）：锚点后一行不动，全是真新增
     return res;
 }
 /* v51.17 ㊺：预览与落库共用唯一入口，两端数字必然一致。 */
@@ -24299,6 +24576,11 @@ function _finalizeImportAdd(align, hist, base, allRecs){
     // 【55】v51.27：行数差定位标记与内容差异数透传给预览，文案如实说明
     align.byRowCount = !!ex.byRowCount;
     align.contentDiff = ex.contentDiff || 0;
+    // 【83】cloud 锚定局部导出：内容核对跳过的行数透传给预览，文案如实说明
+    align.byContentMatch = !!ex.byContentMatch;
+    align.contentStrict = !!ex.contentStrict;
+    align.contentMatchTotal = ex.contentMatchTotal || 0;
+    align.contentWholePrefix = !!ex.contentWholePrefix;
     align.anchorAfterRows = (align.newRecs || []).length;
     /* 【71】局号列只作辅助核对，绝不覆盖锚定结果。
        【68】曾在此用「局号 > 系统局数」直接重写 addRecs，隐含假设文件是全量；
@@ -24337,7 +24619,10 @@ function renderImportReconcile(align, recs) {
         if (i >= align.anchorEnd) { bg = 'background:#c8e6c9;color:#1b5e20;font-weight:700;'; }
         else if (i >= align.anchorIndex) { bg = 'background:#f1f8e9;color:#33691e;'; }
         else { bg = 'color:#aaa;'; }
-        html += '<div style="' + bg + 'padding:0 8px;">第' + (i+1) + '行｜' + r.a + ', ' + r.b + ', ' + r.c + '</div>';
+        /* 【86】recs 来自用户上传的 Excel 单元格，直接拼进 innerHTML 是 XSS 面；
+           susu 侧同位置早已用 esc()，这里补齐，显示内容不变。 */
+        html += '<div style="' + bg + 'padding:0 8px;">第' + (i+1) + '行｜' +
+                escHtml(r.a) + ', ' + escHtml(r.b) + ', ' + escHtml(r.c) + '</div>';
     }
     if (recs.length > maxRows) html += '<div style="color:#999;padding:0 8px;">…其余 ' + (recs.length - maxRows) + ' 行略（共' + recs.length + '行）</div>';
     html += '</div>';
@@ -24695,7 +24980,11 @@ function openImportModal(recs, source, opts) {
         _finalizeImportAdd(align, P.history, _anchorCloudMain);
         var nNew = align.addRecs.length;
         var rowsDesc = 'Excel第' + (align.anchorIndex + 1) + '–' + align.anchorEnd + '行' +
-            (align.localSeg ? '（局部导出：文件比系统短，锚点按「系统末 ' + align.tailLen + ' 局在文件里最靠后的连续命中」定位）' : '');
+            '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
+            (align.localSeg ? '（文件比系统短，属局部导出，不影响裁决）' : '') +
+            /* 【86】多命中时把固有边界说破：新增区里若也出现同样的 10 局连续片段，
+               最后一处会被当成锚点，导致少导；请核对行号与「将新增 N 局」。 */
+            ((align.hitCount || 1) > 1 ? '（⚠️ 多处命中：请核对上方行号；若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导）' : '');
         if (nNew > 0) {
             var _mtLabel = align.anchorSource === 'cloud'
                 ? '锚定基准（云端全量基线 ' + align.histLen + ' 局）最后 '
@@ -24714,7 +25003,7 @@ function openImportModal(recs, source, opts) {
                     align.rowCountSetSame + '/' + align.rowCountCmpN + ' 局、内容差异 ' +
                     align.rowCountContentDiff + ' 局；已按行数差定位，增量导入只追加新局，不修改已有局）'
                   : '与Excel完全一致';
-            incDesc.innerHTML = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _mtLabel + '<strong>' + align.tailLen + '</strong>局（' + rowsDesc + '）' + _eqTxt + '；其后 <strong style="color:#e67e22;">' + nNew + '</strong> 局为新增，将只导入这 ' + nNew + ' 局。相同比分不会再被误判为重复。' +
+            incDesc.innerHTML = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _mtLabel + '<strong>' + align.tailLen + '</strong>局（' + rowsDesc + '）' + _eqTxt + '；其后 <strong style="color:#e67e22;">' + nNew + '</strong> 局为新增，将只导入这 ' + nNew + ' 局。不会只因某一行比分相同就误判为重复。' +
                 '<div style="margin-top:4px;font-size:11.5px;opacity:.85;">🔗 锚定基准：' +
                 (align.anchorSource === 'cloud' ? '云端全量基线 ' + align.histLen + ' 局' :
                  align.anchorSource === 'manual' ? '手动指定起始行' :
@@ -24729,7 +25018,13 @@ function openImportModal(recs, source, opts) {
                 ' ｜ 导入后共 ' + (P.history.length + nNew) + ' 局' +
                 (align.extraMismatch
                     ? '<br>⚠️ 基准外 ' + align.extraLen + ' 局与文件锚点后对应行 ABC 不一致，未跳过任何行，请核对。'
-                    : align.byRowCount
+                    : align.byContentMatch
+                      ? '<br>🔎 云端基线比本页落后 ' + align.contentMatchTotal + ' 局：锚点后 ' + align.anchorAfterRows +
+                        ' 行里前 ' + align.extraSkipped + ' 行与本页已有局重复（' +
+                        (align.contentStrict ? 'ABC / 收益 / 投资逐项一致' : '文件未提供收益 / 投资列，按 ABC 逐局核对') +
+                        (align.contentWholePrefix ? '，整段前缀核对' : '，逐行连续核对') +
+                        '），已跳过；实际新增 <strong>' + nNew + '</strong> 局。'
+                      : align.byRowCount
                       ? '<br>🎯 按文件行数差精确定位：文件 ' + recs.length + ' 行 − 系统 ' + P.history.length + ' 局 = 末尾 ' +
                         (recs.length - P.history.length) + ' 行候选新增；锚点后前 ' + align.extraSkipped +
                         ' 行是系统已有的局，已跳过' +
@@ -24739,11 +25034,10 @@ function openImportModal(recs, source, opts) {
                       : align.extraSkipped > 0
                         ? '<br>✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + (align.anchorEnd+1) + '–' + (align.anchorEnd+align.extraSkipped) + ' 行逐局一致，已跳过。'
                         : '') +
-                // 【55】局部导出（文件 < 系统）时「导入后 > 文件行数」是正常的，不再误报；
-                // 全量导出时这是不可能成立的不变量 → 直接禁止，不再只给一行 ⚠️ 放行。
-                (recs.length >= P.history.length && P.history.length + nNew > recs.length
-                    ? '<br>❌ 导入后 ' + (P.history.length + nNew) + ' 局 > 文件有效 ' + recs.length +
-                      ' 行（文件是全量导出，结果不可能超过文件行数），已禁止增量导入。请核对文件与系统局数。' : '') +
+                // 【84】导入文件不必比历史记录长：局部导出时「导入后局数 > 文件行数」本就正常，
+                // 不再拿文件长度做硬拦截 / 误报，只把两边数字如实摆出来供核对。
+                '<br>ℹ️ 文件 ' + recs.length + ' 行 / 当前系统 ' + P.history.length +
+                    ' 局；锚点之后即新增，不按文件长度截断。' +
                  (typeof _impByNoHtml === 'function' ? _impByNoHtml(align) : '') +
                  (typeof _impSkippedHtml === 'function' ? _impSkippedHtml() : '') +
                  '</div>';
@@ -24762,7 +25056,8 @@ function openImportModal(recs, source, opts) {
         var html = '<div style="font-weight:700;margin-bottom:4px;">🔗 尾局锚点：' + _srcLabel + '最后' + align.tailLen + '局 = ' + rowsDesc + '（ABC全部一致）' + (align.reason==='manual' ? '（手动对齐）' : '') + '</div><div class="anchor-rows">';
         for (var ti = 0; ti < histTail.length; ti++) {
             var rr = histTail[ti];
-            html += '<div class="anchor-seq">' + (ti + 1) + '. ' + rr.a + ', ' + rr.b + ', ' + rr.c + '</div>';
+            html += '<div class="anchor-seq">' + (ti + 1) + '. ' +
+                    escHtml(rr.a) + ', ' + escHtml(rr.b) + ', ' + escHtml(rr.c) + '</div>';
             html += '<div class="anchor-seq" style="color:#2e7d32;">第' + (align.anchorIndex + ti + 1) + '行 ✓</div>';
         }
         html += '</div>';
@@ -24770,36 +25065,21 @@ function openImportModal(recs, source, opts) {
             html += '<div class="anchor-new-list" style="font-weight:700;color:#e67e22;">➡️ 将新增 ' + nNew + ' 局：</div>';
             for (var ni = 0; ni < Math.min(nNew, 20); ni++) {
                 var nr = align.addRecs[ni];
-                html += '<div class="anchor-seq">· ' + nr.a + ', ' + nr.b + ', ' + nr.c + '</div>';
+                html += '<div class="anchor-seq">· ' +
+                        escHtml(nr.a) + ', ' + escHtml(nr.b) + ', ' + escHtml(nr.c) + '</div>';
             }
             if (nNew > 20) html += '<div>…还有 ' + (nNew - 20) + ' 局</div>';
         }
         html += renderImportReconcile(align, recs);
         detail.innerHTML = html;
         detail.classList.add('show', 'ok');
-        // 【55】v51.27：全量导出时「导入后 > 文件行数」是硬不变量，禁用确认按钮，
-        // 不再像旧版那样给一行 ⚠️ 却仍可点确认把重复局导进去。
-        // 【57】v51.29：与 susu 同口径。index 本地库通常完整，极少触发。
-        var _iGapBig = !align.localSeg && (recs.length - P.history.length) > 60 &&
-                       !align.fullerLen && (align.newRecs || []).length > 60;
-        if (_iGapBig) {
-            detail.innerHTML = '<div style="color:#b71c1c;font-weight:700;line-height:1.8">❌ 已禁止增量导入：文件 ' +
-                recs.length + ' 行 − 本页 ' + P.history.length + ' 局 = ' + (recs.length - P.history.length) +
-                ' 局，远超单次新增量。通常是云端全量基线被旧备份覆盖、其他设备还有更多局。' +
-                '请先点「☁️ 全量上传」固化完整数据，或「↻ 拉取最新」后再重新选文件；本次不会写入任何数据。</div>';
-            detail.classList.remove('ok'); detail.classList.add('bad');
-            var _gbBtn = document.getElementById('importModalConfirm');
-            if (_gbBtn) _gbBtn.disabled = true;
-            return;
-        }
-        if (recs.length >= P.history.length && P.history.length + nNew > recs.length) {
-            incOpt.classList.add('disabled');
-            detail.classList.remove('ok'); detail.classList.add('bad');
-            var _ovBtn = document.getElementById('importModalConfirm');
-            if (_ovBtn) _ovBtn.disabled = true;
-        } else {
-            selectImportMode('incremental');
-        }
+        /* 【86】【84】漏改收口：这两条都是拿「文件行数 vs 系统局数」裁决的旧逻辑。
+           ① 文件行数 − 系统局数 > 60 → 禁止（susu 侧【84】已删，index 侧残留）；
+           ② 导入后局数 > 文件有效行数 → 禁用确认按钮（index 预览文案与落库 abort
+              已在【84】删除，这里还留着第三处）。用户定版「导入文件不必比历史记录长，
+              锚点之后即新增，不按文件长度裁决」，且要求两端逐字同口径 —— 全部删除。
+           防重复导由「最后一个命中 + 内容核对 + 精确去重」保证。 */
+        selectImportMode('incremental');
     } else {
         var msg = '';
         if (align.reason === 'too-few') {
@@ -25043,14 +25323,9 @@ async function confirmImport() {
             var _ded2 = _dedupeImportAdd(addRecs, P.history);
             addRecs = _ded2.add;
         }
-        // 【55】v51.27 最后防线：文件是全量导出（行数 ≥ 系统局数）时，
-        // 导入后局数绝不可能超过文件有效行数。超过就说明还在重复导已有局，
-        // 直接中止，数据一行不动。局部导出（文件 < 系统）不受此约束。
-        if (recs.length >= P.history.length && P.history.length + addRecs.length > recs.length) {
-            _abortImport('导入后 ' + (P.history.length + addRecs.length) + ' 局将超过文件有效 ' +
-                recs.length + ' 行，已阻止重复导入（数据未改动）。请核对文件与系统局数，或改用覆盖导入。');
-            return;
-        }
+        /* 【84】已废除「导入后局数 ≤ 文件有效行数」硬拦截：导入文件不必比历史
+           记录长，局部导出时导入后局数大于文件行数是正常结果。防止重复导由
+           锚定（取最后一个命中）+【83】内容核对 + 精确去重共同保证，不靠长度。 */
         if (addRecs.length === 0) {
             progressFill.style.width = '100%';
             progressText.textContent = '✅ 锚点匹配通过，但Excel没有比系统更新的局，无需导入';
@@ -27036,7 +27311,13 @@ async function saveEditRecord() {
 // v51.6 ㉞: 行控件身份解析 —— DOM 可能比 P.history 旧（云端拉取后签名守卫不重绘、
 // 或另一台设备刚删/插了一局）。一律先按 _rid 重定位当前物理下标，老数据按内容指纹校验；
 // 定位不到就拒绝本次操作并提示刷新，绝不删错 / 改错局。
-function _histFingerprint(r) {
+/* 【86】原函数名 _histFingerprint 与「历史数组指纹」函数全局重名：浏览器里
+   多个 <script> 共享同一全局作用域，后声明的单记录版会覆盖先声明的数组版，
+   导致 _idbSaveProtected / _predHistReadyMatches / restoreFromData 传数组时
+   恒返回 'undefined|undefined|undefined|' —— 任何两份数据指纹都相等，
+   残缺 predHistory 可能覆盖 IndexedDB 完整副本、旧预测快照被拼到新历史。
+   改名后数组版恢复生效，表格行身份校验继续用本函数（与 data-chk 同口径）。 */
+function _recChk(r) {
   if (!r) return '';
   return String(r.a) + '|' + String(r.b) + '|' + String(r.c) + '|' + String(r.timeSlot || '');
 }
@@ -27051,7 +27332,7 @@ function _resolveHistIdx(el) {
       return -1;   // 这条记录已不在当前数据中
   }
   var chk = el.getAttribute('data-chk');
-  if (chk && _histFingerprint(P.history[i]) !== chk) return -1;  // 下标已指向别的局
+  if (chk && _recChk(P.history[i]) !== chk) return -1;  // 下标已指向别的局
   return i;
 }
 function _histStaleGuard() {
@@ -27098,15 +27379,45 @@ document.addEventListener('click', async function(e) {
         startTimeEdit(e.target, idx, field);
     }
 });
-// 筛选与搜索
-['historySearch','filterWinner','filterProfit'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if (el) el.addEventListener('input', function() {
-        var c = document.getElementById('historyContainer');
-        if (c) c.setAttribute('data-page', '1');
-        renderHistory();
+/* 【85】筛选 / 搜索下拉：旧版每次 input 都同步跑一次 renderHistory（4800 局
+   全表扫描 + 100 行 HTML 拼接）。连续输入或刚点开 <select> 选值时逐字符占住
+   主线程，就是「下拉卡、输入顿」。改成 90ms 合并 + 下一帧执行：一整串输入只
+   算一次；select 用 change（一次选择只触发一次），input 只留给搜索框。
+   渲染内容 / 筛选口径 / 页号复位逐字不变，只是不再压在事件当帧。 */
+var _histFilterTimer = 0, _histFilterRaf = 0;
+/* 【86】旧版降级成 setTimeout 后仍裸调全局 cancelAnimationFrame：缺该 API 的
+   老内核直接抛 TypeError；即使存在，用 rAF 的取消函数去取消 timeout id 也无效，
+   旧回调仍会执行一次多渲染。这里把「添加 / 取消」配成一对，缺任一 API 就
+   整条走 setTimeout + clearTimeout，行为一致且绝不抛错。 */
+var _histRafPair = (typeof window.requestAnimationFrame === 'function' &&
+                    typeof window.cancelAnimationFrame === 'function')
+    ? { add: function(f){ return window.requestAnimationFrame(f); },
+        cancel: function(id){ window.cancelAnimationFrame(id); } }
+    : { add: function(f){ return setTimeout(f, 16); }, cancel: function(id){ clearTimeout(id); } };
+function _scheduleHistoryFilterRender() {
+    if (_histFilterTimer) clearTimeout(_histFilterTimer);
+    _histFilterTimer = setTimeout(function() {
+        _histFilterTimer = 0;
+        if (_histFilterRaf) _histRafPair.cancel(_histFilterRaf);
+        _histFilterRaf = _histRafPair.add(function() {
+            _histFilterRaf = 0;
+            try { renderHistory(); } catch (e) {}
+        });
+    }, 90);
+}
+function _onHistoryFilterChange() {
+    var c = document.getElementById('historyContainer');
+    if (c) c.setAttribute('data-page', '1');
+    _scheduleHistoryFilterRender();
+}
+(function(){
+    var hs = document.getElementById('historySearch');
+    if (hs) hs.addEventListener('input', _onHistoryFilterChange);
+    ['filterWinner','filterProfit'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('change', _onHistoryFilterChange);
     });
-});
+})();
 
 // ==================== v50.23：局号修复 + 历史记录多选删除 ====================
 window._histSelIdx = {};
@@ -27287,7 +27598,7 @@ if (_btnBatchDel) _btnBatchDel.onclick = async function() {
                 if (P.history[q] && String(P.history[q]._rid || '') === v.rid) { j = q; break; }
             }
         } else if (v.chk) {
-            if (k >= 0 && k < P.history.length && _histFingerprint(P.history[k]) === v.chk) j = k;
+            if (k >= 0 && k < P.history.length && _recChk(P.history[k]) === v.chk) j = k;
         } else {
             if (k >= 0 && k < P.history.length) j = k;   // 兼容旧存档（纯数字标记）
         }
@@ -27795,7 +28106,26 @@ function buildContainers(){
     var sel=document.createElement('select'); sel.id='extTagFilter'; sel.style.cssText='padding:6px 10px;border:1px solid #ddd;border-radius:6px;font-size:13px;';
     sel.innerHTML='<option value="">全部标签</option>';
     hs.parentNode.appendChild(sel);
-    sel.addEventListener('change',function(){ try{ if(typeof renderAll==='function') renderAll(); }catch(e){} });
+    /* 【85】标签下拉原为 change 当帧同步全量 renderAll（12 个面板），正好压在
+       原生选项层关闭那一帧；推到 60ms 合并后的下一帧，点选手感不再顿。 */
+    var _tagTimer = 0, _tagRaf = 0;
+    /* 【86】与筛选同口径：rAF / 取消函数配对，老内核不抛错、不多渲染一次。 */
+    var _tagRafPair = (typeof window.requestAnimationFrame === 'function' &&
+                       typeof window.cancelAnimationFrame === 'function')
+      ? { add: function(f){ return window.requestAnimationFrame(f); },
+          cancel: function(id){ window.cancelAnimationFrame(id); } }
+      : { add: function(f){ return setTimeout(f, 16); }, cancel: function(id){ clearTimeout(id); } };
+    sel.addEventListener('change',function(){
+      if (_tagTimer) clearTimeout(_tagTimer);
+      _tagTimer = setTimeout(function(){
+        _tagTimer = 0;
+        if (_tagRaf) _tagRafPair.cancel(_tagRaf);
+        _tagRaf = _tagRafPair.add(function(){
+          _tagRaf = 0;
+          try { if (typeof renderAll === 'function') renderAll(); } catch(e){}
+        });
+      }, 60);
+    });
   }
 }
 
