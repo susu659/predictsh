@@ -935,6 +935,17 @@ html.draw-locked #app{display:none!important}
         body.is-scrolling .action-btn:hover,
         body.is-scrolling .dg-btn:hover { transform: none !important; transition: none !important; }
         body.is-scrolling .current-ball { box-shadow: 0 0 40px rgba(255,255,255,.25) !important; }
+        /* 【89】pulse 是 current-ball 的 2s 无限呼吸动画，旧版滚动时没停，
+           真机每帧都在重绘 40px 模糊阴影。用 paused 而非 none：
+           .ball 的 appearBall forwards 终态不受影响，停手后呼吸继续。 */
+        body.is-scrolling .current-ball { animation-play-state: paused !important; }
+        .container, .control-panel, .main-panel, .results-container { overflow-anchor: none; }
+        /* 名单几百人时，视口外的统计行跳过 layout+paint */
+        .history-list .history-row, .round-list .round-row {
+            content-visibility: auto; contain-intrinsic-size: auto 34px;
+        }
+        body.is-scrolling .history-list .history-row,
+        body.is-scrolling .round-list .round-row { pointer-events: none; }
     </style>
 </head>
 <body>
@@ -1987,7 +1998,7 @@ html.draw-locked #app{display:none!important}
            capture 阶段监听所有内部滚动容器；只在「进入滚动 / 停手」两个边界
            各写一次 classList，整段滚动零 DOM 写入；单个定时器复用停手复查，
            不新增每帧定时器，也不干扰抽签节奏。 */
-        var DRAW_BUILD = 'p34';
+        var DRAW_BUILD = 'p49';
         var _drawScrollClsOn = false, _drawScrollTimer = 0, _drawScrollAt = 0;
         function _drawSetScrollingCls(on) {
             if (on === _drawScrollClsOn) return;
@@ -2008,6 +2019,28 @@ html.draw-locked #app{display:none!important}
         }
         try { window.addEventListener('scroll', _drawOnScroll, { passive: true }); } catch (e) {}
         try { document.addEventListener('scroll', _drawOnScroll, true); } catch (e) {}
+        /* 【100】PC 滚轮对称补：wheel 先于 scroll、滚到边界后无 scroll 事件；
+           is-scrolling 的禁动画/禁过渡在整段滚轮操作中保持生效。 */
+        try {
+            window.addEventListener('wheel', function () { _drawOnScroll(); }, { passive: true, capture: true });
+            document.addEventListener('wheel', function () { _drawOnScroll(); }, { passive: true, capture: true });
+        } catch (e) {}
+        /* 【99】移动端惯性滚动 scroll 事件稀疏：touchmove 持续刷新滚动状态，
+           让 is-scrolling 的禁动画 / 禁过渡在整段滑动中真正生效。
+           draw 没有后台重活队列，只需维持 CSS 状态位；用状态位防重复写 DOM。 */
+        var _dx = 0, _dy = 0;
+        try {
+            document.addEventListener('touchstart', function (e) {
+                try { _dx = e.touches[0].clientX; _dy = e.touches[0].clientY; } catch (err) { _dx = 0; _dy = 0; }
+            }, { passive: true, capture: true });
+            document.addEventListener('touchmove', function (e) {
+                try {
+                    var ax = Math.abs(e.touches[0].clientX - _dx);
+                    var ay = Math.abs(e.touches[0].clientY - _dy);
+                    if (ax + ay > 12) _drawOnScroll();
+                } catch (err) {}
+            }, { passive: true, capture: true });
+        } catch (e) {}
     </script>
 </body>
 </html>
