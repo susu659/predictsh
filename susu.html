@@ -6,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v2.16</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v2.31</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -147,6 +147,11 @@ body.is-scrolling .ds-table tr:hover,body.is-scrolling .import-modal button:hove
   transition:none !important;transform:none !important;
 }
 .ds-table-wrap,.ib-detail,.picked-list,.history-list,.round-list{overscroll-behavior:contain}
+/* 【89】快照表视口外行跳过 layout+paint；滚动锚定关闭；滚动期间行不吃指针事件。
+   不碰 transform / 不碰 forwards 动画，纯 CSS，停手即恢复。 */
+.ds-table tbody tr,.ib-detail tbody tr{content-visibility:auto;contain-intrinsic-size:auto 30px}
+.ds-table-wrap,.ib-detail{overflow-anchor:none}
+body.is-scrolling .ds-table tbody tr{pointer-events:none}
   .jump-card{width:100%;max-width:430px;border-radius:26px;padding:30px 28px 24px;text-align:center;color:#fff;
     background:linear-gradient(160deg,rgba(72,58,140,.96),rgba(28,22,66,.97));
     border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.16);
@@ -194,7 +199,7 @@ body.is-scrolling .ds-table tr:hover,body.is-scrolling .import-modal button:hove
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v2.16</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v2.31</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -246,7 +251,7 @@ body.is-scrolling .ds-table tr:hover,body.is-scrolling .import-modal button:hove
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v2.16 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v2.31 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -387,8 +392,8 @@ body.is-scrolling .ds-table tr:hover,body.is-scrolling .import-modal button:hove
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v2.16';
-var SUSU_BUILD = 'p34';
+var SUSU_APP_VERSION = 'v2.31';
+var SUSU_BUILD = 'p49';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -559,6 +564,44 @@ function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(
 var _deferUiQueue = Object.create(null);
 var _deferUiTimer = 0;
 var _deferUiTries = 0;
+/* 【99】移动端用户动作标记：与主系统 __v49UserAction 同口径。
+   轻点按钮 → 500ms 内不让路（点了就该立刻出内容）；手指位移 >12px 立即撤销，
+   避免整段惯性滚动被误判成「主动点击」而绕过让路。 */
+var _susuUserAction = false, _susuUserActionTimer = 0, _susuTouchX = 0, _susuTouchY = 0;
+function _susuMarkUserAction(){
+  _susuUserAction = true;
+  try { clearTimeout(_susuUserActionTimer); } catch(e){}
+  _susuUserActionTimer = setTimeout(function(){ _susuUserAction = false; }, 500);
+}
+function _susuUnmarkUserAction(){
+  _susuUserAction = false;
+  try { clearTimeout(_susuUserActionTimer); } catch(e){}
+}
+function _susuBindTouchAction(){
+  if (typeof document === 'undefined' || !document.addEventListener) return;
+  try {
+    ['mousedown','keydown','click'].forEach(function(ev){
+      document.addEventListener(ev, _susuMarkUserAction, true);
+    });
+    document.addEventListener('touchstart', function(e){
+      try { _susuTouchX = e.touches[0].clientX; _susuTouchY = e.touches[0].clientY; } catch(err){ _susuTouchX = 0; _susuTouchY = 0; }
+      _susuMarkUserAction();
+    }, { passive:true, capture:true });
+    document.addEventListener('touchmove', function(e){
+      try {
+        var dx = Math.abs(e.touches[0].clientX - _susuTouchX);
+        var dy = Math.abs(e.touches[0].clientY - _susuTouchY);
+        if (dx + dy > 12) {
+          _susuUnmarkUserAction();
+          /* 惯性滚动期间 scroll 事件稀疏，用 touchmove 持续刷新滚动状态，
+             让 _deferUIWork 与 is-scrolling CSS 在整段滑动中保持让路。 */
+          try { if (typeof _susuOnScroll === 'function') _susuOnScroll(); } catch(err2){}
+        }
+      } catch(err){}
+    }, { passive:true, capture:true });
+  } catch(e){}
+}
+try { _susuBindTouchAction(); } catch(e){}
 function _deferUIWork(key, fn) {
   _deferUiQueue[key] = fn;
   if (_deferUiTimer) return;
@@ -566,6 +609,10 @@ function _deferUIWork(key, fn) {
     _deferUiTimer = 0;
     var _busy = false;
     try { var ae = document.activeElement; _busy = !!(ae && ae.tagName === 'SELECT'); } catch(e){}
+    /* 【99】滚动中让路：旧版 susu 只判 SELECT，移动端滚历史表时后台刷新
+       照样 16ms 后跑重活 —— 「与主系统同口径」这句以前并不成立。
+       用户主动点击（轻点）不让路；一直滚最多 16×120ms 兜底强跑，不丢任务。 */
+    try { if (!_busy && !_susuUserAction && _susuScrollClsOn) _busy = true; } catch(e){}
     if (_busy && _deferUiTries < 16) { _deferUiTries++; _deferUiTimer = setTimeout(tick, 120); return; }
     _deferUiTries = 0;
     var q = _deferUiQueue; _deferUiQueue = Object.create(null);
@@ -621,6 +668,14 @@ function _susuOnScroll(){
 if (typeof window !== 'undefined' && window.addEventListener) {
   try { window.addEventListener('scroll', _susuOnScroll, { passive:true }); } catch(e){}
   try { document.addEventListener('scroll', _susuOnScroll, true); } catch(e){}
+  /* 【100】PC 滚轮 / 触控板：wheel 先于 scroll 派发，滚到容器边界继续滚时
+     不再有 scroll 事件。补 wheel 持续刷新 is-scrolling 状态位，让
+     _deferUIWork 与 CSS 禁动画在整段滚轮操作中真正生效。wheel 绝不置
+     _susuUserAction（不把滚动当点击），内部状态位保证不重复写 DOM。 */
+  try {
+    window.addEventListener('wheel', function(){ try { _susuOnScroll(); } catch(e){} }, { passive:true, capture:true });
+    document.addEventListener('wheel', function(){ try { _susuOnScroll(); } catch(e){} }, { passive:true, capture:true });
+  } catch(e){}
 }
 
 function xorDecrypt(encStr, pwd){
@@ -1076,34 +1131,88 @@ function buildView(local, cached, cloud){
 function updateSyncPill(extra){
   var el = document.getElementById('syncPill');
   if (extra !== undefined) _pillOverride = extra || '';   // 无参调用（如每秒刷新）不清除临时文案
-  if (_pillOverride){ el.className = 'sync-pill warn'; el.textContent = _pillOverride; return; }
+  /* 【100】PC 常开页面时每秒两次 DOM 写入（className + textContent），内容其实
+     大多一字未变。加内容签名：相同则零写入，避免持续样式重算；文案真变了
+     （时钟/局数/同步状态/临时提示）照常更新，行为逐字不变。 */
+  /* 签名挂在元素自身：不依赖外部全局变量，页面与离线测试桩行为一致。 */
+  var _setPill = function(cls, txt){
+    var sig = cls + '\u0001' + txt;
+    if (el.__pillSig === sig) return;
+    el.__pillSig = sig;
+    el.className = cls;
+    el.textContent = txt;
+  };
+  if (_pillOverride){ _setPill('sync-pill warn', _pillOverride); return; }
   var c = countTodayYesterday();
   // 旧版「下次同步」用 getHours/getMinutes = 设备本地时区；国外设备会显示罗马/洛杉矶时间，
   // 和前面的「当前（北京时间）」并列看着像数据错乱。当前与下次统一走北京时间。
   var hh = bjClockFull();
   var nx = _nextPullAt ? ' · 下次同步 ' + bjClock(_nextPullAt) : '';
   var body = '昨天 ' + c.yest + ' 局 · 今天 ' + c.today + ' 局 · ' + TZ_LABEL + ' ' + hh + nx;
-  el.className = 'sync-pill ' + (_lastPullFailed ? 'warn' : 'ok');
-  el.textContent = (_lastPullFailed ? '⚠️ 上次云端同步失败 · ' : '☁️ ' + VIEW.source + ' · ') + body;
+  _setPill('sync-pill ' + (_lastPullFailed ? 'warn' : 'ok'),
+    (_lastPullFailed ? '⚠️ 上次云端同步失败 · ' : '☁️ ' + VIEW.source + ' · ') + body);
 }
 
 /* ---------------- 云端同步（只读） ---------------- */
+/* 【97】运营商兼容：与主系统同款 —— 本地副本优先 + 外部并行竞速 +
+   弱网自适应超时。旧版 4 个外部 CDN 串行各等 4 秒，移动/铁通宽带下前两个
+   国际源超时就耗掉 8 秒，国内源还没轮到用户已以为「同步坏了」。 */
+window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0 };
+window._sdkSource = '未加载';
+window._xlsxSource = '未加载';
+function _netSlow(){
+  try{
+    var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (c){ if(c.saveData) return true;
+      if(c.effectiveType==='slow-2g'||c.effectiveType==='2g'||c.effectiveType==='3g') return true;
+      if(c.rtt && Number(c.rtt)>=400) return true; }
+  }catch(e){}
+  try{ var r=window._netStat.rtt; if(r.length>=2){ var s=0,q=r.slice(-4);
+        for(var i=0;i<q.length;i++)s+=q[i]; if(s/q.length>=1500) return true; } }catch(e){}
+  return false;
+}
+function _netLinkName(u){
+  if(String(u).indexOf('./')===0) return '本地同域副本';
+  try{ return String(u).split('/')[2]||'外部 CDN'; }catch(e){ return '外部 CDN'; }
+}
 function loadScriptWithFallback(urls, onOk, onFail){
-  var idx = 0;
-  function next(){
-    if (idx >= urls.length){ onFail && onFail(); return; }
-    var s = document.createElement('script'), done = false;
-    var timer = setTimeout(function(){
-      if (done) return; done = true;
-      try{ s.onload = s.onerror = null; if (s.parentNode) s.parentNode.removeChild(s); }catch(e){}
-      idx++; next();
-    }, 4000);
-    s.src = urls[idx];
-    s.onload = function(){ if (done) return; done = true; clearTimeout(timer); onOk && onOk(); };
-    s.onerror = function(){ if (done) return; done = true; clearTimeout(timer); idx++; next(); };
-    document.head.appendChild(s);
+  var local=[],remote=[],i;
+  for(i=0;i<urls.length;i++)(String(urls[i]).indexOf('./')===0?local:remote).push(urls[i]);
+  var slow=_netSlow(), localMs=slow?6000:3000, remoteMs=slow?12000:6000;
+  var done=false, nodes=[], timers=[];
+  function cleanup(){
+    for(var k=0;k<nodes.length;k++){ try{ nodes[k].onload=null; nodes[k].onerror=null;
+      if(nodes[k].parentNode) nodes[k].parentNode.removeChild(nodes[k]); }catch(e){} }
+    for(var j=0;j<timers.length;j++){ try{ clearTimeout(timers[j]); }catch(e){} }
   }
-  next();
+  function succeed(src){
+    if(done)return; done=true; cleanup();
+    /* xlsx 与 SDK 共用一个加载器，来源标记分开记，体检/排障不串台 */
+    try{ window[/xlsx/i.test(String(src))?'_xlsxSource':'_sdkSource']=_netLinkName(src); }catch(e){}
+    onOk&&onOk();
+  }
+  function failAll(){ if(done)return; done=true; cleanup();
+    try{ window._sdkSource='全部不可达'; }catch(e){} onFail&&onFail(); }
+  function add(src,ms,onTimeout){
+    var s=document.createElement('script'), t=0, alive=true; nodes.push(s);
+    t=setTimeout(function(){ if(done||!alive)return; alive=false;
+      try{ s.onload=null;s.onerror=null; }catch(e){} onTimeout&&onTimeout(); },ms);
+    timers.push(t);
+    s.src=src;
+    s.onload=function(){ if(done||!alive)return; alive=false; clearTimeout(t); succeed(src); };
+    s.onerror=function(){ if(done||!alive)return; alive=false; clearTimeout(t); onTimeout&&onTimeout(); };
+    try{ document.head.appendChild(s); }catch(e){ onTimeout&&onTimeout(); }
+  }
+  function stageRemote(){
+    if(done||!remote.length){ failAll(); return; }
+    var left=remote.length, oneDown=function(){ left--; if(left<=0&&!done) failAll(); };
+    for(var k=0;k<remote.length;k++) add(remote[k],remoteMs,oneDown);
+  }
+  if(local.length){
+    var li=0, nextLocal=function(){ if(done)return;
+      if(li>=local.length){ stageRemote(); return; } add(local[li++],localMs,nextLocal); };
+    nextLocal();
+  } else stageRemote();
 }
 async function pullCloud(){
   if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载');
@@ -1134,10 +1243,10 @@ async function syncFromCloud(manual){
       if (!manual) updateSyncPill('⏳ 正在恢复云端连接…');
       await new Promise(function(resolve){
         loadScriptWithFallback([
-          'https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js',
+          './supabase.js',
+          'https://registry.npmmirror.com/@supabase/supabase-js/2.45.0/files/dist/umd/supabase.js',
           'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js',
-          'https://registry.npmmirror.com/@supabase/supabase-js@2.45.0/files/dist/umd/supabase.js',
-          './supabase.js'
+          'https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js'
         ], resolve, function(){ resolve(false); });
       });
       if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载');
@@ -1809,10 +1918,10 @@ async function ensureDataClient(){
   if (!window.supabase || !window.supabase.createClient){
     await new Promise(function(resolve){
       loadScriptWithFallback([
-        'https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js',
+        './supabase.js',
+        'https://registry.npmmirror.com/@supabase/supabase-js/2.45.0/files/dist/umd/supabase.js',
         'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js',
-        'https://registry.npmmirror.com/@supabase/supabase-js@2.45.0/files/dist/umd/supabase.js',
-        './supabase.js'
+        'https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js'
       ], function(){ resolve(true); }, function(){ resolve(false); });
     });
     if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载，请检查网络后重试');
@@ -1823,11 +1932,11 @@ async function ensureDataClient(){
 
 /* ---------- 文件解析（列名/校验/时间口径与主系统一致） ---------- */
 var XLSX_URLS_IMP = [
+  './xlsx.bundle.js',
+  'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
   'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
   'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-  'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-  'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
-  './xlsx.bundle.js'
+  'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
 ];
 function ensureXlsx(){
   if (window.XLSX && window.XLSX.read && window.XLSX.utils && window.XLSX.utils.sheet_to_json)
@@ -3467,11 +3576,11 @@ function renderDailySnapshot(){
   else updateSyncPill('☁️ 已读取本机 ' + VIEW.history.length + ' 局，正在同步云端…');
 
   loadScriptWithFallback([
+    './xlsx.bundle.js',
+    'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
     'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
     'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-    'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
-    './xlsx.bundle.js'
+    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
   ], function(){ window.XLSX = window.XLSX || null; }, function(){});
 
   // 胶囊上的「当前时间」每秒走一次（只改文案，不拉数据、不重算局数）
