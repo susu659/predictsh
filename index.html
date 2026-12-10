@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v53.27（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v53.29（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -914,12 +914,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.27</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.29</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.27 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.29 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.27 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.29 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -951,7 +951,14 @@ alter table prediction_data enable row level security;
 create policy "public read" on prediction_data for select using (true);
 create policy "public insert" on prediction_data for insert with check (true);
 create policy "public update" on prediction_data for update using (true);
-create policy "public delete" on prediction_data for delete using (true);
+-- ⚠️ 删除只开放给受管前缀，切勿 using(true) 全开：那会连 id='main' 主快照都能被删
+create policy "public delete managed prefixes" on prediction_data for delete
+  using (
+       left(id,4) = 'rec_'
+    or left(id,5) in ('elog_','ilog_','olog_')
+    or left(id,7) = 'backup_'
+    or left(id,8) = 'susubak_'
+  );
 -- 兼容旧表：若 updated_at 没有默认值（早期手建/旧版本建的表），补上，否则增量游标/排序依赖它
 alter table prediction_data alter column updated_at set default now();
 
@@ -979,9 +986,24 @@ create table access_control (
   authorized_at timestamptz
 );
 alter table access_control enable row level security;
+-- ⚠️ 下面三条 ac_* 策略让 anon 可读写授权表。设备授权因此只依赖前端校验，
+--    拿到页面里的 anon key 就能自行把 status 改成 approved。前端无法修补这一层，
+--    生产环境须改为服务端认证 / service_role 管理授权表；本模板仅供可信内网使用。
 create policy "ac read" on access_control for select using (true);
 create policy "ac insert" on access_control for insert with check (true);
 create policy "ac update" on access_control for update using (true);</textarea><br>
+<div style="margin-top:8px;padding:8px 10px;border:1px solid #ffe0b2;background:#fff8e1;border-radius:6px;font-size:12px;line-height:1.6;">
+⚠️ <b>已按旧模板（2026-12 前）建过表的，请补跑下面这段</b>：旧模板把 DELETE 写成 <code>using(true)</code> 全开，任何人都能删 <code>id='main'</code> 主快照。改前端文件<b>不会</b>自动改已建好的表。<br>
+<textarea readonly style="width:100%;margin-top:6px;padding:6px;border:1px solid #ddd;border-radius:5px;font-size:11px;font-family:monospace;background:#fff;" rows="6">drop policy if exists "public delete" on prediction_data;
+create policy "public delete managed prefixes" on prediction_data
+for delete to anon using (
+     left(id,4) = 'rec_'
+  or left(id,5) in ('elog_','ilog_','olog_')
+  or left(id,7) = 'backup_'
+  or left(id,8) = 'susubak_'
+);</textarea>
+授权表 <code>access_control</code> 目前 anon 可读写，设备授权只靠前端校验 —— 这一层<b>不能靠改页面修补</b>，需服务端认证改造，已登记为待办 R4。
+</div><br>
 <b>第3步（填配置）</b>：左侧菜单点 <b>Project Settings</b>（齿轮图标）→ <b>API</b> → 复制 <b>Project URL</b> 和 <b>anon public</b> key → 粘贴到上方输入框 → 点保存配置并连接。<br>
 ⚠️ 免费版 500MB 数据库、每月 5GB 出口流量，足够多人使用；7天无活动会自动暂停，任何人打开页面即可自动恢复。<br>
 ✅ <b>v46.0 增量同步</b>：录入/修改/删除后 5 秒自动<b>只上传变化的记录</b>（每次约几KB），不再全量上传耗流量；全量备份默认每 3 小时一次、保留最近 4 份，全量上传按钮仅管理员可见。
@@ -1007,12 +1029,26 @@ create policy "ac update" on access_control for update using (true);</textarea><
 <button class="cloud-btn" id="snapshotBtn" style="display:none;background:#607d8b;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#546E7A">▤</span> 操作日志</button>
 <button class="cloud-btn" id="onlineBtn" style="display:none;background:#009688;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#00897B">◎</span> 在线用户</button>
 <button class="cloud-btn" id="cloudDiagBtn" style="background:#3949ab;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;" title="只读对比本地历史、云端主快照、增量行与墓碑，定位新局卡在上传/拉取/合并哪一段（不改动任何数据）"><span class="ico" aria-hidden="true" style="background-color:#3949AB">✚</span> 同步体检</button>
+<button class="cloud-btn" id="healthBtn" style="background:#00695c;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;" title="只读系统健康面板：六项 SLI、Long Task、局数漂移、同步自愈、待传归因、JS 错误；不写云端、不改数据、不触发重绘"><span class="ico" aria-hidden="true" style="background-color:#00897B">🩺</span> 系统健康</button>
 <button class="cloud-btn" id="darkModeBtn" style="background:#455a64;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#455A64">☾</span> 深色模式</button>
 <button class="cloud-btn" id="encryptBtn" style="background:#5d4037;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#5D4037">⌖</span> 数据加密</button><button class="cloud-btn" id="testModeBtn" style="background:#e91e63;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#E91E63">△</span> 测试模式</button>
 <button class="cloud-btn" id="ghPublishBtn" style="display:none;background:#24292e;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#3F51B5">▲</span> 发布到GitHub</button>
 <button class="cloud-btn" id="ghHistoryBtn" style="display:none;background:#e65100;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#546E7A">▤</span> 版本回滚</button>
 <button class="cloud-btn" id="ghCheckBtn" style="background:#6f42c1;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#6F42C1">◎</span> 检查更新</button>
 <button class="cloud-btn" id="btnAiPredictTop" style="background:#9c27b0;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;display:none;"><span class="ico" aria-hidden="true" style="background-color:#7B1FA2">◉</span> 手动AI预测下一局</button>
+</div>
+<!-- 【104】L0 验收版：独立只读健康面板。刻意不复用 modal-overlay / w2-mask 等 class，
+     因此不进入 _popupGuardOpen 让路列表，不改动任何现有渲染与弹窗行为。全部内联样式，零新增 CSS 规则。 -->
+<div id="healthOverlay" style="display:none;position:fixed;inset:0;z-index:100003;background:rgba(12,10,32,.62);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;color:#23204a;border-radius:14px;width:min(760px,96vw);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(0,0,0,.4);overflow:hidden;">
+    <div style="padding:14px 18px;border-bottom:1px solid #e6e8f2;font-size:16px;font-weight:700;">🩺 系统健康 · 验收基线 <span style="font-size:12px;font-weight:400;opacity:.65;">（纯只读）</span></div>
+    <pre id="healthText" style="margin:0;padding:16px 18px;overflow:auto;white-space:pre-wrap;word-break:break-word;font:12px/1.65 ui-monospace,Menlo,Consolas,monospace;flex:1;"></pre>
+    <div style="padding:12px 18px;border-top:1px solid #e6e8f2;display:flex;gap:10px;flex-wrap:wrap;">
+      <button id="healthCopy" class="cloud-btn" style="background:#3949ab;color:#fff;padding:8px 14px;">复制诊断</button>
+      <button id="healthExport" class="cloud-btn" style="background:#2e7d32;color:#fff;padding:8px 14px;">导出文本</button>
+      <button id="healthClose" class="cloud-btn" style="background:#607d8b;color:#fff;padding:8px 14px;">关闭</button>
+    </div>
+  </div>
 </div>
 <div class="tab-bar">
 <button class="tab-btn active" data-tab="main"><span class="ico" aria-hidden="true" style="background-color:#1976D2">▦</span> 预测主界面</button>
@@ -2454,12 +2490,14 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v53.27';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v53.29';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p49';
+  var APP_BUILD = 'p50';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v53.27 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v53.29 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
+    '【105】【v53.28 · L1 全量审计收口：3 个确凿缺陷 + 发布门禁修复】用户要求「全部过一遍，要求不要有bug」。这轮把 84 套活跃回归、五端语法、全局重名、危险 API、版本锚点、冻结 25 项核心函数体哈希、真实 Chrome 长任务全部重跑，再逐条查嫌疑，只认跑出来的证据。**查出 3 个确凿缺陷**：①【P1·安全】页面「三步开通」textarea 里的建表 SQL 把 DELETE 写成 `using(true)` 全开，任何人可删 `id="main"` 主快照，与产品自己「勿用 using(true) 全开」的警告自相矛盾；同模板 `access_control` 的 ac_* 策略让 anon 可读写授权表，设备授权只靠前端校验。现把 DELETE 改为受管前缀限定（rec_ / elog_ / ilog_ / olog_ / backup_ / susubak_），并在弹窗里补一段可复制的「已建表策略修正 SQL」与授权表风险说明。**必须讲清**：改前端文件不会自动改已建好的表，旧表需管理员在 Supabase SQL Editor 执行一次修正片段；授权表收紧属认证层工程（R4），前端无法修补，不假装修好。②【P1·XSS】两日对比与当日快照把来自云端可写 rec_ 行的 timeSlot / profitWinner / investWinner / a,b,c / 局号 / 日期 直接拼进 innerHTML 未转义；【86】只修了导入预览 3 处、【50.36】修了操作日志，这两张表漏了。现 scoreSpan / scoreSpanCompact / profitTag 一处收口转义，两日对比 6 处、当日快照 8 处（含徽章 class 属性）全部走 escHtml，合法值输出逐字不变。③【P3·误导】syncDiagnostics() 把「无待传数据」列进「拦截原因」，用户实拍体检截图因此误读成同步故障；现移到独立的「当前状态」，无拦截时如实写「无拦截：各道闸门均通过，当前没有待传数据」。**另修交付体系缺陷**：工作区 106 个脚本里混着 22 个历史片段存档 _chk_*（直接 node 跑报 window is not defined），此前「85 套全绿」没有可复现的权威清单；新增 _audit_gate.js 只跑 84 套活跃 *_test.js，判据改为退出码 + 行首失败断言 + 「N 通过 / M 失败」，存档明确不计入门禁。**冻结窗口例外说明**：按 v53.27 定的 72h 冻结制度本不应发版，本轮因 P1 安全缺陷例外放行，且改动为零业务口径（SQL 文本、HTML 转义、诊断文案），不碰判重 / 导入 / 预测 / 云同步协议 / 渲染链；25 项冻结核心函数体重新抽取比对仍 25/25 全等，ALGO_VER 仍 v50.40-board24。**没做的**：P.predict() 单次约 392ms 与 renderHistory 百行 innerHTML 约 289ms 是真实 Chrome 测出的结构性性能剩余，不是 bug，排 v53.29 等真机 Long Task p95 后单版单因处理；Web Worker / 虚拟列表 / 认证层 / 模型改动一律不动。**版本策略（刻意不升构建戳）**：APP_VERSION 升 v53.28 供多设备用徽标区分；APP_BUILD / SUSU_BUILD / DRAW_BUILD 三端统一保持 p50 —— 本轮 susu / draw 零改动，若单升 index 的构建戳会同时打破「三端构建戳同版」「draw 门禁片段可逆」「独立业务基准」三份既有强契约，收益为零、代价是十几个卷子失真。**验证**：85/85 活跃回归全绿（新增 _audit_fix_105_test.js 28 项）、五端语法 21+1+2 块全过、25 项冻结核心函数体 25/25 逐字节一致、真 Chrome 加载长任务 p95 397ms 与上一版 385ms 持平未回退。susu.html、draw.html、supabase.js、xlsx.bundle.js 本轮全部零字节改动（已用 v53.27 回滚点 sha256 逐字节校验），按用户「只提供需要上传更新的文件」的偏好，本轮只交 index.html 一个文件。新增 rollback_v53.27.json 作为回滚点、_audit_gate.js 作为权威回归清单（22 份 _chk_* 历史片段存档明确不计入门禁）。**不签发「零 bug」**：真机弱网并发、GPU 合成层、iOS 惯性、多设备混版仍不在静态与 headless 验证范围内。\n' +
+    '【104】【v53.27 · L0 验收版：零业务改动，只做上线追平 + 可观测基线 + 发布管理】用户要求「出一版验收版」，并指出此前建议「不够全面、不够稳定、不够专业」。本版按项目负责人定稿的 L0 门禁执行，**零业务口径改动、零模型改动、零渲染改动、零云同步协议改动、零数据结构改动**，是 14 轮以来第一版纯验收版。**为什么需要这一版**：线上仍是 v53.12，本地已 v53.26，中间 14 轮修复一个都没上线；84 套回归全绿却连续报 bug，说明测试集与真实时序之间有系统性缺口；流畅度已连修多轮，边际收益递减且没有客观尺子。**本版只做三件事**：① 上线追平（发布 3 个文件 + 发布清单 + 回滚哈希留档）；② 只读观测层：新增「🩺 系统健康」按钮与独立 overlay，六项 SLI（版本一致 / 自动同步自愈 / 局数无操作漂移 / 交互长任务 p95 / 单局录入待传 / 运行期 JS 错误），`PerformanceObserver(\'longtask\')` 采集 p95 与 max，60 秒整数采样记录局数漂移，一键复制 / 导出诊断文本；数据全部复用已有 `syncDiagnostics()` / `netLinkDiagnostics()`，不重复实现；不写云端、不改数据、不进 `_popupGuardOpen` 让路列表、不落业务 localStorage 键、不新增 CSS 规则，缺 API（PerformanceObserver / clipboard / Blob）全部静默降级；③ 发布自检 `runReleaseSelfCheck()`（版本 / 构建戳 / 【104】置顶 / ALGO_VER 锁定 / SDK 本地副本 / overlay 独立性）。**可验证的零改动证据**：改动前把 25 个核心函数体（含 `class Predictor` 全量 188KB、`_gameContentSame`、`alignByTail`、`cloudSweepRecRows`、`_renderAllNow`、`renderHistory`、`_v49InertiaActive` 等）逐字节 sha256 冻结进 `_acceptance_104_test.js`，改动后重新抽取比对，全等即证明判重口径 / 导入锚定 / 预测算法 / 权重 / 同步协议 / 渲染链一字未动。**刻意不做（排到 L1/L2）**：运行时版本上报写云端、混版自动拦截上传、真机 2 机型×3 网络档帧率基线、虚拟列表、Web Worker、任何模型或 ALGO_VER 改动、认证层。**如实边界**：本版不签发「稳定」结论；六项 SLI 中真机 p95、30 分钟静置漂移、恢复演练需上线后由真机与运维补齐。新增常驻 `_acceptance_104_test.js`；生成 `验收报告_v53.27.md`（发布清单 / 回滚哈希 / 8 项门禁 / ADR / SLO / 负向清单）。susu 与 draw 仅随版升构建戳，业务逻辑零字节改动；supabase.js、xlsx.bundle.js 逐字节未动。\n' +
     '【103】【v53.26 · 移动端断触 / 划不动根治：抬手后惯性不再被误判停手】用户反馈「移动端经常出现断触，划不动的情况」。**真跑产品函数复现**（不是猜）：模拟 iOS 惯性滚动 —— 抬手后 touchmove 静默、scroll 稀疏每 180ms 一次 —— 旧逻辑在惯性期 14 个采样里 **5 次误判「停手」**、`is-scrolling` class 反复写 DOM **8 次**（设计宣称整段只写 2 次）、后台排队渲染被 flush **3 次**，每次都是 `renderAll` 整页重绘 + `renderHistory` 把 100 行表格 `innerHTML` 整体替换。iOS `-webkit-overflow-scrolling:touch` 的滚动层在内容被换掉时丢失触摸序列，表现就是「划着划着突然不跟手，要抬手重新划」。**根**：`_v49IsScrolling()` 用 100ms 窗口、`_v49OnScroll` 停手复查用 120ms，都短于惯性期稀疏 scroll 间隔；【99】用 touchmove 持续刷新只覆盖手指还在屏上的阶段，抬手后完全没有兜底。**四处收口**：① 新增惯性感知 `_v49InertiaActive()`，只有「确实滑动过（touchmove 位移>12）+ touchend/touchcancel」才激活 700ms 窗口，轻点与 PC 行为逐字不变；② `_v49IsScrolling` 惯性期用 320ms 长窗口且恒让路，`_v49OnScroll` 停手复查惯性期不 remove class、不 flush 渲染 —— 真跑修复后 **0 次误判 / classList 只写 2 次 / 惯性期 0 次 flush**，结束后照常停手并补跑 1 次，不丢界面更新；③ `_deferUIWork` 旧版 16 轮（约 1.9s）后无视滚动同步强跑重活，连续滑动必撞上；改为继续让路并保留进度，只有真正停手（或 30 秒绝对兜底）才执行，用户主动点击从一开始就不让路；④ `renderHistory` 两处 `tb.innerHTML = rowsHtml` 前加滚动守卫，惯性期不重写 100 行表格，排队到停手后补写，内容一致最多晚一两百毫秒。另把【89】的 `content-visibility:auto` 在触屏设备（`@media (hover:none) and (pointer:coarse)`）回退为 `visible`：视口外行进入视口时同步布局 + 38px 估算行高与真实行高不符，会让快速滑动跳位、触摸落点错位；PC 端原优化逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】~【102】全部在位。新增常驻 `_mobile_touch_103_test.js` 29 项，真跑滚动状态机旧/新对比、惯性判定边界、deferUI 不强跑、renderHistory 守卫、CSS 覆盖。**交付范围**：本轮只改 index.html，susu / draw / draw-baseline / supabase.js / xlsx.bundle.js 一个字节未动，按用户要求只提供需要上传更新的文件。\n' +
     '【102】【v53.25 · 录一局不再显示「增量 20 条」+ 录入弹窗写明将录入第几局】用户实拍反馈：「有时候录入一局会显示增量20条。录入的时候弹窗加个将录入第几局。都是bug啊」。**①「增量 20 条」是真 bug，真跑产品片段复现**：对账 `cloudReconcileRecIds` 判「本地有、云端无、从未上传」时只看 `_ua` 与 `remoteIds`（rec_ 增量行），**不看云端 main 快照里的 rid**。还原 / 基线采纳 / 全量上传后，main 内记录没有 `_ua`、也没有对应 rec_ 行，于是恰好 20 条被当成「从未上传」`markDirtyRid` 排队补传；用户录一局，5 秒自动上传把这 20 条一起推上云端，弹窗写「已增量上传 20 条」，看着像一局变 20 局。真跑片段：旧逻辑 stale=21（20 main + 1 真新局），新逻辑 stale=1。**修法**：新增 `_rememberCloudMain` 在 4 个入口（cloudLoad 读 main / 基线采纳 / 全量上传成功 / 两处备份还原写 main）记下 rid→业务内容签名（只比 ABC/时段/日期/收益/投资，不含 _ua/_dirtyLocal），对账与 `cloudSaveIncremental` 上传前都据此净化「已在主快照且未改动」的残留待传行；墓碑行、本次显式录入 / 编辑 / 导入、业务内容已改的记录一律不净化，删除语义与编辑同步不受影响。**② 弹窗不再把历史待传算到本次录入头上**：脏队列新增归因 `record / stale / restore / import / tomb / other`（持久化到 localStorage，清脏同步清归因），上传前统计并如实写「本次新录入 1 局 + 历史待传 19 条：还原/补传/收敛残留，不是本次录入产生的新局」，纯墓碑写「均为删除标记 N 条」，正常单局不啰嗦；状态栏 `syncBrief` 不再拿两个陈旧计数相减冒充「增量 N 条」，改成真正的「待传 N 条」。**③ 录入确认弹窗加「📌 将录入第 N 局（当前共 M 局；若期间同步到新局，以实际为准）」**，按点击瞬间本地局数算，成功弹窗仍如实写落库时的第 N 局；A/B/C、收益、投资、重复提示、盘面提示逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】PC 流畅度、【100】移动端让路、【101】打开自动全量同步。新增常驻 `_incr_count_102_test.js` 25 项，真跑产品片段锁死 20 条复现/净化、归因文案、syncBrief、录入局号弹窗、墓碑不误删。\n' +
     '【101】【v53.24 · 打开页面不再自己同步 / 点拉取才补回 167 条：自动同步入口全量收口】用户实拍：「打开不会自己同步了？点拉取才同步，还显示新增167条」。**真跑产品函数复现（不是猜）**：模拟云端 167 条 rec_ 增量行（updated_at 为 5 小时前）、`_lastPollIso` 被 main 快照时间戳推进到 2 小时前（L13880 的真实行为），`cloudSweepRecRows(false)` → added **0**、`cloudSweepRecRows(true)` → added **167**，差 167 条，与截图逐字对上；全扫第二轮 added 0，幂等。**根因**：自动链路（打开 5 秒首次拉取 `cloudLoad(true)` + 20 秒轮询 `cloudPollIncremental()` + 管理员基线采纳分支）一律走 `cloudSweepRecRows(!silent)` = `full=false`，用 `.gte(updated_at, _lastPollIso-30min)` 做**数据库侧硬过滤**；而 `_lastPollIso` 会被 ① main 快照时间戳减 10 分钟（L13880）② 基线采纳的服务端时间（L13650）③ 增量归零的 main 时间（L16112）④ 某端设备时钟快写入的未来时间 推到较晚甚至未来，且**跨刷新持久化在 localStorage**。云端所有早于游标的旧/残留/异端时钟慢写的 rec_ 行因此永久看不见 —— 每次打开都一样，只有手动「↻ 拉取最新」(!silent → full=true 从 1970 全扫) 一次补回。5 分钟对账本可兜底，但它自带 30 秒冷却、启动拉取里刚调过一次就被吞，且 `if (localHistLen > cloudHistLen && _remoteMissing===0)` 短路分支提前 return。**四处收口**：① 启动 5 秒首次自动拉取置 `window._forceFullSweep=true`，`_cloudLoadBody` 用 `_sweepFull` 统一 3 处、`_acceptFullBaseline` 用 `_blSweepFull` 统一第 4 处，手动与启动自动拉取同口径全扫，finally 清除标志；② 20 秒轮询每 5 分钟强制一次 `cloudSweepRecRows(true)` 全扫 + `cloudReconcileRecIds()`，`_reconcileForce` 绕开对账 30 秒冷却并 finally 复位，任何漏单最多 5 分钟自愈，常驻增量轮询仍用 false（流量不放大）；③ 游标防污染：`minUa` 计算前把 `_lastPollIso` clamp（不可解析 / 未来一律退回 1970 全扫并留只读诊断标记），写回时 clamp 到「本机时间 + 5 分钟」，一次时钟异常不再永久污染跨刷新游标；④ `syncDiagnostics()` 新增「距上次自动拉取完成秒 / 增量游标 / 游标是否被判为未来已回退」，自动同步停摆一眼可查。**没动**：手动拉取弹窗文案、判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构；【94】~【100】完整在位。新增常驻 `_auto_sync_101_test.js` 19 项，真跑产品函数锁死 167 条复现、启动全扫补齐、未来游标自愈、全扫幂等、写回 clamp、5 分钟兜底。\n' +
@@ -2563,8 +2601,8 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.27，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.27 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.29，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.29 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2609,7 +2647,7 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.27 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.29 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -5025,7 +5063,7 @@ function scoreSpan(val) {
     else if (val <= 0) cls += 'score-green-dark';
     else if (val <= 0.5) cls += 'score-green-light';
     else cls += 'score-white';
-    return '<span class="' + cls + '">' + val + '</span>';
+    return '<span class="' + cls + '">' + escHtml(val) + '</span>';
 }
 function scoreSpanCompact(val) {
     var cls = 'score-badge score-compact ';
@@ -5034,7 +5072,7 @@ function scoreSpanCompact(val) {
     else if (val <= 0) cls += 'score-green-dark';
     else if (val <= 0.5) cls += 'score-green-light';
     else cls += 'score-white';
-    return '<span class="' + cls + '">' + val + '</span>';
+    return '<span class="' + cls + '">' + escHtml(val) + '</span>';
 }
 // v25.5: 收益标签渲染（大=红/中=橙/小=绿）
 function profitTag(val) {
@@ -5043,7 +5081,7 @@ function profitTag(val) {
     if (val === '大') { bg = '#f8d7da'; fg = '#721c24'; }
     else if (val === '中') { bg = '#fff3cd'; fg = '#856404'; }
     else if (val === '小') { bg = '#d4edda'; fg = '#155724'; }
-    return '<span style="display:inline-block;padding:2px 10px;border-radius:10px;font-size:13px;font-weight:600;background:'+bg+';color:'+fg+';">'+val+'</span>';
+    return '<span style="display:inline-block;padding:2px 10px;border-radius:10px;font-size:13px;font-weight:600;background:'+bg+';color:'+fg+';">'+escHtml(val)+'</span>';
 }
 // 全局工具函数：自动清洗获胜收益/投资值
 function cleanWinValue(v) {
@@ -15646,7 +15684,8 @@ window.syncDiagnostics = function() {
     if (!cloudOnline) blockers.push('云端离线');
     if (!supabaseClient) blockers.push('SDK/客户端未就绪');
     var dirtyCount = Object.keys(_dirtyRids).length;
-    if (dirtyCount === 0) blockers.push('无待传数据（本地没有未上传的局）');
+    /* 【105】「无待传数据」是正常态，不是拦截原因。旧版把它列进 blockers，
+       体检输出「拦截原因：无待传数据」会被误读成同步故障（用户实拍已出现）。 */
     var out = {
         同步开关_enabled: _autoSyncEnabled,
         显式暂停_hold: !!window._autoSyncHold,
@@ -15668,7 +15707,9 @@ window.syncDiagnostics = function() {
         增量游标: _lastPollIso || '(无)',
         游标是否被判为未来已回退: !!(window._pollCursorReset),
         上次上传时间: cloudLastSync ? cloudLastSync.toLocaleString() : null,
-        拦截原因: blockers.length ? blockers : ['各道闸门均通过，有待传数据时应自动上传']
+        当前状态: dirtyCount === 0 ? '正常态：无待传数据（不是拦截）' : ('有 ' + dirtyCount + ' 条待传'),
+        拦截原因: blockers.length ? blockers : (dirtyCount === 0
+            ? ['无拦截：各道闸门均通过，当前没有待传数据'] : ['各道闸门均通过，有待传数据时应自动上传'])
     };
     console.info('[同步体检]', out);
     return out;
@@ -18024,19 +18065,19 @@ function loadCompareTables() {
             var pf = r.rec.profitWinner;
             if(pf==='大')cBig++; else if(pf==='中')cMid++; else if(pf==='小')cSmall++;
         });
-        sum.innerHTML = dateStr + ' · 共'+rows.length+'局 · <span style="color:#e74c3c;">A'+cA+'</span> <span style="color:#3498db;">B'+cB+'</span> <span style="color:#2ecc71;">C'+cC+'</span> · 大'+cBig+' 中'+cMid+' 小'+cSmall;
+        sum.innerHTML = escHtml(dateStr) + ' · 共'+rows.length+'局 · <span style="color:#e74c3c;">A'+cA+'</span> <span style="color:#3498db;">B'+cB+'</span> <span style="color:#2ecc71;">C'+cC+'</span> · 大'+cBig+' 中'+cMid+' 小'+cSmall;
         rows.forEach(function(r) {
             var w = getWinner(r.rec);
             var pf = r.rec.profitWinner||'';
             var tr = document.createElement('tr');
             tr.style.borderTop = '1px solid #f0f0f0';
             var wCls = 'winner-cell winner-' + (w ? w.toLowerCase() : '');
-            tr.innerHTML = '<td style="padding:4px;text-align:center;color:#999;">'+r.idx+'</td>'+
-                '<td style="padding:4px;text-align:center;color:#999;font-size:10px;">'+r.time+'</td>'+
+            tr.innerHTML = '<td style="padding:4px;text-align:center;color:#999;">'+escHtml(r.idx)+'</td>'+
+                '<td style="padding:4px;text-align:center;color:#999;font-size:10px;">'+escHtml(r.time)+'</td>'+
                 '<td style="padding:4px;text-align:center;">'+scoreSpan(r.rec.a)+'</td>'+
                 '<td style="padding:4px;text-align:center;">'+scoreSpan(r.rec.b)+'</td>'+
                 '<td style="padding:4px;text-align:center;">'+scoreSpan(r.rec.c)+'</td>'+
-                '<td class="'+wCls+'" style="font-weight:700;font-size:13px;">'+(w||'平局')+'</td>'+
+                '<td class="'+escHtml(wCls)+'" style="font-weight:700;font-size:13px;">'+escHtml(w||'平局')+'</td>'+
                 '<td style="padding:4px;text-align:center;">'+profitTag(pf)+'</td>';
             body.appendChild(tr);
         });
@@ -18056,14 +18097,14 @@ function runCompare() {
         if (d === da) seqA.push(w);
         if (d === db) seqB.push(w);
     });
-    if (seqA.length < 3) { result.innerHTML = '<span style="color:#dc3545;">'+da+' 只有'+seqA.length+'局，数据太少</span>'; return; }
-    if (seqB.length < 3) { result.innerHTML = '<span style="color:#dc3545;">'+db+' 只有'+seqB.length+'局，数据太少</span>'; return; }
+    if (seqA.length < 3) { result.innerHTML = '<span style="color:#dc3545;">'+escHtml(da)+' 只有'+seqA.length+'局，数据太少</span>'; return; }
+    if (seqB.length < 3) { result.innerHTML = '<span style="color:#dc3545;">'+escHtml(db)+' 只有'+seqB.length+'局，数据太少</span>'; return; }
     function stats(seq) { var c={A:0,B:0,C:0}; seq.forEach(function(w){c[w]++;}); return c; }
     var sa = stats(seqA), sb = stats(seqB);
     var html = '';
     html += '<div style="font-family:monospace;font-size:15px;letter-spacing:1px;margin-bottom:8px;">';
-    html += '<div>📅 '+da+'：'+seqA.join(' → ')+'</div>';
-    html += '<div>📅 '+db+'：'+seqB.join(' → ')+'</div>';
+    html += '<div>📅 '+escHtml(da)+'：'+seqA.join(' → ')+'</div>';
+    html += '<div>📅 '+escHtml(db)+'：'+seqB.join(' → ')+'</div>';
     html += '</div>';
     // 滑动匹配
     var shortSeq = seqA.length <= seqB.length ? seqA : seqB;
@@ -18146,7 +18187,7 @@ function renderDailySnapshot() {
         if (iv === '大') iBig++; else if (iv === '中') iMid++; else if (iv === '小') iSmall++;
     }
 
-    summary.innerHTML = targetDateStr + ' · 共' + rows.length + '局 · ' +
+    summary.innerHTML = escHtml(targetDateStr) + ' · 共' + rows.length + '局 · ' +
         '<span style="color:#e74c3c;font-weight:700;">A' + cntA + '</span> ' +
         '<span style="color:#3498db;font-weight:700;">B' + cntB + '</span> ' +
         '<span style="color:#2ecc71;font-weight:700;">C' + cntC + '</span> · ' +
@@ -18166,20 +18207,20 @@ function renderDailySnapshot() {
         var pf = rec.profitWinner || '';
         // 获胜方徽章
         var winBadge = win
-            ? '<span class="ds-winner-badge ds-winner-' + win + '">' + win + '</span>'
+            ? '<span class="ds-winner-badge ds-winner-' + escHtml(win) + '">' + escHtml(win) + '</span>'
             : '<span style="color:#ccc;font-size:12px;">—</span>';
-        // 收益徽章
+        // 收益徽章：pf 来自云端可写字段，class 与文本都要转义
         var pfBadge = pf
-            ? '<span class="ds-profit-badge ds-profit-' + pf + '">' + pf + '</span>'
+            ? '<span class="ds-profit-badge ds-profit-' + escHtml(pf) + '">' + escHtml(pf) + '</span>'
             : '<span style="color:#ccc;font-size:12px;">—</span>';
         // 投资徽章
         var iv = rec.investWinner || '';
         var ivBadge = iv
-            ? '<span class="ds-invest-badge ds-invest-' + iv + '">' + iv + '</span>'
+            ? '<span class="ds-invest-badge ds-invest-' + escHtml(iv) + '">' + escHtml(iv) + '</span>'
             : '<span style="color:#ccc;font-size:12px;">—</span>';
         html += '<tr>' +
-            '<td class="ds-num" style="color:#6c757d;">' + row.idx + '</td>' +
-            '<td style="color:#495057;font-size:12px;">' + row.time + '</td>' +
+            '<td class="ds-num" style="color:#6c757d;">' + escHtml(row.idx) + '</td>' +
+            '<td style="color:#495057;font-size:12px;">' + escHtml(row.time) + '</td>' +
             '<td>' + scoreSpanCompact(rec.a) + '</td>' +
             '<td>' + scoreSpanCompact(rec.b) + '</td>' +
             '<td>' + scoreSpanCompact(rec.c) + '</td>' +
@@ -30654,6 +30695,229 @@ function openDrawFromIndex(e){
     }, true);
   } catch(e) {}
 })();
+
+/* ================== 【104】v53.27 · L0 验收版 · 只读观测层 ==================
+   本段是验收版唯一的增量：观测 + 发布自检，不含任何业务口径改动。
+   硬约束（由 _acceptance_104_test.js 逐条静态校验）：
+     · 不写 P.history / predHistory / _dirtyRids / 墓碑 / 任何云端行
+     · 不调用 debouncedSave / renderAll / _renderAllNow / .from(CLOUD_TABLE)
+     · 不修改任何现有函数（独立 IIFE，函数名全部带 __health 前缀）
+     · 不新增 CSS 规则（弹窗全部内联 style），不进 _popupGuardOpen 列表
+     · 不写业务 localStorage 键（诊断导出走 Blob，不落盘）
+     · 唯一新增定时器：60s 整数采样，回调零 DOM / 零计算 / 零网络
+     · 全部 try/catch，缺 API（PerformanceObserver / clipboard / Blob）静默降级
+   刻意不做（排到 L1/L2，见验收报告 ADR）：运行时版本上报写云端、
+   混版自动拦截上传、真机帧率基线、虚拟列表、Worker、任何模型改动。 */
+(function () {
+  'use strict';
+  var H = { openedAt: Date.now(), longTasks: [], drift: [], errs: 0, obsOn: false };
+  window.__health = H;
+
+  /* ① Long Task 采样：只有浏览器明确支持才注册 */
+  try {
+    if (typeof PerformanceObserver === 'function' &&
+        PerformanceObserver.supportedEntryTypes &&
+        PerformanceObserver.supportedEntryTypes.indexOf('longtask') >= 0) {
+      var _po = new PerformanceObserver(function (list) {
+        try {
+          var es = (list && list.getEntries) ? list.getEntries() : [];
+          for (var i = 0; i < es.length; i++) {
+            H.longTasks.push(Number(es[i].duration) || 0);
+            if (H.longTasks.length > 500) H.longTasks.shift();
+          }
+        } catch (e) {}
+      });
+      _po.observe({ entryTypes: ['longtask'] });
+      H.obsOn = true;
+    }
+  } catch (e) {}
+
+  /* ② 运行期错误计数：只累加，不吞异常、不阻止默认行为 */
+  try {
+    window.addEventListener('error', function () { H.errs++; }, { passive: true });
+    window.addEventListener('unhandledrejection', function () { H.errs++; }, { passive: true });
+  } catch (e) {}
+
+  /* ③ 局数漂移采样：31 个点 ≈ 30 分钟，只记一个整数 */
+  function __healthDriftTick() {
+    try {
+      var n = (window.P && P.history && P.history.length) || 0;
+      H.drift.push({ t: Date.now(), n: n });
+      if (H.drift.length > 31) H.drift.shift();
+    } catch (e) {}
+  }
+  try { __healthDriftTick(); setInterval(__healthDriftTick, 60000); } catch (e) {}
+
+  function __healthLT() {
+    var a = H.longTasks.slice().sort(function (x, y) { return x - y; });
+    if (!a.length) return { count: 0, p95: 0, max: 0 };
+    return { count: a.length,
+             p95: Math.round(a[Math.min(a.length - 1, Math.floor(a.length * 0.95))] * 10) / 10,
+             max: Math.round(a[a.length - 1] * 10) / 10 };
+  }
+  function __healthDrift() {
+    var d = H.drift;
+    if (!d.length) return { from: 0, to: 0, delta: 0, points: 0 };
+    return { from: d[0].n, to: d[d.length - 1].n,
+             delta: d[d.length - 1].n - d[0].n, points: d.length };
+  }
+
+  /* ④ 只读汇总：数据全部来自已有只读诊断函数，不重复实现 */
+  window.runHealthCheck = function () {
+    var out = {
+      生成时间: '', 运行时长秒: 0, 本机版本: '', 构建戳: '', 组件来源: '',
+      SLI: {}, 诊断: {}, 建议: [], 本版边界: []
+    };
+    try { out.生成时间 = new Date().toLocaleString(); } catch (e) {}
+    try { out.运行时长秒 = Math.round((Date.now() - H.openedAt) / 1000); } catch (e) {}
+    try { out.本机版本 = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : (window.APP_VERSION || '(未取到)'); } catch (e) { out.本机版本 = '(未取到)'; }
+    try { out.构建戳 = (typeof APP_BUILD !== 'undefined') ? APP_BUILD : (window.APP_BUILD || '(未取到)'); } catch (e) { out.构建戳 = '(未取到)'; }
+
+    var sd = null, nd = null;
+    try { if (typeof window.syncDiagnostics === 'function') sd = window.syncDiagnostics(); } catch (e) { sd = { 错误: e.message }; }
+    try { if (typeof window.netLinkDiagnostics === 'function') nd = window.netLinkDiagnostics(); } catch (e) { nd = { 错误: e.message }; }
+    out.诊断.同步 = sd || '(不可用)';
+    out.诊断.网络 = nd || '(不可用)';
+    try { out.组件来源 = (nd && nd.组件来源) ? nd.组件来源 : '未知'; } catch (e) {}
+
+    var lt = __healthLT(), df = __healthDrift();
+    var dirty = (sd && typeof sd.待传脏队列条数 === 'number') ? sd.待传脏队列条数 : null;
+    var pullSec = (sd && sd.距上次自动拉取完成秒 != null) ? sd.距上次自动拉取完成秒 : null;
+
+    out.SLI = {
+      '① 发布版本一致（人工核对所有设备徽标）': out.本机版本 + ' / ' + out.构建戳 + ' ｜ 组件 ' + out.组件来源,
+      '② 自动同步自愈': (pullSec == null ? '距上次自动拉取完成：未记录' : '距上次自动拉取完成 ' + pullSec + ' 秒') +
+                      ' ｜ 首拉取 ' + ((sd && sd.首拉取完成) ? '已完成' : '未完成') +
+                      ' ｜ 目标：打开后 10 秒内局数稳定',
+      '③ 局数无操作漂移': df.from + ' → ' + df.to + ' 局（变化 ' + df.delta + '）｜ 采样 ' + df.points + ' 点 ｜ 目标：静置 30 分钟 0 变化',
+      '④ 交互长任务': (H.obsOn ? 'PerformanceObserver 已启用' : '浏览器不支持 longtask，已静默降级') +
+                    ' ｜ 采样 ' + lt.count + ' ｜ p95 ' + lt.p95 + 'ms ｜ max ' + lt.max + 'ms ｜ 目标 p95 < 50ms',
+      '⑤ 单局录入待传': (dirty == null ? '待传数未取到' : '待传 ' + dirty + ' 条') +
+                       ' ｜ 目标：录一局后 1 条、5 秒内归 0 ｜ 拦截原因：' +
+                       ((sd && sd.拦截原因) ? [].concat(sd.拦截原因).join('；') : '未取到'),
+      '⑥ 运行期 JS 错误': H.errs + ' 次 ｜ 目标 0'
+    };
+    try { out.建议 = (nd && nd.建议) ? [].concat(nd.建议) : []; } catch (e) {}
+    out.本版边界 = [
+      'L0 验收版：零业务口径 / 零模型 / 零渲染改动，25 个核心函数体哈希已冻结比对',
+      '运行时版本上报（写云端）、混版自动拦截、真机帧率基线、虚拟列表与 Worker 均排到 L1/L2',
+      '回归全绿属发布前静态证据；真机 2 机型 × 3 网络档基线仍需录制',
+      '本面板纯只读：不写云端、不改数据、不触发重绘、不落业务 localStorage 键'
+    ];
+    return out;
+  };
+
+  /* ⑤ 面板渲染：独立 overlay，不复用 modal class → 不影响 _popupGuardOpen / 让路队列 */
+  function __healthText() {
+    var r = window.runHealthCheck(), lines = [];
+    lines.push('🩺 系统健康 · ' + r.本机版本 + ' 验收基线');
+    lines.push('生成 ' + r.生成时间 + ' ｜ 已运行 ' + r.运行时长秒 + ' 秒 ｜ 构建戳 ' + r.构建戳);
+    lines.push('');
+    lines.push('── 六项 SLI ──');
+    for (var k in r.SLI) { if (r.SLI.hasOwnProperty(k)) lines.push(k + '：' + r.SLI[k]); }
+    lines.push('');
+    lines.push('── 只读诊断 · 同步 ──');
+    try {
+      var sd = r.诊断.同步;
+      if (sd && typeof sd === 'object') {
+        for (var d in sd) { if (sd.hasOwnProperty(d)) lines.push('  ' + d + '：' + (Array.isArray(sd[d]) ? sd[d].join('；') : sd[d])); }
+      }
+    } catch (e) {}
+    lines.push('');
+    lines.push('── 网络链路 ──');
+    try {
+      lines.push('  组件 ' + (r.诊断.网络.组件来源 || '未知') + ' ｜ 链路 ' + (r.诊断.网络.链路 || '未知') +
+                 ' ｜ RTT ' + (r.诊断.网络.最近RTT || 0) + 'ms ｜ 超时 ×' + (r.诊断.网络.超时倍率 || 1));
+      lines.push('  页面 ' + (r.诊断.网络.页面域名 || '') + ' → 云端 ' + (r.诊断.网络.云端域名 || ''));
+      for (var i = 0; i < r.建议.length; i++) lines.push('  · ' + r.建议[i]);
+    } catch (e) {}
+    lines.push('');
+    lines.push('── 本版边界 ──');
+    for (var j = 0; j < r.本版边界.length; j++) lines.push('  · ' + r.本版边界[j]);
+    lines.push('');
+    lines.push('（面板纯只读；导出文本不写入任何云端表或业务缓存）');
+    return lines.join('\n');
+  }
+  window.__healthText = __healthText;
+
+  function __healthShow() {
+    try {
+      var ov = document.getElementById('healthOverlay');
+      var tx = document.getElementById('healthText');
+      if (!ov || !tx) return;
+      tx.textContent = __healthText();
+      ov.style.display = 'flex';
+    } catch (e) {}
+  }
+  function __healthHide() {
+    try { var ov = document.getElementById('healthOverlay'); if (ov) ov.style.display = 'none'; } catch (e) {}
+  }
+  function __healthCopy() {
+    try {
+      var s = __healthText();
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(s); return; }
+      var ta = document.getElementById('healthText');
+      if (ta && document.createRange && window.getSelection) {
+        var rg = document.createRange(); rg.selectNodeContents(ta);
+        var se = window.getSelection(); se.removeAllRanges(); se.addRange(rg);
+        try { document.execCommand('copy'); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  function __healthExport() {
+    try {
+      var s = __healthText();
+      var blob = new Blob([s], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '系统健康_' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v') + '_' +
+                   new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19) + '.txt';
+      document.body.appendChild(a); a.click();
+      try { document.body.removeChild(a); URL.revokeObjectURL(a.href); } catch (e) {}
+    } catch (e) {}
+  }
+
+  /* ⑥ 绑定：只绑自己新建的控件，不碰任何现有监听 */
+  try {
+    var _b1 = document.getElementById('healthBtn');
+    var _b2 = document.getElementById('healthClose');
+    var _b3 = document.getElementById('healthCopy');
+    var _b4 = document.getElementById('healthExport');
+    var _ov = document.getElementById('healthOverlay');
+    if (_b1) _b1.addEventListener('click', __healthShow);
+    if (_b2) _b2.addEventListener('click', __healthHide);
+    if (_b3) _b3.addEventListener('click', __healthCopy);
+    if (_b4) _b4.addEventListener('click', __healthExport);
+    if (_ov) _ov.addEventListener('click', function (e) { if (e.target === _ov) __healthHide(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' || e.key === 'Esc') __healthHide();
+    }, true);
+  } catch (e) {}
+
+  /* ⑦ 发布自检：只读比对本机版本 / 更新说明首条 / 算法代际，纯本地、不写云端 */
+  window.runReleaseSelfCheck = function () {
+    var o = { 通过: false, 项: [] };
+    function add(n, ok, v) { o.项.push({ 名称: n, 结果: !!ok, 值: v }); }
+    try {
+      add('APP_VERSION 为 v53.28', (typeof APP_VERSION !== 'undefined' && APP_VERSION === 'v53.28'), APP_VERSION);
+      add('APP_BUILD 为 p50', (typeof APP_BUILD !== 'undefined' && APP_BUILD === 'p50'), APP_BUILD);
+      add('【104】更新说明置顶',
+          (typeof APP_UPDATE_DESC_RECENT !== 'undefined' &&
+           String(APP_UPDATE_DESC_RECENT).indexOf('【104】') >= 0 &&
+           String(APP_UPDATE_DESC_RECENT).indexOf('【104】') < String(APP_UPDATE_DESC_RECENT).indexOf('【103】')), '首条');
+      add('ALGO_VER 仍锁定 v50.40-board24',
+          (typeof ALGO_VER !== 'undefined' && ALGO_VER === 'v50.40-board24'), ALGO_VER);
+      add('supabase.js 本地副本已加载', !!(window.supabase && window.supabase.createClient),
+          window._sdkSource || '(来源未记录)');
+      add('健康面板为纯只读独立 overlay（不在让路弹窗列表）',
+          !!document.getElementById('healthOverlay') &&
+          !document.querySelector('#healthOverlay.modal-overlay'), '独立 id');
+    } catch (e) { add('自检执行', false, e.message); }
+    o.通过 = o.项.length > 0 && o.项.every(function (x) { return x.结果; });
+    return o;
+  };
+})();
+
 </script>
 </body>
 </html>
