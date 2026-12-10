@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v53.29（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v53.35（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -914,12 +914,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.29</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.35</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.29 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.35 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.29 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.35 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1148,6 +1148,7 @@ for delete to anon using (
 </div>
 <div class="excel-tip"><span class="ico" aria-hidden="true" style="background-color:#F9A825">✦</span> Excel格式：列名含A/商会A、B/商会B、C/商会C（值0/0.5/1/2/3）；可选"日期"列（如"8月25日"）+"时间"列（如"15:00-16:00"或"15:00-15:30"），或合并的"时间段"列；<strong>收益列支持：获胜的商会收益、A收益、B收益、C收益（值大/中/小）；投资列支持：获胜投资 / 资金 / 通宝 / 本金（值大/中/小）；商会列也支持盐行/宝阁/粮堂；日期支持分组行写法</strong>；无时间列时自动按导入时间往前推算（按当前局间隔：半小时/一小时）；导入时可选择增量/追加/覆盖三种模式</div>
 <div id="importStatus" class="import-status"></div>
+<div id="importFileProgressWrap" style="display:none;margin:8px 0 4px;padding:9px 12px;background:#f4f7ff;border:1px solid #d6e0ff;border-radius:8px;"><div style="height:9px;background:#e3e9f5;border-radius:5px;overflow:hidden;"><div id="importFileProgressFill" style="height:100%;width:0%;background:linear-gradient(90deg,#4a6cf7,#00a878);border-radius:5px;transition:width .18s;"></div></div><div id="importFileProgressText" style="font-size:12px;color:#3a4a7a;margin-top:6px;text-align:center;font-weight:600;">0% · 准备中</div></div>
 </div>
 <div class="prediction-section">
 <h2 class="section-title">下一局预测</h2>
@@ -2490,13 +2491,18 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v53.29';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v53.35';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
   var APP_BUILD = 'p50';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v53.29 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
-    '【105】【v53.28 · L1 全量审计收口：3 个确凿缺陷 + 发布门禁修复】用户要求「全部过一遍，要求不要有bug」。这轮把 84 套活跃回归、五端语法、全局重名、危险 API、版本锚点、冻结 25 项核心函数体哈希、真实 Chrome 长任务全部重跑，再逐条查嫌疑，只认跑出来的证据。**查出 3 个确凿缺陷**：①【P1·安全】页面「三步开通」textarea 里的建表 SQL 把 DELETE 写成 `using(true)` 全开，任何人可删 `id="main"` 主快照，与产品自己「勿用 using(true) 全开」的警告自相矛盾；同模板 `access_control` 的 ac_* 策略让 anon 可读写授权表，设备授权只靠前端校验。现把 DELETE 改为受管前缀限定（rec_ / elog_ / ilog_ / olog_ / backup_ / susubak_），并在弹窗里补一段可复制的「已建表策略修正 SQL」与授权表风险说明。**必须讲清**：改前端文件不会自动改已建好的表，旧表需管理员在 Supabase SQL Editor 执行一次修正片段；授权表收紧属认证层工程（R4），前端无法修补，不假装修好。②【P1·XSS】两日对比与当日快照把来自云端可写 rec_ 行的 timeSlot / profitWinner / investWinner / a,b,c / 局号 / 日期 直接拼进 innerHTML 未转义；【86】只修了导入预览 3 处、【50.36】修了操作日志，这两张表漏了。现 scoreSpan / scoreSpanCompact / profitTag 一处收口转义，两日对比 6 处、当日快照 8 处（含徽章 class 属性）全部走 escHtml，合法值输出逐字不变。③【P3·误导】syncDiagnostics() 把「无待传数据」列进「拦截原因」，用户实拍体检截图因此误读成同步故障；现移到独立的「当前状态」，无拦截时如实写「无拦截：各道闸门均通过，当前没有待传数据」。**另修交付体系缺陷**：工作区 106 个脚本里混着 22 个历史片段存档 _chk_*（直接 node 跑报 window is not defined），此前「85 套全绿」没有可复现的权威清单；新增 _audit_gate.js 只跑 84 套活跃 *_test.js，判据改为退出码 + 行首失败断言 + 「N 通过 / M 失败」，存档明确不计入门禁。**冻结窗口例外说明**：按 v53.27 定的 72h 冻结制度本不应发版，本轮因 P1 安全缺陷例外放行，且改动为零业务口径（SQL 文本、HTML 转义、诊断文案），不碰判重 / 导入 / 预测 / 云同步协议 / 渲染链；25 项冻结核心函数体重新抽取比对仍 25/25 全等，ALGO_VER 仍 v50.40-board24。**没做的**：P.predict() 单次约 392ms 与 renderHistory 百行 innerHTML 约 289ms 是真实 Chrome 测出的结构性性能剩余，不是 bug，排 v53.29 等真机 Long Task p95 后单版单因处理；Web Worker / 虚拟列表 / 认证层 / 模型改动一律不动。**版本策略（刻意不升构建戳）**：APP_VERSION 升 v53.28 供多设备用徽标区分；APP_BUILD / SUSU_BUILD / DRAW_BUILD 三端统一保持 p50 —— 本轮 susu / draw 零改动，若单升 index 的构建戳会同时打破「三端构建戳同版」「draw 门禁片段可逆」「独立业务基准」三份既有强契约，收益为零、代价是十几个卷子失真。**验证**：85/85 活跃回归全绿（新增 _audit_fix_105_test.js 28 项）、五端语法 21+1+2 块全过、25 项冻结核心函数体 25/25 逐字节一致、真 Chrome 加载长任务 p95 397ms 与上一版 385ms 持平未回退。susu.html、draw.html、supabase.js、xlsx.bundle.js 本轮全部零字节改动（已用 v53.27 回滚点 sha256 逐字节校验），按用户「只提供需要上传更新的文件」的偏好，本轮只交 index.html 一个文件。新增 rollback_v53.27.json 作为回滚点、_audit_gate.js 作为权威回归清单（22 份 _chk_* 历史片段存档明确不计入门禁）。**不签发「零 bug」**：真机弱网并发、GPU 合成层、iOS 惯性、多设备混版仍不在静态与 headless 验证范围内。\n' +
+  var APP_UPDATE_DESC_RECENT = 'v53.35 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
+    '【110】【v53.34 · 导入全程有进度条（选文件→读取→解析→确认→落库）】用户反馈「导入要有进度条」。**实查**：弹窗内 `importProgressWrap` 一直存在，但只在点「确认导入」之后才 show；选完文件到预览弹窗出现之间只有 `importStatus` 一行空白状态，而 `XLSX.read` 与逐行校验是同步长任务，几千行 / 几 MB 的 Excel 会阻塞主线程数秒且界面零反馈，观感就是「点了没反应 / 没有进度条」。**修法（只动 index，纯 UI 反馈层）**：① 新增页面级 `importFileProgressWrap`（条 + 百分比 + 阶段文字），选文件即显示 0%；② 两个 FileReader 接 `onprogress`，按真实字节给出 0~60% 读取进度；③ 读完后写「正在解析 Excel（N MB），大文件界面可能短暂无响应」，并让出一帧（setTimeout 0）再跑同步解析 —— 不让出帧的话文字根本画不出来，这是关键一步；④ 解析完成自动收起，状态栏写「已解析 N 行，请选择导入方式」；解析失败立即收起并保留原错误弹窗；⑤ 确认后的弹窗内进度条补百分比前缀（增量按 100 局/批、全量按 200 局/批逐批更新），落库完成仍写 100% 与结果明细。CSV 与 Excel 两条分支同口径。**零改动**：导入判定、锚定规则、四种模式分发、落库数据、`IMPORT_MIN_ANCHOR/IMPORT_ANCHOR_LEN` 常量、判重口径、`openImportModal` 的预览结论、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：页面级进度条覆盖的是「读取 + 解析」阶段（读取有真实字节百分比，解析因同步执行只给阶段文案，不假装逐行百分比）；真正的逐局百分比在确认后的弹窗内进度条。\n' +
+  '【109】【v53.33 · 空库点导入「不弹窗」：三入口统一走导入弹窗，删掉静默首次建库分支】用户清空成 0 局后反馈「点击导入不弹窗了啊」。**真因（读源码定位，不是猜）**：Excel / CSV / 剪贴板三处解析完都写的是 「若 P.history.length 大于 0 则 openImportModal，否则直接 P.clearAll 加分批 addRecord 静默建库」。0 局时走 else：没有导入方式弹窗、没有确认、没有进度条，只有状态栏一行 15 秒绿字；几千局分批跑几秒到几十秒，观感就是「点了没反应 / 不弹窗」。这也让【108】那条空库引导文案永远看不到 —— 它只在 openImportModal 里，而 0 局压根不调用。上一轮我让用户「直接点确认导入」，但弹窗根本不会打开，是错的，本轮一并更正。**顺带查出两个确凿缺陷**：① 三个静默分支都在 P.clearAll() 之后才取 P.modelWeights 赋给新 Predictor，权重已被重置成默认值（v50.16 在覆盖导入修过，首次导入漏了）；② 三入口行为不一致，非空库弹窗、空库静默，用户换入口就迷惑。**修法**：三处 else 分支整段删除，统一总是 openImportModal。0 局时 alignByTail 返回 reason=empty，弹窗走【108】专属引导（如实写明系统 0 局、这不是文件错误、已自动切追加导入），确认按钮可用、显示文件 N 局；点确认后 confirmImport 的 append 分支 hist = P.history.slice().concat(importRecs) = 0 + N = N，且 _preWeights 提前快照、追加前自动快照、进度条、finishImport 结果弹窗全部在位，结果与原静默建库逐位一致。真跑验证 0 局加 5 行得 5 局、非空库拼接不回归。**零改动**：导入判定 / 锚定规则 / 四种模式分发 / IMPORT_MIN_ANCHOR / IMPORT_ANCHOR_LEN / 判重口径 / 预测算法与权重 / ALGO_VER / 云同步协议 / 数据结构；susu.html、draw.html、supabase.js、xlsx.bundle.js 逐字节未动。**边界**：旧版（含 v53.32）选完文件后数据其实已经静默写入了，只是没弹窗 —— 先看历史表局数，别重复点；部署本版后才有弹窗与确认。导入完成仍需点一次「☁️ 全量上传（管理员）」固化云端基线（清空时同步暂停跨刷新持久化，云端 main 仍是 0 局）。\n' +
+  '【108】【v53.32 · 空库后「导入不了」：诊断把「系统没数据」伪装成「文件错了」】用户刚把数据全部清除成 0 局后反馈「导入不了」。**真跑产品判定复现**：`alignByTail` 在 histLen=0 时先于 too-few 命中 `!tail.length` 分支，返回 `{matched:false, reason 为 empty，tailLen 为 0}`；预览走通用失败分支，红字显示「未在 Excel 中找到与系统最后 **0** 局 ABC 完全一致的连续记录，已禁止增量导入 / 常见原因：选错文件 / 请核对是否选错文件」，末尾还写「系统末局：无」。用户看到自然以为文件坏了、整个导入废了。**但代码此时已自动 `selectImportMode 切到追加导入`、确认按钮可用**，点一下「确认导入」就会走追加导入把整份文件按序建库 —— 功能没坏，是诊断把人拦住了。另核实：susu 页只有增量导入、空库时确认按钮 disabled 且无替代入口（其提示已写明「请到主系统先建库」），必须从主系统导入；清空 / 覆盖后 `_setImportHold()` 把同步暂停跨刷新持久化，云端 main 仍是 0 局，导入完成后必须点一次「☁️ 全量上传（管理员）」固化，否则数据只在本机、手动拉取也会被暂停态拦下。**修法（仅 index，纯诊断文案 + 一处展示态）**：`reason 为 empty 或 too-few` 走专属说明——如实写「系统当前 N 局、增量为什么需要末 10 局锚点、这不是文件错误」；明确写「已自动切换到追加导入，直接点确认导入即可把本文件 N 局全部写入」；给出完整全量导出时改选「覆盖导入」的分支；以及导完必须全量上传固化的警告。详情区标题改为绿色正向引导、不再挂红色失败态。**零改动**：导入判定、锚定规则、落库流程、四种模式分发、`IMPORT_MIN_ANCHOR/IMPORT_ANCHOR_LEN` 常量、判重口径、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：这不是「增量导入在空库能用」——按定版规则它仍不可用，也不该可用；本版只让用户不再被误导，并给出唯一正确入口。\n' +
+  '【107】【v53.31 · 云端 13 条残留行清不掉：全量归零把陈旧残留误判成「基线外新录」】用户实拍：「全部清除 0 条」后点全量上传，状态栏恒显示「全量 0 局 · 增量保留 13 条（基线外新录，下一轮同步会合并）（已清空 0 条旧增量行）」，反复清理、反复回来。**真因（读源码定位）**：`resetCloudIncrRows` 按 rid 判定，「rid 不在冻结基线、也不在本地墓碑」的云端数据行一律当成「其他端并发新录」保留。用户清空本地到 0 局后基线 rid 集合为空，13 条历史残留行全部命中这条保护分支 → 待删集合为空、deleted 恒为 0；归零还把拉取游标回退到这些行的最早时间，下一轮同步必然把它们补拉回来，形成「清不掉 / 总是多出 13 条」闭环。手动「清理云端历史增量行」按钮另有两个坑：固定 offset 分页在删除后行前移会漏行；DELETE 被 RLS 静默拦掉时没有兜底。**修法**：① 归零新增事务开始时刻 `txStartedAt`，用服务端 `updated_at` 区分——事务开始前 5 分钟之外就存在、rid 不在基线也不在墓碑的行判为「陈旧残留」直接删；窗口内 / 之后写入的仍是真并发新录，照常保留，防丢别端刚录的局。未传该参数的旧调用维持原行为，零回归。② 物理 DELETE 失败（含 PostgREST 返回成功但实际 0 行）时降级 写删除标记 写删除标记，各端同步认标记后不再回流，**不需要 DELETE 权限**；状态栏如实写「DELETE 未开放，已用删除标记固化 N 条」。③ 手动清理按钮改按 id 主键游标翻页 + 同款降级。④ 状态栏文案改成「本次上传窗口内其他端新录」，并单列「含陈旧残留 N 条」，不再让「下一轮同步会合并」这句永远不兑现。**没动**：判重口径、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构、25 项冻结核心函数体、susu/draw/supabase.js/xlsx.bundle.js（逐字节零改动）。**一句实话**：如果用户要的是立刻把云端清成 0，最快仍是 Supabase SQL Editor 执行 `delete from prediction_data where id 以 rec_ 开头`（SQL Editor 不受 anon RLS 限制）；本版修的是「以后再清不会再被误判保留、也不会回流」。\n' +
+  '【106】【v53.30 · 备份恢复「写回云端失败」不再让局数自己变】用户实拍：弹出「❌ 恢复写回云端失败：canceling statement due to statement timeout」，网速 0.74 KB/s。**真因（读源码定位，不是猜）**：恢复先落地本地（P.clearAll + 覆盖成备份局数），再把约 9 MB 的 main 快照用一条 upsert 写回云端；慢网 / Supabase 服务端 statement_timeout 会把这条语句掐断。旧版 catch 立即 endTx() 撤掉同步屏障，而云端 main 仍是旧的、残留 rec_ 行也没清 —— 20 秒轮询 / 管理员基线采纳下一轮就把旧数据拉回来覆盖刚恢复的本地，表现为「恢复失败后局数自己乱跳」，和【95】全量上传事务是同一类竞态的新入口。**修法**：① 云端固化解耦成后台可重试任务，指数退避 5/15/40/90/180/300 秒自动重试，失败不撤屏障、不谎报；② 新增独立的 _restoreCloudHold 屏障并持久化到 localStorage，_fullUploadTxActive() 一处接入即覆盖全部拉取/对账/自动固化让路点，页面刷新后仍保持，直到固化成功、管理员点「☁️ 全量上传」成功、或用户明确放弃才解除，绝不永久锁死；③ 去掉 9 MB upsert 的写后 .select() 回读（改为写完单独轻量读，读不到用本地时间兜底），缩短同一条服务端语句；④ 错误分类如实写明「服务端写入超时，不是数据损坏」+ 本地已恢复局数 + 慢网提示 + 自动重试次数，并在状态栏给「点此放弃云端固化」出口，不再让用户重复点「恢复」。**没动**：判重口径、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构、25 项冻结核心函数体、susu/draw/supabase.js/xlsx.bundle.js（逐字节零改动）。**如实说明**：如果链路真的只有 0.74 KB/s，写入 9 MB 主快照物理上难以完成，换 WiFi/流量后才能固化；Supabase 控制台可选执行 alter role authenticator set statement_timeout to 60s（不带引号亦可） 也能放宽服务端语句上限（非必须、可回滚）。\n' +
+  '【105】【v53.28 · L1 全量审计收口：3 个确凿缺陷 + 发布门禁修复】用户要求「全部过一遍，要求不要有bug」。这轮把 84 套活跃回归、五端语法、全局重名、危险 API、版本锚点、冻结 25 项核心函数体哈希、真实 Chrome 长任务全部重跑，再逐条查嫌疑，只认跑出来的证据。**查出 3 个确凿缺陷**：①【P1·安全】页面「三步开通」textarea 里的建表 SQL 把 DELETE 写成 `using(true)` 全开，任何人可删 `id="main"` 主快照，与产品自己「勿用 using(true) 全开」的警告自相矛盾；同模板 `access_control` 的 ac_* 策略让 anon 可读写授权表，设备授权只靠前端校验。现把 DELETE 改为受管前缀限定（rec_ / elog_ / ilog_ / olog_ / backup_ / susubak_），并在弹窗里补一段可复制的「已建表策略修正 SQL」与授权表风险说明。**必须讲清**：改前端文件不会自动改已建好的表，旧表需管理员在 Supabase SQL Editor 执行一次修正片段；授权表收紧属认证层工程（R4），前端无法修补，不假装修好。②【P1·XSS】两日对比与当日快照把来自云端可写 rec_ 行的 timeSlot / profitWinner / investWinner / a,b,c / 局号 / 日期 直接拼进 innerHTML 未转义；【86】只修了导入预览 3 处、【50.36】修了操作日志，这两张表漏了。现 scoreSpan / scoreSpanCompact / profitTag 一处收口转义，两日对比 6 处、当日快照 8 处（含徽章 class 属性）全部走 escHtml，合法值输出逐字不变。③【P3·误导】syncDiagnostics() 把「无待传数据」列进「拦截原因」，用户实拍体检截图因此误读成同步故障；现移到独立的「当前状态」，无拦截时如实写「无拦截：各道闸门均通过，当前没有待传数据」。**另修交付体系缺陷**：工作区 106 个脚本里混着 22 个历史片段存档 _chk_*（直接 node 跑报 window is not defined），此前「85 套全绿」没有可复现的权威清单；新增 _audit_gate.js 只跑 84 套活跃 *_test.js，判据改为退出码 + 行首失败断言 + 「N 通过 / M 失败」，存档明确不计入门禁。**冻结窗口例外说明**：按 v53.27 定的 72h 冻结制度本不应发版，本轮因 P1 安全缺陷例外放行，且改动为零业务口径（SQL 文本、HTML 转义、诊断文案），不碰判重 / 导入 / 预测 / 云同步协议 / 渲染链；25 项冻结核心函数体重新抽取比对仍 25/25 全等，ALGO_VER 仍 v50.40-board24。**没做的**：P.predict() 单次约 392ms 与 renderHistory 百行 innerHTML 约 289ms 是真实 Chrome 测出的结构性性能剩余，不是 bug，排 v53.29 等真机 Long Task p95 后单版单因处理；Web Worker / 虚拟列表 / 认证层 / 模型改动一律不动。**版本策略（刻意不升构建戳）**：APP_VERSION 升 v53.34 供多设备用徽标区分；APP_BUILD / SUSU_BUILD / DRAW_BUILD 三端统一保持 p50 —— 本轮 susu / draw 零改动，若单升 index 的构建戳会同时打破「三端构建戳同版」「draw 门禁片段可逆」「独立业务基准」三份既有强契约，收益为零、代价是十几个卷子失真。**验证**：85/85 活跃回归全绿（新增 _audit_fix_105_test.js 28 项）、五端语法 21+1+2 块全过、25 项冻结核心函数体 25/25 逐字节一致、真 Chrome 加载长任务 p95 397ms 与上一版 385ms 持平未回退。susu.html、draw.html、supabase.js、xlsx.bundle.js 本轮全部零字节改动（已用 v53.27 回滚点 sha256 逐字节校验），按用户「只提供需要上传更新的文件」的偏好，本轮只交 index.html 一个文件。新增 rollback_v53.27.json 作为回滚点、_audit_gate.js 作为权威回归清单（22 份 _chk_* 历史片段存档明确不计入门禁）。**不签发「零 bug」**：真机弱网并发、GPU 合成层、iOS 惯性、多设备混版仍不在静态与 headless 验证范围内。\n' +
     '【104】【v53.27 · L0 验收版：零业务改动，只做上线追平 + 可观测基线 + 发布管理】用户要求「出一版验收版」，并指出此前建议「不够全面、不够稳定、不够专业」。本版按项目负责人定稿的 L0 门禁执行，**零业务口径改动、零模型改动、零渲染改动、零云同步协议改动、零数据结构改动**，是 14 轮以来第一版纯验收版。**为什么需要这一版**：线上仍是 v53.12，本地已 v53.26，中间 14 轮修复一个都没上线；84 套回归全绿却连续报 bug，说明测试集与真实时序之间有系统性缺口；流畅度已连修多轮，边际收益递减且没有客观尺子。**本版只做三件事**：① 上线追平（发布 3 个文件 + 发布清单 + 回滚哈希留档）；② 只读观测层：新增「🩺 系统健康」按钮与独立 overlay，六项 SLI（版本一致 / 自动同步自愈 / 局数无操作漂移 / 交互长任务 p95 / 单局录入待传 / 运行期 JS 错误），`PerformanceObserver(\'longtask\')` 采集 p95 与 max，60 秒整数采样记录局数漂移，一键复制 / 导出诊断文本；数据全部复用已有 `syncDiagnostics()` / `netLinkDiagnostics()`，不重复实现；不写云端、不改数据、不进 `_popupGuardOpen` 让路列表、不落业务 localStorage 键、不新增 CSS 规则，缺 API（PerformanceObserver / clipboard / Blob）全部静默降级；③ 发布自检 `runReleaseSelfCheck()`（版本 / 构建戳 / 【104】置顶 / ALGO_VER 锁定 / SDK 本地副本 / overlay 独立性）。**可验证的零改动证据**：改动前把 25 个核心函数体（含 `class Predictor` 全量 188KB、`_gameContentSame`、`alignByTail`、`cloudSweepRecRows`、`_renderAllNow`、`renderHistory`、`_v49InertiaActive` 等）逐字节 sha256 冻结进 `_acceptance_104_test.js`，改动后重新抽取比对，全等即证明判重口径 / 导入锚定 / 预测算法 / 权重 / 同步协议 / 渲染链一字未动。**刻意不做（排到 L1/L2）**：运行时版本上报写云端、混版自动拦截上传、真机 2 机型×3 网络档帧率基线、虚拟列表、Web Worker、任何模型或 ALGO_VER 改动、认证层。**如实边界**：本版不签发「稳定」结论；六项 SLI 中真机 p95、30 分钟静置漂移、恢复演练需上线后由真机与运维补齐。新增常驻 `_acceptance_104_test.js`；生成 `验收报告_v53.27.md`（发布清单 / 回滚哈希 / 8 项门禁 / ADR / SLO / 负向清单）。susu 与 draw 仅随版升构建戳，业务逻辑零字节改动；supabase.js、xlsx.bundle.js 逐字节未动。\n' +
     '【103】【v53.26 · 移动端断触 / 划不动根治：抬手后惯性不再被误判停手】用户反馈「移动端经常出现断触，划不动的情况」。**真跑产品函数复现**（不是猜）：模拟 iOS 惯性滚动 —— 抬手后 touchmove 静默、scroll 稀疏每 180ms 一次 —— 旧逻辑在惯性期 14 个采样里 **5 次误判「停手」**、`is-scrolling` class 反复写 DOM **8 次**（设计宣称整段只写 2 次）、后台排队渲染被 flush **3 次**，每次都是 `renderAll` 整页重绘 + `renderHistory` 把 100 行表格 `innerHTML` 整体替换。iOS `-webkit-overflow-scrolling:touch` 的滚动层在内容被换掉时丢失触摸序列，表现就是「划着划着突然不跟手，要抬手重新划」。**根**：`_v49IsScrolling()` 用 100ms 窗口、`_v49OnScroll` 停手复查用 120ms，都短于惯性期稀疏 scroll 间隔；【99】用 touchmove 持续刷新只覆盖手指还在屏上的阶段，抬手后完全没有兜底。**四处收口**：① 新增惯性感知 `_v49InertiaActive()`，只有「确实滑动过（touchmove 位移>12）+ touchend/touchcancel」才激活 700ms 窗口，轻点与 PC 行为逐字不变；② `_v49IsScrolling` 惯性期用 320ms 长窗口且恒让路，`_v49OnScroll` 停手复查惯性期不 remove class、不 flush 渲染 —— 真跑修复后 **0 次误判 / classList 只写 2 次 / 惯性期 0 次 flush**，结束后照常停手并补跑 1 次，不丢界面更新；③ `_deferUIWork` 旧版 16 轮（约 1.9s）后无视滚动同步强跑重活，连续滑动必撞上；改为继续让路并保留进度，只有真正停手（或 30 秒绝对兜底）才执行，用户主动点击从一开始就不让路；④ `renderHistory` 两处 `tb.innerHTML = rowsHtml` 前加滚动守卫，惯性期不重写 100 行表格，排队到停手后补写，内容一致最多晚一两百毫秒。另把【89】的 `content-visibility:auto` 在触屏设备（`@media (hover:none) and (pointer:coarse)`）回退为 `visible`：视口外行进入视口时同步布局 + 38px 估算行高与真实行高不符，会让快速滑动跳位、触摸落点错位；PC 端原优化逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】~【102】全部在位。新增常驻 `_mobile_touch_103_test.js` 29 项，真跑滚动状态机旧/新对比、惯性判定边界、deferUI 不强跑、renderHistory 守卫、CSS 覆盖。**交付范围**：本轮只改 index.html，susu / draw / draw-baseline / supabase.js / xlsx.bundle.js 一个字节未动，按用户要求只提供需要上传更新的文件。\n' +
     '【102】【v53.25 · 录一局不再显示「增量 20 条」+ 录入弹窗写明将录入第几局】用户实拍反馈：「有时候录入一局会显示增量20条。录入的时候弹窗加个将录入第几局。都是bug啊」。**①「增量 20 条」是真 bug，真跑产品片段复现**：对账 `cloudReconcileRecIds` 判「本地有、云端无、从未上传」时只看 `_ua` 与 `remoteIds`（rec_ 增量行），**不看云端 main 快照里的 rid**。还原 / 基线采纳 / 全量上传后，main 内记录没有 `_ua`、也没有对应 rec_ 行，于是恰好 20 条被当成「从未上传」`markDirtyRid` 排队补传；用户录一局，5 秒自动上传把这 20 条一起推上云端，弹窗写「已增量上传 20 条」，看着像一局变 20 局。真跑片段：旧逻辑 stale=21（20 main + 1 真新局），新逻辑 stale=1。**修法**：新增 `_rememberCloudMain` 在 4 个入口（cloudLoad 读 main / 基线采纳 / 全量上传成功 / 两处备份还原写 main）记下 rid→业务内容签名（只比 ABC/时段/日期/收益/投资，不含 _ua/_dirtyLocal），对账与 `cloudSaveIncremental` 上传前都据此净化「已在主快照且未改动」的残留待传行；墓碑行、本次显式录入 / 编辑 / 导入、业务内容已改的记录一律不净化，删除语义与编辑同步不受影响。**② 弹窗不再把历史待传算到本次录入头上**：脏队列新增归因 `record / stale / restore / import / tomb / other`（持久化到 localStorage，清脏同步清归因），上传前统计并如实写「本次新录入 1 局 + 历史待传 19 条：还原/补传/收敛残留，不是本次录入产生的新局」，纯墓碑写「均为删除标记 N 条」，正常单局不啰嗦；状态栏 `syncBrief` 不再拿两个陈旧计数相减冒充「增量 N 条」，改成真正的「待传 N 条」。**③ 录入确认弹窗加「📌 将录入第 N 局（当前共 M 局；若期间同步到新局，以实际为准）」**，按点击瞬间本地局数算，成功弹窗仍如实写落库时的第 N 局；A/B/C、收益、投资、重复提示、盘面提示逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】PC 流畅度、【100】移动端让路、【101】打开自动全量同步。新增常驻 `_incr_count_102_test.js` 25 项，真跑产品片段锁死 20 条复现/净化、归因文案、syncBrief、录入局号弹窗、墓碑不误删。\n' +
@@ -2601,8 +2607,8 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.29，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.29 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.35，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.35 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2647,7 +2653,7 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.29 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.35 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -16199,8 +16205,21 @@ async function compactCloudRecRows(reason) {
 // 旧版只调 compactCloudRecRows('全量上传后')，受 60 秒防抖 / 2 分钟窗口 /
 // 30 天墓碑保留三重限制，刚上传的 24 条数据行与 28 条墓碑都删不掉，
 // 日志长期显示「云端增量数据行23条」，用户看到的增量永远不归零。
-async function resetCloudIncrRows(mainLen, baselineRids) {
+async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
     if (typeof supabaseClient === 'undefined' || !supabaseClient) return { ok: false, deleted: 0, total: 0 };
+    /* 【107】txStartedAt = 本次管理员权威事务开始时刻（_fullUploadTx.startedAt）。
+       旧版把「rid 不在冻结基线里」的云端数据行一律当成「其他端并发新录」保留。
+       用户「全部清除 → 全量 0 局」后基线 rid 集合为空，于是 13 条历史残留行
+       全部被这条保护分支留下：deleted 恒为 0，状态栏永远写「增量保留 13 条
+       （基线外新录，下一轮同步会合并）」，下一轮同步又把它们补拉回来 ——
+       「清理不清楚」「总是自动多出 13 条」的根。
+       现在按服务端 updated_at 与事务开始时刻区分：
+         · 事务开始前 CONCURRENT_WINDOW_MS 之外就存在的行 → 陈旧残留，删除；
+         · 窗口内 / 之后写入的行 → 真并发新录，保留（防丢别端刚录的局）。
+       未传 txStartedAt 的旧调用维持原行为（不启用陈旧判定），零回归。 */
+    var CONCURRENT_WINDOW_MS = 5 * 60 * 1000;
+    var _cutoffMs = (typeof txStartedAt === 'number' && isFinite(txStartedAt) && txStartedAt > 0)
+        ? (txStartedAt - CONCURRENT_WINDOW_MS) : 0;
     try {
         // v49.2 A: 判定从「updated_at 时间戳」改为「rid 是否已包含进本次 main 快照」。
         // 旧版 _cutoff = 主快照服务端时间 + 2s，晚于这条线的 rec_ 行一律保留；
@@ -16243,7 +16262,7 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
 
         // 按 id 主键游标扫描（删除会让行前移，不能用固定 offset 翻页）
         var _ids = [], _cur = 'rec', _guard = 0;
-        var _kept = 0, _delData = 0, _delTomb = 0, _keptMinUa = Infinity;
+        var _kept = 0, _delData = 0, _delTomb = 0, _stale = 0, _keptMinUa = Infinity;
         while (_guard++ < 100) {
             var r = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
                 .gt('id', _cur).lt('id', 'rec~').order('id', { ascending: true }).limit(1000);
@@ -16254,11 +16273,20 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
                 var rid = String(x.id || '').slice(4);
                 var isTomb = !!(x.data && (x.data.del === 1 || x.data.del === true));
                 if (!isTomb && !_baseRids[rid] && !_tombRids[rid]) {
-                    _kept++;  // 基线外新录的局（且本端未判删），保留
+                    var _ku = x.updated_at ? new Date(x.updated_at).getTime() : NaN;
+                    /* 【107】陈旧残留：事务开始前很久就存在、rid 既不在基线也不在
+                       墓碑，却每轮归零都被当成「基线外新录」留下。它不可能是
+                       本次上传窗口内别端刚录的局 → 删除，不保留。 */
+                    if (_cutoffMs && isFinite(_ku) && _ku < _cutoffMs) {
+                        _stale++;
+                        _ids.push(x.id);
+                        _delData++;
+                        return;
+                    }
+                    _kept++;  // 真·并发新录的局（窗口内 / 之后写入），保留
                     // 【53】记录这些行最早的服务端时间：全量上传后不能把拉取游标
                     // 前移到 main 时间，否则它们的 updated_at 早于游标，下轮
                     // cloudSweepRecRows(.gte('updated_at', minUa)) 会永久跳过。
-                    var _ku = x.updated_at ? new Date(x.updated_at).getTime() : NaN;
                     if (isFinite(_ku) && _ku < _keptMinUa) _keptMinUa = _ku;
                     return;
                 }
@@ -16270,13 +16298,34 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
         }
         techLog('[增量归零] 按 rid 判定：基线 ' + _baseCount + ' 个 rid · 本地墓碑 ' +
                     Object.keys(_tombRids).length + ' 个 rid · 待删 ' + _ids.length +
-                    ' 条（数据 ' + _delData + ' + 墓碑 ' + _delTomb + '）· 保留基线外新录 ' + _kept + ' 条');
-        var _deleted = 0;
+                    ' 条（数据 ' + _delData + ' + 墓碑 ' + _delTomb + '，其中陈旧残留 ' + _stale +
+                    '）· 保留窗口内并发新录 ' + _kept + ' 条');
+        var _deleted = 0, _tombed = 0;
         for (var i = 0; i < _ids.length; i += 1000) {
             var batch = _ids.slice(i, i + 1000);
             var d = await supabaseClient.from(CLOUD_TABLE).delete().in('id', batch).select('id');
+            var _got = 0;
             if (d.error) { console.warn('[增量归零] 删除失败:', d.error.message); }
-            else { _deleted += (d.data || []).length; }
+            else { _got = (d.data || []).length; _deleted += _got; }
+            /* 【107】DELETE 被 RLS 静默拦掉（PostgREST 返回成功但实际 0 行）时，
+               不能把「清不掉」留给下一轮同步。降级为 upsert 写删除标记：
+               云端行变成墓碑，各端同步认标记后不再回流，且不需要 DELETE 权限。
+               这也是【94】手机端零操作自动固化同款路径。 */
+            if (_got < batch.length) {
+                var _miss = d.data && d.data.length
+                    ? batch.filter(function(id){ return !(d.data || []).some(function(y){ return y.id === id; }); })
+                    : batch.slice();
+                if (_miss.length) {
+                    try {
+                        var _mark = _miss.map(function(id){
+                            return { id: id, data: { del: 1 }, updated_at: new Date().toISOString() };
+                        });
+                        var u = await supabaseClient.from(CLOUD_TABLE).upsert(_mark, { onConflict: 'id' });
+                        if (!u.error) _tombed += _miss.length;
+                        else console.warn('[增量归零] 删除标记写入失败:', u.error.message);
+                    } catch (ue) { console.warn('[增量归零] 删除标记异常:', ue && ue.message); }
+                }
+            }
         }
         // 游标对齐主快照「服务端」时间，不用客户端 now（时钟偏差会漏拉/重拉）
         // 【53】但有「基线外保留行」时绝不能前移：它们 updated_at 早于 main，
@@ -16301,16 +16350,21 @@ async function resetCloudIncrRows(mainLen, baselineRids) {
             window.__v49MainUa = _lastPollIso;
         } catch(e) {}
         try { localStorage.removeItem(REC_SEEN_KEY); } catch(e) {}
-        if (_deleted < _ids.length) {
-            console.warn('[增量归零] 实际删除 ' + _deleted + '/' + _ids.length + ' 条——大概率 Supabase 未开放 DELETE 权限(RLS)。请检查 DELETE 策略是否覆盖 rec_ 前缀；勿用 using(true) 全开。');
-            try { updateCloudStatus('online', '⚠️ 全量已上传（' + mainLen + ' 局），但云端增量行删除权限缺失，请在 Supabase 开启 delete 策略'); } catch(e) {}
-        } else {
-            techLog('[增量归零] 全量基线 ' + mainLen + ' 局 · 已清空云端旧增量行 ' + _deleted +
-                        ' 条（数据 ' + _delData + ' + 墓碑 ' + _delTomb + '）· 增量恢复 ' + _kept +
-                        ' 条' + (_kept ? '（基线后新录）' : '（0）'));
-            console.info('✅ 全量 ' + mainLen + ' 局 · 增量已归零（清空 ' + _deleted + ' 条旧增量行）');
+        var _cleared = _deleted + _tombed;
+        if (_cleared < _ids.length) {
+            console.warn('[增量归零] 实际清理 ' + _cleared + '/' + _ids.length +
+                ' 条（物理删 ' + _deleted + ' + 标记 ' + _tombed + '）——仍有行既删不掉也标记不了，请检查 DELETE/UPDATE 策略是否覆盖 rec_ 前缀；勿用 using(true) 全开。');
+            try { updateCloudStatus('online', '⚠️ 全量已上传（' + mainLen + ' 局），但云端有 ' + (_ids.length - _cleared) + ' 条增量行既删不掉也标记不了，请检查 Supabase 策略'); } catch(e) {}
+        } else if (_tombed > 0) {
+            /* 物理删不动但已写标记：数据层面已断根，如实说明，不让用户以为白点了 */
+            console.info('[增量归零] DELETE 未生效，已改用删除标记固化 ' + _tombed + ' 条（不需要 DELETE 权限，各端同步后不再回流）');
         }
-        return { ok: _deleted === _ids.length, deleted: _deleted, total: _ids.length, kept: _kept };
+        techLog('[增量归零] 全量基线 ' + mainLen + ' 局 · 已清理云端旧增量行 ' + _cleared +
+                    ' 条（物理删 ' + _deleted + ' + 删除标记 ' + _tombed + '，其中陈旧残留 ' + _stale +
+                    '）· 窗口内并发新录保留 ' + _kept + ' 条');
+        console.info('✅ 全量 ' + mainLen + ' 局 · 增量已归零（清理 ' + _cleared + ' 条旧增量行）');
+        return { ok: _cleared === _ids.length, deleted: _cleared, deletedPhys: _deleted,
+                 tombed: _tombed, stale: _stale, total: _ids.length, kept: _kept };
     } catch(e) {
         console.warn('[增量归零] 异常:', e && e.message);
         return { ok: false, deleted: 0, total: 0 };
@@ -16329,12 +16383,14 @@ async function cleanupCloudRecRowsNow() {
         var mainUa = (mres.data && mres.data.updated_at) ? mres.data.updated_at : null;
         if (!mainUa) { showRecordResult(false, '清理失败', '云端暂无主快照，请先执行一次「全量上传」建立基线'); return; }
         // 2) 分页扫描全部 rec_ 行，收集待删 id
-        var _delIds = [], _tombKept = 0, _recentKept = 0, _guard = 0, _offset = 0;
+        var _delIds = [], _tombKept = 0, _recentKept = 0, _guard = 0, _cur = 'rec_';
+        /* 【107】按 id 主键游标翻页，不用固定 offset：删除会让行前移，
+           旧版 .range(_offset,...) 会整批跳过没扫到的行 —— 这正是
+           「点了好几次清理还是有残留」的另一条入口。 */
         while (_guard++ < 100) {
             var res = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
-                .gte('id', 'rec_').lt('id', 'rec~')
-                .order('updated_at', { ascending: true })
-                .range(_offset, _offset + 999);
+                .gt('id', _cur).lt('id', 'rec~')
+                .order('id', { ascending: true }).limit(1000);
             if (res.error) { console.warn('[清理历史增量] 扫描失败:', res.error.message); break; }
             var rows = res.data || [];
             if (!rows.length) break;
@@ -16344,32 +16400,54 @@ async function cleanupCloudRecRowsNow() {
                 if (r.updated_at && new Date(r.updated_at).getTime() >= new Date(mainUa).getTime()) { _recentKept++; return; } // 快照之后的新数据保留
                 _delIds.push(r.id);
             });
+            _cur = rows[rows.length - 1].id;
             if (rows.length < 1000) break;
-            _offset += 1000;
         }
         // 3) 分批删除（每批1000）——v47.11修复: 加 .select('id') 校验实际删除数。
         // PostgREST 的 delete 即使被 RLS 拦截（实际0行删除）也返回成功，旧版把"意图数"当"实际数"，
         // 造成日志显示删除成功、下次对账云端行数不变（5158条只增不减）的假象。
-        var deleted = 0, _delShort = false;
+        var deleted = 0, tombed = 0, _delShort = false;
         for (var i = 0; i < _delIds.length; i += 1000) {
             var batch = _delIds.slice(i, i + 1000);
             var dres = await supabaseClient.from(CLOUD_TABLE).delete().in('id', batch).select('id');
+            var _n = 0;
             if (dres.error) { console.warn('[清理历史增量] 删除失败:', dres.error.message); _delShort = true; }
-            else {
-                var _n = (dres.data || []).length;
-                deleted += _n;
-                if (_n < batch.length) _delShort = true;
+            else { _n = (dres.data || []).length; deleted += _n; }
+            /* 【107】DELETE 被 RLS 拦掉时降级写删除标记，断根且不依赖 DELETE 权限 */
+            if (_n < batch.length) {
+                _delShort = true;
+                var _miss = (dres.data && dres.data.length)
+                    ? batch.filter(function(id){ return !(dres.data || []).some(function(y){ return y.id === id; }); })
+                    : batch.slice();
+                if (_miss.length) {
+                    try {
+                        var u = await supabaseClient.from(CLOUD_TABLE).upsert(
+                            _miss.map(function(id){ return { id: id, data: { del: 1 }, updated_at: new Date().toISOString() }; }),
+                            { onConflict: 'id' });
+                        if (!u.error) tombed += _miss.length;
+                    } catch (ue) {}
+                }
             }
         }
-        if (_delIds.length && deleted < _delIds.length) {
-            console.warn('[清理历史增量] 实际删除 ' + deleted + '/' + _delIds.length + ' 条——大概率 Supabase 未开放 DELETE 权限（RLS）。请检查 DELETE 策略是否覆盖 rec_ 前缀；勿用 using(true) 全开，那会连主快照一起暴露成可删。');
+        if (_delIds.length && deleted + tombed < _delIds.length) {
+            console.warn('[清理历史增量] 实际清理 ' + (deleted + tombed) + '/' + _delIds.length + ' 条——大概率 Supabase 未开放 DELETE/UPDATE 权限（RLS）。请检查策略是否覆盖 rec_ 前缀；勿用 using(true) 全开，那会连主快照一起暴露成可删。');
         }
-        if (_delShort) {
-            showRecordResult(deleted > 0, deleted > 0 ? '部分清理' : '清理未生效', '实际删除 ' + deleted + '/' + _delIds.length + ' 条。\n\n大概率是数据库未开放 DELETE 权限（RLS）。\n请管理员检查 prediction_data 的 DELETE 策略：需覆盖 rec_/elog_/olog_/backup_ 前缀，\n不要执行 using(true) 全开（会把 id=main 主快照也暴露成可删）。');
+        if (tombed > 0) techLog('[清理历史增量] DELETE 未开放，已用删除标记固化 ' + tombed + ' 条');
+        var _cleared2 = deleted + tombed;
+        if (_cleared2 < _delIds.length) {
+            showRecordResult(_cleared2 > 0, _cleared2 > 0 ? '部分清理' : '清理未生效',
+                '实际清理 ' + _cleared2 + '/' + _delIds.length + ' 条（物理删 ' + deleted + ' + 删除标记 ' + tombed + '）。\n\n' +
+                '仍有 ' + (_delIds.length - _cleared2) + ' 条既删不掉也标记不了：请管理员检查 prediction_data 的 DELETE/UPDATE 策略是否覆盖 rec_ 前缀，\n' +
+                '不要执行 using(true) 全开（会把 id=main 主快照也暴露成可删）。');
         } else {
-            showRecordResult(true, '清理完成', '已删除 ' + deleted + ' 条历史增量行\n保留墓碑 ' + _tombKept + ' 条、快照后新数据 ' + _recentKept + ' 条\n\n云端现为：main 快照（完整数据）+ 少量必要增量行');
+            showRecordResult(true, '清理完成',
+                '已清理 ' + _cleared2 + ' 条历史增量行（物理删 ' + deleted + ' 条' +
+                (tombed ? '，DELETE 未开放已用删除标记固化 ' + tombed + ' 条' : '') + '）\n' +
+                '保留墓碑 ' + _tombKept + ' 条、快照后新数据 ' + _recentKept + ' 条\n\n' +
+                '云端现为：main 快照（完整数据）+ 少量必要增量行；残留行不再回流');
         }
-        techLog('[清理历史增量] 完成：实际删除', deleted, '/', _delIds.length, '条，保留墓碑', _tombKept, '条，保留快照后', _recentKept, '条');
+        techLog('[清理历史增量] 完成：实际清理', _cleared2, '/', _delIds.length,
+                '条（物理删', deleted, '标记', tombed, '），保留墓碑', _tombKept, '条，保留快照后', _recentKept, '条');
     } catch(e) {
         console.warn('[清理历史增量] 异常:', e && e.message);
         showRecordResult(false, '清理失败', '异常：' + (e && e.message));
@@ -16478,8 +16556,50 @@ window.backfillPredFields = backfillPredFields;
    事务 = 冻结基线 + 期间所有拉取/对账/自动固化让路 + 归零用冻结 rid 收尾。 */
 window._fullUploadTx = { active: false, authoritative: false, baselineLen: 0,
                           baselineRids: [], startedAt: 0, seq: 0, timer: 0 };
+/* 【106】备份恢复「本地已落地、云端基线尚未写回成功」期间的独立屏障。
+   旧版在 catch 里立即 endTx() 释放同步，而云端 main 仍是旧的、残留 rec_ 行也没清，
+   20 秒轮询 / 管理员基线采纳会把旧数据拉回来覆盖刚恢复的本地 —— 这就是
+   「恢复写回失败后局数自己变」的新入口。此标记独立于 3 分钟事务超时兜底，
+   且持久化到 localStorage，页面刷新后仍保持，直到固化成功或用户明确放弃。 */
+window._restoreCloudHold = { active: false, baselineLen: 0, startedAt: 0, seq: 0, pendingAfterReload: false };
+try {
+    var _rchRaw = localStorage.getItem('restoreCloudHoldPending');
+    if (_rchRaw) {
+        var _rch = JSON.parse(_rchRaw);
+        window._restoreCloudHold = { active: true, baselineLen: _rch.len || 0,
+            startedAt: _rch.at || Date.now(), seq: _rch.seq || 1, pendingAfterReload: true };
+    }
+} catch(e) {}
+function _endRestoreCloudHold() {
+    try {
+        if (window._restoreCloudHold) window._restoreCloudHold.active = false;
+        localStorage.removeItem('restoreCloudHoldPending');
+    } catch(e) {}
+}
+window._beginRestoreCloudHold = function (len) {
+    try {
+        var h = window._restoreCloudHold || (window._restoreCloudHold = {});
+        h.active = true; h.baselineLen = len || 0;
+        h.startedAt = h.startedAt || Date.now(); h.seq = (h.seq || 0) + 1;
+        localStorage.setItem('restoreCloudHoldPending',
+            JSON.stringify({ len: h.baselineLen, at: h.startedAt, seq: h.seq }));
+    } catch(e) {}
+};
+window._endRestoreCloudHold = _endRestoreCloudHold;
+/* 刷新后仍待固化：给一个明确出口，避免同步被永久暂停且无提示 */
+if (window._restoreCloudHold && window._restoreCloudHold.pendingAfterReload) {
+    window.abandonRestoreCloudWrite = function () {
+        _endRestoreCloudHold();
+        try { showRecordResult(false, '已放弃云端固化',
+            '已恢复本端自动同步。本地数据保持上次恢复后的局数，但云端仍是旧基线，\n' +
+            '同步可能覆盖本地。请在正常网络下尽快点一次「☁️ 全量上传（管理员）」固化。'); } catch (e) {}
+    };
+}
 function _fullUploadTxActive() {
-    try { return !!(window._fullUploadTx && window._fullUploadTx.active); } catch(e) { return false; }
+    try {
+        return !!(window._fullUploadTx && window._fullUploadTx.active) ||
+               !!(window._restoreCloudHold && window._restoreCloudHold.active);
+    } catch(e) { return false; }
 }
 function _beginFullUploadTx() {
     try {
@@ -16519,11 +16639,16 @@ function _endFullUploadTx(reason) {
             return;
         }
         if (t.timer) { clearTimeout(t.timer); t.timer = 0; }
+        /* 【106】管理员「☁️ 全量上传」成功同样完成了云端固化，解除恢复待固化屏障 */
+        if (/归零完成|全量上传完成|固化完成/.test(reason || '')) {
+            try { _endRestoreCloudHold(); } catch(e) {}
+        }
         if (!t.active) return;
         t.timeoutPending = false;
         t.active = false; t.authoritative = false;
         try { window._lastReconcile = Date.now(); } catch(e) {}
-        try { techLog('[全量上传事务] 结束（' + (reason||'归零完成') + '），恢复自动同步'); } catch(e) {}
+        try { techLog('[全量上传事务] 结束（' + (reason||'归零完成') + '），' +
+            ((window._restoreCloudHold && window._restoreCloudHold.active) ? '恢复固化未完成，同步继续暂停' : '恢复自动同步')); } catch(e) {}
     } catch(e) {}
 }
 window._fullUploadTxActive = _fullUploadTxActive;
@@ -16880,11 +17005,16 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                     }
                 };
                 try {
-                    resetCloudIncrRows(_uploadLen, _txRids).then(function (_zero) {
+                    var _txAt = (window._fullUploadTx && window._fullUploadTx.startedAt) || 0;
+                    resetCloudIncrRows(_uploadLen, _txRids, _txAt).then(function (_zero) {
                         try {
-                            if (_zero && _zero.ok) updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · ' +
-                                (_zero.kept > 0 ? '增量保留 ' + _zero.kept + ' 条（基线外新录，下一轮同步会合并）' : '增量 0 条') +
-                                '（已清空 ' + _zero.deleted + ' 条旧增量行）');
+                            if (_zero && _zero.ok) {
+                                var _extra = (_zero.stale > 0 ? '（含陈旧残留 ' + _zero.stale + ' 条）' : '') +
+                                             (_zero.tombed > 0 ? '（DELETE 未开放，已用删除标记固化 ' + _zero.tombed + ' 条）' : '');
+                                updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · ' +
+                                    (_zero.kept > 0 ? '增量保留 ' + _zero.kept + ' 条（本次上传窗口内其他端新录，下一轮同步会合并）' : '增量 0 条') +
+                                    '（已清理 ' + _zero.deleted + ' 条旧增量行' + _extra + '）');
+                            }
                         } catch (e) {}
                         _done();
                     }).catch(function (e) { console.warn('[增量归零] 调用异常:', e && e.message); _done(); });
@@ -19339,7 +19469,6 @@ async function _restoreFromBackupDo(backupId) {
         if (typeof window._beginFullUploadTx === 'function') {
             window._beginFullUploadTx(); txStarted = true;
         }
-        setMsg('#302b63', '⏳ 备份已下载，正在固化云端基线（' + P.history.length + ' 局）…');
         var mainData = {
             history: P.history, predHistory: P.predHistory, accuracy: P.accuracy,
             profitAccuracy: P.profitAccuracy,
@@ -19359,45 +19488,132 @@ async function _restoreFromBackupDo(backupId) {
             _syncEpoch: P._syncEpoch,
             _adminOverride: P._adminOverride || null
         };
-        var up = await supabaseClient.from(CLOUD_TABLE).upsert(
-            { id: CLOUD_ROW_ID, data: mainData, updated_at: new Date().toISOString() },
-            { onConflict: 'id' }
-        ).select('updated_at');
-        if (up.error) throw up.error;
-        try { _rememberCloudMain(mainData.history); } catch(e) {}
-        var _ru = up.data && up.data[0] && up.data[0].updated_at;
-        if (_ru) {
+        /* 【106】云端固化解耦成可重试的后台任务。
+           旧版这里是一条 9 MB jsonb 的同步 upsert + 写后 .select() 回读，
+           慢网 / Supabase 服务端 statement_timeout 直接抛错，catch 立即撤屏障，
+           20 秒轮询把云端旧 main 拉回来覆盖刚恢复的本地 —— 局数自己变。
+           现在：本地落地即视为恢复成功的一半；写云端失败不撤屏障、不谎报、
+           指数退避自动重试，成功后才释放同步。 */
+        var _flushAttempt = 0, _flushTimer = 0, _flushDone = false;
+        var _flushDelays = [0, 5000, 15000, 40000, 90000, 180000, 300000];
+        var _holdKey = 'restoreCloudHoldPending';
+        var _flushAlive = function () { return !_flushDone && !cancelled && seq === window._restoreSeq; };
+        var _holdOn = function () {
+            try { window._beginRestoreCloudHold(P.history.length); } catch (e) {}
+        };
+        var _holdOff = function () {
+            _flushDone = true;
+            try { clearTimeout(_flushTimer); } catch (e) {}
+            try { if (typeof window._endRestoreCloudHold === 'function') window._endRestoreCloudHold();
+                  else localStorage.removeItem(_holdKey); } catch (e) {}
+            try { msg.onclick = null; msg.style.cursor = ''; } catch (e) {}
+        };
+        var _slowLinkHint = function () {
             try {
-                var _iso = new Date(_ru).toISOString();
-                window._knownMainUa = _iso;
-                window._selfFullUploadUa = _iso;   // 本端自己写的 main，不触发自动覆盖
-                var _srvMs = new Date(_ru).getTime();
-                (P.history || []).forEach(function(r){ if (r && r._rid) { r._ua = _srvMs; r._dirtyLocal = 0; } });
+                var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                if (c && typeof c.downlink === 'number' && c.downlink > 0 && c.downlink < 1) {
+                    return '\n⚠️ 当前链路仅约 ' + c.downlink.toFixed(2) + ' Mbps，写入约 9 MB 主快照可能持续超时；建议换 WiFi / 流量后重试。';
+                }
             } catch (e) {}
+            return '';
+        };
+        var _setHoldMsg = function (text) {
+            setMsg('#e67e22', text + '\n（点此放弃云端固化）');
+            try {
+                msg.style.cursor = 'pointer';
+                msg.onclick = function () {
+                    if (!_flushAlive()) return;
+                    window.abandonRestoreCloudWrite && window.abandonRestoreCloudWrite();
+                };
+            } catch (e) {}
+        };
+        window.abandonRestoreCloudWrite = function () {
+            _holdOff();
+            endTx('用户放弃云端固化');
+            cleanup();
+            setMsg('#e67e22', '⚠️ 已放弃云端固化：本地保持恢复后的 ' + P.history.length +
+                ' 局，但云端仍是旧基线，后续同步可能覆盖本地。请在正常网络下尽快点一次「☁️ 全量上传」固化。');
+            try { showRecordResult(false, '已放弃云端固化',
+                '本地已恢复 ' + P.history.length + ' 局，云端尚未写入。\n\n请在正常网络下点一次「☁️ 全量上传（管理员）」；期间尽量不要在其他设备录入。'); } catch (e) {}
+        };
+        _holdOn();
+
+        async function flushCloud() {
+            if (!_flushAlive()) return;
+            _flushAttempt++;
+            setMsg('#302b63', '⏳ 正在固化云端基线（第 ' + _flushAttempt + ' 次，' + P.history.length + ' 局）…');
+            try {
+                /* 去掉写后 .select() 回读：9 MB jsonb 的 upsert 已接近服务端语句上限，
+                   回读会把同一条语句再拉长；改为写完单独一次轻量读，读不到用本地时间兜底。 */
+                var up = await supabaseClient.from(CLOUD_TABLE).upsert(
+                    { id: CLOUD_ROW_ID, data: mainData, updated_at: new Date().toISOString() },
+                    { onConflict: 'id' }
+                );
+                if (up.error) throw up.error;
+                try { _rememberCloudMain(mainData.history); } catch (e) {}
+                var _ru = null;
+                try {
+                    var rr = await supabaseClient.from(CLOUD_TABLE)
+                        .select('updated_at').eq('id', CLOUD_ROW_ID).maybeSingle();
+                    if (!rr.error && rr.data) _ru = rr.data.updated_at;
+                } catch (e) {}
+                if (!_ru) _ru = new Date().toISOString();
+                try {
+                    var _iso = new Date(_ru).toISOString();
+                    window._knownMainUa = _iso;
+                    window._selfFullUploadUa = _iso;   // 本端自己写的 main，不触发自动覆盖
+                    var _srvMs = new Date(_ru).getTime();
+                    (P.history || []).forEach(function (r) { if (r && r._rid) { r._ua = _srvMs; r._dirtyLocal = 0; } });
+                } catch (e) {}
+                /* 【96】归零云端残留 rec_ 行，用事务冻结的 rid 集合；完成后才释放同步屏障。 */
+                var _tx = window._fullUploadTx;
+                var _baseRids = (_tx && txStarted) ? _tx.baselineRids : null;
+                var _baseLen  = (_tx && txStarted) ? _tx.baselineLen  : P.history.length;
+                var _txAt     = (_tx && txStarted) ? (_tx.startedAt || 0) : 0;
+                var zero = null;
+                if (!window._resetIncrPending) {
+                    window._resetIncrPending = true;
+                    try { zero = await resetCloudIncrRows(_baseLen, _baseRids, _txAt); }
+                    catch (e) { try { console.warn('[恢复归零] 异常:', e && e.message); } catch (_) {} }
+                    finally { window._resetIncrPending = false; }
+                }
+                _holdOff();
+                endTx('恢复归零完成');
+                cleanup();
+                cloudLastSync = new Date();
+                var _keptTxt = _restoreKept > 0
+                    ? '\n🛡️ 另保留备份后新录的 ' + _restoreKept + ' 局（已重新排队上传）'
+                    : (_restoreKept < 0 ? '\n⚠️ 本地另有 ' + (-_restoreKept) + ' 条独有记录超过保护上限，未自动保留，请核对后再操作' : '');
+                var _zeroTxt = (zero && zero.deleted) ? '（清理残留增量行 ' + zero.deleted + ' 条）' : '';
+                setMsg('#2e7d32', '✅ 恢复成功！共 ' + P.history.length + ' 局，已固化云端基线' + _zeroTxt + _keptTxt);
+                try { loadBackupList(); } catch (e) {}
+                try { showRecordResult(true, '恢复成功', '已从备份恢复数据\n共 ' + P.history.length +
+                    ' 条记录\n已固化云端基线，其他设备刷新后对齐' + _zeroTxt + _keptTxt); } catch (e) {}
+            } catch (e) {
+                if (!_flushAlive()) return;
+                var em = (e && e.message) ? e.message : String(e);
+                var isTimeout = /statement timeout|57014|canceling statement|timeout/i.test(em);
+                var wait = _flushDelays[Math.min(_flushAttempt, _flushDelays.length - 1)];
+                if (!wait) wait = 300000;
+                _flushTimer = setTimeout(flushCloud, wait);
+                var _why = isTimeout ? '服务端写入超时（不是数据损坏）' : '云端写入失败';
+                _setHoldMsg('⏳ ' + _why + '：' + em +
+                    '\n本地已按备份恢复 ' + P.history.length + ' 局且未损坏；本端同步已暂停，' +
+                    '云端仍是旧基线。' + Math.round(wait / 1000) + ' 秒后自动重试固化（第 ' + (_flushAttempt + 1) +
+                    ' 次）；期间请勿在其他设备录入。' +
+                    (_flushAttempt === 1 ? '\n\n若持续失败，可换网络后点一次「☁️ 全量上传（管理员）」固化。' : '') +
+                    _slowLinkHint());
+                if (_flushAttempt === 1) {
+                    try { showRecordResult(false, '恢复部分完成（自动重试中）',
+                        '本地已按备份恢复 ' + P.history.length + ' 局，数据未损坏。\n\n' +
+                        '云端基线写入失败：' + em + '\n\n系统已暂停本端同步并在后台自动重试，' +
+                        '避免云端旧数据把刚恢复的本地覆盖掉。请勿重复点「恢复」，也不要在其他设备录入。' +
+                        '\n\n换一条正常网络后会自动成功；如需立即处理，可点一次「☁️ 全量上传（管理员）」。' +
+                        _slowLinkHint()); } catch (e2) {}
+                }
+            }
         }
-        /* 【96】归零云端残留 rec_ 行 —— 这正是「还原 5058 又变 5083」的来源。
-           与全量上传同一函数、用事务冻结的 rid 集合；完成后才释放同步屏障。 */
-        var _tx = window._fullUploadTx;
-        var _baseRids = (_tx && txStarted) ? _tx.baselineRids : null;
-        var _baseLen  = (_tx && txStarted) ? _tx.baselineLen  : P.history.length;
-        var zero = null;
-        if (!window._resetIncrPending) {
-            window._resetIncrPending = true;
-            try { zero = await resetCloudIncrRows(_baseLen, _baseRids); }
-            catch (e) { try { console.warn('[恢复归零] 异常:', e && e.message); } catch (_) {} }
-            finally { window._resetIncrPending = false; }
-        }
-        endTx('恢复归零完成');
-        cleanup();
-        cloudLastSync = new Date();
-        var _keptTxt = _restoreKept > 0
-            ? '\n🛡️ 另保留备份后新录的 ' + _restoreKept + ' 局（已重新排队上传）'
-            : (_restoreKept < 0 ? '\n⚠️ 本地另有 ' + (-_restoreKept) + ' 条独有记录超过保护上限，未自动保留，请核对后再操作' : '');
-        var _zeroTxt = (zero && zero.deleted) ? '（清理残留增量行 ' + zero.deleted + ' 条）' : '';
-        setMsg('#2e7d32', '✅ 恢复成功！共 ' + P.history.length + ' 局，已固化云端基线' + _zeroTxt + _keptTxt);
-        try { loadBackupList(); } catch (e) {}
-        try { showRecordResult(true, '恢复成功', '已从备份恢复数据\n共 ' + P.history.length +
-            ' 条记录\n已固化云端基线，其他设备刷新后对齐' + _zeroTxt + _keptTxt); } catch (e) {}
+        flushCloud();
     }
 
     async function attempt(isRetry) {
@@ -19412,13 +19628,19 @@ async function _restoreFromBackupDo(backupId) {
             await applyRestore(data);
         } catch (e) {
             if (landed) {
-                /* 落地阶段出错：本地已按备份改过，绝不能谎报「数据未改动」 */
-                endTx('恢复写回失败'); cleanup();
+                /* 【106】落地阶段出错：本地已按备份改过，绝不能谎报「数据未改动」。
+                   旧版立刻 endTx() 撤屏障，云端旧 main 会在下一轮轮询把刚恢复的本地覆盖；
+                   现在保持屏障，给出明确出口，直到固化成功或用户主动放弃。 */
                 var em2 = (e && e.message) ? e.message : String(e);
-                setMsg('#e74c3c', '❌ 恢复写回云端失败：' + em2);
-                try { showRecordResult(false, '恢复部分完成',
-                    '本地已按备份恢复（' + P.history.length + ' 局），但固化云端基线失败：' + em2 +
-                    '\n\n请检查网络后点一次「☁️ 全量上传」固化；不要重复点「恢复」。'); } catch (_) {}
+                try { window._beginRestoreCloudHold(P.history.length); } catch (_) {}
+                setMsg('#e74c3c', '❌ 恢复落地异常：' + em2 +
+                    '\n本地数据可能已按备份改动；本端同步已暂停以保护它。' +
+                    '\n请在正常网络下点一次「☁️ 全量上传（管理员）」固化，不要重复点「恢复」。');
+                try { showRecordResult(false, '恢复部分完成（同步已暂停）',
+                    '本地已按备份恢复（' + P.history.length + ' 局），但固化云端基线未完成：' + em2 +
+                    '\n\n已暂停本端同步，避免云端旧数据覆盖刚恢复的本地。' +
+                    '\n请检查网络后点一次「☁️ 全量上传」固化；或在控制台执行 abandonRestoreCloudWrite() 放弃。' +
+                    '\n不要重复点「恢复」。'); } catch (_) {}
                 return;
             }
             onFail(e, isRetry);
@@ -24929,49 +25151,11 @@ document.getElementById('btnImportClipboard').addEventListener('click', async fu
         }
         // v30：剪贴板表格统一走导入模态框（自动获得尾局锚点校验、增量/追加/覆盖三模式）
         var cbTimeInferred = recs.some(function(r){ return !r.timeSlot; });
-        if (P.history.length > 0) {
-            st.style.display = 'none';
-            openImportModal(recs, 'clipboard', {timeInferred: cbTimeInferred});
-        } else {
-            // 无历史：全量快速导入
-            try{createSnapshot('剪贴板首次导入前自动备份（'+(P.history?P.history.length:0)+'条）');_lastImportSnapshotIdx=_snapshots.length-1;}catch(e){}
-            P.clearAll();
-            var cumP = new Predictor();
-            cumP.modelWeights = Object.assign({}, P.modelWeights);
-            cumP._fastRebuild = true;
-            var cbBatch = 100, cbTotal = recs.length, cbDone = 0;
-            function cbNext() {
-                var cbEnd = Math.min(cbDone + cbBatch, cbTotal);
-                for (var ri = cbDone; ri < cbEnd; ri++) {
-                    var r = recs[ri];
-                    cumP.addRecord(r.a, r.b, r.c, r.timeSlot, r.profitWinner, r.profitA, r.profitB, r.profitC, r.investWinner, r.date, r); // v39.8: 传原始date；v48.4: 沿用rid
-                }
-                cbDone = cbEnd;
-                if (cbDone < cbTotal) { setTimeout(cbNext, 0); }
-                else {
-                    P.history = cumP.history.slice();
-                    P.predHistory = cumP.predHistory.slice();
-                    P.accuracy = cumP.accuracy.slice();
-                    // v37.1修复: 补全稀疏数组恢复
-                    P.profitAccuracy = cumP.profitAccuracy ? cumP.profitAccuracy.slice() : [];
-                    P.profitBrierHistory = cumP.profitBrierHistory ? cumP.profitBrierHistory.slice() : [];
-                    P.investAccuracy = cumP.investAccuracy ? cumP.investAccuracy.slice() : [];
-                    P.modelWeights = Object.assign({}, cumP.modelWeights);
-                    P.modelPerf = cumP.modelPerf ? Object.assign({}, cumP.modelPerf) : {};
-                    P.advancedModelPerf = cumP.advancedModelPerf || {similar:[],loss:[],profit:[],invest:[],markov:[],bayes:[],trend:[],rebound:[]};
-                    ['similar','loss','profit','invest','markov','bayes','trend','rebound'].forEach(function(k){ if(!P.advancedModelPerf[k]) P.advancedModelPerf[k]=[]; });
-                    P.windowPerf = cumP.windowPerf ? Object.assign({}, cumP.windowPerf) : {win6:[],win7:[],win8:[],win10:[],global:[]};
-                    P.learnIterations = cumP.learnIterations;
-                    P.maxStreakEver = calcMaxStreak(P.history);
-                    if (P.predHistory.length > 0) P.lastPrediction = P.predHistory[P.predHistory.length-1].guild;
-                    renderAll(); debouncedSave();
-                    st.className = 'import-status import-success';
-                    st.innerHTML = '✅ 剪贴板导入' + recs.length + '条　<a href="javascript:undoLastImport()" style="color:#e74c3c;font-weight:600;cursor:pointer;text-decoration:underline;">↩️ 撤销本次导入</a>';
-                    setTimeout(function(){ st.style.display = 'none'; }, 30000);
-                }
-            }
-            cbNext();
-        }
+        /* 【109】三入口统一：Excel / CSV / 剪贴板在空库时都走导入弹窗，不再静默直接建库。
+           旧版此处 else 分支 P.clearAll() + 分批 addRecord，无弹窗无确认无进度，且 clearAll 之后
+           才取 P.modelWeights（权重已重置）。现在 0 局时弹窗自动切「追加导入」，点确认导入即可。 */
+        st.style.display = 'none';
+        openImportModal(recs, 'clipboard', {timeInferred: cbTimeInferred});
     } catch(e) {
         st.className = 'import-status import-error';
         st.textContent = '❌ 读取失败：' + e.message + '（请确保页面是HTTPS，且允许剪贴板权限）';
@@ -25063,9 +25247,32 @@ function _cbPn(v) {
     var n = parseFloat(String(v).trim());
     return isNaN(n) ? NaN : n;
 }
+
+/* 【110】页面级导入进度：选文件 → 读取 → 解析 → 预览，全程可见。
+   旧版只有弹窗内那条进度条，且只在点「确认导入」之后才显示；选完文件到弹窗出现之间
+   XLSX.read 同步阻塞几秒，界面零反馈，用户以为「点了没反应 / 导入没有进度条」。 */
+function _impFileProgress(pct, txt, hide){
+    try{
+        var w=document.getElementById('importFileProgressWrap');
+        var f=document.getElementById('importFileProgressFill');
+        var t=document.getElementById('importFileProgressText');
+        var st=document.getElementById('importStatus');
+        if(!w) return;
+        if(hide){ w.style.display='none'; return; }
+        w.style.display='block';
+        var _p=(pct==null?0:Math.max(0,Math.min(100,Math.round(pct))));
+        if(f) f.style.width=_p+'%';
+        if(t) t.textContent=_p+'% · '+(txt||'');
+        if(st){ st.style.display='block'; st.className='import-status';
+                st.textContent=(txt||'')+'（'+_p+'%）'; }
+        /* 让浏览器真正把这一帧画出来，再跑同步解析；否则 XLSX.read 阻塞时文字根本不显示 */
+    }catch(e){}
+}
+
 document.getElementById('excelInput').addEventListener('change',function(e){
     var file=e.target.files[0]; if(!file) return;
     var st=document.getElementById('importStatus'); st.style.display='block';
+    _impFileProgress(0, '① 已选择文件 '+file.name+'（'+(file.size/1048576).toFixed(1)+' MB），准备读取');
     // v27.3：自动识别文件格式（Excel或CSV）
     var isCSV = file.name.match(/\.csv$/i);
     var isExcel = file.name.match(/\.(xlsx|xls)$/i);
@@ -25073,7 +25280,10 @@ document.getElementById('excelInput').addEventListener('change',function(e){
     if(isCSV){
         // CSV格式：调用CSV导入逻辑
         var readerCSV=new FileReader();
+        readerCSV.onprogress=function(ev){ if(ev.lengthComputable&&ev.total) _impFileProgress(Math.round(ev.loaded/ev.total*60),'① 正在读取 CSV 文件'); };
         readerCSV.onload=function(ev){
+            _impFileProgress(62,'② 正在解析 CSV，请稍候（大文件界面可能短暂无响应，请勿重复点选）');
+            setTimeout(function(){
             try{
                 var text=ev.target.result;var lines=text.split(/\r?\n/).filter(function(l){return l.trim();});
                 if(lines.length<2)throw new Error('CSV至少需表头+1行数据');
@@ -25116,22 +25326,27 @@ document.getElementById('excelInput').addEventListener('change',function(e){
                     if(P.history&&P.history.length){var _ltCsv=parseTimeSlot(P.history[P.history.length-1].timeSlot);if(_ltCsv)baseCsv=_ltCsv;}
                     for(var ti2=0;ti2<recs.length;ti2++){recs[ti2].timeSlot=getTimeSlotHoursAgo(recs.length-1-ti2,baseCsv);}
                 }
-                if(P.history.length>0){openImportModal(recs,'csv',{timeInferred:!hasTimeCol&&!hasSeparateCols});}else{try{createSnapshot('CSV首次导入前自动备份（'+(P.history?P.history.length:0)+'条）');_lastImportSnapshotIdx=_snapshots.length-1;}catch(e){}P.clearAll();var cumCSV=new Predictor();cumCSV.modelWeights=Object.assign({},P.modelWeights);cumCSV._fastRebuild=true;var csvBatch=30,csvTotal=recs.length,csvDone=0;function csvNext(){var end=Math.min(csvDone+csvBatch,csvTotal);for(var ri=csvDone;ri<end;ri++){cumCSV.addRecord(recs[ri].a,recs[ri].b,recs[ri].c,recs[ri].timeSlot,recs[ri].profitWinner,recs[ri].profitA,recs[ri].profitB,recs[ri].profitC,recs[ri].investWinner,recs[ri].date,recs[ri]);}csvDone=end;if(csvDone<csvTotal){setTimeout(csvNext,10);}else{P.history=cumCSV.history.slice();P.predHistory=cumCSV.predHistory.slice();P.accuracy=cumCSV.accuracy.slice();P.profitAccuracy=cumCSV.profitAccuracy?cumCSV.profitAccuracy.slice():[];P.profitBrierHistory=cumCSV.profitBrierHistory?cumCSV.profitBrierHistory.slice():[];P.investAccuracy=cumCSV.investAccuracy?cumCSV.investAccuracy.slice():[];P.modelWeights=Object.assign({},cumCSV.modelWeights);P.modelPerf=cumCSV.modelPerf?Object.assign({},cumCSV.modelPerf):{};P.advancedModelPerf=cumCSV.advancedModelPerf||{similar:[],loss:[],profit:[],invest:[],markov:[],bayes:[],trend:[],rebound:[]};['similar','loss','profit','invest','markov','bayes','trend','rebound'].forEach(function(k){if(!P.advancedModelPerf[k])P.advancedModelPerf[k]=[];});P.windowPerf=cumCSV.windowPerf?Object.assign({},cumCSV.windowPerf):{win6:[],win7:[],win8:[],win10:[],global:[]};P.learnIterations=cumCSV.learnIterations;P.maxStreakEver=calcMaxStreak(P.history);if(P.predHistory.length>0)P.lastPrediction=P.predHistory[P.predHistory.length-1].guild;renderAll();debouncedSave();st.className='import-status import-success';st.innerHTML='✅ CSV导入 '+P.history.length+' 条'+(window._importParseSkipped?'（已剔除 '+window._importParseSkipped+' 行脏数据）':'')+'　<a href="javascript:undoLastImport()" style="color:#e74c3c;font-weight:600;cursor:pointer;text-decoration:underline;">↩️ 撤销本次导入</a>';setTimeout(function(){st.style.display='none';},15000);}}csvNext();}
+                /* 【109】空库不再静默直接建库：统一走导入弹窗（与剪贴板 / 非空库同口径），用户能看到文件局数、模式选择、确认按钮与进度；0 局时弹窗自动切「追加导入」，确认后 hist = [] + 文件全部行，结果与原首次建库逐位一致。 */
+                openImportModal(recs,'csv',{timeInferred:!hasTimeCol&&!hasSeparateCols});
             }catch(err){
                 var _em=String(err&&err.message?err.message:err);
                 st.className='import-status import-error';
                 st.style.display='block';
-                st.textContent='❌ '+_em;
+                st.textContent='❌ '+_em; try{ _impFileProgress(0,'',true); }catch(_e){}
                 // v51.7 ㉟: 旧版只写这个可能隐藏的状态栏，解析失败时用户完全看不到反馈，
                 // 表现就是「点了导入不弹窗」。统一补页面内可见弹窗 + 列诊断。
                 try{ showRecordResult(false,'导入失败',_em+'\n\n'+_impDiagLine(window._importLastDiag)); }catch(e){}
             }
+            }, 0);
         };
         readerCSV.readAsText(file);this.value='';
         return;
     }
     var reader=new FileReader();
+    reader.onprogress=function(ev){ if(ev.lengthComputable&&ev.total) _impFileProgress(Math.round(ev.loaded/ev.total*60),'① 正在读取 Excel 文件'); };
     reader.onload=function(ev){
+        _impFileProgress(62,'② 正在解析 Excel（'+(file.size/1048576).toFixed(1)+' MB），大文件界面可能短暂无响应，请勿重复点选');
+        setTimeout(function(){
         try{
             var wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
             var ws=wb.Sheets[wb.SheetNames[0]];
@@ -25197,53 +25412,26 @@ document.getElementById('excelInput').addEventListener('change',function(e){
                 }
             }
             if(recs.length===0)throw new Error('未识别到有效数据（跳过 '+(window._importParseSkipped||0)+' 行）。\n'+_impDiagLine(window._importLastDiag));
-            // v22: 导入模式选择（有数据弹出模态框，无数据直接分批导入）
-            if (P.history.length > 0) {
-                openImportModal(recs, 'excel', {timeInferred: !hasTimeCol && !hasSeparateCols});
-            } else {
-                try{createSnapshot('Excel首次导入前自动备份（'+(P.history?P.history.length:0)+'条）');_lastImportSnapshotIdx=_snapshots.length-1;}catch(e){}
-                P.clearAll();
-                var cumP=new Predictor();
-                cumP.modelWeights=Object.assign({},P.modelWeights);
-                cumP._fastRebuild=true;
-                var xlsBatch=100,xlsTotal=recs.length,xlsDone=0;
-                function xlsNext(){
-                    var end=Math.min(xlsDone+xlsBatch,xlsTotal);
-                    for(var ri=xlsDone;ri<end;ri++){cumP.addRecord(recs[ri].a,recs[ri].b,recs[ri].c,recs[ri].timeSlot,recs[ri].profitWinner,recs[ri].profitA,recs[ri].profitB,recs[ri].profitC,recs[ri].investWinner,recs[ri].date,recs[ri]);}
-                    xlsDone=end;
-                    if(xlsDone<xlsTotal){setTimeout(xlsNext,0);}
-                    else{
-                        P.history=cumP.history.slice();
-                        P.predHistory=cumP.predHistory.slice();
-                        P.accuracy=cumP.accuracy.slice();
-                        // v37.1修复: 补全稀疏数组恢复
-                        P.profitAccuracy = cumP.profitAccuracy ? cumP.profitAccuracy.slice() : [];
-                        P.profitBrierHistory = cumP.profitBrierHistory ? cumP.profitBrierHistory.slice() : [];
-                        P.investAccuracy = cumP.investAccuracy ? cumP.investAccuracy.slice() : [];
-                        P.modelWeights=Object.assign({},cumP.modelWeights);
-                        P.modelPerf = cumP.modelPerf ? Object.assign({}, cumP.modelPerf) : {};
-                        P.advancedModelPerf = cumP.advancedModelPerf || {similar:[],loss:[],profit:[],invest:[],markov:[],bayes:[],trend:[],rebound:[]};
-                        ['similar','loss','profit','invest','markov','bayes','trend','rebound'].forEach(function(k){ if(!P.advancedModelPerf[k]) P.advancedModelPerf[k]=[]; });
-                        P.windowPerf = cumP.windowPerf ? Object.assign({}, cumP.windowPerf) : {win6:[],win7:[],win8:[],win10:[],global:[]};
-                        P.learnIterations=cumP.learnIterations;
-                        P.maxStreakEver=calcMaxStreak(P.history);
-                        if(P.predHistory.length>0)P.lastPrediction=P.predHistory[P.predHistory.length-1].guild;
-                        renderAll();debouncedSave();
-                        st.className='import-status import-success';
-                        st.innerHTML='✅ Excel导入 '+P.history.length+' 条'+(window._importParseSkipped?'（已剔除 '+window._importParseSkipped+' 行脏数据）':'')+'　<a href="javascript:undoLastImport()" style="color:#e74c3c;font-weight:600;cursor:pointer;text-decoration:underline;">↩️ 撤销本次导入</a>';
-                        setTimeout(function(){st.style.display='none';},15000);
-                    }
-                }
-                xlsNext();
-            }
+            /* 【109】空库不再静默直接建库。旧版 `if (P.history.length>0) 弹窗 else 直接分批导入`：
+               用户清空到 0 局后点「导入数据」→ 选完文件 → 没有弹窗、没有确认、没有进度，
+               只有状态栏一行 15 秒绿字；几千局分批 addRecord 跑几秒到几十秒，观感就是「点了没反应 / 不弹窗」。
+               而且该分支 `P.clearAll()` 之后才取 `P.modelWeights`（权重已被重置成默认值再赋给新 Predictor），
+               与 v50.16 在覆盖导入修过的同类 bug 一样漏在这里。
+               现在统一走 openImportModal：0 局时 alignByTail 返回 reason=empty，弹窗走【108】专属引导，
+               自动切到「追加导入」、确认按钮可用、显示文件 N 局；点确认后 confirmImport 的 append 分支
+               hist = P.history.slice().concat(importRecs) = 0 + N = N，且 _preWeights 提前快照、
+               追加前自动快照、进度条、finishImport 结果弹窗全部在位。CSV 分支同口径。
+               预测 / 权重 / ALGO_VER / 判重 / 云同步协议零改动。 */
+            openImportModal(recs, 'excel', {timeInferred: !hasTimeCol && !hasSeparateCols});
         }catch(err){
             var _em=String(err&&err.message?err.message:err);
             st.className='import-status import-error';
             st.style.display='block';
-            st.textContent='❌ '+_em;
+            st.textContent='❌ '+_em; try{ _impFileProgress(0,'',true); }catch(_e){}
             // v51.7 ㉟: 解析失败给页面内可见弹窗，不再静默
             try{ showRecordResult(false,'导入失败',_em+'\n\n'+_impDiagLine(window._importLastDiag)); }catch(e){}
         }
+        }, 0);
     };
     reader.readAsArrayBuffer(file);this.value='';
 });
@@ -26029,6 +26217,8 @@ function _showImportDatePanel(show) {
 }
 // 打开导入模式选择模态框（v30：打开时即做尾局锚点校验）
 function openImportModal(recs, source, opts) {
+    try{ _impFileProgress(100,'',true); var _st=document.getElementById('importStatus'); if(_st){_st.style.display='block';_st.className='import-status import-success';_st.textContent='✅ 文件解析完成，共 '+(typeof recs!=='undefined'&&recs?recs.length:0)+' 行，请在下方选择导入方式';} }catch(e){}
+
     // v50.19 防御：无参 / 参数异常调用时不再在 alignByTail(recs...) 抛 TypeError。
     // 正常导入路径（Excel / CSV / 剪贴板 / 手动对齐）传的都是数组，行为完全不变。
     if (!Array.isArray(recs)) recs = [];
@@ -26206,8 +26396,23 @@ function openImportModal(recs, source, opts) {
         selectImportMode('incremental');
     } else {
         var msg = '';
-        if (align.reason === 'too-few') {
-            msg = '❌ 系统当前只有 ' + existCount + ' 局（不足' + IMPORT_MIN_ANCHOR + '局），无法用尾局锚定。请改用「覆盖导入」首次建库，或「追加导入」。';
+        /* 【108】空库 / 不足 3 局时，旧版走通用「未匹配系统最后 0 局 ABC」分支：
+           显示「最后 0 局」「请核对是否选错文件」，把「系统没数据」伪装成「文件错了」，
+           用户看到就以为整个导入废了 —— 实拍反馈「导入不了」。
+           实际此时代码已自动 selectImportMode('append')、确认按钮可用，点一下即可全量写入。
+           这里如实说明：不是文件错、增量为什么不能用、现在该点什么、导完要做什么。 */
+        var _emptyLib = (align.reason === 'empty' || align.reason === 'too-few');
+        if (_emptyLib) {
+            msg = 'ℹ️ <strong>系统当前只有 ' + existCount + ' 局</strong>（' +
+                  (existCount === 0 ? '空库' : '不足 ' + IMPORT_MIN_ANCHOR + ' 局') +
+                  '）。增量导入需要「系统末 ' + IMPORT_ANCHOR_LEN + ' 局 ABC 连续片段」定位锚点，空库无法定位，' +
+                  '<strong>这不是文件错误</strong>。<br>' +
+                  '✅ <strong>已自动切换到「追加导入」：直接点下方「确认导入」，本文件 ' + recs.length +
+                  ' 局会全部写入</strong>（追加导入会把整份文件按序建库，不做尾局锚定）。<br>' +
+                  '若这份 Excel 是完整全量导出、想连同模型权重与学习状态一起重建，可改选「覆盖导入」。<br>' +
+                  '<span style="color:#b26a00;">⚠️ 导入完成后请点一次「☁️ 全量上传（管理员）」固化云端基线：' +
+                  '清空 / 覆盖后本端同步处于暂停态且跨刷新保持，云端 main 仍是 0 局；' +
+                  '不固化则数据只在本机，手动「↻ 拉取最新」也会被暂停态拦下。</span>';
         } else {
             msg = '❌ 未在Excel中找到与系统最后 <strong>' + align.tailLen + '</strong> 局ABC完全一致的连续记录，<strong>已禁止增量导入</strong>。<br>常见原因：①选错文件/换了号；②Excel缺少最近几局；③行顺序被打乱。';
             if (align.endMatch > 0) {
@@ -26245,7 +26450,9 @@ function openImportModal(recs, source, opts) {
         }
         incDesc.innerHTML = msg;
         incOpt.classList.add('disabled');
-        var manualHtml = '<div style="font-weight:700;margin-bottom:4px;">⛔ 增量校验未通过，数据不会被改动</div>' + msg;
+        var manualHtml = _emptyLib
+            ? '<div style="font-weight:700;margin-bottom:4px;color:#1a7f37;">✅ 已自动切换为「追加导入」，点「确认导入」即可写入</div>' + msg
+            : '<div style="font-weight:700;margin-bottom:4px;">⛔ 增量校验未通过，数据不会被改动</div>' + msg;
         if (align.reason === 'no-anchor') {
             manualHtml += '<div style="margin-top:10px;padding:8px;background:#f5f5f5;border-radius:6px;">'
                 + '<div style="font-size:12px;color:#555;margin-bottom:4px;">若你确认文件正确、只是起始行位置特殊，可手动指定系统最后' + align.tailLen + '局对应 Excel 的<b>起始行号</b>（数据行，从1开始，不含表头）：</div>'
@@ -26255,7 +26462,8 @@ function openImportModal(recs, source, opts) {
                 + '</div>';
         }
         detail.innerHTML = manualHtml;
-        detail.classList.add('show', 'bad');
+        /* 【108】空库已自动切到可导入的追加模式，不该再挂红色失败态 */
+        detail.classList.add('show', _emptyLib ? 'ok' : 'bad');
         selectImportMode('append');
     }
     if (window._pendingSkippedRows && window._pendingSkippedRows.length) {
@@ -26484,7 +26692,7 @@ async function confirmImport() {
             incDone = incEnd;
             var pct = Math.round(incDone / incTotal * 100);
             progressFill.style.width = pct + '%';
-            progressText.textContent = '增量导入中 ' + incDone + '/' + incTotal + ' 局（跳过无效 ' + incInvalid + '）';
+            progressText.textContent = pct + '% · 增量导入中 ' + incDone + '/' + incTotal + ' 局（跳过无效 ' + incInvalid + '）';
             if (incDone < incTotal) { setTimeout(incNext, 0); }
             else {
                 // v31: 统计本次新局的预测复盘（addRecord 已逐局记录预测对错）
@@ -26556,7 +26764,7 @@ async function confirmImport() {
         currentBatch++;
         var pct = Math.round((currentBatch / totalBatches) * 100);
         progressFill.style.width = pct + '%';
-        progressText.textContent = (_fastMode ? '⚡ 快速导入' : '🐢 完整回放') + ' 第 ' + currentBatch + '/' + totalBatches + ' 批（' + endIdx + '/' + hist.length + ' 条，剔除无效 ' + (_batchInvalid + (window._pendingImportSkipped || 0)) + '）...';
+        progressText.textContent = pct + '% · ' + (_fastMode ? '⚡ 快速导入' : '🐢 完整回放') + ' 第 ' + currentBatch + '/' + totalBatches + ' 批（' + endIdx + '/' + hist.length + ' 条，剔除无效 ' + (_batchInvalid + (window._pendingImportSkipped || 0)) + '）...';
         if (currentBatch < totalBatches) {
             setTimeout(processNextBatch, 0);
         } else {
@@ -30899,7 +31107,7 @@ function openDrawFromIndex(e){
     var o = { 通过: false, 项: [] };
     function add(n, ok, v) { o.项.push({ 名称: n, 结果: !!ok, 值: v }); }
     try {
-      add('APP_VERSION 为 v53.28', (typeof APP_VERSION !== 'undefined' && APP_VERSION === 'v53.28'), APP_VERSION);
+      add('APP_VERSION 为 v53.34', (typeof APP_VERSION !== 'undefined' && APP_VERSION === 'v53.34'), APP_VERSION);
       add('APP_BUILD 为 p50', (typeof APP_BUILD !== 'undefined' && APP_BUILD === 'p50'), APP_BUILD);
       add('【104】更新说明置顶',
           (typeof APP_UPDATE_DESC_RECENT !== 'undefined' &&
