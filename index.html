@@ -14,7 +14,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v53.35（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v53.40（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -914,12 +914,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.35</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v53.40</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.35 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v53.40 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.35 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v53.40 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2491,18 +2491,20 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v53.35';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
+  var APP_VERSION = 'v53.40';  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
   var APP_BUILD = 'p50';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v53.35 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
-    '【110】【v53.34 · 导入全程有进度条（选文件→读取→解析→确认→落库）】用户反馈「导入要有进度条」。**实查**：弹窗内 `importProgressWrap` 一直存在，但只在点「确认导入」之后才 show；选完文件到预览弹窗出现之间只有 `importStatus` 一行空白状态，而 `XLSX.read` 与逐行校验是同步长任务，几千行 / 几 MB 的 Excel 会阻塞主线程数秒且界面零反馈，观感就是「点了没反应 / 没有进度条」。**修法（只动 index，纯 UI 反馈层）**：① 新增页面级 `importFileProgressWrap`（条 + 百分比 + 阶段文字），选文件即显示 0%；② 两个 FileReader 接 `onprogress`，按真实字节给出 0~60% 读取进度；③ 读完后写「正在解析 Excel（N MB），大文件界面可能短暂无响应」，并让出一帧（setTimeout 0）再跑同步解析 —— 不让出帧的话文字根本画不出来，这是关键一步；④ 解析完成自动收起，状态栏写「已解析 N 行，请选择导入方式」；解析失败立即收起并保留原错误弹窗；⑤ 确认后的弹窗内进度条补百分比前缀（增量按 100 局/批、全量按 200 局/批逐批更新），落库完成仍写 100% 与结果明细。CSV 与 Excel 两条分支同口径。**零改动**：导入判定、锚定规则、四种模式分发、落库数据、`IMPORT_MIN_ANCHOR/IMPORT_ANCHOR_LEN` 常量、判重口径、`openImportModal` 的预览结论、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：页面级进度条覆盖的是「读取 + 解析」阶段（读取有真实字节百分比，解析因同步执行只给阶段文案，不假装逐行百分比）；真正的逐局百分比在确认后的弹窗内进度条。\n' +
+  var APP_UPDATE_DESC_RECENT = 'v53.40 完整更新说明（v50.35 ~ v53.6 累积交付的全部功能）：\n' +
+    '【112】【v53.36 · PC 端「正在重建历史预测数据」卡顿：这条路径十几轮一次没修过】用户实拍「🔄 正在重建历史预测数据… 2880/5271 (54%)」，反馈「每次重构都非常卡」。**先认一句**：前面【82】【85】【87】【99】【100】【103】等流畅度补丁，修的都是「后台 renderAll 那一帧」「惯性滚动让路」「打开后自动补齐最近 100 局」，而全量重放走的是 `P.rebuildHistoryAsync` 这条**独立启动期调度**，一次都没纳入。**真跑产品代码**（`new Predictor(); _fastRebuild=true; addRecord` × 5271）：`batchSize=30` 时单批 p50 **583ms** / p95 **871ms** / 均值 556ms，共 176 批 ≈ **98 秒纯计算**；每批是一个 0.6~0.9 秒同步长任务，批间只 `setTimeout(processBatch, 10)` 让出 10ms，**不判点击 / 滚轮 / 触摸 / 弹窗 / 云端拉取** —— 重建那两分钟里点什么滑什么都撞冻结。**改法（只改调度，不动任何业务口径）**：批次 30→**2**（单批 ≈37ms，低于 50ms Long Task 阈值）；改用 `requestIdleCallback` 空闲帧（无 API 时 24ms 降级，与【99】同口径）；新增让路判据（弹窗 / 下拉 / 滚动惯性 / 用户动作 500ms / 云端拉取锁），命中就 200ms 后重查、**保留 idx 进度、闲下来续跑、不中止不重来**；进度 DOM 写入从 2600+ 次节流到每 50 局一次；10 分钟没攒够空闲帧则**只暂停不写回**、`_rebuildPending` 保留，下次打开从头重跑（幂等、零数据风险），浮层如实写「已暂缓，下次打开自动继续」。**如实说明代价**：总耗时从约 98 秒摊到几分钟的空闲碎片（首次仍要跑完一轮），换来的是**你操作时零抢占**；不是把计算变快，是把计算挪出你的交互帧。**「每次都重构」另有单独根因，本轮按单版单因不动**：`_predHistComplete` 要求 `predHistory.length >= history.length - 1`，而体检显示预测历史 904 / 局数 5201，完整态标记永远写不上 → 每次打开都判「预测历史缺失」→ 从头重放；加上近期反复恢复 / 清空 / 导入 / 全量上传，末局 rid 每次变，指纹也对不上。这条涉及 predHistory 完整性判定，改错会造成快照错位，排下一版单独处理，不在本轮夹带。**零改动**：预测算法 / 十模型 / 权重 / `ALGO_VER`（仍 v50.40-board24）/ 判重【78】/ 导入锚定 / 云同步协议 / 数据结构 / 三端构建戳仍 p50；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。本版同时包含 v53.35 的【111】归零边界修复，**只传这一个 index.html 即可，不用传两次**。\n' +
+  '【111】【v53.35 · 5267→5320 多出 53 条：归零不再用「5 分钟窗口」猜是不是别端新局】用户第 4、5 次遇到「平白无故多出固定条数、重复清理不了、只能恢复」。**真跑复现**（产品 `resetCloudIncrRows` 原样注入，5267 基线 + 53 条云端 rec_ 残留）：① 残留 updated_at 在事务开始前 **2 分钟**（正是几分钟前被自动增量上传重推上云的旧副本）→ 旧判定 `CONCURRENT_WINDOW_MS=5*60*1000` 把它当「窗口内并发新录」保留，**deleted=0**；② 恢复路径 `_txAt` 依赖 `txStarted`，写 main 超时重试时传 0 → `_cutoffMs=0` → 陈旧判定整个失效，**连 1 小时前的残留也删不掉**。归零没删掉 → 恢复只写 main 快照 → 下一轮启动全扫 / 5 分钟强制全扫按 id 全量扫 rec_ 行 → 53 条补拉 → 5267+53=5320，**这就是反复的根**。**「重复清理不了」也查清了**：`_collectDupGroups` 只处理本地 `P.history`，云端 rec_ 行根本不在作用范围；且【78】定版口径要求 ABC+收益+投资五项逐位全等才判重，残留行 timeSlot 无日期 / 收益投资空或不同，三道门槛全踩 → 一条不删。本地清得再干净，下一轮全扫又补回来。**修法（只改归零判定，不动任何协议/判重/预测）**：边界从「本机 txStartedAt − 5 分钟」换成 **main 快照的服务端 `updated_at`**（函数里本来就已经读到 `_mainUaMs`）。逻辑是确定的：main 是权威，写 main 那一刻之前就存在、却没被收进 main 基线的行，按定义就是残留；之后写的才是真并发新局。服务端时间不受设备时钟漂移影响，恢复路径不传 `txStartedAt` 也照样生效 —— 两个复现分支一起堵死。删之前把被判残留的行留一份**本地回收站**（localStorage，上限 200，只读 `__ghostSalvage()` 可查），万一某条是别端真新局只是时间戳略早于 main，能逐条找回，不再「删了就没了」；状态栏如实写「已清理云端残留 N 条」。**零改动**：判重口径（【78】五项全等不变）、导入锚定、预测/权重/`ALGO_VER`、云同步协议、数据结构、三端构建戳仍 p50；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：真·并发新局靠 `updated_at > main 服务端时间` 判定；若某端时钟异常导致服务端时间倒挂，仍有误判可能，故留了回收站。\n' +
+  '【110】【v53.34 · 导入全程有进度条（选文件→读取→解析→确认→落库）】用户反馈「导入要有进度条」。**实查**：弹窗内 `importProgressWrap` 一直存在，但只在点「确认导入」之后才 show；选完文件到预览弹窗出现之间只有 `importStatus` 一行空白状态，而 `XLSX.read` 与逐行校验是同步长任务，几千行 / 几 MB 的 Excel 会阻塞主线程数秒且界面零反馈，观感就是「点了没反应 / 没有进度条」。**修法（只动 index，纯 UI 反馈层）**：① 新增页面级 `importFileProgressWrap`（条 + 百分比 + 阶段文字），选文件即显示 0%；② 两个 FileReader 接 `onprogress`，按真实字节给出 0~60% 读取进度；③ 读完后写「正在解析 Excel（N MB），大文件界面可能短暂无响应」，并让出一帧（setTimeout 0）再跑同步解析 —— 不让出帧的话文字根本画不出来，这是关键一步；④ 解析完成自动收起，状态栏写「已解析 N 行，请选择导入方式」；解析失败立即收起并保留原错误弹窗；⑤ 确认后的弹窗内进度条补百分比前缀（增量按 100 局/批、全量按 200 局/批逐批更新），落库完成仍写 100% 与结果明细。CSV 与 Excel 两条分支同口径。**零改动**：导入判定、锚定规则、四种模式分发、落库数据、`IMPORT_MIN_ANCHOR/IMPORT_ANCHOR_LEN` 常量、判重口径、`openImportModal` 的预览结论、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：页面级进度条覆盖的是「读取 + 解析」阶段（读取有真实字节百分比，解析因同步执行只给阶段文案，不假装逐行百分比）；真正的逐局百分比在确认后的弹窗内进度条。\n' +
   '【109】【v53.33 · 空库点导入「不弹窗」：三入口统一走导入弹窗，删掉静默首次建库分支】用户清空成 0 局后反馈「点击导入不弹窗了啊」。**真因（读源码定位，不是猜）**：Excel / CSV / 剪贴板三处解析完都写的是 「若 P.history.length 大于 0 则 openImportModal，否则直接 P.clearAll 加分批 addRecord 静默建库」。0 局时走 else：没有导入方式弹窗、没有确认、没有进度条，只有状态栏一行 15 秒绿字；几千局分批跑几秒到几十秒，观感就是「点了没反应 / 不弹窗」。这也让【108】那条空库引导文案永远看不到 —— 它只在 openImportModal 里，而 0 局压根不调用。上一轮我让用户「直接点确认导入」，但弹窗根本不会打开，是错的，本轮一并更正。**顺带查出两个确凿缺陷**：① 三个静默分支都在 P.clearAll() 之后才取 P.modelWeights 赋给新 Predictor，权重已被重置成默认值（v50.16 在覆盖导入修过，首次导入漏了）；② 三入口行为不一致，非空库弹窗、空库静默，用户换入口就迷惑。**修法**：三处 else 分支整段删除，统一总是 openImportModal。0 局时 alignByTail 返回 reason=empty，弹窗走【108】专属引导（如实写明系统 0 局、这不是文件错误、已自动切追加导入），确认按钮可用、显示文件 N 局；点确认后 confirmImport 的 append 分支 hist = P.history.slice().concat(importRecs) = 0 + N = N，且 _preWeights 提前快照、追加前自动快照、进度条、finishImport 结果弹窗全部在位，结果与原静默建库逐位一致。真跑验证 0 局加 5 行得 5 局、非空库拼接不回归。**零改动**：导入判定 / 锚定规则 / 四种模式分发 / IMPORT_MIN_ANCHOR / IMPORT_ANCHOR_LEN / 判重口径 / 预测算法与权重 / ALGO_VER / 云同步协议 / 数据结构；susu.html、draw.html、supabase.js、xlsx.bundle.js 逐字节未动。**边界**：旧版（含 v53.32）选完文件后数据其实已经静默写入了，只是没弹窗 —— 先看历史表局数，别重复点；部署本版后才有弹窗与确认。导入完成仍需点一次「☁️ 全量上传（管理员）」固化云端基线（清空时同步暂停跨刷新持久化，云端 main 仍是 0 局）。\n' +
   '【108】【v53.32 · 空库后「导入不了」：诊断把「系统没数据」伪装成「文件错了」】用户刚把数据全部清除成 0 局后反馈「导入不了」。**真跑产品判定复现**：`alignByTail` 在 histLen=0 时先于 too-few 命中 `!tail.length` 分支，返回 `{matched:false, reason 为 empty，tailLen 为 0}`；预览走通用失败分支，红字显示「未在 Excel 中找到与系统最后 **0** 局 ABC 完全一致的连续记录，已禁止增量导入 / 常见原因：选错文件 / 请核对是否选错文件」，末尾还写「系统末局：无」。用户看到自然以为文件坏了、整个导入废了。**但代码此时已自动 `selectImportMode 切到追加导入`、确认按钮可用**，点一下「确认导入」就会走追加导入把整份文件按序建库 —— 功能没坏，是诊断把人拦住了。另核实：susu 页只有增量导入、空库时确认按钮 disabled 且无替代入口（其提示已写明「请到主系统先建库」），必须从主系统导入；清空 / 覆盖后 `_setImportHold()` 把同步暂停跨刷新持久化，云端 main 仍是 0 局，导入完成后必须点一次「☁️ 全量上传（管理员）」固化，否则数据只在本机、手动拉取也会被暂停态拦下。**修法（仅 index，纯诊断文案 + 一处展示态）**：`reason 为 empty 或 too-few` 走专属说明——如实写「系统当前 N 局、增量为什么需要末 10 局锚点、这不是文件错误」；明确写「已自动切换到追加导入，直接点确认导入即可把本文件 N 局全部写入」；给出完整全量导出时改选「覆盖导入」的分支；以及导完必须全量上传固化的警告。详情区标题改为绿色正向引导、不再挂红色失败态。**零改动**：导入判定、锚定规则、落库流程、四种模式分发、`IMPORT_MIN_ANCHOR/IMPORT_ANCHOR_LEN` 常量、判重口径、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**边界**：这不是「增量导入在空库能用」——按定版规则它仍不可用，也不该可用；本版只让用户不再被误导，并给出唯一正确入口。\n' +
   '【107】【v53.31 · 云端 13 条残留行清不掉：全量归零把陈旧残留误判成「基线外新录」】用户实拍：「全部清除 0 条」后点全量上传，状态栏恒显示「全量 0 局 · 增量保留 13 条（基线外新录，下一轮同步会合并）（已清空 0 条旧增量行）」，反复清理、反复回来。**真因（读源码定位）**：`resetCloudIncrRows` 按 rid 判定，「rid 不在冻结基线、也不在本地墓碑」的云端数据行一律当成「其他端并发新录」保留。用户清空本地到 0 局后基线 rid 集合为空，13 条历史残留行全部命中这条保护分支 → 待删集合为空、deleted 恒为 0；归零还把拉取游标回退到这些行的最早时间，下一轮同步必然把它们补拉回来，形成「清不掉 / 总是多出 13 条」闭环。手动「清理云端历史增量行」按钮另有两个坑：固定 offset 分页在删除后行前移会漏行；DELETE 被 RLS 静默拦掉时没有兜底。**修法**：① 归零新增事务开始时刻 `txStartedAt`，用服务端 `updated_at` 区分——事务开始前 5 分钟之外就存在、rid 不在基线也不在墓碑的行判为「陈旧残留」直接删；窗口内 / 之后写入的仍是真并发新录，照常保留，防丢别端刚录的局。未传该参数的旧调用维持原行为，零回归。② 物理 DELETE 失败（含 PostgREST 返回成功但实际 0 行）时降级 写删除标记 写删除标记，各端同步认标记后不再回流，**不需要 DELETE 权限**；状态栏如实写「DELETE 未开放，已用删除标记固化 N 条」。③ 手动清理按钮改按 id 主键游标翻页 + 同款降级。④ 状态栏文案改成「本次上传窗口内其他端新录」，并单列「含陈旧残留 N 条」，不再让「下一轮同步会合并」这句永远不兑现。**没动**：判重口径、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构、25 项冻结核心函数体、susu/draw/supabase.js/xlsx.bundle.js（逐字节零改动）。**一句实话**：如果用户要的是立刻把云端清成 0，最快仍是 Supabase SQL Editor 执行 `delete from prediction_data where id 以 rec_ 开头`（SQL Editor 不受 anon RLS 限制）；本版修的是「以后再清不会再被误判保留、也不会回流」。\n' +
   '【106】【v53.30 · 备份恢复「写回云端失败」不再让局数自己变】用户实拍：弹出「❌ 恢复写回云端失败：canceling statement due to statement timeout」，网速 0.74 KB/s。**真因（读源码定位，不是猜）**：恢复先落地本地（P.clearAll + 覆盖成备份局数），再把约 9 MB 的 main 快照用一条 upsert 写回云端；慢网 / Supabase 服务端 statement_timeout 会把这条语句掐断。旧版 catch 立即 endTx() 撤掉同步屏障，而云端 main 仍是旧的、残留 rec_ 行也没清 —— 20 秒轮询 / 管理员基线采纳下一轮就把旧数据拉回来覆盖刚恢复的本地，表现为「恢复失败后局数自己乱跳」，和【95】全量上传事务是同一类竞态的新入口。**修法**：① 云端固化解耦成后台可重试任务，指数退避 5/15/40/90/180/300 秒自动重试，失败不撤屏障、不谎报；② 新增独立的 _restoreCloudHold 屏障并持久化到 localStorage，_fullUploadTxActive() 一处接入即覆盖全部拉取/对账/自动固化让路点，页面刷新后仍保持，直到固化成功、管理员点「☁️ 全量上传」成功、或用户明确放弃才解除，绝不永久锁死；③ 去掉 9 MB upsert 的写后 .select() 回读（改为写完单独轻量读，读不到用本地时间兜底），缩短同一条服务端语句；④ 错误分类如实写明「服务端写入超时，不是数据损坏」+ 本地已恢复局数 + 慢网提示 + 自动重试次数，并在状态栏给「点此放弃云端固化」出口，不再让用户重复点「恢复」。**没动**：判重口径、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构、25 项冻结核心函数体、susu/draw/supabase.js/xlsx.bundle.js（逐字节零改动）。**如实说明**：如果链路真的只有 0.74 KB/s，写入 9 MB 主快照物理上难以完成，换 WiFi/流量后才能固化；Supabase 控制台可选执行 alter role authenticator set statement_timeout to 60s（不带引号亦可） 也能放宽服务端语句上限（非必须、可回滚）。\n' +
-  '【105】【v53.28 · L1 全量审计收口：3 个确凿缺陷 + 发布门禁修复】用户要求「全部过一遍，要求不要有bug」。这轮把 84 套活跃回归、五端语法、全局重名、危险 API、版本锚点、冻结 25 项核心函数体哈希、真实 Chrome 长任务全部重跑，再逐条查嫌疑，只认跑出来的证据。**查出 3 个确凿缺陷**：①【P1·安全】页面「三步开通」textarea 里的建表 SQL 把 DELETE 写成 `using(true)` 全开，任何人可删 `id="main"` 主快照，与产品自己「勿用 using(true) 全开」的警告自相矛盾；同模板 `access_control` 的 ac_* 策略让 anon 可读写授权表，设备授权只靠前端校验。现把 DELETE 改为受管前缀限定（rec_ / elog_ / ilog_ / olog_ / backup_ / susubak_），并在弹窗里补一段可复制的「已建表策略修正 SQL」与授权表风险说明。**必须讲清**：改前端文件不会自动改已建好的表，旧表需管理员在 Supabase SQL Editor 执行一次修正片段；授权表收紧属认证层工程（R4），前端无法修补，不假装修好。②【P1·XSS】两日对比与当日快照把来自云端可写 rec_ 行的 timeSlot / profitWinner / investWinner / a,b,c / 局号 / 日期 直接拼进 innerHTML 未转义；【86】只修了导入预览 3 处、【50.36】修了操作日志，这两张表漏了。现 scoreSpan / scoreSpanCompact / profitTag 一处收口转义，两日对比 6 处、当日快照 8 处（含徽章 class 属性）全部走 escHtml，合法值输出逐字不变。③【P3·误导】syncDiagnostics() 把「无待传数据」列进「拦截原因」，用户实拍体检截图因此误读成同步故障；现移到独立的「当前状态」，无拦截时如实写「无拦截：各道闸门均通过，当前没有待传数据」。**另修交付体系缺陷**：工作区 106 个脚本里混着 22 个历史片段存档 _chk_*（直接 node 跑报 window is not defined），此前「85 套全绿」没有可复现的权威清单；新增 _audit_gate.js 只跑 84 套活跃 *_test.js，判据改为退出码 + 行首失败断言 + 「N 通过 / M 失败」，存档明确不计入门禁。**冻结窗口例外说明**：按 v53.27 定的 72h 冻结制度本不应发版，本轮因 P1 安全缺陷例外放行，且改动为零业务口径（SQL 文本、HTML 转义、诊断文案），不碰判重 / 导入 / 预测 / 云同步协议 / 渲染链；25 项冻结核心函数体重新抽取比对仍 25/25 全等，ALGO_VER 仍 v50.40-board24。**没做的**：P.predict() 单次约 392ms 与 renderHistory 百行 innerHTML 约 289ms 是真实 Chrome 测出的结构性性能剩余，不是 bug，排 v53.29 等真机 Long Task p95 后单版单因处理；Web Worker / 虚拟列表 / 认证层 / 模型改动一律不动。**版本策略（刻意不升构建戳）**：APP_VERSION 升 v53.34 供多设备用徽标区分；APP_BUILD / SUSU_BUILD / DRAW_BUILD 三端统一保持 p50 —— 本轮 susu / draw 零改动，若单升 index 的构建戳会同时打破「三端构建戳同版」「draw 门禁片段可逆」「独立业务基准」三份既有强契约，收益为零、代价是十几个卷子失真。**验证**：85/85 活跃回归全绿（新增 _audit_fix_105_test.js 28 项）、五端语法 21+1+2 块全过、25 项冻结核心函数体 25/25 逐字节一致、真 Chrome 加载长任务 p95 397ms 与上一版 385ms 持平未回退。susu.html、draw.html、supabase.js、xlsx.bundle.js 本轮全部零字节改动（已用 v53.27 回滚点 sha256 逐字节校验），按用户「只提供需要上传更新的文件」的偏好，本轮只交 index.html 一个文件。新增 rollback_v53.27.json 作为回滚点、_audit_gate.js 作为权威回归清单（22 份 _chk_* 历史片段存档明确不计入门禁）。**不签发「零 bug」**：真机弱网并发、GPU 合成层、iOS 惯性、多设备混版仍不在静态与 headless 验证范围内。\n' +
+  '【105】【v53.28 · L1 全量审计收口：3 个确凿缺陷 + 发布门禁修复】用户要求「全部过一遍，要求不要有bug」。这轮把 84 套活跃回归、五端语法、全局重名、危险 API、版本锚点、冻结 25 项核心函数体哈希、真实 Chrome 长任务全部重跑，再逐条查嫌疑，只认跑出来的证据。**查出 3 个确凿缺陷**：①【P1·安全】页面「三步开通」textarea 里的建表 SQL 把 DELETE 写成 `using(true)` 全开，任何人可删 `id="main"` 主快照，与产品自己「勿用 using(true) 全开」的警告自相矛盾；同模板 `access_control` 的 ac_* 策略让 anon 可读写授权表，设备授权只靠前端校验。现把 DELETE 改为受管前缀限定（rec_ / elog_ / ilog_ / olog_ / backup_ / susubak_），并在弹窗里补一段可复制的「已建表策略修正 SQL」与授权表风险说明。**必须讲清**：改前端文件不会自动改已建好的表，旧表需管理员在 Supabase SQL Editor 执行一次修正片段；授权表收紧属认证层工程（R4），前端无法修补，不假装修好。②【P1·XSS】两日对比与当日快照把来自云端可写 rec_ 行的 timeSlot / profitWinner / investWinner / a,b,c / 局号 / 日期 直接拼进 innerHTML 未转义；【86】只修了导入预览 3 处、【50.36】修了操作日志，这两张表漏了。现 scoreSpan / scoreSpanCompact / profitTag 一处收口转义，两日对比 6 处、当日快照 8 处（含徽章 class 属性）全部走 escHtml，合法值输出逐字不变。③【P3·误导】syncDiagnostics() 把「无待传数据」列进「拦截原因」，用户实拍体检截图因此误读成同步故障；现移到独立的「当前状态」，无拦截时如实写「无拦截：各道闸门均通过，当前没有待传数据」。**另修交付体系缺陷**：工作区 106 个脚本里混着 22 个历史片段存档 _chk_*（直接 node 跑报 window is not defined），此前「85 套全绿」没有可复现的权威清单；新增 _audit_gate.js 只跑 84 套活跃 *_test.js，判据改为退出码 + 行首失败断言 + 「N 通过 / M 失败」，存档明确不计入门禁。**冻结窗口例外说明**：按 v53.27 定的 72h 冻结制度本不应发版，本轮因 P1 安全缺陷例外放行，且改动为零业务口径（SQL 文本、HTML 转义、诊断文案），不碰判重 / 导入 / 预测 / 云同步协议 / 渲染链；25 项冻结核心函数体重新抽取比对仍 25/25 全等，ALGO_VER 仍 v50.40-board24。**没做的**：P.predict() 单次约 392ms 与 renderHistory 百行 innerHTML 约 289ms 是真实 Chrome 测出的结构性性能剩余，不是 bug，排 v53.29 等真机 Long Task p95 后单版单因处理；Web Worker / 虚拟列表 / 认证层 / 模型改动一律不动。**版本策略（刻意不升构建戳）**：APP_VERSION 升 v53.36 供多设备用徽标区分；APP_BUILD / SUSU_BUILD / DRAW_BUILD 三端统一保持 p50 —— 本轮 susu / draw 零改动，若单升 index 的构建戳会同时打破「三端构建戳同版」「draw 门禁片段可逆」「独立业务基准」三份既有强契约，收益为零、代价是十几个卷子失真。**验证**：85/85 活跃回归全绿（新增 _audit_fix_105_test.js 28 项）、五端语法 21+1+2 块全过、25 项冻结核心函数体 25/25 逐字节一致、真 Chrome 加载长任务 p95 397ms 与上一版 385ms 持平未回退。susu.html、draw.html、supabase.js、xlsx.bundle.js 本轮全部零字节改动（已用 v53.27 回滚点 sha256 逐字节校验），按用户「只提供需要上传更新的文件」的偏好，本轮只交 index.html 一个文件。新增 rollback_v53.27.json 作为回滚点、_audit_gate.js 作为权威回归清单（22 份 _chk_* 历史片段存档明确不计入门禁）。**不签发「零 bug」**：真机弱网并发、GPU 合成层、iOS 惯性、多设备混版仍不在静态与 headless 验证范围内。\n' +
     '【104】【v53.27 · L0 验收版：零业务改动，只做上线追平 + 可观测基线 + 发布管理】用户要求「出一版验收版」，并指出此前建议「不够全面、不够稳定、不够专业」。本版按项目负责人定稿的 L0 门禁执行，**零业务口径改动、零模型改动、零渲染改动、零云同步协议改动、零数据结构改动**，是 14 轮以来第一版纯验收版。**为什么需要这一版**：线上仍是 v53.12，本地已 v53.26，中间 14 轮修复一个都没上线；84 套回归全绿却连续报 bug，说明测试集与真实时序之间有系统性缺口；流畅度已连修多轮，边际收益递减且没有客观尺子。**本版只做三件事**：① 上线追平（发布 3 个文件 + 发布清单 + 回滚哈希留档）；② 只读观测层：新增「🩺 系统健康」按钮与独立 overlay，六项 SLI（版本一致 / 自动同步自愈 / 局数无操作漂移 / 交互长任务 p95 / 单局录入待传 / 运行期 JS 错误），`PerformanceObserver(\'longtask\')` 采集 p95 与 max，60 秒整数采样记录局数漂移，一键复制 / 导出诊断文本；数据全部复用已有 `syncDiagnostics()` / `netLinkDiagnostics()`，不重复实现；不写云端、不改数据、不进 `_popupGuardOpen` 让路列表、不落业务 localStorage 键、不新增 CSS 规则，缺 API（PerformanceObserver / clipboard / Blob）全部静默降级；③ 发布自检 `runReleaseSelfCheck()`（版本 / 构建戳 / 【104】置顶 / ALGO_VER 锁定 / SDK 本地副本 / overlay 独立性）。**可验证的零改动证据**：改动前把 25 个核心函数体（含 `class Predictor` 全量 188KB、`_gameContentSame`、`alignByTail`、`cloudSweepRecRows`、`_renderAllNow`、`renderHistory`、`_v49InertiaActive` 等）逐字节 sha256 冻结进 `_acceptance_104_test.js`，改动后重新抽取比对，全等即证明判重口径 / 导入锚定 / 预测算法 / 权重 / 同步协议 / 渲染链一字未动。**刻意不做（排到 L1/L2）**：运行时版本上报写云端、混版自动拦截上传、真机 2 机型×3 网络档帧率基线、虚拟列表、Web Worker、任何模型或 ALGO_VER 改动、认证层。**如实边界**：本版不签发「稳定」结论；六项 SLI 中真机 p95、30 分钟静置漂移、恢复演练需上线后由真机与运维补齐。新增常驻 `_acceptance_104_test.js`；生成 `验收报告_v53.27.md`（发布清单 / 回滚哈希 / 8 项门禁 / ADR / SLO / 负向清单）。susu 与 draw 仅随版升构建戳，业务逻辑零字节改动；supabase.js、xlsx.bundle.js 逐字节未动。\n' +
     '【103】【v53.26 · 移动端断触 / 划不动根治：抬手后惯性不再被误判停手】用户反馈「移动端经常出现断触，划不动的情况」。**真跑产品函数复现**（不是猜）：模拟 iOS 惯性滚动 —— 抬手后 touchmove 静默、scroll 稀疏每 180ms 一次 —— 旧逻辑在惯性期 14 个采样里 **5 次误判「停手」**、`is-scrolling` class 反复写 DOM **8 次**（设计宣称整段只写 2 次）、后台排队渲染被 flush **3 次**，每次都是 `renderAll` 整页重绘 + `renderHistory` 把 100 行表格 `innerHTML` 整体替换。iOS `-webkit-overflow-scrolling:touch` 的滚动层在内容被换掉时丢失触摸序列，表现就是「划着划着突然不跟手，要抬手重新划」。**根**：`_v49IsScrolling()` 用 100ms 窗口、`_v49OnScroll` 停手复查用 120ms，都短于惯性期稀疏 scroll 间隔；【99】用 touchmove 持续刷新只覆盖手指还在屏上的阶段，抬手后完全没有兜底。**四处收口**：① 新增惯性感知 `_v49InertiaActive()`，只有「确实滑动过（touchmove 位移>12）+ touchend/touchcancel」才激活 700ms 窗口，轻点与 PC 行为逐字不变；② `_v49IsScrolling` 惯性期用 320ms 长窗口且恒让路，`_v49OnScroll` 停手复查惯性期不 remove class、不 flush 渲染 —— 真跑修复后 **0 次误判 / classList 只写 2 次 / 惯性期 0 次 flush**，结束后照常停手并补跑 1 次，不丢界面更新；③ `_deferUIWork` 旧版 16 轮（约 1.9s）后无视滚动同步强跑重活，连续滑动必撞上；改为继续让路并保留进度，只有真正停手（或 30 秒绝对兜底）才执行，用户主动点击从一开始就不让路；④ `renderHistory` 两处 `tb.innerHTML = rowsHtml` 前加滚动守卫，惯性期不重写 100 行表格，排队到停手后补写，内容一致最多晚一两百毫秒。另把【89】的 `content-visibility:auto` 在触屏设备（`@media (hover:none) and (pointer:coarse)`）回退为 `visible`：视口外行进入视口时同步布局 + 38px 估算行高与真实行高不符，会让快速滑动跳位、触摸落点错位；PC 端原优化逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】~【102】全部在位。新增常驻 `_mobile_touch_103_test.js` 29 项，真跑滚动状态机旧/新对比、惯性判定边界、deferUI 不强跑、renderHistory 守卫、CSS 覆盖。**交付范围**：本轮只改 index.html，susu / draw / draw-baseline / supabase.js / xlsx.bundle.js 一个字节未动，按用户要求只提供需要上传更新的文件。\n' +
     '【102】【v53.25 · 录一局不再显示「增量 20 条」+ 录入弹窗写明将录入第几局】用户实拍反馈：「有时候录入一局会显示增量20条。录入的时候弹窗加个将录入第几局。都是bug啊」。**①「增量 20 条」是真 bug，真跑产品片段复现**：对账 `cloudReconcileRecIds` 判「本地有、云端无、从未上传」时只看 `_ua` 与 `remoteIds`（rec_ 增量行），**不看云端 main 快照里的 rid**。还原 / 基线采纳 / 全量上传后，main 内记录没有 `_ua`、也没有对应 rec_ 行，于是恰好 20 条被当成「从未上传」`markDirtyRid` 排队补传；用户录一局，5 秒自动上传把这 20 条一起推上云端，弹窗写「已增量上传 20 条」，看着像一局变 20 局。真跑片段：旧逻辑 stale=21（20 main + 1 真新局），新逻辑 stale=1。**修法**：新增 `_rememberCloudMain` 在 4 个入口（cloudLoad 读 main / 基线采纳 / 全量上传成功 / 两处备份还原写 main）记下 rid→业务内容签名（只比 ABC/时段/日期/收益/投资，不含 _ua/_dirtyLocal），对账与 `cloudSaveIncremental` 上传前都据此净化「已在主快照且未改动」的残留待传行；墓碑行、本次显式录入 / 编辑 / 导入、业务内容已改的记录一律不净化，删除语义与编辑同步不受影响。**② 弹窗不再把历史待传算到本次录入头上**：脏队列新增归因 `record / stale / restore / import / tomb / other`（持久化到 localStorage，清脏同步清归因），上传前统计并如实写「本次新录入 1 局 + 历史待传 19 条：还原/补传/收敛残留，不是本次录入产生的新局」，纯墓碑写「均为删除标记 N 条」，正常单局不啰嗦；状态栏 `syncBrief` 不再拿两个陈旧计数相减冒充「增量 N 条」，改成真正的「待传 N 条」。**③ 录入确认弹窗加「📌 将录入第 N 局（当前共 M 局；若期间同步到新局，以实际为准）」**，按点击瞬间本地局数算，成功弹窗仍如实写落库时的第 N 局；A/B/C、收益、投资、重复提示、盘面提示逐字保留。**没动**：判重口径、导入锚定、内容判据、预测算法、权重、`ALGO_VER`、云同步协议、数据结构、【99】PC 流畅度、【100】移动端让路、【101】打开自动全量同步。新增常驻 `_incr_count_102_test.js` 25 项，真跑产品片段锁死 20 条复现/净化、归因文案、syncBrief、录入局号弹窗、墓碑不误删。\n' +
@@ -2607,8 +2609,8 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.35，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.35 之前的累计修复，均已包含在当前版本）：\n' +
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v53.40，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v53.40 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2653,7 +2655,7 @@ function _netLoadScript(urls, onOk, onFail, kind) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.35 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v53.40 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -11000,17 +11002,65 @@ class Predictor {
             rebuildP.modelWeights = Object.assign({}, this._rebuildModelWeights);
         }
         var idx = 0;
-        var batchSize = 30;
+        /* 【112】真跑基线（5271 局 / 服务器 CPU，产品 addRecord 原样调用）：
+           batchSize=30 时单批 30 次 addRecord（含十模型融合 predict）
+           p50 583ms / p95 871ms / 均值 556ms，共 176 批 ≈ 98 秒纯计算。
+           每批一个 0.6~0.9 秒的【同步长任务】，中间只 setTimeout(10) 让出 10ms，
+           且完全不判点击 / 滚动 / 弹窗 —— 这就是「每次重构都非常卡」的真身。
+           前面十几轮流畅度补丁（让路队列 / 签名守卫 / 惯性窗口 / 自动补齐最近 100 局）
+           都是另一套调度，一次都没碰过这条启动期全量重放。
+           现在压到 2 局/批（≈37ms，低于 50ms Long Task 阈值），只在浏览器空闲帧跑；
+           用户一动 / 滚动 / 弹窗 / 云端拉取就让路，保留进度、闲下来续跑，不中止不重来。
+           预测算法 / 十模型 / 权重 / ALGO_VER / 判重 / 导入 / 云同步协议全部零改动。 */
+        var batchSize = 2;
+        var REBUILD_MAX_WALL_MS = 10 * 60 * 1000;
+        var _wallStart = Date.now(), _progAt = 0;
         var self = this;
+        function _rebuildShouldYield() {
+            try { if (typeof _popupGuardOpen === 'function' && _popupGuardOpen()) return true; } catch(e) {}
+            try { if (typeof _v49IsScrolling === 'function' && _v49IsScrolling()) return true; } catch(e) {}
+            try { if (window.__v49UserAction) return true; } catch(e) {}
+            try { if (typeof _cloudPullRunning !== 'undefined' && _cloudPullRunning) return true; } catch(e) {}
+            return false;
+        }
+        function _scheduleNext() {
+            if (Date.now() - _wallStart > REBUILD_MAX_WALL_MS) {
+                /* 超时只暂停：不写回、不落完整态标记、_rebuildPending 保留，
+                   下次打开从头重跑（幂等、零数据风险）。 */
+                try {
+                    techLog('[重建] 10 分钟内未攒够空闲帧，本轮暂缓；下次打开自动继续');
+                    var tip0 = document.getElementById('rebuildTip');
+                    if (tip0) {
+                        tip0.innerHTML = '⏳ 后台重建已暂缓（不打断当前操作），下次打开自动继续';
+                        setTimeout(function(){ if (tip0.parentNode) tip0.parentNode.removeChild(tip0); }, 4000);
+                    }
+                } catch(e) {}
+                return;
+            }
+            if (_rebuildShouldYield()) { setTimeout(_scheduleNext, 200); return; }
+            if (typeof window.requestIdleCallback === 'function') {
+                window.requestIdleCallback(function(deadline) {
+                    if (!deadline.didTimeout && typeof deadline.timeRemaining === 'function' &&
+                        deadline.timeRemaining() < 6) { _scheduleNext(); return; }
+                    processBatch();
+                }, { timeout: 200 });
+            } else {
+                setTimeout(processBatch, 24);   // 与【99】同款降级，不用 0 抢下一帧
+            }
+        }
         function processBatch() {
             var end = Math.min(idx + batchSize, hist.length);
             for (; idx < end; idx++) {
                 var h = hist[idx];
                 rebuildP.addRecord(h.a, h.b, h.c, h.timeSlot, h.profitWinner, h.profitA, h.profitB, h.profitC, h.investWinner, h.date, h); // v39.8: 传原始date；v48.4: 传原记录沿用rid
             }
-            if (onProgress) onProgress(idx, hist.length);
+            /* 进度 DOM 写入节流：2 局/批会产生 2600+ 次写入，改为每 50 局或完成时一次 */
+            if (onProgress && (idx - _progAt >= 50 || idx >= hist.length)) {
+                _progAt = idx;
+                try { onProgress(idx, hist.length); } catch(e) {}
+            }
             if (idx < hist.length) {
-                setTimeout(processBatch, 10);
+                _scheduleNext();
             } else {
                 // v50.5: 异步重建分批跑的窗口内，用户可能又录入/合并了新局；这些局不在启动快照 hist 里。
                 // 旧版完成时用 rebuildP 结果整体覆盖 self.history，会把窗口内新增的局抹掉——其 rid 仍留在
@@ -16213,13 +16263,20 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
        全部被这条保护分支留下：deleted 恒为 0，状态栏永远写「增量保留 13 条
        （基线外新录，下一轮同步会合并）」，下一轮同步又把它们补拉回来 ——
        「清理不清楚」「总是自动多出 13 条」的根。
-       现在按服务端 updated_at 与事务开始时刻区分：
-         · 事务开始前 CONCURRENT_WINDOW_MS 之外就存在的行 → 陈旧残留，删除；
-         · 窗口内 / 之后写入的行 → 真并发新录，保留（防丢别端刚录的局）。
-       未传 txStartedAt 的旧调用维持原行为（不启用陈旧判定），零回归。 */
-    var CONCURRENT_WINDOW_MS = 5 * 60 * 1000;
-    var _cutoffMs = (typeof txStartedAt === 'number' && isFinite(txStartedAt) && txStartedAt > 0)
-        ? (txStartedAt - CONCURRENT_WINDOW_MS) : 0;
+       现在按【main 快照的服务端 updated_at】区分（见下面 _cutoffMs 赋值）：
+         · 早于 main 写入、且 rid 未收进基线的行 → 残留副本，删除；
+         · 晚于 main 写入的行 → 别端真并发新录，保留（防丢刚录的局）。
+       服务端时间不受设备时钟漂移影响，未传 txStartedAt 的调用也照样生效。 */
+    /* 【111】旧判定用「本机 txStartedAt - 5 分钟」当窗口，把 5 分钟内写入的
+       残留行一律当成「别端刚录的真局」保留 —— 用户 5267→5320 多出 53 条、
+       反复 4、5 次的根就在这里：那 53 条正是几分钟前被自动增量上传重推上云的
+       旧副本，deleted 恒为 0。恢复路径 _txAt 依赖 txStarted，写 main 超时重试时
+       传 0 → _cutoffMs=0 → 陈旧判定整个失效，连 1 小时前的残留也删不掉。
+       现在改用【main 快照的服务端 updated_at】做唯一边界（下面读到后赋值）：
+       main 是权威，写 main 那一刻之前就存在、却没被收进 main 基线的行，
+       按定义就是残留；之后写的才是真并发。服务端时间，不受设备时钟漂移影响，
+       恢复路径不传 txStartedAt 也照样生效。 */
+    var _cutoffMs = 0;
     try {
         // v49.2 A: 判定从「updated_at 时间戳」改为「rid 是否已包含进本次 main 快照」。
         // 旧版 _cutoff = 主快照服务端时间 + 2s，晚于这条线的 rec_ 行一律保留；
@@ -16259,10 +16316,16 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
             if (_mres && _mres.data && _mres.data.updated_at) _mainUaMs = new Date(_mres.data.updated_at).getTime();
         } catch(e) {}
         if (!_mainUaMs || !isFinite(_mainUaMs)) _mainUaMs = Date.now();  // 兜底
+        /* 【111】权威边界 = main 快照服务端写入时刻；读不到服务端时间时才退回本机事务时刻 */
+        _cutoffMs = (_mainUaMs > 0) ? _mainUaMs
+            : ((typeof txStartedAt === 'number' && isFinite(txStartedAt) && txStartedAt > 0) ? txStartedAt : 0);
 
         // 按 id 主键游标扫描（删除会让行前移，不能用固定 offset 翻页）
         var _ids = [], _cur = 'rec', _guard = 0;
         var _kept = 0, _delData = 0, _delTomb = 0, _stale = 0, _keptMinUa = Infinity;
+        /* 【111】回收站：判成残留的行删之前留一份本地快照（只存 localStorage、上限 200），
+           万一某条是别端真新局只是时间戳略早于 main，可逐条找回，不再「删了就没了」。 */
+        var _salvageRows = [];
         while (_guard++ < 100) {
             var r = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
                 .gt('id', _cur).lt('id', 'rec~').order('id', { ascending: true }).limit(1000);
@@ -16274,16 +16337,18 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
                 var isTomb = !!(x.data && (x.data.del === 1 || x.data.del === true));
                 if (!isTomb && !_baseRids[rid] && !_tombRids[rid]) {
                     var _ku = x.updated_at ? new Date(x.updated_at).getTime() : NaN;
-                    /* 【107】陈旧残留：事务开始前很久就存在、rid 既不在基线也不在
-                       墓碑，却每轮归零都被当成「基线外新录」留下。它不可能是
-                       本次上传窗口内别端刚录的局 → 删除，不保留。 */
+                    /* 【111】rid 不在基线也不在墓碑，且写入时间早于 main 快照服务端时刻：
+                       它写进云端时，本端还没把权威基线定为这 5267 局；既然没被收进
+                       main，按定义就是残留副本，不是「别端刚录的真局」→ 删除。
+                       只有 updated_at 晚于 main 写入的行才是真并发，保留（下面 _kept）。 */
                     if (_cutoffMs && isFinite(_ku) && _ku < _cutoffMs) {
                         _stale++;
                         _ids.push(x.id);
                         _delData++;
+                        try { if (_salvageRows.length < 200) _salvageRows.push({ id: x.id, data: x.data, updated_at: x.updated_at }); } catch(e) {}
                         return;
                     }
-                    _kept++;  // 真·并发新录的局（窗口内 / 之后写入），保留
+                    _kept++;  // 真·并发新录的局（main 写入之后才出现），保留
                     // 【53】记录这些行最早的服务端时间：全量上传后不能把拉取游标
                     // 前移到 main 时间，否则它们的 updated_at 早于游标，下轮
                     // cloudSweepRecRows(.gte('updated_at', minUa)) 会永久跳过。
@@ -16299,7 +16364,17 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
         techLog('[增量归零] 按 rid 判定：基线 ' + _baseCount + ' 个 rid · 本地墓碑 ' +
                     Object.keys(_tombRids).length + ' 个 rid · 待删 ' + _ids.length +
                     ' 条（数据 ' + _delData + ' + 墓碑 ' + _delTomb + '，其中陈旧残留 ' + _stale +
-                    '）· 保留窗口内并发新录 ' + _kept + ' 条');
+                    '）· 边界=main服务端时间 ' + new Date(_cutoffMs).toISOString() +
+                    ' · 保留 main 之后写入的并发新录 ' + _kept + ' 条' +
+                    (_salvageRows.length ? ' · 已留本地回收站 ' + _salvageRows.length + ' 条' : ''));
+        /* 【111】先落回收站再删；存不进 localStorage 也不阻断归零（只丢兜底，不丢主流程） */
+        try {
+            if (_salvageRows.length) {
+                localStorage.setItem('_ghost_salvage_v1', JSON.stringify({
+                    at: new Date().toISOString(), baseLen: mainLen, rows: _salvageRows
+                }));
+            }
+        } catch(e) {}
         var _deleted = 0, _tombed = 0;
         for (var i = 0; i < _ids.length; i += 1000) {
             var batch = _ids.slice(i, i + 1000);
@@ -16359,12 +16434,27 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
             /* 物理删不动但已写标记：数据层面已断根，如实说明，不让用户以为白点了 */
             console.info('[增量归零] DELETE 未生效，已改用删除标记固化 ' + _tombed + ' 条（不需要 DELETE 权限，各端同步后不再回流）');
         }
+        /* 【111】归零结果必须可见：以前窗口内残留被保留时状态栏只写「增量保留 N 条
+           （基线外新录，下一轮同步会合并）」，用户看不出清理到底成没成。 */
+        try {
+            if (_stale > 0) updateCloudStatus('online', '✅ 已清理云端残留 ' + _stale + ' 条（含刚被重推的旧副本）' +
+                (_kept > 0 ? '，另保留 ' + _kept + ' 条 main 之后写入的并发新局' : '') +
+                (_salvageRows.length ? ' · 本地回收站 ' + _salvageRows.length + ' 条可查' : ''));
+        } catch(e) {}
         techLog('[增量归零] 全量基线 ' + mainLen + ' 局 · 已清理云端旧增量行 ' + _cleared +
                     ' 条（物理删 ' + _deleted + ' + 删除标记 ' + _tombed + '，其中陈旧残留 ' + _stale +
-                    '）· 窗口内并发新录保留 ' + _kept + ' 条');
+                    '）· 并发新录保留 ' + _kept + ' 条' +
+                    (_salvageRows.length ? ' · 本地回收站 ' + _salvageRows.length + ' 条（控制台 __ghostSalvage() 可查）' : ''));
         console.info('✅ 全量 ' + mainLen + ' 局 · 增量已归零（清理 ' + _cleared + ' 条旧增量行）');
+        try {
+            window.__ghostSalvage = function(){
+                try { return JSON.parse(localStorage.getItem('_ghost_salvage_v1') || 'null'); }
+                catch(e) { return null; }
+            };
+        } catch(e) {}
         return { ok: _cleared === _ids.length, deleted: _cleared, deletedPhys: _deleted,
-                 tombed: _tombed, stale: _stale, total: _ids.length, kept: _kept };
+                 tombed: _tombed, stale: _stale, total: _ids.length, kept: _kept,
+                 salvaged: _salvageRows.length };
     } catch(e) {
         console.warn('[增量归零] 异常:', e && e.message);
         return { ok: false, deleted: 0, total: 0 };
@@ -31107,7 +31197,7 @@ function openDrawFromIndex(e){
     var o = { 通过: false, 项: [] };
     function add(n, ok, v) { o.项.push({ 名称: n, 结果: !!ok, 值: v }); }
     try {
-      add('APP_VERSION 为 v53.34', (typeof APP_VERSION !== 'undefined' && APP_VERSION === 'v53.34'), APP_VERSION);
+      add('APP_VERSION 为 v53.36', (typeof APP_VERSION !== 'undefined' && APP_VERSION === 'v53.36'), APP_VERSION);
       add('APP_BUILD 为 p50', (typeof APP_BUILD !== 'undefined' && APP_BUILD === 'p50'), APP_BUILD);
       add('【104】更新说明置顶',
           (typeof APP_UPDATE_DESC_RECENT !== 'undefined' &&
