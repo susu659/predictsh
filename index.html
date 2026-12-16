@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -9,7 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.11（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.15（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -18,8 +19,8 @@ body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Micros
 /* v18.0新增：右上角水印 */
 .watermark-topright{position:fixed;top:10px;right:20px;z-index:9999;font-size:14px;color:rgba(255,255,255,0.35);font-weight:600;letter-spacing:2px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,0.2);}
 /* v27.4: 保存提示/学习提示 toast */
-#saveToast{position:fixed;top:20px;right:20px;z-index:99998;background:#28a745;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);opacity:0;transform:translateX(20px);transition:all .3s ease;pointer-events:none;}
-#learnTip{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:99998;background:linear-gradient(90deg,#0f0c29,#302b63);color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.25);opacity:0;transition:all .3s ease;pointer-events:none;max-width:80%;text-align:center;}
+#saveToast{position:fixed;top:20px;right:20px;z-index:1100001;background:#28a745;color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,0.2);opacity:0;transform:translateX(20px);transition:all .3s ease;pointer-events:none;}
+#learnTip{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(-10px);z-index:1100001;background:linear-gradient(90deg,#0f0c29,#302b63);color:#fff;padding:12px 24px;border-radius:10px;font-size:14px;font-weight:600;box-shadow:0 4px 20px rgba(0,0,0,0.25);opacity:0;transition:all .3s ease;pointer-events:none;max-width:80%;text-align:center;}
 .container{max-width:1600px;margin:0 auto;background:rgba(255,255,255,.98);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.35);overflow:hidden}
 header{background:linear-gradient(90deg,#0f0c29,#302b63,#24243e);color:#fff;padding:22px 28px;text-align:center}
 h1{font-size:clamp(22px,4vw,32px);margin-bottom:6px;text-shadow:0 2px 6px rgba(0,0,0,.3)}
@@ -466,6 +467,25 @@ body.dark-mode .import-anchor-detail.bad{background:#3a1d1d;color:#ef9a9a;}
 /* 访问控制 */
 /* v50.35 性能修复：去掉全屏遮罩 backdrop-filter，避免每帧整屏重模糊。 */
 .access-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.9);z-index:999999;display:none;align-items:center;justify-content:center;}
+/* ===== v61.12【134】全站弹窗层级标尺（唯一真相源）=====
+   问题实拍：设备管理/授权面板(.access-overlay z=999999)里点「一键同意/一键拒绝/一键撤销/删除设备」，
+   确认框 recordConfirmModal 只有 100010，被授权面板整块盖在后面；而授权面板底色是
+   rgba(0,0,0,0.9) 近乎全黑，所以用户只看到一片黑、按钮点不到，只能刷新页面。
+   这里定死标尺，以后新弹窗一律按用途取档，不要再各写各的魔数：
+     授权门禁 999999 / 轻提示 1100001 / 确认框 1100010 / 结果框 1100011 / 清理重复 1100012
+   注：999999 是历史值、被多处选择器依赖，不改动它本身，只把需要「浮在门禁之上」的弹窗提到 11000xx。 */
+:root{
+  --z-access:999999;      /* 登录/设备授权门禁底遮罩 */
+  --z-toast:1100001;      /* 轻提示：#saveToast / #learnTip */
+  --z-confirm:1100010;    /* 确认框（一键同意/拒绝/撤销/删除设备等） */
+  --z-result:1100011;     /* 录入结果框 */
+  --z-dupclean:1100012;   /* 清理重复确认 */
+}
+/* 确认框/结果框弹出时，授权门禁退到弹窗之后并禁止点击（变暗 + 面板区不接收指针事件）。
+   只作用于 .access-overlay 自身，不动其 open 状态，关闭弹窗即自动恢复，零状态残留。 */
+.access-overlay.z-behind-modal{z-index:999990;}
+.access-overlay.z-behind-modal .access-box{pointer-events:none;opacity:.45;transition:opacity .2s;}
+.access-overlay.z-behind-modal .access-box *{pointer-events:none;}
 .access-box{background:#fff;border-radius:16px;padding:32px 28px;max-width:420px;width:92%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);max-height:90vh;overflow-y:auto;}
 .access-box h2{margin:0 0 12px;color:#302b63;font-size:20px;}
 .access-box p{color:#666;margin:8px 0;font-size:13px;line-height:1.6;}
@@ -938,12 +958,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.11</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.15</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.11 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.15 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.11 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.15 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1930,7 +1950,7 @@ for delete to anon using (
 </div>
 </div>
 <!-- 录入结果提示模态框 -->
-<div class="import-modal-overlay" id="recordResultModal" style="z-index:100010;" onclick="if(event.target===this)closeRecordResultModal()">
+<div class="import-modal-overlay" id="recordResultModal" style="z-index:1100011;" /* 【134】结果框档 */ onclick="if(event.target===this)closeRecordResultModal()">
 <div class="import-modal" style="max-width:380px;text-align:center;">
 <div id="recordResultIcon" style="font-size:48px;margin-bottom:12px;">✅</div>
 <h3 id="recordResultTitle" style="margin:0 0 8px;">录入成功</h3>
@@ -1944,7 +1964,7 @@ for delete to anon using (
 <!-- v45.5: 录入确认弹窗（替代原生 confirm）——浏览器勾选「阻止此页面创建更多对话框」后，
      原生 confirm 会直接返回 false 且完全静默，用户点了录入没有任何反应，只能反复点；
      恢复后又容易连着录多局。页面内弹窗不受该机制影响。 -->
-<div class="import-modal-overlay" id="recordConfirmModal" style="z-index:100010;" onclick="if(event.target===this)closeRecordConfirmModal(false)">
+<div class="import-modal-overlay" id="recordConfirmModal" style="z-index:1100010;" /* 【134】确认框档 */ onclick="if(event.target===this)closeRecordConfirmModal(false)">
   <div class="import-modal" style="max-width:400px;text-align:center;">
     <div style="font-size:40px;margin-bottom:10px;">❓</div>
     <h3 id="recordConfirmTitle" style="margin:0 0 8px;">确认录入</h3>
@@ -1957,7 +1977,7 @@ for delete to anon using (
 </div>
 
 <!-- 【66】清理重复局预览：列出每组、可取消、确认后才删除 -->
-<div class="import-modal-overlay" id="dupCleanModal" style="z-index:100010;" onclick="if(event.target===this)window._dupCancel&amp;&amp;window._dupCancel()">
+<div class="import-modal-overlay" id="dupCleanModal" style="z-index:1100012;" /* 【134】清理重复档 */ onclick="if(event.target===this)window._dupCancel&amp;&amp;window._dupCancel()">
   <div class="import-modal" style="max-width:780px;width:94%;">
     <h3 style="margin:0 0 8px;color:#302b63;">🧹 清理重复局 · 请先核对</h3>
     <div id="dupCleanSummary" class="modal-sub" style="margin-bottom:10px;line-height:1.7;"></div>
@@ -2611,13 +2631,18 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v61.11';
+  var APP_VERSION = 'v61.15';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p58';
+  var APP_BUILD = 'p62';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.11 完整更新说明（v50.35 ~ v61.11 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.15 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【141】【v61.15 · 用户实拍「上一分钟 5540 突然变成 5574，绝对有重复的」：真查到并修掉静默重复灌入】体检输出给出决定性证据：当前 5572 局 / 操作日志最大 count 5540 / 差值 32，而 rid 生成时间最晚停在 12:25:0x（日志最后一条录入的时刻）—— 多出 32 局却没有一条新 rid 生成，说明不是别端新录入，而是已存在的老记录被重新加了一遍；操作日志没有对应条目，因为这条链路不写快照。**真跑复现**：本机 32 局 + 云端 32 条同局副本（rid 不同、_dev 与 _insSeq 相同）→ mergeRemoteRecRows 返回 added=32、P.history 变 64，正好 32 条重复。**根因**：唯一裁决层 _gameVerdict 的 both-keep 分支只要求「同 _dev + 都带 _insSeq」就无条件放行，本意是保护「同设备同一时段连续补录的合法多局」，却没区分「同一条记录的两个副本」；mergeRemoteRecRows 身份键命中后判 both-keep 即落到追加分支。且 32 < 100 不触发大批量确认弹窗、不调用 createSnapshot 不写操作日志，整批静默 push，用户只看到状态栏一闪而过的「📥 增量同步：新增32条」。这类副本的典型来源是云端残留 rec_ 行被游标回退 / 全扫重新扫回、或同一批局重复上传。**修法（三处，均只收紧判据不放宽）**：① _gameVerdict 的 both-keep 增加「_insSeq 相同且身份键相同 → 不豁免，落到确定性 LWW 收敛」；合法连录的 _insSeq 由 _nextInsSeq() 单调递增必然不同，不受影响。② _findApproxDup 的同设备豁免同步加「_insSeq 不同」，堵住近似匹配绕过裁决层直接追加的路径。③ **清理重复局清单 _collectDupGroups 的 _eligible 有同一条宽松豁免**（allSeq && sameDev 一律排除），导致已经多出来的这 32 条连「🧹 清理重复局」都清不掉；同样改为「组内 _insSeq 全不同才豁免同设备连录」，有相同序号就继续走【78】ABC+收益+投资五项全等的判重口径，真跑 32 条副本 → 可删 31 条、合法连录 0 条、跨端副本 1 条。**真跑验证**：改前 added=32 / 64 局 → 改后 added=0 / 32 局；合法连录（_insSeq 不同）仍 added=32 / 64 局保留；跨端副本、无 _dev 副本仍正确收敛。另如实登记：改前/改后红断言集合比对出现 8 条新增，7 条是版本号升版、冻结哈希、发布旧行为等基线过期，1 条是 _identity_normalize_test 卷子自身构造瑕疵（随机取到同一条本地记录两次，造出 _insSeq/时段/ABC/_dev 全同、只有 rid 不同的两条「远端新局」并都标进 shouldKeep，产品正确收敛后卷子误报「丢新局」）；已给每条 far 唯一录入序号修好数据构造，断言一字未放宽，卷子 28/28 全绿。刻意不动：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重口径 / 云同步协议 / 数据结构 / 墓碑与 LWW 规则本体；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳 p61 → p62，版本号 v61.14 → v61.15，两端对齐。\n' +
+    '【140】【v61.14 · 真浏览器实测抓到的 P0：兜底 MutationObserver 自激，整页加载不出来】用户要求「时间久我可以等，你要测试好」，于是起本地 HTTP 服务、拦掉外部请求、给足内存，用真 Chromium 长超时加载完整 index.html：420 秒导航仍超时，渲染进程吃到 983MB，evaluate 报 Target closed。用「逐块清空内联脚本」二分定位到第 14 块（13-init.js），再插 console 标记确认该块顶层同步语句全部执行完，最后用 CDP Debugger.pause 抓到停顿点在 MutationObserver.observe 附近。**根因**：【134】加的兜底观察器监听 document.body 整个子树的所有 class 变化，而它的回调 _zSyncAccessBehind() 又会改写 .access-overlay 的 class —— 自己触发自己，微任务队列永不清空，主线程被永久占死；页面初始化期间大量 class 写入会把它彻底点燃。**对照实测**：保留旧写法的探针 30 秒连 DOMContentLoaded 都不触发，仅禁用该 observe 后 770ms 加载完成、readyState=complete、128 个按钮、v61.13 徽标正确、零 pageerror。**修法**：观察目标收窄到 recordConfirmModal / recordResultModal / dupCleanModal 三个弹窗节点自身的 class（不 subtree、不含 .access-overlay），且 _zSyncAccessBehind 加幂等守卫（状态已一致就不写 class）；四个正常 show/close 调用点本来就会显式同步，弹窗层级与压暗功能一点不减。**验收**：完整 index.html 真浏览器整页加载 PASS（下面附具体数字），零 pageerror；当前基线门禁全绿；21 块内联脚本语法全过。刻意不动：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重 / 云同步协议 / 数据结构；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳 p60 → p61，版本号 v61.13 → v61.14，两端对齐。\n' +
+    '【139】【v61.13 补齐 · 全量复核：修「版本标识半升级」，并纠正一处自己的误报】用户要求「全部过一遍，不要再有 bug」。这轮把 86 套累积卷子全跑一遍、逐条回原文核对，结论分三类。**① 真问题：版本标识与发布替换半升级**。index 九处当前版标识里 4 处停在旧号（查看历史归档 v61.11、APP_UPDATE_DESC_HISTORY 开头 v61.3、V484 占位 v61.3、使用提示的「所有设备请一起换成 v61.3」），susu 四处里 3 处停在旧号（title v60.0、徽标 v61.12、页脚 v61.12）。发布弹窗的 _pairs 用从 title / 常量读到的 oldVer 拼查找串，这 7 处永远替换不到，升版发布后页面一半新号一半旧号。现统一到当前号 v61.13，真跑 _pairs 升一版验证：index 9 对全命中、susu 4 对全命中，升版后新契约齐全、构建戳与 ALGO_VER 不变。**② 补上第 8 对替换的误伤**：_pairs 末项原先会同时命中更新说明【121】历史条目里同号的那句，把 changelog 留痕一并改掉；现用「共九个参数不进跨端同步字段，」这一独有前缀收窄，升版 diff 确认只改 9 行当前版标识、零历史条目被误伤。**③ 纠正上一轮一处误报**：我曾在【137】专项里说「去秒正则太贪，会把 ABC 比分截短，属数据丢失级，已两端同步修成带边界正则」——回产品原文核对，该正则只作用于 timeSlot 字段，比分在 a/b/c 字段单独拼接，产品本来就没这个 bug、当时一行没改，改的只是测试卷里的复刻实现。本次真跑两端产品函数 17 个时段样本 + 7 个键样本逐位一致。**④ 86 套卷子里大量红是基线过期，不是产品回退**：用户提供 v61.11 新迭代线后，ALGO_VER 已到 v61.5-chronoAlign、构建戳 p60、面板与复盘实现也不同，历史卷子写死的 v50.40-board24 / p50 / 旧回滚点哈希集体失效；已建共享测试桩补齐 _recDatePartsCache / _recChronoSigTok / _chronoSmallCache / _winnerFast / _archiveOrphanBeyond，让 19 套因 ReferenceError 崩溃的卷子重新能跑，并新建不绑旧线的「当前基线门禁」。**验收**：当前基线门禁 26/26 全绿（升版 9 对全命中、升版不改构建戳/ALGO_VER/历史条目、发布交互状态机、21+1 块语法、两端尺子行为等价）；susu.html 真浏览器加载零 pageerror、版本/徽标/构建戳正确。**如实边界**：index.html 2.4MB 整页在沙箱 headless Chromium 里 100 秒仍加载不完、标签页被关，真浏览器整页点击这层覆盖不到；真机 GPU / iOS 惯性 / 弱网并发 / 多设备混版仍不在覆盖内；72 套历史卷子的红经逐条核对全部为绑定旧迭代线基线，未通过改断言把它们刷绿。**刻意不动**：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重 / 云同步协议 / 数据结构；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳与版本号维持 v61.13 / p60 不变（补齐上一版交付完整性，不制造号漂移）。\n' +
+    '【138】【v61.13 · 「▲ 发布到GitHub」不再悄悄改版本号】此前一直让用户「别点发布按钮」，原因不是它有故障，而是它默认把版本号 +1：弹窗预填下一版号、直接回车就替换 9 处标识并推送，交付方刚定好的号被一次点击改掉，线上号与回归基线号对不上。本轮按用户要求把按钮改安全：① 默认号改为当前号，直接确定 = 原样发布、内容一字不改；② 要升版必须手填新号，再弹一次二次确认，取消则回落当前号原样发布；③ 构建戳 APP_BUILD 与版本号解耦，发布只改版本标识、不再连带动 pNN；④ 发布成功后不再回写本机 title / 徽标 / APP_VERSION；⑤ 成功提示如实写「版本：未改动」或「从 X 升级到 Y，替换 N 处」。index 与 susu 两条发布路径同口径。刻意保留：9 处 / 4 处精准替换锚点、格式校验、draw.html 与 xlsx.bundle.js 不弹号原样上传、token 处理与异常分支。预测算法 / 权重 / ALGO_VER / 导入 / 同步 / 判重逻辑零改动。构建戳 p59 → p60。\n' +
+    '【137】【v61.12 · 修两端导入「基准外」尺子不一致（index 补齐去秒归一）】上一轮给素素页加了 _impSlotNormKey / _impNormSlotText，_impExtraBeyondBase 改走新尺子（时段去秒+去日期前缀），但 index.html 的 _extraBeyondBase 仍是 timeSlot 原文比对，导致两端同源守卫 _shared_core_test 的 9 对核心函数里「_extraBeyondBase ↔ _impExtraBeyondBase」口径分叉：同一局的 "02:00-03:00" 与 "02:00-03:00:30" 在 susu 算一局、在 index 算两局，正是「susu 能 index 不能」那类问题的温床。本轮在 index 新增 _normSlotTextImport / _slotNormKeyImport（与 susu 两个函数逐字同口径），_extraBeyondBase 的 key() 改调 _slotNormKeyImport。刻意不用 slotKeyPart（它只取起始 HH:MM），否则同一小时内 2~4 局会被并成一局、差集把本地局扣光、基准外误报 0。recKey 本体、_consumeImportExtra / _finalizeImportAdd、锚定三候选、导入四种方式、预测算法与权重、ALGO_VER（仍 v61.5-chronoAlign）、云同步协议全部一字未动。版本号 v61.11 → v61.12，构建戳 p58 → p59。\n' +
     '【136】【v61.11 · 「还有什么优化建议」低风险批：先撤回一条错归因，再做四件实事】上一轮我建议「把首屏 946ms 长任务拆帧（TechLog/ExtOnRender）」，这一轮**实测后撤回**：CPU profile 抓首屏 4 秒，`(idle)` 3793ms、**`(program)` 467ms**（HTML/JS 解析编译 + 样式布局，不是我们的代码）、我们的函数里最慢的 renderHistory 8ms、renderCards/predict 各 1~3ms。那个 971ms 长任务是 4x 降速下的 (program)，拆面板一分钱都省不下来。两条真出路都不划算：拆单文件（破坏双击即用）、删注释与更新说明（约占 12% 字符，收益 6%）。所以「性能」这条线到本轮为止，**如实说已经到底**。\n**① 快照（操作日志）改体积预算制**：旧版只有 QuotaExceeded 才止血，可只要勉强写得下，3 份完整 data 就能把 localStorage 吃到只剩几百 KB（5000 局单份 0.73MB），主存储 saveLocal 随即退化成「最近 500 局」。现在一次成型：先减带 data 的份数（3→0），仍超 1.2MB 预算再按 70% 递减条数（最少 20 条元数据），全程只 stringify 必要次数。\n**② 自动备份加「按天保留」一档**：旧版只有 3 小时一份、留 4 份，**回滚窗口仅 12 小时**，越过一天就回不去（用户「昨天还好好的」这类场景完全救不回来）。现在每天 1 份、留 7 天（id 复用 backup_autodaily_ 前缀，任一设备传过即跳过）；清理逻辑同步拆分——旧版把小时档与天档混在一个排序里 slice(4)，加了天档会互相挤掉，现在小时留 4、天留 7 分开轮转。存储成本约每天 1 份快照。\n**③ 「🩺 系统健康」并入同步与本地存储体检**：原来待传数、上传闸门、本地备份份数与占用、云端归零回收站、恢复保护留档、localStorage 总量与大户、增量游标、最近成功同步时间，全得手敲控制台。现在点同一个按钮就能看到（纯只读，不写云端、不落业务键、不触发重绘），另加一条 `__syncCheck()` 控制台命令（含 diagUpload / diagGhostRows 的异步结论）。\n**④ 八域回归固化成常驻套件**：`_suite_all.js`（配 `_suite_stub.js` 内存桩云端）一条命令跑 21 项断言——依赖加载、增量行合并（新增/幂等/墓碑）、增量上传（内容逐位一致 + _ua 回填 + 清脏）、云端归零（基线内/陈旧/墓碑删、并发新行留）、备份恢复（保留新局 / 超限留档）、快照回滚与日志顺序、快照体积预算、增量导入锚定、本地备份自适应、同步体检可得。本轮实测 **21 通过 / 0 失败**。\n**零改动**：预测算法 / 13 路信号 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 判重口径 / 导入锚定 / 云同步协议 / 数据结构 / 100 条上限；susu.html、draw.html 逐字节未动，数据库零操作。**回归**：21 块语法 0 失败、发布自检全绿、黄金对拍与 v61.10 逐位相同（忽略 _t）。\n**下一批（中风险，需单独一轮验证，未做）**：_recDateParts 加 LRU（缓存键就是 timeSlot 字符串，安全）；renderHistory 改增量更新（现在 100 行整替换，移动 4x 174~212ms，风险在筛选/排序/滚动位置边界）；IndexedDB 改分表增量写。\n' +
     '【135】【v61.10 · 用户要求「全部过一遍：增量同步/增量导入/全量导入/全量同步/备份/恢复/日志/快照」：先建可跑的状态机卷子，再只修跑出来的】方法：写一套内存桩云端（把 from→select/upsert/delete/eq/gte/lt/in/order/limit/maybeSingle 全实现，含 delete().select() 真删、upsert().select() 回服务端时间两个易错链），在真 Chrome 里把每个域的真实入口跑一遍，看行为与注释承诺是否一致。\n**查出并已修的 2 处（都在备份域）**：① **本地自动备份把 localStorage 吃到只剩 576KB**。旧版写死「保留最近 6 份」，实测 5463 局单份 762,012 字符（0.73MB），6 份 = 4.36MB；而同一 origin 的配额约 5MB，探针实测总占用 4.36MB 时只剩 576KB 可写 —— 主存储 P.saveLocal 的精简副本（含全量 history）随时可能写不进去，只能退回「最近 500 局」兜底。现在改为体积自适应：预算 2.6MB（最少保 1 份），先按体积裁、写失败再逐份丢弃重试，实际保留份数写进 window.__localBakStat 供体检读取，真写不进时给明确 console 提示而不是一句话 catch。实测同样数据：6 份 → 3 份、占用 4.36MB → 2.18MB，主存储有 2.8MB 余量。② **空数据会永久消耗自动备份时段**。旧版先落 _lastAutoBackupDate 标记、再判 history 是否为空 —— 冷启动那几分钟 history 还在从 IndexedDB 补全，这个 3 小时时段就被标成「已备份」，之后 10 分钟一轮的定时器全被挡掉，某一时段直接没有备份且日志一条不留。现在空数据不落标记，下一轮自然重试。\n**跑过并确认「按设计工作」的域（不是没看，是真跑了）**：· 增量行合并 mergeRemoteRecRows：新增 +1、同一行重复投递幂等（0 增 0 改）、墓碑行正确删除 −1。· 增量上传：单局编辑后上传，云端 rec_ 行 data.r 的三项 ABC 与本地逐位一致，回读到服务端时间后 _ua 回填、脏标记清零；回读不到时保留脏标记重传（旧版会把 _ua 置 0 导致对端永远判重复）。· 全量上传后云端增量归零 resetCloudIncrRows：基线内冗余数据行删、早于 main 的陈旧残留删、墓碑行删、晚于 main 写入的真并发行保留，且拉取游标按保留行最早时间回退（不把并发行永久跳过）——实测 5 行里删 3 留 2，与注释逐条对上。· 云端备份后恢复：本地多 3 新局 → 恢复成 23 局（20 备份 + 3 保留并重新排队上传），恢复前自动快照 1 份。· 超 100 条上限的恢复：本地多 200 局 → 恢复成 20 局、差集留档 200 条（v61.9 新加的回收路径生效）。· 快照 createSnapshot→改动→restoreSnapshotObject：局数回到 15，localStorage 落库正常。· 操作日志：连续两次快照条数 2、时间升序、reason 正确。· 增量导入锚定 alignByTail + _consumeImportExtra：文件 = 系统末 10 局 + 3 新局 → 命中 chrono 候选、锚点后 3 条全部作新增、0 条被误吞。\n**如实说明卷子自身的坑（免得以后有人照着我的数看错）**：桩一开始把 upsert().select() 做成纯读、把 delete().select() 做成不删，于是「增量上传没写行」「归零 3 条却没删」都像产品 bug；修正桩后两条都正常。真正被这个坑验证到的是产品自身的防御分支：upsert 成功但回读不到 updated_at 时，产品保留脏标记而不是把 _ua 置 0 —— 这条旧修复仍然有效。\n**刻意不动（查过，但不是 bug）**：_reapplyLocalBeyond 的 100 条上限（v51.19 定版，防历史污染灌回云端；v61.9 已加留档与可见提示）；loadBackupList 的 data->>_count 依赖（buildBackupSaveData 确实写入 _count，实测列表局数正常）；susu 导入备份打开面板收敛到 5 份（自动生成、可轮转，与手动备份/安全副本不同类）；快照 localStorage 分级降级（写不下时只留元数据、完整 data 从云端 olog_ 取回，已实现且有明确日志）。\n**零改动**：预测算法 / 13 路信号 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 判重口径 / 导入锚定 / 云同步协议 / 数据结构 / 100 条上限；susu.html、draw.html 逐字节未动，数据库零操作。回归：21 个 script 块语法 0 失败、发布自检全绿、黄金对拍与 v61.9 逐位相同（忽略 _t）、桌面 file:// 依赖仍走本地同域副本且 0 console error。\n' +
     '【134】【v61.9 · 用户实拍「这是bug把」：控制台两条 ERR_FILE_NOT_FOUND + 一条恢复保护警告】先说结论：红的两条是真问题、不是浏览器抽风；黄的那条是保护闸门按设计工作，但它只写控制台、不留任何凭据，这才是要修的。\n**红一：本地依赖名对不上，实际根本没有**。加载器把「本地同域副本」排第一个（./xlsx.bundle.js、./supabase.js），而目录里实际是 xlsxbundle.js（少了中间那个点），supabase.js 压根不存在 → 浏览器两次 ERR_FILE_NOT_FOUND，再回落 CDN 才把功能补齐。真 Chrome 对拍（同一份 index.html，只有 index.html 的空目录 vs 补齐后的桌面目录）：空目录 2 条 console error、requestfailed 三条（xlsx ERR_FILE_NOT_FOUND、supabase ERR_FILE_NOT_FOUND 与 ERR_BLOCKED_BY_ORB）、load 事件 **7159ms**；补齐后 0 error / 0 requestfailed、两个来源都显示「本地同域副本」、load **580ms**。所以它不只是难看：每次打开多等约 6.5 秒，且断网或被限制时 Excel 导入降级 CSV、云同步直接不可用。修法：把 xlsxbundle.js 复制成 xlsx.bundle.js（同一份文件 425,020 字节），把 supabase-js 2.45.0 的 UMD（108,678 字节）落成本地 supabase.js；index.html 一行没为它改。\n**红二（顺带查出的真 bug）：拿到 200 不等于拿到组件**。registry.npmmirror.com 的 scoped 包 files/ 路径实测恒为 403 + 一段 JSON 错误体（cnpm 白名单限制），别的代理也可能回一张 HTML 错误页；旧加载器只要 onload 触发就判成功 → _supabaseReady 变 true 但 window.supabase 是 undefined → initCloud 永不执行、状态栏也不报「组件加载失败」，现象就是「云端一直连不上、还没原因」。修法：_netLoadScript 增第 5 参 readyFn，只有预期全局真的存在才算成功，否则记 warn 继续下一个源（xlsx 验 typeof XLSX === object，sdk 验 window.supabase.createClient）；同时把那个 403 死源从列表首位挪到最后（jsdelivr 实测 200/1.37s、unpkg 200/1.24s 前置），三源本来就并行竞速，坏源不额外占时间。\n**黄：本地独有 483 条超过 100 条上限是什么**。不是崩溃，是 v51.19 定的闸门：采纳云端权威快照 / 恢复备份时，本机有 N 条目标里没有的记录，N ≤ 100 补回并重新排队上传，N > 100 一律判「不是本端新录，是他处删过一大批的残影」不保留，防止把已删的局重新灌回云端（v61.2【120】的删除被反向撤销就是这么来的）。但旧版有真缺陷：这条路径只写 console，**没有任何界面提示**，紧接着 P.saveLocal() 就把已丢状态固化了；用户不会打开控制台，等发现少了记录已无从追溯。修法（判据与 100 条上限一个字没改）：超限时先把差集留档到 mm_orphan_beyond_v1（最近一批、最多 1000 条，只存 a/b/c/时段/收益/投资/_rid），控制台执行 _restoreOrphanBeyond() 可看留档时间、条数与明细；基线路径补一条 15 秒自动关的可见提示（写明未自动合并、已留档、该怎么核对）；恢复备份的成功文案同步补上取回方式。\n**零改动**：预测算法 / 13 路信号 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 判重口径 / 导入锚定 / 云同步协议 / 数据结构 / 100 条上限；susu.html、draw.html 一个字节未动，数据库零操作。**部署注意**：网页版给 index.html 配的目录里，xlsx.bundle.js 与 supabase.js 要一起上传（缺了会自动回落 CDN，功能可用但每次多等几秒）；桌面版 / HTA 把三个文件放同一个文件夹即可。\n' +
@@ -2627,7 +2652,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '【128】【v61.5 · 用户实拍「这不对吧？这是 bug 把」：相似盘局号 / 上局复盘三处口径混用，一次对齐】两张截图分别来自「相似盘推理详情」（窗口自证写着「对应原记录第 5359~5370 局」「⚠️ 原数组存在乱序，已按时间重排取窗口」）与「上局相似盘复盘」（写着「上局实际开：第 5377 局（19:30-20:00）」，但窗口末局时段是 20:30-21:00）。**确凿复现（真 Chrome + 407 局构造数据，末 7 局为补录的较早时段旧局）**：时间上真正的最后一局是时间序第 400 局（12月9日 15:30-16:00），物理数组末条却是第 407 局（12月5日 10:00-10:30），复盘旧代码把它当成「上局」；同一份相似盘结果的 32 条匹配里，有 16 条（50%）「显示的局号范围」对应的赢家序列与卡片上打印的序列完全不一致，例如显示「第203~220局」配 [BCAABCCAABCABCAABC]，而按全站局号第203~220局实际是 [CBAABCABCAABCCAABC]，正确范围应是「第210~227局」。\n**根因三处**：① 全站局号 = 时间序位次（_dispNoOf / 历史表格 / 删除 / 导出 / 回测同号），而 predictFromSimilarPattern 的 matches 里 origStartIdx 是「时间序片段起点在物理数组里的下标」，UI 拿它 +1 当「第几局」显示 —— 物理下标被冒充成局号；startIdx 本身才是时间序下标，函数自己的 detail 里写「最佳匹配位置第X局」用的就是它，于是同一份结果在界面两处自相矛盾。② 复盘块用 P.history[length-1] 取「上局」、slice(0,-1) 取「上局之前的历史」、_prev.slice(-8) 取窗口，全是物理序；而 predictFromSimilarPattern 内部第一行就把 history 重排成时间序 —— 乱序数据下等于把真正的时间末局留在了「上局之前」的历史里（轻度前视），却漏掉了本该排除的那局，窗口与 history 也不同源，qualityFactor 拿物理尾局去比时间序片段，连最终 probs 的质量票都会算错。③ 复盘缓存 key 认物理末条，补录/编辑中间局时 key 不变，旧复盘结论会配新数据。另外窗口自证小字把「物理下标+1」写成「对应原记录第X局」，扫描摘要说明写「按对局时间排序后扫描」却喂 _toWinnerSeq(P.history) 物理序，同属口径混用。\n**修法（全部对齐到 _chronoView 时间序，算法主体一行未动）**：predictFromSimilarPattern 内部把入参 window 重绑为「重排后 history 的末尾同样局数」，使 9107 主预测 / 10310 逐局记账 / 24633 复盘这三个物理序调用点与其余四个已同源调用点一致（已同源的因稳定排序逐位不变）；matches 增 dispStartNo / dispEndNo（= startIdx+1 / startIdx+len，时间序局号），三处局号显示与复盘列表全部改用它，origStartIdx 只保留给 data-idx 类定位；复盘块整体改用 _chronoView(P.history).recs（上局、上局之前的历史、末 8 局窗口、缓存 key 全同源），上局局号改用 _dispNoOf 反查；窗口自证拆成「局号第X~Y局（时间序位次）」与「原数组下标A~B（仅用于定位）」两行；扫描摘要的统计序列改喂时间序。\n**完整推理过程（界面直接可见）**：复盘块新增「🩺 口径自检与完整推理」展开面板，按用户此前的硬要求写满五段 —— ① 引用的数据（总局数、时间序末局局号/时段/rid、物理末条局号/时段、是否同一局、原数组是否有序）；② 发现的规律（若不一致，说明旧版认错上局且引入前视，正是截图矛盾的成因）；③ 判断依据（全站局号与预测窗口 / 14 档扫描 / 历史表格统一走 _dispNoOf 与 _chronoView）；④ 各因素权重（复盘取数 100% 时间序，物理下标权重 0 只用于定位，窗口取时间序末 8 局与函数内部同源）；⑤ 最终结论与置信度（用去掉时间序末局后的 N-1 局重跑、列最长片段、纯复盘不参与预测，口径判定为确定性对账，置信度 100%，命中率不可当胜率）。「相似盘推理详情」的窗口口径与小字、扫描摘要也同步写明局号定义。\n**版本口径**：APP_VERSION v61.5 / APP_BUILD p52 / ALGO_VER v61.5-chronoAlign（本次改变了乱序数据下相似盘质量因子的取数，属统计口径变化，故旧 predHistory / accuracy / 校准桶按代际隔离；有序数据逐位不变）。**零改动**：13 路信号与五窗口权重、四盘协同、二次融合、冷门补偿、概率校准与冲突收缩、第 14 信号、判重 / 导入 / 同步协议、数据结构与云端表；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动，数据库零操作。\n' +
     '【127】【v61.4 · 自查发现的既有真 bug：模型权重归一化被 NaN 永久绕过 → 权重指数膨胀】用户问「是否还有 bug」，我按新代码 + 老链路做了一轮针对性探针（NaN / 归一化 / 确定性 / 脏数据 / 开关恢复），**查到一个从 v45.7 起就存在、且与准确率直接相关的真 bug**，不是本轮引入的，但必须修。\n**机制**：`clearAll()` 重建 `modelWeights` 时漏了 `aiModel` 键（构造器与主入口初始化都有这个键）。清空 / 覆盖导入 / 重建之后继续录入，每局 `learnFromResult` 的 Hedge 更新里 `mwsum += this.modelWeights[\'aiModel\']` 累加到 `undefined` → `mwsum = NaN`；旧写法是 `if (mwsum > 0) 才归一化`，而 `NaN > 0` 恒为 false → **归一化被永久跳过**，此后每局只乘不除。实测膨胀速度：60 局后总和 4.08、600 局后 1e13。**为什么不容易被发现**：概率最后还会被融合层整体归一化，所以「概率和 = 1、界面不崩」；坏掉的是**模型之间的相对权重** —— 早期运气好的模型滚雪球式碾压其余 12 路，后期可能溢出成 Infinity → 概率 NaN。\n**修法三层**：① `clearAll` 补回 `aiModel: 0`（与其它初始化点一致，AI 已停用权重就是 0）；② Hedge 归一化改为「只统计有限正数」，缺键/NaN 既不参与求和也不参与归一化，单键缺失用 0.08 兜底，归一化后逐键钳到 [1e-4, 10]；③ 新增 `_healModelWeights()` 自愈：在「学习前」与「存档载入（restoreFromData）」两处检查，权重含非有限值或总和 >3 就清洗并归一到 1（保留相对比例），旧存档里的膨胀权重会在载入或下一局学习时自动收敛。**正常态逐位不变**：13 键齐全时新归一化与原式等价（已用正常权重样本验证自愈返回「未改动」）。\n**其余自查项（全过，无缺陷）**：getWinner 快路径 818 例对拍差异 0；四组开关组合（dynJudgeNgram × dayShapeRecal）概率均有限、三项和 = 1、无 NaN；完整链回测对脏记录（null / undefined / 字符串分数 / 5-5-5）不抛错、按 winner=null 跳过该局；A/B 两档跑完 CONFIG 全部恢复；连点完整链回测不并发；连续 3 次 renderAll 自证块不重复累加；空数据 / 冷启动渲染无异常；全 tab 切换零 pageerror。\n**零改动**：13 路信号本身、窗口权重、四盘协同、概率校准与冲突收缩的判定、判重 / 导入 / 同步协议、数据结构（仅补一个本来就该有的键）；susu.html / draw.html 逐字节未动，数据库零操作。\n' +
     '【122】【v61.4 · 「还有什么优化建议 / 还有什么 bug 风险」全部落地：6 项一次做完，每一处都在界面上写出完整推理过程】用户要求「全部做，但是必须写出完整推理过程」，所以本轮每一项都按五段式写：引用的数据 → 发现的规律 → 判断依据 → 各因素权重 → 结论与置信度；界面对应位置直接能看到，不用看这份说明。\n**① 第14信号挂在校准之后 → 概率会绕过校准（真 bug，已修）**：v61.3 的链序是「…→ 概率校准 → 冲突收缩 → 第14信号」。校准层判定过度自信时会把最高概率压到某一上限，第14信号是线性混合，紧接着又可能把它抬回去 —— 等于校准白做，用户看到的是「明明说已经校准，概率还是虚高」。现改为在融合之后加一道**校准复检**：只在「本局校准层真的生效」时介入（没触发校准就没有上限可守，不动第14信号的方向增益），用 p′ = 1/3 + (p − 1/3)·k、k = (上限 − 1/3)/(当前最高 − 1/3) 朝均匀收缩，**单调变换 ⇒ 排序与结论方向一个都不改**，只把置信度夹回校准线内；只收缩不放大（当前最高 ≤ 上限时 k=1 原样放行）。开关 CONFIG.dayShapeRecal（默认开）已进指纹；界面上「规律检测 → 当日分布形态」末行会写出本局裁定的 k、上限、收缩前后三个数字，未介入时也写明原因。真跑验证（构造过度自信样本）：applied=true、k=0.9948、最高项被夹到 ceiling 0.37013、Top1 与排序均不变。\n**② 回测口径 ≠ 线上口径（认知风险最大的一项，已修）**：回测页那 4 张卡片只跑 _ensemblePredict（窗口层），不含四盘协同 / 统计因子 / 二次融合 / 冷门补偿 / 第14信号 / 校准 / 冲突收缩，用户很容易把「窗口层 55%」当成「系统就这么准」。现新增「🧭 回测口径：窗口层 vs 完整链」：同一批局、同一份历史切片，**同时**跑窗口层与完整 predict()，直接给出 Top1 / Top2 / Brier / 平均最高概率、两种口径给出不同结论的局数（实测 20 局里有 7 局不同、Top1 差 15pt —— 只看卡片确实会看错），并如实登记三条限制：回测副本没有 predHistory 所以校准层跳过、modelPerf 取的是今天的账本（对历史局属轻度前视）、不做逐局增量学习；末尾一句话说清「这一列回答的是现在的模型快照会把历史局判成什么，不是当时实际给出了什么」。\n**③ 动态裁判漏了两路（真 bug，已修）**：_dynKeys 从 v44 起只有 12 路，「状态转移」（第11信号）与「短程转移」（第12信号）从头到尾没进过裁判 —— 连错十几局没人降权、连对十几局没人加权，等于把「当前最有效/最失效的两类证据」当常量投票。现补进名单，与其余 12 路同规则（近20局、满10局、倍率 0.55~1.60 钳制）；同时给 ngram 补上 modelPerf 对错记账（**刻意不建 modelWeights.ngram**：它的权重在融合里恒为 0.08 常量，塞进 Hedge 归一化会把别的模型权重除成 NaN）。开关 CONFIG.dynJudgeNgram（默认开，可 A/B），ngram 在学习状态表里标成「8.0%（固定）」而不是恒 0%。实测：随机形态 900 局下开/关最大概率差 4.3e-4、分块对抗形态 9.4e-4，方向不变 —— 它是「防止某一路长期拖后腿」的纠偏机制，不是提高单局命中率的魔法。\n**④ 预测缓存指纹太粗 → 预测慢一拍（真 bug，已修）**：computePredSig 的 apSig 旧版只记「数组长度 + 命中总数」。高级模型账本满 200 条后每局是「推入一条、裁掉一条」，长度恒为 200；若推入的与裁掉的对错相同，命中数也不变 → 指纹逐字符相同 → predict() 命中上一局缓存，表现为「刚中的模型没被加权 / 刚连错的没被降权 / 界面数字是上一局的」。现补**最近 12 条对错位串**（成本 <0.01ms/局），一进一出必然不同。真跑对拍：旧公式 oldSame=true（确实撞）、新公式 newSame=false（已修）；位串原样显示在「本轮优化自证」里。\n**⑤ winner 提取加快路径（性能，结果必须逐位不变）**：一次 predict() 里 13 路子模型 + 五窗口切片会对同一批记录反复全表扫描 5~7 轮，旧版每次都「建数组 → 3 次 Number() → 拼字符串键 → Map.get」。现加数值快路径：三值都是有限 number 时直接三次比较（a≥b 且 a≥c → A；否则 b≥c → B；否则 C，并列同样先 A 后 B 再 C，与旧版 Math.max + 首个命中等价）；非 number / NaN / Infinity / 字符串分数一律落回原慢路径。**818 例逐例对拍（含并列 5/5/3、5/5/5、字符串 "2"/"2e0"、null、undefined、NaN、Infinity、0.5、false、空对象）差异 0 例**，界面显示快路径占比与调用次数。\n**⑥ 另外两项照做**：A/B 对照面板新增两个维度 —— 「动态裁判管状态转移/短程转移 开/关」与「第14信号融合后的校准复检 开/关」，三档泛化成四档，结果区按档写全「这一档翻的是什么开关 / 怎么读 / 临时改回命令」（校准复检那档明确提示「它只改置信度、不改排序，所以看 Brier 与平均最高概率，Top1 本来就不该有系统性变化」）；「五窗口切片跨 render 复用」原建议里的 ★★ 项本轮**不另做缓存**，原因是实测证明它已经被上层缓存吃掉：predict() 首行按 computePredSig 查 _predMemoMap，同一份历史第二次调用只要 0.2ms（实测 85.3ms → 0.2ms → 0.1ms，返回同一个对象），renderCards 另有 window._predCache 守卫；而真正需要重算的时刻正是「新局到来」，那时五个窗口的切片内容确实变了，缓存不可能命中 —— 再加一层只会增加失效判据与 bug 面。\n**零改动**：13 路信号本身、五窗口权重、四盘协同、applyFusionRefinement、冷门补偿、冲突收缩、判重口径、导入锚定、云同步协议、数据结构、记录字段、数据库；susu.html / draw.html / supabase.js / xlsx.bundle.js 逐字节未动。**升级提示**：ALGO_VER 升到 v61.4-dynRecall（动态裁判口径变了），旧口径预测记录自动隔离、不参与校准与命中率定权，新口径从 0 累计属正常冷启动（攒够 20 条恢复自适应）；dayShapeRecal / dynJudgeNgram 不进跨端同步，所有设备请一起换版。\n' +
-    '【121】【v61.3 · 预测方法重做：新增「当日分布形态」第 14 信号，每次预测都摊开完整推理过程】用户要求「重新调试并优化预测方法，提升准确率：综合分析相似盘型、近几局走势、当天 A/B/C 各结果的出现占比与圆盘整体分布形态，不要只看单一指标，每次预测都要写出完整推理过程，包括引用的数据、发现的规律、判断依据、各因素权重、最终结果与置信度」。\n**先承认原来的盲区**：原 13 路信号（全局 / 多窗口 / 分数 / 连胜 / 轮换 / 交替 / 趋势 / 回归 / 相似盘 / 收益规律 / 状态转移 / 完整盘面 24 态 / 短程转移）看的全是「序列结构」，没有一路看「今天这一盘本身开成什么形状」。用户举的 50/25/25、A 占比接近 50% 这类观测，在原链里根本没有载体。\n**新增第 14 信号（三层证据，样本不足自动降级）**：L1 = 同一天「已开 n 局的百分比形态 + 谁独大」（如 50/25/25 且 A 独大）→ 历史同形态之后下一局的 A/B/C 频次；L2 = 只看形态不分方向（样本约翻倍，方向噪声大一点）；L3 = 当天占比本身做狄利克雷收缩（先验 8 局收向 1/3）。三层按样本量收缩混合、不做硬阈值切换 —— 真跑发现硬门槛会把「11 个样本的 L1」一刀切掉退回方向被抹平的 L2，反而丢掉最有用的证据（「A 独大 → 下一局偏 B」本身是方向相关的）。**绝不泄漏**：统计只用「当天开盘之前」的数据，绝不吃本局答案；调用点在 history.push 之前，与 predict() 当时看到的完全是同一份历史。\n**为什么不做成 _ensemblePredict 的一路**：它会被 6/7/8/10/全量五个窗口各调一次，而「当天占比」与窗口无关（同一天取几局都一样），塞进窗口内会被重算 5 次、切片还会丢掉更早的当日局而把 n 算错。所以在 predict() 尾部独立融合一次，不参与 13 路 wsum 归一化（免得被稀释成 1/13 量级的噪音），也不改五窗口权重 / 四盘协同 / 二次融合 / 校准的任何一行。\n**三道闸门（实测逼出来的，不是拍脑袋）**：① 最早用「基础占比 × 当天偏斜 × 证据锐度 × 自查系数」四项连乘，真跑探针发现「当天只开 1 局 → 形态必然是 100/0/0 → 看着最偏」会把权重顶满，47 次翻转只有 5 次对（11%，比瞎猜还差）；现改为按证据显著性 z =（证据最高概率 − 1/3）/ 标准误 定权，标准误用多项式方差 p(1-p)/n，样本越少 z 越小、权重自动趋 0；② 当天局数单独乘一道（1 局=0 / 2 局=1/3 / 3 局=2/3 / ≥4 局=1）；③ 自查命中率（本信号近 30 局收缩命中率）缩放，且最近 20 局真实命中率低于 28% 时直接停用；单路概率另有 58% 封顶，权重硬上限 35%。三层证据 + 三道闸门全部参数化，无一处写死结论。\n**实测（逐局跑完整 predict()，只切换 useDayShapeFactor，其余管线完全相同）**：6 种数据形态 × 3 种子 × 480 局（预热 90 局，有效 7020 局）—— Top1 38.46%→38.95%（+0.48pt）、Brier 0.3533→0.3491（-0.0042）；放大到 900 局/形态 × 4 形态（有效 3240 局）—— Top1 40.28%→43.15%（+2.87pt）、Brier -0.0046，翻转 145 次中 109 次把结论改对（75%）。分形态：当天占比真实偏移（A 50%/B 25%/C 25% 且持续）单形态 +4.4~+10.1pt；纯随机 -0.34~+0.37pt（等于不伤）；交替循环、分块形态 0.00pt；我自造的人造对抗形态最差 -1.03pt（三档负值里最差的一档，如实登记 —— 它就是触发「28% 硬停用」的那类场景）。**调参开关**：控制台 CONFIG.useDayShapeFactor=false 关闭；dayShapeBlend（基础占比，默认 0.60）、dayShapePriorN（先验强度，默认 8）、dayShapeMinSample、dayShapeMaxTop 可改，五项全部进 computePredSig 指纹，改完 renderAll() 立即生效，不会被 predict() 的 memo 缓存吞掉。\n**推理过程（点开「规律检测」直接看到 6 行，不是黑箱）**：① 引用数据：当天已开 N 局 → A/B/C 各自次数与百分比 → 占比形态（如 50/25/25）、独大方向；② 相似形态回溯：同形态且同方向 M 次（充足门槛 12 次）→ 之后 A/B/C 各几次；只看形态不分方向 K 次 → 之后 A/B/C 各几次；③ 判断依据：本次用 L1 / L1+L2 / L2 / L3 哪一层、为什么，该层给出的下一局分布 A%/B%/C%，是否被单路封顶；④ 权重拆解：基础 60% × 显著性闸门（附证据最高概率、标准误、z=几 σ、有效样本数）× 当天局数充分度 × 自查系数 = 实际权重（钳在 0~35%），并附本信号近 30 局命中率；⑤ 融合落地：A/B/C 三项在融合前后的百分比，结论方向是否被改变（若翻转显式标红「结论翻转：X → Y」）、最终倾向与置信度；⑥ 权重为 0 时如实写原因（当天形状太平 / 证据不显著 / 当天局数不足 / 自查命中率过低已停用）。\n**回归**：21 个 script 块语法全过、内置自测 30 项全过、4800 局渲染 100 行与分页正常、删除跨端传播（【120】）双端复现仍通过、零 pageerror。**零改动**：原 13 路模型与权重 / 五窗口融合 / 四盘协同 / applyFusionRefinement / 冷门补偿 / 概率校准 / 冲突收缩 / 判重口径 / 导入锚定 / 云同步协议 / 数据结构 / 记录字段；susu.html、draw.html 逐字节未动，数据库零操作。\n**升级提示**：ALGO_VER 升到 v61.3-dayShape（算法口径变了），旧口径的预测记录会被自动隔离、不参与校准与命中率定权，新口径命中率从 0 重新累计属正常冷启动（攒够 20 条即恢复自适应）；四盘五项 + 融合链三项 + useMarginModel + 本次 5 个 dayShape 参数都不进跨端同步，所有设备请一起换成 v61.3。\n' +
+    '【121】【v61.3 · 预测方法重做：新增「当日分布形态」第 14 信号，每次预测都摊开完整推理过程】用户要求「重新调试并优化预测方法，提升准确率：综合分析相似盘型、近几局走势、当天 A/B/C 各结果的出现占比与圆盘整体分布形态，不要只看单一指标，每次预测都要写出完整推理过程，包括引用的数据、发现的规律、判断依据、各因素权重、最终结果与置信度」。\n**先承认原来的盲区**：原 13 路信号（全局 / 多窗口 / 分数 / 连胜 / 轮换 / 交替 / 趋势 / 回归 / 相似盘 / 收益规律 / 状态转移 / 完整盘面 24 态 / 短程转移）看的全是「序列结构」，没有一路看「今天这一盘本身开成什么形状」。用户举的 50/25/25、A 占比接近 50% 这类观测，在原链里根本没有载体。\n**新增第 14 信号（三层证据，样本不足自动降级）**：L1 = 同一天「已开 n 局的百分比形态 + 谁独大」（如 50/25/25 且 A 独大）→ 历史同形态之后下一局的 A/B/C 频次；L2 = 只看形态不分方向（样本约翻倍，方向噪声大一点）；L3 = 当天占比本身做狄利克雷收缩（先验 8 局收向 1/3）。三层按样本量收缩混合、不做硬阈值切换 —— 真跑发现硬门槛会把「11 个样本的 L1」一刀切掉退回方向被抹平的 L2，反而丢掉最有用的证据（「A 独大 → 下一局偏 B」本身是方向相关的）。**绝不泄漏**：统计只用「当天开盘之前」的数据，绝不吃本局答案；调用点在 history.push 之前，与 predict() 当时看到的完全是同一份历史。\n**为什么不做成 _ensemblePredict 的一路**：它会被 6/7/8/10/全量五个窗口各调一次，而「当天占比」与窗口无关（同一天取几局都一样），塞进窗口内会被重算 5 次、切片还会丢掉更早的当日局而把 n 算错。所以在 predict() 尾部独立融合一次，不参与 13 路 wsum 归一化（免得被稀释成 1/13 量级的噪音），也不改五窗口权重 / 四盘协同 / 二次融合 / 校准的任何一行。\n**三道闸门（实测逼出来的，不是拍脑袋）**：① 最早用「基础占比 × 当天偏斜 × 证据锐度 × 自查系数」四项连乘，真跑探针发现「当天只开 1 局 → 形态必然是 100/0/0 → 看着最偏」会把权重顶满，47 次翻转只有 5 次对（11%，比瞎猜还差）；现改为按证据显著性 z =（证据最高概率 − 1/3）/ 标准误 定权，标准误用多项式方差 p(1-p)/n，样本越少 z 越小、权重自动趋 0；② 当天局数单独乘一道（1 局=0 / 2 局=1/3 / 3 局=2/3 / ≥4 局=1）；③ 自查命中率（本信号近 30 局收缩命中率）缩放，且最近 20 局真实命中率低于 28% 时直接停用；单路概率另有 58% 封顶，权重硬上限 35%。三层证据 + 三道闸门全部参数化，无一处写死结论。\n**实测（逐局跑完整 predict()，只切换 useDayShapeFactor，其余管线完全相同）**：6 种数据形态 × 3 种子 × 480 局（预热 90 局，有效 7020 局）—— Top1 38.46%→38.95%（+0.48pt）、Brier 0.3533→0.3491（-0.0042）；放大到 900 局/形态 × 4 形态（有效 3240 局）—— Top1 40.28%→43.15%（+2.87pt）、Brier -0.0046，翻转 145 次中 109 次把结论改对（75%）。分形态：当天占比真实偏移（A 50%/B 25%/C 25% 且持续）单形态 +4.4~+10.1pt；纯随机 -0.34~+0.37pt（等于不伤）；交替循环、分块形态 0.00pt；我自造的人造对抗形态最差 -1.03pt（三档负值里最差的一档，如实登记 —— 它就是触发「28% 硬停用」的那类场景）。**调参开关**：控制台 CONFIG.useDayShapeFactor=false 关闭；dayShapeBlend（基础占比，默认 0.60）、dayShapePriorN（先验强度，默认 8）、dayShapeMinSample、dayShapeMaxTop 可改，五项全部进 computePredSig 指纹，改完 renderAll() 立即生效，不会被 predict() 的 memo 缓存吞掉。\n**推理过程（点开「规律检测」直接看到 6 行，不是黑箱）**：① 引用数据：当天已开 N 局 → A/B/C 各自次数与百分比 → 占比形态（如 50/25/25）、独大方向；② 相似形态回溯：同形态且同方向 M 次（充足门槛 12 次）→ 之后 A/B/C 各几次；只看形态不分方向 K 次 → 之后 A/B/C 各几次；③ 判断依据：本次用 L1 / L1+L2 / L2 / L3 哪一层、为什么，该层给出的下一局分布 A%/B%/C%，是否被单路封顶；④ 权重拆解：基础 60% × 显著性闸门（附证据最高概率、标准误、z=几 σ、有效样本数）× 当天局数充分度 × 自查系数 = 实际权重（钳在 0~35%），并附本信号近 30 局命中率；⑤ 融合落地：A/B/C 三项在融合前后的百分比，结论方向是否被改变（若翻转显式标红「结论翻转：X → Y」）、最终倾向与置信度；⑥ 权重为 0 时如实写原因（当天形状太平 / 证据不显著 / 当天局数不足 / 自查命中率过低已停用）。\n**回归**：21 个 script 块语法全过、内置自测 30 项全过、4800 局渲染 100 行与分页正常、删除跨端传播（【120】）双端复现仍通过、零 pageerror。**零改动**：原 13 路模型与权重 / 五窗口融合 / 四盘协同 / applyFusionRefinement / 冷门补偿 / 概率校准 / 冲突收缩 / 判重口径 / 导入锚定 / 云同步协议 / 数据结构 / 记录字段；susu.html、draw.html 逐字节未动，数据库零操作。\n**升级提示**：ALGO_VER 升到 v61.3-dayShape（算法口径变了），旧口径的预测记录会被自动隔离、不参与校准与命中率定权，新口径命中率从 0 重新累计属正常冷启动（攒够 20 条即恢复自适应）；四盘五项 + 融合链三项 + useMarginModel + 本次 5 个 dayShape 参数都不进跨端同步，所有设备请一起换成 v61.13。\n' +
     '【120】【v61.2 · 删除不跨端传播专项：一端删除 + 全量上传 / 强制同步后，其他端删不掉、还会把该局重新推回来】用户实拍「已经删除了、也全量同步并强制同步了，其他端还是没有自动把这条删除」。**回原文 + 真跑双端复现在手，不是猜**：删除信号原本只走一条通道 —— 云端 rec_ 墓碑行（{del:1}）。而 cloudSave 写完 main 成功后立刻 markAllClean()，把「已删除、但墓碑行还没传上去」的待传队列整条清空；紧接着后台归零 resetCloudIncrRows 又按全量基线语义把云端所有墓碑行一律删掉。于是云端关于「该局已删除」只剩一个事实：main 的 history 数组里没有它。其他端拉到新 main 走 _acceptFullBaseline 时，_preserveLocalBeyond 的判据恰恰是「本地有、云端基线没有 = 本端新录还没上传的局」，于是把这条已删的局当成新局补回、重新排队上传 —— 删除被反向撤销，该局在每一端复活，且此后再也删不干净。**修法（把删除事实放进权威快照本身）**：main 快照新增可选字段 _deadRids（最近删除的 rid 字符串数组，上限 2000 条，取自本机墓碑表）；任何端拉到 main 都在分支判断之前先落删除 —— rid 命中清单、且这份 main.history 里确实没有它 → 立即从本地剔除（连 predHistory 与待传队列一起清）并登记本地墓碑，之后 _preserveLocalBeyond / 对账补拉 / 增量合并都不会再把它当新局带回来。**自洽规则**：rid 若仍出现在这份 main.history 里，说明它是活局（备份还原 / 撤销录入后被正式写回权威快照），清单对它是过期信息，一条不删。另修 _preserveLocalBeyond 判据：本机墓碑表里已判删的 rid、以及云端清单命中的 rid，一律不算「本端新录未上传的新局」（旧版只比对 rid / 内容键，已删局永远被补回来）；墓碑集合改为进函数时一次性载入，4800 局不再逐条 JSON.parse localStorage。**真跑验证（两个独立 origin 双端 + 内存桩云端）**：修复前 B 端拉取后 6 局、被删 RID3 仍在且被重新排队上传（控制台原话「已保留本地未上传 1 局并重新排队上传」）；修复后 B 端 4 局、RID3 已删并登记墓碑、待传 0 条，A 端反向拉取仍 4 局。回归：B 端自己新录的局仍被保留并排队上传（㊼ 保护未破）、内置自测 30 项全过、4800 局渲染 100 行与分页正常、零 pageerror。**零改动**：预测算法 / 十模型 / 权重 / ALGO_VER（仍 v50.40-board24）/ 判重口径 / 导入锚定 / 记录字段与本地存储结构 / APP_BUILD（仍 p50）；云端只在 main 的 data 里多一个可选键，不新增表、不改行结构，老版本读到未知字段无感。**升级提示**：删除要跨端生效，其他端也要换成本版（只换一端时，新端能把删除正确发出去，但旧端仍会按旧判据把已删局补回）；换版后无需任何数据库操作。**如实边界**：真机 GPU 合成层 / iOS 惯性触摸 / 弱网并发 / 多设备混版仍不在 headless 覆盖范围；清单上限 2000 条，只有「删除量远超 2000 条且某端长期离线」才可能漏传，届时点一次「☁️ 全量上传」即可重新带回最新清单。\n' +
     '【119】【v60.0 · 全量清零专项：上一次登记册逐条回原文，确凿项全部落地】用户要求「所有 bug 清零」。本轮把 v53.43 及此前外部/内部审查登记的全部确凿缺陷逐条回原文复核，**只修有源码证据且能真跑验证的，修完出文件，不再只给报告**。\n**新查出的 P0**：`_keyOf` 里还有 3 处 ES2020 `??`（【116】只搜了 `?.`），老 WebKit 解析到它会让**整个判重/去重 script 块** SyntaxError；顺带修 `if (k || !strong) return k` 让强匹配分支真正生效，与确认框「按日期|比分|收益|投资分组」一致。\n**Predictor 专项四条全部落地**：① `getWinner` 遇 null / 分数缺失 / 非数字返回 null（旧版默认 \'A\'，脏局污染全部模型与命中率）；95 处调用点既有 `if (w)`/`||\'X\'`/`||\'平\'` 兜底，合法数据逐位不变。② `timeSeriesCV` 改标准 walk-forward：trainP 训练 [0,splitPoint)、逐局预测后喂回真值推进，不再「用验证段预测自己」，最后一折至少留 1 局（旧版 n 恒 0），且由 O(n²) 降到 O(n·folds)。③ 删掉 `_rebuildStatsFromPred` 里 `ph2.models` 死分支（predHistory 实测 0/249 含该字段），不再谎报「modelPerf 重建完成」。④ `undoLast` 新增覆盖式状态快照，整体回滚 modelPerf / advancedModelPerf / windowPerf / _stateTransition / _calibrationBuckets / 权重 / 反思日志，修掉「撤销后残留上一局命中、重录同局双计」；只保留最后一局一份，内存恒定。\n**其余确凿项**：`_datasetYearAnchor` 缓存键查存不一致经真跑确认是「保守正确性设计」而非 bug，已撤回修复（改成命中会让中间记录编辑后局号错乱）；`LOGIN_TYPE_KEY` / `_currentLoginType` 隐式全局显式声明并挂 window；一键同意/拒绝/撤销固定 800ms 报数改等 Promise 真正结算；剪贴板 `indexOf(\'金\')` 把「资金/获胜资金」误判为收益列、投资列恒空，现与 Excel 别名表同口径；`findSimilarSegments` 空窗口除零补保护；删掉 0 调用的 `syncOlogToCloud`（会用仅元数据快照覆盖云端完整 data）；`dedupeRebuildDup` 删本地补登记墓碑，杜绝清了又回流；Ctrl+Z 在输入框内不再删整条记录；Enter 焦点在按钮/链接上不再额外触发录入；清理操作日志面板一对冗余嵌套 div；`_dispNoOf` 建反向映射缓存，4000 行导出不再 O(n²)；归零函数【107】/【111】注释文字债登记未修（改它会破坏 3 套冻结契约，且不影响功能）；**最早 script 块补 AbortController / globalThis 最小兼容层（signal 留空，避免 Web Locks 类型转换报错）**，堵住随包 supabase.js 内部 `new globalThis.AbortController` 在老内核抛 TypeError 的最后一处，不动压缩 SDK、不用多传文件。\n**刻意不动（不是 bug，是口径/架构/验证边界，改了会毁数据）**：`parseTimeSlot` 用设备本地时区（用户 env 即 UTC+8，改成硬编码会改变 5000+ 局既有 rid/时段判重口径）；`profitBrier` 除 2 （会让已存统计序列出现断层，且不影响任何判重/同步/预测）；反思调权只归一化 _MODEL_KEYS （改动会改变十模型融合权重，须与 ALGO_VER 代际隔离同批做）；R4 授权表 anon 可写须服务端认证层；v55 数据层 + 单一权威源已批准未开工；真机 GPU 合成层 / iOS 惯性触摸 / 弱网并发 / 多设备混版不在静态与 headless 覆盖范围。`ALGO_VER` 仍 `v50.40-board24`、`APP_BUILD` 仍 `p50`，susu/draw/supabase.js/xlsx.bundle.js 逐字节未动。\n' +
     '【118】【v53.43 · 备份/恢复域专项：打开面板不再静默删备份 + 恢复前摆出局数倒退】用户实拍「云端已连接 ✅ 全量上传完成，全量 5305 局」，但备份列表里仍有一份 4985 局的旧份，反复「又要恢复」4、5 次。**本轮查出两个此前没查到的真 P0，都在备份/恢复域**：① `loadBackupList()` 打开面板时按 `[backup_, backup~)` 全前缀全局排序、删掉第 5 份起的所有行，还把列表 `slice(0,4)` —— 手动备份与 `backup_autosave_` 覆盖前安全副本被静默删除、连显示都不显示；【116】只修了 `cleanupOldAutoBackups()`，漏了这一处。现打开面板零自动删除、全部列出；自动轮转只由 `cleanupOldAutoBackups` 按 `autohour_/autodaily_` 前缀负责；手动「清理旧备份」按钮同步收窄到只轮转自动两类，文案如实写明手动备份与安全副本一律保留。② `restoreFromBackup()` 确认框只写「当前所有数据将被覆盖」，从不提目标备份有多少局；而 `_reapplyLocalBeyond` 的保护上限是 100 局，当前 5305 → 恢复 4985 的 320 局差集**一条都留不住**，还不会有任何「已保留 N 局」提示，随后写 main 覆盖云端、所有设备跟着掉。现列表把局数一起传进确认框：写明当前局数 / 目标局数 / 将减少 N 局 / 超过 100 局时超出部分不会保留 / 建议改用「☁️ 全量上传（管理员）」固化；倒退 >100 局时按钮文案改成「仍要恢复」；局数明显少于当前的备份行加 ⚠️ 疑似残缺 标记与底色。**刻意不动**：`_reapplyLocalBeyond` 的 100 条上限（v51.19 定版，防止历史污染灌回云端）、`_preserveLocalBeyond` 判据、恢复事务 / 权威覆盖 / 云端增量归零链路、云同步协议、导入锚定、判重口径、预测本体与 `ALGO_VER`（仍 v50.40-board24）。零新增云端请求、零新增定时器、零业务口径改动。\n' +
@@ -2748,9 +2773,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.3，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.15，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.3 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.15 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2795,7 +2820,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.3 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.15 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -3061,6 +3086,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
       if (msgEl) msgEl.textContent = msg;
       if (modalEl) {
         modalEl.classList.add('open');
+        try { _zSyncAccessBehind(); } catch (eZ3) {}   /* 【134】结果框同样浮在门禁之上 */
         // v45.5: z-index 提到 100010（高于 AI 状态栏 99999 / toast 99998），并支持自动关闭。
         // 只有显式传 autoCloseMs 的调用（录入链路）才自动关；其余 100+ 处提示
         // （云同步/授权/清空/回滚等需要细读的）保持手动关闭，避免功能退化。
@@ -3080,6 +3106,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
   function closeRecordResultModal() {
     var m = document.getElementById('recordResultModal');
     if (m) m.classList.remove('open');
+    try { _zSyncAccessBehind(); } catch (eZ4) {}   /* 【134】恢复授权门禁 */
     if (window._recordResultTimer) { clearTimeout(window._recordResultTimer); window._recordResultTimer = null; }
     // v50.35：弹窗已关，补跑期间让路的后台刷新（推到空闲期，不抢点击）
     if (window._popupFlush) setTimeout(window._popupFlush, 0);
@@ -3117,6 +3144,45 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
   }
   window.appConfirmAsync = appConfirmAsync;
   var _recordConfirmCb = null;
+  /* ===== v61.12【134】弹窗层级同步 =====
+     授权门禁 .access-overlay 是 z=999999，高于历史确认框 100010，
+     导致在设备管理里点「一键同意/拒绝/撤销」时确认框被压在黑色遮罩后面看不见、点不到。
+     这里做两件事：① 把需要浮在门禁之上的弹窗提到 11000xx 档；② 弹窗打开期间给门禁加
+     .z-behind-modal（变暗 + 禁止点击），关闭即恢复。只改层级与视觉，不动任何业务逻辑。 */
+  function _zSyncAccessBehind() {
+    if (typeof document === 'undefined') return;
+    try {
+      var front = document.querySelector(
+        '#recordConfirmModal.open,#recordResultModal.open,#dupCleanModal.open');
+      var ov = document.querySelector('.access-overlay');
+      if (!ov) return;
+      /* 【140】幂等：状态已一致就不写 class，杜绝「同步动作本身再触发观察器」 */
+      var want = !!front;
+      if (ov.classList.contains('z-behind-modal') === want) return;
+      if (want) ov.classList.add('z-behind-modal');
+      else ov.classList.remove('z-behind-modal');
+    } catch (e) {}
+  }
+  window._zSyncAccessBehind = _zSyncAccessBehind;
+  /* 兜底：若有弹窗走了非常规显示路径（直接改 class / 动态插入），MutationObserver 也能同步压暗态 */
+  try {
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      /* 【140】只观察三个弹窗节点自身的 class，绝不 subtree 监听整个 body：
+         旧版 observe(document.body,{subtree:true}) 会把 _zSyncAccessBehind 自己改写
+         .access-overlay 的 class 再次当成变更 → 微任务自激、队列永不清空、主线程被占死。
+         真浏览器实测：保留旧写法 30 秒连 DOMContentLoaded 都不触发（420 秒导航超时），
+         去掉后 770ms 加载完成。四个正常 show/close 调用点本来就会显式同步，
+         这里只补「非常规直接改 class」的路径，且 .access-overlay 不在观察范围内。 */
+      var _zObsTargets = ['recordConfirmModal', 'recordResultModal', 'dupCleanModal']
+        .map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      if (_zObsTargets.length) {
+        var _zObs = new MutationObserver(function () { _zSyncAccessBehind(); });
+        _zObsTargets.forEach(function (node) {
+          _zObs.observe(node, { attributes: true, attributeFilter: ['class'] });
+        });
+      }
+    }
+  } catch (e) {}
   function showRecordConfirm(title, msg, onOk, onCancel, okText, cancelText) {
     try {
       var t = document.getElementById('recordConfirmTitle');
@@ -3140,6 +3206,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
       if (cancelBtn && cancelText) cancelBtn.textContent = cancelText;
       _recordConfirmCb = { ok: onOk, cancel: onCancel };
       el.classList.add('open');
+      try { _zSyncAccessBehind(); } catch (eZ1) {}   /* 【134】压暗授权门禁，确认框浮到最前 */
     } catch(e) {
       console.warn('[录入确认]弹窗异常:', e.message);
       // v51.4 ㉜: 弹窗本身异常时不能再「默认同意」执行破坏性操作，改为取消并给可见提示
@@ -3152,6 +3219,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
   function closeRecordConfirmModal(ok) {
     var el = document.getElementById('recordConfirmModal');
     if (el) el.classList.remove('open');
+    try { _zSyncAccessBehind(); } catch (eZ2) {}   /* 【134】恢复授权门禁可点击 */
     // v50.35：确认弹窗关闭后补跑后台刷新
     if (window._popupFlush) setTimeout(window._popupFlush, 0);
     var cb = _recordConfirmCb;
@@ -12319,7 +12387,15 @@ function _gameVerdict(localRec, remoteRec, opts) {
     var _adjSame = (opts && opts.crossAdj) ? _crossDeviceAdjacentSameGame(L, R) : false;
     if (!(opts && opts.fuzzy) && !_adjSame && (!lk || !rk || lk !== rk)) return 'distinct';
     var ls = _recInsSeq(L), rs = _recInsSeq(R);
-    if (ls !== null && rs !== null && L._dev && R._dev && String(L._dev) === String(R._dev)) return 'both-keep';
+    if (ls !== null && rs !== null && L._dev && R._dev && String(L._dev) === String(R._dev)) {
+        /* 【141】_insSeq 相同 + 身份键相同 = 同一条记录的两个副本（云端残留 rec_ 行被
+           游标回退 / 全扫重新灌回、或同一批局重复上传），不是「同设备连续补录」：
+           合法连录的 _insSeq 由 _nextInsSeq() 单调递增，必然不同。
+           旧版无条件 both-keep，这批副本会整批静默 push（added<100 不弹确认、
+           不写操作日志），实拍 5540 → 5572 突然多 32 局且没有任何新 rid。
+           这里落到下方确定性 LWW 收敛，只留一份，不制造副本。 */
+        if (!(ls === rs && lk && rk && lk === rk)) return 'both-keep';
+    }
     if (L._dirtyLocal) return 'local';
     var lua = Number(L._ua) || 0, rua = Number(R._ua) || 0;
     if (rua > lua) return 'remote';
@@ -12879,7 +12955,15 @@ window._collectDupGroups = function() {
         var allSeq = idxs.every(function(i){ return _recInsSeq(h[i]) !== null; });
         var dev0 = h[idxs[0]] && h[idxs[0]]._dev;
         var sameDev = !!dev0 && idxs.every(function(i){ return h[i] && String(h[i]._dev || '') === String(dev0); });
-        if (allSeq && sameDev) return false;           // 同设备连录的合法多局
+        if (allSeq && sameDev) {
+            /* 【141】同组里出现两条 _insSeq 相同 = 同一条记录的两个副本
+               （云端残留 rec_ 行被游标回退 / 全扫重新灌回），不是同设备连续补录：
+               合法连录的 _insSeq 由 _nextInsSeq() 单调递增，组内必然互不相同。
+               旧版一律豁免，实拍多出的 32 条重复连「🧹 清理重复局」都清不掉。
+               有相同序号就不豁免，继续走下面【78】五项全等的判重口径。 */
+            var _seqs = idxs.map(function(i){ return _recInsSeq(h[i]); });
+            if (new Set(_seqs).size === _seqs.length) return false;   // 同设备连录的合法多局
+        }
         /* 【78】用户口径：ABC + 收益 + 投资必须全部一样才判重复。
            旧版「有明确跨端证据就忽略收益/投资差异」的分层已废除 —— 实拍
            第 4345/4347 局（两台不同设备、ABC 都是 2,0.5,0、收益都中、投资 小 vs 中）
@@ -16297,6 +16381,7 @@ async function mergeRemoteRecRows(rows, opts) {
                 var _lr = _arr[_q].r;
                 if (_lr && _recInsSeq(_lr) !== null && _recInsSeq(_nr) !== null &&
                     _lr._rid && _nr._rid && _lr._rid !== _nr._rid &&
+                    _recInsSeq(_lr) !== _recInsSeq(_nr) &&   /* 【141】同序号=同一记录的副本，不豁免 */
                     _sameEntryDevice(_lr, _nr)) continue;
                 return _arr[_q];
             }
@@ -18928,15 +19013,27 @@ function bindCloudEvents() {
                         oldVer = _vm[0];
                         // 【72】按用户要求「版本号每次都要改」：发布默认号恢复为「当前版本自动 +1」，
                         // 用 oldVer 动态算，不写死任何具体版本；直接回车即升一版，手填可指定或固定。
-                        // 替换时 9 处当前标识一起改，发布成功后当前页面 title/徽标/APP_VERSION 同步改，
+                        // 替换时 9 处当前标识一起改，【138】发布成功后不再改动当前页版本号（避免本机与交付基线漂移），
                         // 所以「检查更新」不会因线上比本地新而误报。源码注释里的历史留痕一律不碰。
+                        /* 【138】默认号 = 当前号（不再自动 +1）。发布 ≠ 升版：
+                           直接确定 = 原样发布、内容一字不改；要升版必须勾选确认，且再弹一次二次确认。 */
                         var _vm2 = oldVer.match(/^v(\d+)\.(\d+)(?:\.(\d+))?$/);
-                        var _defVer = _vm2 ? ('v' + _vm2[1] + '.' + (parseInt(_vm2[2], 10) + 1)) : oldVer;
-                        var _rawVer = prompt('新版本号（当前 ' + oldVer + '，默认自动顺延为 ' + _defVer + '）：\n\n'
-                            + '直接回车 = 升一版；要固定当前号或跳版请手填。\n'
-                            + '仅发布 index.html / susu.html 时弹出；draw.html、xlsx.bundle.js 等不弹、不改内容。', _defVer);
+                        var _defVer = oldVer;
+                        var _nextVer = _vm2 ? ('v' + _vm2[1] + '.' + (parseInt(_vm2[2], 10) + 1)) : oldVer;
+                        var _msg = '新版本号（当前 ' + oldVer + '）：\n\n'
+                            + '【默认】直接确定 = 保持 ' + oldVer + ' 原样发布，文件内容一字不改。\n'
+                            + '要升版请填 ' + _nextVer + '，会再弹一次确认。\n\n'
+                            + '仅发布 index.html / susu.html 时弹出；draw.html、xlsx.bundle.js 等不弹、不改内容。';
+                        var _rawVer = prompt(_msg, _defVer);
                         if (_rawVer === null) { btn.disabled = false; btn.textContent = orig; return; }
                         inputVer = _rawVer.trim() || _defVer;
+                        if (inputVer !== oldVer) {
+                            if (!confirm('确认把版本号从 ' + oldVer + ' 改为 ' + inputVer + ' ？\n\n'
+                                + '· 会替换页面 9 处版本标识后发布\n'
+                                + '· 取消 = 回到发布，按当前号 ' + oldVer + ' 原样发布')) {
+                                inputVer = oldVer;
+                            }
+                        }
                         if (!/^v\d+\.\d+(?:\.\d+)?$/.test(inputVer)) {
                             showRecordResult(false, '发布失败', '版本号格式不合法：' + inputVer + '\n请填 ' + _defVer + ' 这种格式（v + 数字.数字），重新点发布即可。');
                             btn.disabled = false; btn.textContent = orig; return;
@@ -18954,8 +19051,15 @@ function bindCloudEvents() {
                             ["var APP_UPDATE_DESC_HISTORY = '历史归档（" + oldVer + ' 之前',
                              "var APP_UPDATE_DESC_HISTORY = '历史归档（" + inputVer + ' 之前'],
                             ['均已并入 ' + oldVer + ' 完整更新说明', '均已并入 ' + inputVer + ' 完整更新说明'],
-                            ['所有设备请一起换成 ' + oldVer, '所有设备请一起换成 ' + inputVer]
+                            /* 【139】收窄到第 9 处「使用提示」行：旧写法 '所有设备请一起换成 '+oldVer
+                               会同时命中更新说明【121】历史条目里同号的那句，把 changelog 留痕改掉。
+                               用所在行独有前缀限定，只改当前版标识，不动历史条目。 */
+                            ['共九个参数不进跨端同步字段，所有设备请一起换成 ' + oldVer,
+                             '共九个参数不进跨端同步字段，所有设备请一起换成 ' + inputVer]
                         ];
+                        /* 【138】构建戳 APP_BUILD 与版本号解耦：发布只改版本标识，不动 pNN。
+                           构建戳是部署验收用的交付标记，由交付方随内容改动推进，
+                           不该被「点一次发布按钮」悄悄 +1（旧版行为是号漂移的来源之一）。 */
                         for (var _pi = 0; _pi < _pairs.length; _pi++) {
                             var _a = _pairs[_pi][0], _b = _pairs[_pi][1];
                             var _cnt = text.split(_a).length - 1;
@@ -18970,12 +19074,22 @@ function bindCloudEvents() {
                     if (_sm) {
                         var _sOld = _sm[1];
                         var _sm2 = _sOld.match(/^v(\d+)\.(\d+)(?:\.(\d+))?$/);
-                        var _sDef = _sm2 ? ('v' + _sm2[1] + '.' + (parseInt(_sm2[2], 10) + 1)) : _sOld;
-                        var _sRaw = prompt('素素页新版本号（当前 ' + _sOld + '，默认自动顺延为 ' + _sDef + '）：\n\n'
-                            + '直接回车 = 升一版；要固定请手填当前号。\n'
-                            + '从 v2.0 起独立编号，与主系统 v52.x 互不干扰。', _sDef);
+                        /* 【138】与 index 同口径：默认保持当前号，升版需手填 + 二次确认 */
+                        var _sDef = _sOld;
+                        var _sNext = _sm2 ? ('v' + _sm2[1] + '.' + (parseInt(_sm2[2], 10) + 1)) : _sOld;
+                        var _sRaw = prompt('素素页新版本号（当前 ' + _sOld + '）：\n\n'
+                            + '【默认】直接确定 = 保持 ' + _sOld + ' 原样发布，文件内容一字不改。\n'
+                            + '要升版请填 ' + _sNext + '，会再弹一次确认。\n'
+                            + '独立编号，与主系统序列互不干扰。', _sDef);
                         if (_sRaw === null) { btn.disabled = false; btn.textContent = orig; return; }
                         var _sVer = _sRaw.trim() || _sDef;
+                        if (_sVer !== _sOld) {
+                            if (!confirm('确认把素素页版本号从 ' + _sOld + ' 改为 ' + _sVer + ' ？\n\n'
+                                + '· 会替换页面 4 处版本标识后发布\n'
+                                + '· 取消 = 回到发布，按当前号 ' + _sOld + ' 原样发布')) {
+                                _sVer = _sOld;
+                            }
+                        }
                         if (!/^v\d+\.\d+(?:\.\d+)?$/.test(_sVer)) {
                             showRecordResult(false, '发布失败', '版本号格式不合法：' + _sVer + '\n请填 ' + _sDef + ' 这种格式（v + 数字.数字）。');
                             btn.disabled = false; btn.textContent = orig; return;
@@ -19039,13 +19153,8 @@ function bindCloudEvents() {
                     // 【72】index 升版发布后，把当前已打开页面的版本显示同步到新号：
                     // 否则「检查更新」读 document.title 仍是旧号、云端是新号，会误报「发现新版本」。
                     try {
-                        if (isMainIndex && inputVer && oldVer && inputVer !== oldVer) {
-                            document.title = document.title.replace(oldVer, inputVer);
-                            var _vchip = document.querySelector('.ver-chip');
-                            if (_vchip) _vchip.textContent = inputVer;
-                            if (typeof APP_VERSION !== 'undefined') APP_VERSION = inputVer;
-                        }
-                    } catch (e) {}
+                        /* 【138】发布成功后不再回写本机 title/徽标/APP_VERSION：本机继续显示交付基线号，
+                                   避免「本机号与交付基线漂移」。线上号以仓库为准。 */                    } catch (e) {}
                     showRecordResult(true, '发布成功',
                         '已推送到 GitHub！\n\n目标文件：' + targetPath
                       + '\n本机来源：' + f.name + '（' + (f.size/1024).toFixed(0) + ' KB）'
@@ -27799,12 +27908,29 @@ function _dedupeImportAdd(addRecs, hist) {
 }
 /* v51.17 ㊺：与素素页 _impExtraBeyondBase 逐字同口径（键字段与顺序一致）。
    找出「本页有、云端基线没有」的局，不依赖顺序 / _rid。 */
+/* 【137】与素素页 _impNormSlotText 逐字同口径：时段去秒 + 去日期前缀 + 压空白。
+   背景：recKey 拿 timeSlot 原文（含秒、含「8月8日 」前缀），同一局在不同端/不同批次
+   会存成 "02:00-03:00" 与 "02:00-03:00:30" 两种写法，recKey 判成两局，于是
+   _extraBeyondBase 把整批算进「基准外」，预览冒出虚高局数。
+   只给「基准外差集」用，recKey 本体与锚定/去重路径一字不动。 */
+function _normSlotTextImport(t){
+    var s = String(t || '');
+    s = s.replace(/(\d{1,2}):(\d{2}):\d{2}/g, '$1:$2');      /* 去秒 */
+    s = s.replace(/\d{1,2}月\d{1,2}日/g, '');                 /* 去日期前缀 */
+    s = s.replace(/(?:\d{4})?[-/.]?\d{1,2}[-/.]\d{1,2}(?=\s)/, '');
+    return s.replace(/\s+/g, '').replace(/[—–]/g, '-');
+}
+/* 【137】基准外差集专用键，对应素素页 _impSlotNormKey（字段与顺序一致） */
+function _slotNormKeyImport(r){
+    if (!r) return '';
+    var s = function(v){ return (v === null || v === undefined) ? '' : String(v); };
+    return _normSlotTextImport(r.timeSlot) + '|' + s(r.a) + '|' + s(r.b) + '|' + s(r.c) + '|' +
+           s(r.profitWinner) + '|' + s(r.investWinner);
+}
 function _extraBeyondBase(hist, base){
     var seen = Object.create(null), extra = [];
-    var key = function(r){
-        return String(r.timeSlot || '') + '|' + String(r.a) + '|' + String(r.b) + '|' +
-               String(r.c) + '|' + String(r.profitWinner || '') + '|' + String(r.investWinner || '');
-    };
+    /* 【137】旧口径用 timeSlot 原文比对（带秒/不带秒算两局），改走 _slotNormKeyImport */
+    var key = function(r){ return _slotNormKeyImport(r); };
     (base || []).forEach(function(r){ if (r) { var k = key(r); seen[k] = (seen[k] || 0) + 1; } });
     (hist || []).forEach(function(r){
         if (!r) return;
