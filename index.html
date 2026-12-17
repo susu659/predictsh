@@ -10,7 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.15（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.17（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -958,12 +958,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.15</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.17</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.15 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.17 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.15 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.17 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1984,10 +1984,12 @@ for delete to anon using (
     <div id="dupCleanList" class="dup-clean-list"></div>
     <p class="modal-sub" style="margin:12px 0 16px;line-height:1.7;">
       历史表中相关行已标红：<b style="color:#c0392b;">深红 = 将被删除</b>，<b style="color:#b9770e;">浅黄 = 保留</b>。点「📍 定位」可跳到对应行核对。<br>
-      <b>点「取消」、关闭弹窗或按 ESC 都不会改动任何数据</b>；只有点「确认删除」才会执行，并写墓碑同步到云端。
+      <b>点「取消」、关闭弹窗或按 ESC 都不会改动任何数据</b>；只有点「确认删除」才会执行，并写墓碑同步到云端。<br>
+      <b style="color:#5e35b1;">人工核对后觉得某组不是同一局：点该组的「🛡️ 不是重复，不再提醒」</b> —— 本组不删任何数据、不写墓碑，之后角标和预览都不再列出这一组；<b>忽略与恢复都会同步到云端，所有设备一致生效</b>。误点可用下面的「↩ 恢复提醒」找回。
     </p>
     <div class="import-modal-actions">
       <button class="btn-modal-cancel" onclick="window._dupCancel()">取消（不删除）</button>
+      <button class="btn-modal-cancel" id="dupRestoreBtn" style="display:none;" title="清空本机「不是重复」的忽略记录，重新列出全部组（不改动任何数据）" onclick="window._dupRestoreDismissed();window._dupOpenModal();">↩ 恢复提醒</button>
       <button class="btn-modal-confirm" id="dupCleanOkBtn" onclick="window._dupCommitPreview()">✅ 确认删除 0 条</button>
     </div>
   </div>
@@ -2631,13 +2633,15 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v61.15';
+  var APP_VERSION = 'v61.17';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p62';
+  var APP_BUILD = 'p64';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.15 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.17 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【143】【v61.17 · 「不是重复，不再提醒」跨端生效】用户指出【142】的忽略清单只存本机，A 端点过「不再提醒」B 端照样提醒，要求跨端生效。**改动**：新增云端单行 id=dup_dismissed，data 存 sigs 签名数组，与本机同口径、上限 200；本机 localStorage 仍是即时生效的副本。读=**并集合并**（绝不覆盖本机刚点的，云端还没写成功也不会把本地忽略冲掉）；写=读远端→并集/差集→upsert，fire-and-forget，不 await 任何同步链路、不进增量队列、不排队上传、不写墓碑、不动 CLOUD_ROW_ID 主快照。**触发**：initCloud 成功后强制拉一次（3 秒超时兜底、不进 cloudLoad 的锁与看门狗、不延迟首屏）；打开清理预览再核一次（30 秒节流），别的端刚点过忽略时本端立刻重算清单不再列出；点「不再提醒」立刻推 add；点「↩ 恢复提醒」推 clear 差集，恢复也跨端，所有设备重新列出。**两处竞态保护**：① 清云端是异步的，紧接着打开预览若正好触发拉取会把未清掉的旧签名并回来，现记 10 秒待清除集合、拉取合并时跳过，写成功提前解除；② 极短时间内两次 add/clear 原先会被 busy 静默丢弃，现排 8 条队列逐个执行。**不需要跑 SQL、不需要改 RLS**：现有 public insert / public update 已是 with check(true) / using(true)；该行不在 rec_ / backup_ / olog_ 等受管前缀内，归零、备份轮转、增量全扫、5 分钟对账都不会碰它，DELETE 受管前缀策略也不允许删它。**刻意不动**：判重口径（【78】ABC+收益+投资逐位全等）、_dupGroupSig 签名算法、_dupPickBest 保留裁决、云同步协议与 cloudLoad 主流程、导入锚定、预测算法/权重/ALGO_VER、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：忽略是「最后写入者合并」的只增集合，不是服务端权威事务；两台设备同时一个点忽略、一个点恢复时，以各自读-合并-写的到达顺序为准，但不影响任何局数据，只影响提醒是否出现。云端行写失败不重试轰炸、不弹窗，本机始终即时生效，下次启动/打开预览会再拉一次。构建戳 p63 → p64，版本号 v61.16 → v61.17，两端对齐。\n' +
+    '【142】【v61.16 · 人工判断「不是重复」后可以取消提醒】用户实拍清理重复预览：一组两条被判为跨端副本，人工核对后认为不是同一局，但弹窗只有「取消（不删除）」和「确认删除」——关掉之后这一组下一轮又被列出来、角标继续提醒，反复烦人。**新增**：每组标题右侧加「🛡️ 不是重复，不再提醒」。点它只把这一组从本机预览里撤掉：零数据改动、零墓碑、不写云端、不上传；同时把该组签名写进 localStorage 忽略清单，`_collectDupGroups` 在统一出口过滤，因此**角标、预览、实际清理三处同时不再列出这一组**，下一轮同步 / 刷新页面也不会复活提醒。签名用组内 rid 排序拼接（无 rid 时退到身份键 + 录入序号 + 收益投资），与物理下标无关，翻页、时间序重排、跨端合并后仍认得同一组；清单上限 200 条，写不进时明确报错不假装已忽略。**可恢复**：弹窗底部新增「↩ 恢复提醒（N 组）」，一键清空忽略记录重新列出全部组；控制台 `_dupRestoreDismissed()` 同效，`_dupDismissedCount()` 可查当前忽略组数。误点不会删掉任何数据。**预览就地重绘**：抽出 `_dupRenderPreview()`，标记后无需关弹窗，摘要、确认按钮条数、恢复按钮、历史表标红同步更新；`_dupDataSig()` 不变，弹窗期间的数据变化校验仍生效；全部组被忽略时确认按钮变「关闭」，不会走删除。**刻意不动**：判重口径（【78】ABC+收益+投资逐位全等）、`_dupPickBest` 保留裁决、墓碑与 LWW、导入锚定、预测算法 / 权重 / ALGO_VER、云同步协议、数据结构。忽略清单只存本机、不随云端同步，其他设备各自独立判断。构建戳 p62 → p63，版本号 v61.15 → v61.16，两端对齐。\n' +
     '【141】【v61.15 · 用户实拍「上一分钟 5540 突然变成 5574，绝对有重复的」：真查到并修掉静默重复灌入】体检输出给出决定性证据：当前 5572 局 / 操作日志最大 count 5540 / 差值 32，而 rid 生成时间最晚停在 12:25:0x（日志最后一条录入的时刻）—— 多出 32 局却没有一条新 rid 生成，说明不是别端新录入，而是已存在的老记录被重新加了一遍；操作日志没有对应条目，因为这条链路不写快照。**真跑复现**：本机 32 局 + 云端 32 条同局副本（rid 不同、_dev 与 _insSeq 相同）→ mergeRemoteRecRows 返回 added=32、P.history 变 64，正好 32 条重复。**根因**：唯一裁决层 _gameVerdict 的 both-keep 分支只要求「同 _dev + 都带 _insSeq」就无条件放行，本意是保护「同设备同一时段连续补录的合法多局」，却没区分「同一条记录的两个副本」；mergeRemoteRecRows 身份键命中后判 both-keep 即落到追加分支。且 32 < 100 不触发大批量确认弹窗、不调用 createSnapshot 不写操作日志，整批静默 push，用户只看到状态栏一闪而过的「📥 增量同步：新增32条」。这类副本的典型来源是云端残留 rec_ 行被游标回退 / 全扫重新扫回、或同一批局重复上传。**修法（三处，均只收紧判据不放宽）**：① _gameVerdict 的 both-keep 增加「_insSeq 相同且身份键相同 → 不豁免，落到确定性 LWW 收敛」；合法连录的 _insSeq 由 _nextInsSeq() 单调递增必然不同，不受影响。② _findApproxDup 的同设备豁免同步加「_insSeq 不同」，堵住近似匹配绕过裁决层直接追加的路径。③ **清理重复局清单 _collectDupGroups 的 _eligible 有同一条宽松豁免**（allSeq && sameDev 一律排除），导致已经多出来的这 32 条连「🧹 清理重复局」都清不掉；同样改为「组内 _insSeq 全不同才豁免同设备连录」，有相同序号就继续走【78】ABC+收益+投资五项全等的判重口径，真跑 32 条副本 → 可删 31 条、合法连录 0 条、跨端副本 1 条。**真跑验证**：改前 added=32 / 64 局 → 改后 added=0 / 32 局；合法连录（_insSeq 不同）仍 added=32 / 64 局保留；跨端副本、无 _dev 副本仍正确收敛。另如实登记：改前/改后红断言集合比对出现 8 条新增，7 条是版本号升版、冻结哈希、发布旧行为等基线过期，1 条是 _identity_normalize_test 卷子自身构造瑕疵（随机取到同一条本地记录两次，造出 _insSeq/时段/ABC/_dev 全同、只有 rid 不同的两条「远端新局」并都标进 shouldKeep，产品正确收敛后卷子误报「丢新局」）；已给每条 far 唯一录入序号修好数据构造，断言一字未放宽，卷子 28/28 全绿。刻意不动：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重口径 / 云同步协议 / 数据结构 / 墓碑与 LWW 规则本体；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳 p61 → p62，版本号 v61.14 → v61.15，两端对齐。\n' +
     '【140】【v61.14 · 真浏览器实测抓到的 P0：兜底 MutationObserver 自激，整页加载不出来】用户要求「时间久我可以等，你要测试好」，于是起本地 HTTP 服务、拦掉外部请求、给足内存，用真 Chromium 长超时加载完整 index.html：420 秒导航仍超时，渲染进程吃到 983MB，evaluate 报 Target closed。用「逐块清空内联脚本」二分定位到第 14 块（13-init.js），再插 console 标记确认该块顶层同步语句全部执行完，最后用 CDP Debugger.pause 抓到停顿点在 MutationObserver.observe 附近。**根因**：【134】加的兜底观察器监听 document.body 整个子树的所有 class 变化，而它的回调 _zSyncAccessBehind() 又会改写 .access-overlay 的 class —— 自己触发自己，微任务队列永不清空，主线程被永久占死；页面初始化期间大量 class 写入会把它彻底点燃。**对照实测**：保留旧写法的探针 30 秒连 DOMContentLoaded 都不触发，仅禁用该 observe 后 770ms 加载完成、readyState=complete、128 个按钮、v61.13 徽标正确、零 pageerror。**修法**：观察目标收窄到 recordConfirmModal / recordResultModal / dupCleanModal 三个弹窗节点自身的 class（不 subtree、不含 .access-overlay），且 _zSyncAccessBehind 加幂等守卫（状态已一致就不写 class）；四个正常 show/close 调用点本来就会显式同步，弹窗层级与压暗功能一点不减。**验收**：完整 index.html 真浏览器整页加载 PASS（下面附具体数字），零 pageerror；当前基线门禁全绿；21 块内联脚本语法全过。刻意不动：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重 / 云同步协议 / 数据结构；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳 p60 → p61，版本号 v61.13 → v61.14，两端对齐。\n' +
     '【139】【v61.13 补齐 · 全量复核：修「版本标识半升级」，并纠正一处自己的误报】用户要求「全部过一遍，不要再有 bug」。这轮把 86 套累积卷子全跑一遍、逐条回原文核对，结论分三类。**① 真问题：版本标识与发布替换半升级**。index 九处当前版标识里 4 处停在旧号（查看历史归档 v61.11、APP_UPDATE_DESC_HISTORY 开头 v61.3、V484 占位 v61.3、使用提示的「所有设备请一起换成 v61.3」），susu 四处里 3 处停在旧号（title v60.0、徽标 v61.12、页脚 v61.12）。发布弹窗的 _pairs 用从 title / 常量读到的 oldVer 拼查找串，这 7 处永远替换不到，升版发布后页面一半新号一半旧号。现统一到当前号 v61.13，真跑 _pairs 升一版验证：index 9 对全命中、susu 4 对全命中，升版后新契约齐全、构建戳与 ALGO_VER 不变。**② 补上第 8 对替换的误伤**：_pairs 末项原先会同时命中更新说明【121】历史条目里同号的那句，把 changelog 留痕一并改掉；现用「共九个参数不进跨端同步字段，」这一独有前缀收窄，升版 diff 确认只改 9 行当前版标识、零历史条目被误伤。**③ 纠正上一轮一处误报**：我曾在【137】专项里说「去秒正则太贪，会把 ABC 比分截短，属数据丢失级，已两端同步修成带边界正则」——回产品原文核对，该正则只作用于 timeSlot 字段，比分在 a/b/c 字段单独拼接，产品本来就没这个 bug、当时一行没改，改的只是测试卷里的复刻实现。本次真跑两端产品函数 17 个时段样本 + 7 个键样本逐位一致。**④ 86 套卷子里大量红是基线过期，不是产品回退**：用户提供 v61.11 新迭代线后，ALGO_VER 已到 v61.5-chronoAlign、构建戳 p60、面板与复盘实现也不同，历史卷子写死的 v50.40-board24 / p50 / 旧回滚点哈希集体失效；已建共享测试桩补齐 _recDatePartsCache / _recChronoSigTok / _chronoSmallCache / _winnerFast / _archiveOrphanBeyond，让 19 套因 ReferenceError 崩溃的卷子重新能跑，并新建不绑旧线的「当前基线门禁」。**验收**：当前基线门禁 26/26 全绿（升版 9 对全命中、升版不改构建戳/ALGO_VER/历史条目、发布交互状态机、21+1 块语法、两端尺子行为等价）；susu.html 真浏览器加载零 pageerror、版本/徽标/构建戳正确。**如实边界**：index.html 2.4MB 整页在沙箱 headless Chromium 里 100 秒仍加载不完、标签页被关，真浏览器整页点击这层覆盖不到；真机 GPU / iOS 惯性 / 弱网并发 / 多设备混版仍不在覆盖内；72 套历史卷子的红经逐条核对全部为绑定旧迭代线基线，未通过改断言把它们刷绿。**刻意不动**：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重 / 云同步协议 / 数据结构；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳与版本号维持 v61.13 / p60 不变（补齐上一版交付完整性，不制造号漂移）。\n' +
@@ -2773,9 +2777,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.15，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.17，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.15 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.17 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2820,7 +2824,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.15 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.17 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -12939,6 +12943,206 @@ window.dedupeLocalHistory = async function(strong) {
    同步合并路径（跨端 LWW / 墓碑）不走这里，不受影响。 */
 window._dupExcludedCount = 0;
 window._dupExcludedReason = '';
+/* ===== 【142】人工判定「不是重复」后取消提醒 =====
+   用户实拍：跨端副本预览里一组两条，人工看内容判断是两条独立局，但弹窗只有
+   「取消（不删除）」和「确认删除」——关掉后角标/预览下一轮又把它列出来，反复提醒。
+   现在每组可标「🛡️ 不是重复，不再提醒」：只记一个忽略签名，零数据改动、零墓碑、
+   不进增量队列；_collectDupGroups 统一在返回前过滤，因此角标、预览、实际清理三处
+   同时不再出现这组。签名用组内 rid（缺失时退到身份键+录入序号+收益投资），
+   与物理下标无关，翻页、时间序重排、跨端合并后仍认得同一组。
+   【143】忽略清单改为跨端生效：云端单行 id='dup_dismissed' 存 { sigs:[...] }，
+   本机 localStorage 仍是即时生效的副本。读=并集合并（绝不覆盖本机刚点的），
+   写=读远端→并集/差集→upsert；fire-and-forget，不 await 任何同步链路、
+   不排队上传、不写墓碑、不改 CLOUD_ROW_ID 主快照。该行不在 rec_/backup_/olog_
+   等受管前缀内，归零、备份轮转、增量全扫、对账都不会碰它；DELETE 策略也不允许删它。
+   需要 RLS 变更？不需要：现有 public insert/update 是 with check(true)/using(true)。 */
+var DUP_DISMISS_KEY = 'mm_dup_dismissed_v1';
+var DUP_DISMISS_MAX = 200;
+var DUP_DISMISS_CLOUD_ID = 'dup_dismissed';
+var DUP_DISMISS_PULL_GAP = 30000;      // 拉取节流：30 秒内不重复请求
+var _dupDismissLastPull = 0;
+var _dupDismissCloudBusy = false;
+/* 【143】「恢复提醒」清云端是异步的：紧接着打开预览若正好触发拉取，
+   可能把还没清掉的旧签名又并回本机，表现为「恢复了却还是不提醒」。
+   记一个短窗口内的待清除集合，拉取合并时跳过它们；写成功即提前解除。 */
+var _dupDismissPendingClear = null;   // { set:{}, until:ms }
+function _dupDismissIsPendingClear(x) {
+    var p = _dupDismissPendingClear;
+    if (!p) return false;
+    if (Date.now() > p.until) { _dupDismissPendingClear = null; return false; }
+    return !!p.set[x];
+}
+/* 写请求排队：两台设备/两次点击极短时间内同时 add/clear 时，
+   旧版 busy 会让后一次静默丢弃。最多排 8 条，满了合并进最后一条。 */
+var _dupDismissPushQueue = [];
+function _dupDismissDrainQueue() {
+    if (_dupDismissCloudBusy || !_dupDismissPushQueue.length) return;
+    var job = _dupDismissPushQueue.shift();
+    _dupDismissPushCloud(job.mode, job.sigs, 0);
+}
+function _dupDismissLoad() {
+    try {
+        var a = JSON.parse(localStorage.getItem(DUP_DISMISS_KEY) || '[]');
+        return Array.isArray(a) ? a.filter(function(x){ return typeof x === 'string' && x; }) : [];
+    } catch (e) { return []; }
+}
+function _dupDismissSave(a) {
+    try { localStorage.setItem(DUP_DISMISS_KEY, JSON.stringify(a.slice(-DUP_DISMISS_MAX))); return true; }
+    catch (e) { return false; }
+}
+function _dupGroupSig(idxs) {
+    var h = (P && P.history) || [];
+    var parts = idxs.map(function(i) {
+        var r = h[i] || {};
+        if (r._rid) return 'r:' + String(r._rid);
+        return 'k:' + String((typeof _recIdentityKey === 'function' ? _recIdentityKey(r) : '') || '') +
+               '|' + String(r._insSeq == null ? '' : r._insSeq) +
+               '|' + String(r.profitWinner || '') + '|' + String(r.investWinner || '');
+    });
+    return parts.sort().join('||');
+}
+function _dupDismissSet() {
+    var o = Object.create(null);
+    _dupDismissLoad().forEach(function(k){ o[k] = 1; });
+    return o;
+}
+
+/* ===== 【143】跨端同步：云端单行只存签名集合 ===== */
+function _dupDismissCloudReady() {
+    return (typeof supabaseClient !== 'undefined' && supabaseClient &&
+            typeof CLOUD_TABLE !== 'undefined' && CLOUD_TABLE);
+}
+function _dupDismissCleanSigs(a) {
+    var seen = Object.create(null), out = [];
+    (Array.isArray(a) ? a : []).forEach(function(x){
+        if (typeof x === 'string' && x && x.length <= 600 && !seen[x]) { seen[x] = 1; out.push(x); }
+    });
+    return out.slice(-DUP_DISMISS_MAX);
+}
+/* 读云端 → 并集合并进本机。绝不覆盖本机：本地刚点「不再提醒」即使云端还没写成功，
+   下一轮拉取也不会把它冲掉。cb 只调一次，3 秒超时兜底，云端挂起不卡界面。 */
+function _dupDismissPullCloud(cb, force) {
+    var _done = false, _t = 0;
+    function finish(changed) {
+        if (_done) return; _done = true;
+        if (_t) clearTimeout(_t);
+        try { cb && cb(!!changed); } catch(e) {}
+    }
+    if (!_dupDismissCloudReady()) { finish(false); return; }
+    var now = Date.now();
+    if (!force && now - _dupDismissLastPull < DUP_DISMISS_PULL_GAP) { finish(false); return; }
+    _dupDismissLastPull = now;
+    _t = setTimeout(function(){ finish(false); }, 3000);
+    try {
+        supabaseClient.from(CLOUD_TABLE).select('data').eq('id', DUP_DISMISS_CLOUD_ID).maybeSingle()
+        .then(function(res){
+            try {
+                var remote = _dupDismissCleanSigs(res && res.data && res.data.data && res.data.data.sigs);
+                if (remote.length) {
+                    var local = _dupDismissLoad(), set = Object.create(null), merged = [];
+                    local.forEach(function(x){ if (!set[x]) { set[x] = 1; merged.push(x); } });
+                    var changed = false;
+                    remote.forEach(function(x){
+                        if (_dupDismissIsPendingClear(x)) return;   /* 【143】刚撤销、云端待清的签名不并回 */
+                        if (!set[x]) { set[x] = 1; merged.push(x); changed = true; }
+                    });
+                    if (changed) {
+                        _dupDismissSave(_dupDismissCleanSigs(merged));
+                        try { window._updateDupBadge(true); } catch(e) {}
+                        /* 预览正开着：新拉到的远端签名可能正好过滤掉当前组，就地重绘 */
+                        try { if (window._dupPreviewState && typeof window._dupRenderPreview === 'function') window._dupRenderPreview(); } catch(e) {}
+                    }
+                    finish(changed);
+                    return;
+                }
+            } catch(e) {}
+            finish(false);
+        }).catch(function(){ finish(false); }).then(function(){});
+    } catch(e) { finish(false); }
+}
+/* 写云端：mode='add' 追加 sigs；mode='clear' 清空（恢复提醒）。
+   读-合并-写，避免两台设备同时点「不再提醒」时后写者把先写者覆盖掉。
+   失败不重试轰炸、不弹窗、不阻塞用户操作；本机始终已即时生效。 */
+function _dupDismissPushCloud(mode, sigs, _retry) {
+    if (!_dupDismissCloudReady()) return;
+    if (_dupDismissCloudBusy) {
+        if (_dupDismissPushQueue.length < 8) _dupDismissPushQueue.push({ mode: mode, sigs: sigs });
+        return;
+    }
+    _dupDismissCloudBusy = true;
+    var want = _dupDismissCleanSigs(sigs || []);
+    var finish = function(){ _dupDismissCloudBusy = false; setTimeout(_dupDismissDrainQueue, 0); };
+    try {
+        supabaseClient.from(CLOUD_TABLE).select('data').eq('id', DUP_DISMISS_CLOUD_ID).maybeSingle()
+        .then(function(res){
+            var remote = _dupDismissCleanSigs(res && res.data && res.data.data && res.data.data.sigs);
+            var final = [];
+            if (mode === 'clear') {
+                /* 只清本机本次撤销的那些：若云端在此期间被别的端追加了新签名，保留它们 */
+                var drop = Object.create(null); want.forEach(function(x){ drop[x] = 1; });
+                remote.forEach(function(x){ if (!drop[x]) final.push(x); });
+            } else {
+                var set = Object.create(null);
+                remote.forEach(function(x){ if (!set[x]) { set[x] = 1; final.push(x); } });
+                want.forEach(function(x){ if (!set[x]) { set[x] = 1; final.push(x); } });
+            }
+            return supabaseClient.from(CLOUD_TABLE).upsert({
+                id: DUP_DISMISS_CLOUD_ID,
+                data: { sigs: _dupDismissCleanSigs(final) },
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'id' });
+        })
+        .then(function(r){
+            if (mode === 'clear' && !(r && r.error)) {
+                /* 云端已清：短窗口保护提前结束，后续拉取不会再误判 */
+                _dupDismissPendingClear = null;
+                _dupDismissLastPull = 0;   // 让下次打开预览能真拉一次核对
+            }
+            finish();
+            if (r && r.error && (!_retry)) {
+                setTimeout(function(){ _dupDismissPushCloud(mode, sigs, 1); }, 1500);
+            }
+        })
+        .catch(function(){ finish(); });
+    } catch(e) { finish(); }
+}
+
+window._dupDismissedCount = function() { return _dupDismissLoad().length; };
+window._dupRestoreDismissed = function() {
+    var old = _dupDismissLoad(), n = old.length;
+    try { localStorage.removeItem(DUP_DISMISS_KEY); } catch (e) {}
+    try { window._updateDupBadge(true); } catch (e) {}
+    /* 【143】恢复也跨端：把本机撤销的这批从云端差集里移除，其他端重新列出。
+       用旧清单做差集而不是整行清空，避免误删别的端在这期间新点的忽略。 */
+    try {
+        if (n) {
+            var _set = Object.create(null); old.forEach(function(x){ _set[x] = 1; });
+            _dupDismissPendingClear = { set: _set, until: Date.now() + 10000 };
+            _dupDismissPushCloud('clear', old);
+        }
+    } catch (e) {}
+    return n;
+};
+/* 单组忽略：由预览里「不是重复」按钮调用。返回 false 表示写不进（配额满等），
+   此时绝不假装已忽略，给用户明确提示。 */
+window._dupDismissGroup = function(gi) {
+    try {
+        var st = window._dupPreviewState;
+        if (!st || !st.groups || !st.groups[gi]) return false;
+        var g = st.groups[gi], sig = _dupGroupSig(g.idxs);
+        if (!sig) return false;
+        var a = _dupDismissLoad();
+        if (a.indexOf(sig) < 0) { a.push(sig); if (!_dupDismissSave(a)) return false; }
+        st.groups.splice(gi, 1);
+        st.totalDel = st.groups.reduce(function(x, y){ return x + y.idxs.length - 1; }, 0);
+        if (typeof window._dupRenderPreview === 'function') window._dupRenderPreview();
+        try { window._updateDupBadge(true); } catch (e) {}
+        /* 【143】立刻推到云端，其他端下一轮拉取即生效；fire-and-forget 不阻塞界面 */
+        try { _dupDismissPushCloud('add', [sig]); } catch (e) {}
+        return true;
+    } catch (e) { return false; }
+};
+
 window._collectDupGroups = function() {
     var h = (P && P.history) || [];
     window._dupExcludedCount = 0;
@@ -13040,6 +13244,12 @@ window._collectDupGroups = function() {
             }
         }
     });
+    /* 【142】统一出口：人工标过「不是重复」的组不再出现在角标 / 预览 / 清理里。
+       放在最后而不是各轮 _eligible 里，保证 exact / fuzzy / 跨端相邻三轮口径一致。 */
+    var _dim = _dupDismissSet();
+    if (_dupDismissLoad().length) {
+        out = out.filter(function(g){ return !_dim[_dupGroupSig(g)]; });
+    }
     return out;
 };
 window._countDupExtra = function() {
@@ -13305,7 +13515,71 @@ window._dupCancel = function() {
     if (el) el.classList.remove('open');
     _dupClearHighlight();
 };
+/* 【142】预览可重绘：逐组标记「不是重复」后无需关弹窗，就地更新清单、
+   摘要、确认按钮与历史表标红。数据一字未动，_dupDataSig 不变，确认删除仍安全。 */
+window._dupRenderPreview = function() {
+    var st = window._dupPreviewState;
+    if (!st) return;
+    var rich = st.groups, totalDel = st.totalDel;
+    var ignored = window._dupDismissedCount();
+    var sum = document.getElementById('dupCleanSummary');
+    if (sum) {
+        if (!rich.length) {
+            sum.innerHTML = '✅ 当前没有需要确认的重复组。' +
+                (ignored ? '已忽略 <b>' + ignored + '</b> 组提醒（已同步云端、所有设备生效），可点「↩ 恢复提醒」重新列出。' : '数据已是干净的。');
+        } else {
+            sum.innerHTML = '共发现 <b>' + rich.length + '</b> 组可确认的重复，其中 <b style="color:#c0392b;">' +
+                totalDel + '</b> 条多余副本将被删除，<b>' + rich.length + '</b> 条保留。' +
+                '<br><span style="color:#666;font-size:12px;">判据：<b>ABC、收益、投资三项必须逐位完全一致</b>，且时间相差不多（同一天、时段差 ≤ 一局、两端操作相隔 ≤15 分钟）才判重复；收益或投资填得不一样的，一律按两局保留。同一台设备连录的合法多局不参与。删除会写墓碑同步到云端。</span>' +
+                (st.excluded ? '<br><span style="color:#2e7d32;font-size:12px;">🛡️ 另有 <b>' + st.excluded +
+                    '</b> 组「ABC 一样、但收益/投资不一致」已按两局保留（' +
+                    escHtml(st.exclReason) + '），不列入删除清单。</span>' : '') +
+                (ignored ? '<br><span style="color:#5e35b1;font-size:12px;">🔕 已忽略 <b>' + ignored +
+                    '</b> 组「不是重复」的提醒（<b>已同步到云端，所有设备生效</b>），本轮及以后不再列出。</span>' : '');
+        }
+    }
+    var dispMap = _dupDispNoMap();
+    var list = document.getElementById('dupCleanList');
+    if (list) {
+        var html = '';
+        rich.forEach(function(g, gi) {
+            html += '<div style="border:1px solid #eceff1;border-radius:10px;padding:8px;margin:8px 0;">' +
+                '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px;">' +
+                '<span style="font-weight:800;color:#302b63;">第 ' + (gi + 1) + ' 组 · ' +
+                g.idxs.length + ' 条同局副本</span>' +
+                '<button class="btn-modal-cancel" style="padding:3px 10px;font-size:12px;margin-left:auto;" ' +
+                'title="人工核对后确认这两条不是同一局：本组不删任何数据，且同步到云端后所有设备都不再提醒这一组" ' +
+                'onclick="if(!window._dupDismissGroup(' + gi + ')){alert(\'忽略失败：本地存储可能已满，请清理浏览器存储后重试。\');}">' +
+                '🛡️ 不是重复，不再提醒</button></div>' +
+                '<div style="color:#666;font-size:12px;margin-bottom:4px;">' + _dupGroupReason(g.idxs) + '</div>';
+            g.idxs.forEach(function(i){ html += _dupRowHtml(i, g.best, dispMap); });
+            html += '</div>';
+        });
+        if (!rich.length) html = '<div style="padding:18px;text-align:center;color:#666;">已无待确认的组。</div>';
+        list.innerHTML = html;
+    }
+    var okBtn = document.getElementById('dupCleanOkBtn');
+    if (okBtn) {
+        if (rich.length) { okBtn.textContent = '✅ 确认删除 ' + totalDel + ' 条'; okBtn.onclick = function(){ window._dupCommitPreview(); }; }
+        else { okBtn.textContent = '关闭'; okBtn.onclick = function(){ window._dupCancel(); }; }
+    }
+    var rb = document.getElementById('dupRestoreBtn');
+    if (rb) { rb.style.display = ignored ? '' : 'none'; rb.textContent = '↩ 恢复提醒（' + ignored + ' 组）'; }
+    try { window._applyDupHighlight(); } catch (e) {}
+};
+
 window._dupOpenModal = function() {
+    /* 【143】打开预览时也向云端核一次（30 秒节流，不重复请求）。若别的端刚点过
+       「不是重复」，这里拉到后重算清单，本端立刻不再列出那一组。 */
+    try { _dupDismissPullCloud(function(changed){
+        if (!changed || !window._dupPreviewState) return;
+        try {
+            var g2 = window._collectDupGroups();
+            window._dupPreviewState.groups = g2.map(function(x){ return { idxs: x.slice(), best: window._dupPickBest(x) }; });
+            window._dupPreviewState.totalDel = g2.reduce(function(a, b){ return a + b.length - 1; }, 0);
+            if (typeof window._dupRenderPreview === 'function') window._dupRenderPreview();
+        } catch(e) {}
+    }, false); } catch(e) {}
     try {
         var groups = window._collectDupGroups();
         var excluded = window._dupExcludedCount || 0;
@@ -13332,32 +13606,9 @@ window._dupOpenModal = function() {
         var rich = groups.map(function(g){
             return { idxs: g.slice(), best: window._dupPickBest(g) };
         });
-        window._dupPreviewState = { groups: rich, sig: _dupDataSig(), totalDel: totalDel };
-        var sum = document.getElementById('dupCleanSummary');
-        if (sum) {
-            sum.innerHTML = '共发现 <b>' + rich.length + '</b> 组可确认的重复，其中 <b style="color:#c0392b;">' +
-                totalDel + '</b> 条多余副本将被删除，<b>' + rich.length + '</b> 条保留。' +
-                '<br><span style="color:#666;font-size:12px;">判据：<b>ABC、收益、投资三项必须逐位完全一致</b>，且时间相差不多（同一天、时段差 ≤ 一局、两端操作相隔 ≤15 分钟）才判重复；收益或投资填得不一样的，一律按两局保留。同一台设备连录的合法多局不参与。删除会写墓碑同步到云端。</span>' +
-                (excluded ? '<br><span style="color:#2e7d32;font-size:12px;">🛡️ 另有 <b>' + excluded +
-                    '</b> 组「ABC 一样、但收益/投资不一致」已按两局保留（' +
-                    escHtml(window._dupExcludedReason || '内容不一致') + '），不列入删除清单。</span>' : '');
-        }
-        var dispMap = _dupDispNoMap();
-        var list = document.getElementById('dupCleanList');
-        if (list) {
-            var html = '';
-            rich.forEach(function(g, gi) {
-                html += '<div style="border:1px solid #eceff1;border-radius:10px;padding:8px;margin:8px 0;">' +
-                    '<div style="font-weight:800;color:#302b63;margin-bottom:2px;">第 ' + (gi + 1) + ' 组 · ' +
-                    g.idxs.length + ' 条同局副本</div>' +
-                    '<div style="color:#666;font-size:12px;margin-bottom:4px;">' + _dupGroupReason(g.idxs) + '</div>';
-                g.idxs.forEach(function(i){ html += _dupRowHtml(i, g.best, dispMap); });
-                html += '</div>';
-            });
-            list.innerHTML = html;
-        }
-        var okBtn = document.getElementById('dupCleanOkBtn');
-        if (okBtn) okBtn.textContent = '✅ 确认删除 ' + totalDel + ' 条';
+        window._dupPreviewState = { groups: rich, sig: _dupDataSig(), totalDel: totalDel,
+            excluded: excluded, exclReason: window._dupExcludedReason || '内容不一致' };
+        window._dupRenderPreview();
         var el = _dupModalEl();
         if (el) el.classList.add('open');
         _deferUIWork('dupHighlight', function(){ window._applyDupHighlight(); });
@@ -14709,6 +14960,9 @@ if (!supabaseClient) {
             // 旧版两次都会执行完整的 5 秒延迟首次拉取（实测日志出现两次「首次云端拉取已结束」），
             // 造成重复下载几MB主快照、双份渲染竞态。成功初始化过一次后，后续调用直接跳过。
             window._cloudInited = true;
+            /* 【143】启动拉一次跨端「不是重复」忽略清单：并集合并进本机，
+               3 秒超时兜底、fire-and-forget，不延迟首屏、不进 cloudLoad 的锁与看门狗。 */
+            try { _dupDismissPullCloud(null, true); } catch(e) {}
             // v30.22：云端连接成功后，补传之前网络不好时暂存的操作日志
             try { flushPendingOlog(); } catch(e) {}
             // v27.4：恢复登录类型和测试模式状态
