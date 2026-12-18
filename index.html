@@ -2636,10 +2636,12 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
   var APP_VERSION = 'v61.19';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p64';
+  var APP_BUILD = 'p66';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
   var APP_UPDATE_DESC_RECENT = 'v61.19 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【145】【v61.19 · 新录入恢复「接着上一局结束时间 +30 秒」】用户实拍历史表 5618~5621 为 07:23:30-07:53:30 → 07:54:00-08:24:00 → 08:24:30-08:54:30 → 08:55:00-09:25:00（标准「结束+30秒」节奏），而新录的 5622 却是 09:00:00-09:30:00：**比上一局结束还早 25 分钟且与之重叠**，质疑「现在新录入为啥不会接着上一局的结束时间加30秒了」。**真跑复现**：注入产品真实函数，末局 08:55:00-09:25:00、固定现在 10:00，getTimeSlotAfterLast(1) 改前给 09:00:00-09:30:00、_pickEntryTimeSlot 同值，期望 09:25:30。**根因**：v51.16/【I1】为修「一端 Excel 导入对齐时段、一端手动补录漂移 → 同局两套身份键 → 重复局」（实拍 4809/4810、4811/4812），把顺延改成「严格 gameIntervalMinutes 分钟、对齐整点/半点、不再累加 30 秒局间休息」，且基准先向下对齐；末局 08:55:00 被拉回 08:30，+1 局 = 09:00，于是时间倒退。但用户这份数据整体就是漂移口径，继续漂移才与同批一致，强行对齐反而制造重叠、破坏时间序——两种口径不能一刀切。**改动（自适应，不是简单回退）**：新增 _slotIsAligned(str) 判定末局是否严格对齐（起始分钟落在 0/30 且秒为 0）；getTimeSlotAfterLast 在末局非对齐时走「沿用数据集节奏」分支：下一局从【末局结束时刻 + gameBreakSeconds】起算，之后每局按 (局时长 + 休息) 推进，用 getTimeSlot(d,false) 保留秒、不再对齐回整点；_pickEntryTimeSlot 同步不再把 nextSlot 强制对齐。录入与导入追加共用本函数，两端节奏自动一致。**真跑结果**：漂移数据集改后 09:25:30-09:55:30 / 09:56:00-10:26:00 / 10:26:30-10:56:30，节奏完全连续；对齐数据集（【I1】防重复局场景）g1/g2/g3 与 _pickEntryTimeSlot 四项**逐位一致**，不回归。**刻意不动**：getTimeSlot / bizDayParts / parseTimeSlot / _bizSlotMs / _chronoView 本体、严格对齐分支、判重【78】与 LWW、导入锚定、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：这是按末局自身节奏自适应的口径，不是全局改回「每局+30秒」；对齐数据集仍走【I1】的严格对齐口径以守住跨端去重，只有历史遗留的漂移数据集才沿用漂移节奏。构建戳 p65 → p66，版本号 v61.18 → v61.19，两端对齐。\n' +
+    '【144】【v61.18 · 录入时刻与历史时段相差巨大时弹窗提醒】用户实拍：操作日志显示 23 点录入、实际也是 23 点，历史记录里却显示 17 点，要求「像这种巨大差距应该弹窗提醒一下」。**根是两个数字口径不同**：日志 s.time = new Date().toISOString()，面板按【设备本地时区】toLocaleString 显示；历史表时段来自 timeSlot，由 getTimeSlot()/bizDayParts() 按【UTC+8 墙钟】折算，补录则按上局顺延。设备时间/时区与 UTC+8 不一致、本机时钟被改、或一次顺延补录很多局时，两者差好几小时，用户只能自己对两个面板发现。**改动**：新增只读纯函数 _timeDriftCheck(rec, nowDate, isBackfill)，取「本机时刻 getHours/getMinutes」与「时段起始 HH:MM」算环形最小分钟差（23:59 vs 00:00 算 1 分钟，避免跨天误报），差 ≥ 120 分钟即返回结构化结果；录入成功分支调它，超阈值且本次打开页面未提醒过时，把反馈换成醒目弹窗，写明两个具体时间、相差几小时、以及按补录/实时录入分档的可能原因与自查建议（开启网络自动对时、核对设备时区、历史表时段列点虚线下划线可编辑）。**只告知、不拦截、不回滚、不改时段口径**：本局照常保存、照常标记待上传、照常 5 秒后同步；仍走既有 showRecordResult（结果框层级 1100011 已在【134】标尺内），不新增弹窗、不动 MutationObserver、不碰门禁压暗态；警示版不传 autoCloseMs 改为手动关闭，让用户把两个时间读完，普通成功提示仍 4 秒自动关。会话内只弹一次，控制台 _timeDriftDiag() 可随时只读复查末局。**刻意不动**：getTimeSlot / bizDayParts / _pickEntryTimeSlot / parseTimeSlot 等全部时间口径（改了会毁 5000+ 局判重与导入）、判重【78】、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：这是诊断提醒不是自动校时，不会把 17 点改成 23 点；阈值 2 小时远大于 30 分钟对齐误差，正常实时录入与跨半点边界不会误报；顺延补录也会提醒但文案明确说明属设计。构建戳 p64 → p65，版本号 v61.17 → v61.18，两端对齐。\n' +
     '【143】【v61.17 · 「不是重复，不再提醒」跨端生效】用户指出【142】的忽略清单只存本机，A 端点过「不再提醒」B 端照样提醒，要求跨端生效。**改动**：新增云端单行 id=dup_dismissed，data 存 sigs 签名数组，与本机同口径、上限 200；本机 localStorage 仍是即时生效的副本。读=**并集合并**（绝不覆盖本机刚点的，云端还没写成功也不会把本地忽略冲掉）；写=读远端→并集/差集→upsert，fire-and-forget，不 await 任何同步链路、不进增量队列、不排队上传、不写墓碑、不动 CLOUD_ROW_ID 主快照。**触发**：initCloud 成功后强制拉一次（3 秒超时兜底、不进 cloudLoad 的锁与看门狗、不延迟首屏）；打开清理预览再核一次（30 秒节流），别的端刚点过忽略时本端立刻重算清单不再列出；点「不再提醒」立刻推 add；点「↩ 恢复提醒」推 clear 差集，恢复也跨端，所有设备重新列出。**两处竞态保护**：① 清云端是异步的，紧接着打开预览若正好触发拉取会把未清掉的旧签名并回来，现记 10 秒待清除集合、拉取合并时跳过，写成功提前解除；② 极短时间内两次 add/clear 原先会被 busy 静默丢弃，现排 8 条队列逐个执行。**不需要跑 SQL、不需要改 RLS**：现有 public insert / public update 已是 with check(true) / using(true)；该行不在 rec_ / backup_ / olog_ 等受管前缀内，归零、备份轮转、增量全扫、5 分钟对账都不会碰它，DELETE 受管前缀策略也不允许删它。**刻意不动**：判重口径（【78】ABC+收益+投资逐位全等）、_dupGroupSig 签名算法、_dupPickBest 保留裁决、云同步协议与 cloudLoad 主流程、导入锚定、预测算法/权重/ALGO_VER、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：忽略是「最后写入者合并」的只增集合，不是服务端权威事务；两台设备同时一个点忽略、一个点恢复时，以各自读-合并-写的到达顺序为准，但不影响任何局数据，只影响提醒是否出现。云端行写失败不重试轰炸、不弹窗，本机始终即时生效，下次启动/打开预览会再拉一次。构建戳 p63 → p64，版本号 v61.16 → v61.17，两端对齐。\n' +
     '【142】【v61.16 · 人工判断「不是重复」后可以取消提醒】用户实拍清理重复预览：一组两条被判为跨端副本，人工核对后认为不是同一局，但弹窗只有「取消（不删除）」和「确认删除」——关掉之后这一组下一轮又被列出来、角标继续提醒，反复烦人。**新增**：每组标题右侧加「🛡️ 不是重复，不再提醒」。点它只把这一组从本机预览里撤掉：零数据改动、零墓碑、不写云端、不上传；同时把该组签名写进 localStorage 忽略清单，`_collectDupGroups` 在统一出口过滤，因此**角标、预览、实际清理三处同时不再列出这一组**，下一轮同步 / 刷新页面也不会复活提醒。签名用组内 rid 排序拼接（无 rid 时退到身份键 + 录入序号 + 收益投资），与物理下标无关，翻页、时间序重排、跨端合并后仍认得同一组；清单上限 200 条，写不进时明确报错不假装已忽略。**可恢复**：弹窗底部新增「↩ 恢复提醒（N 组）」，一键清空忽略记录重新列出全部组；控制台 `_dupRestoreDismissed()` 同效，`_dupDismissedCount()` 可查当前忽略组数。误点不会删掉任何数据。**预览就地重绘**：抽出 `_dupRenderPreview()`，标记后无需关弹窗，摘要、确认按钮条数、恢复按钮、历史表标红同步更新；`_dupDataSig()` 不变，弹窗期间的数据变化校验仍生效；全部组被忽略时确认按钮变「关闭」，不会走删除。**刻意不动**：判重口径（【78】ABC+收益+投资逐位全等）、`_dupPickBest` 保留裁决、墓碑与 LWW、导入锚定、预测算法 / 权重 / ALGO_VER、云同步协议、数据结构。忽略清单只存本机、不随云端同步，其他设备各自独立判断。构建戳 p62 → p63，版本号 v61.15 → v61.16，两端对齐。\n' +
     '【141】【v61.15 · 用户实拍「上一分钟 5540 突然变成 5574，绝对有重复的」：真查到并修掉静默重复灌入】体检输出给出决定性证据：当前 5572 局 / 操作日志最大 count 5540 / 差值 32，而 rid 生成时间最晚停在 12:25:0x（日志最后一条录入的时刻）—— 多出 32 局却没有一条新 rid 生成，说明不是别端新录入，而是已存在的老记录被重新加了一遍；操作日志没有对应条目，因为这条链路不写快照。**真跑复现**：本机 32 局 + 云端 32 条同局副本（rid 不同、_dev 与 _insSeq 相同）→ mergeRemoteRecRows 返回 added=32、P.history 变 64，正好 32 条重复。**根因**：唯一裁决层 _gameVerdict 的 both-keep 分支只要求「同 _dev + 都带 _insSeq」就无条件放行，本意是保护「同设备同一时段连续补录的合法多局」，却没区分「同一条记录的两个副本」；mergeRemoteRecRows 身份键命中后判 both-keep 即落到追加分支。且 32 < 100 不触发大批量确认弹窗、不调用 createSnapshot 不写操作日志，整批静默 push，用户只看到状态栏一闪而过的「📥 增量同步：新增32条」。这类副本的典型来源是云端残留 rec_ 行被游标回退 / 全扫重新扫回、或同一批局重复上传。**修法（三处，均只收紧判据不放宽）**：① _gameVerdict 的 both-keep 增加「_insSeq 相同且身份键相同 → 不豁免，落到确定性 LWW 收敛」；合法连录的 _insSeq 由 _nextInsSeq() 单调递增必然不同，不受影响。② _findApproxDup 的同设备豁免同步加「_insSeq 不同」，堵住近似匹配绕过裁决层直接追加的路径。③ **清理重复局清单 _collectDupGroups 的 _eligible 有同一条宽松豁免**（allSeq && sameDev 一律排除），导致已经多出来的这 32 条连「🧹 清理重复局」都清不掉；同样改为「组内 _insSeq 全不同才豁免同设备连录」，有相同序号就继续走【78】ABC+收益+投资五项全等的判重口径，真跑 32 条副本 → 可删 31 条、合法连录 0 条、跨端副本 1 条。**真跑验证**：改前 added=32 / 64 局 → 改后 added=0 / 32 局；合法连录（_insSeq 不同）仍 added=32 / 64 局保留；跨端副本、无 _dev 副本仍正确收敛。另如实登记：改前/改后红断言集合比对出现 8 条新增，7 条是版本号升版、冻结哈希、发布旧行为等基线过期，1 条是 _identity_normalize_test 卷子自身构造瑕疵（随机取到同一条本地记录两次，造出 _insSeq/时段/ABC/_dev 全同、只有 rid 不同的两条「远端新局」并都标进 shouldKeep，产品正确收敛后卷子误报「丢新局」）；已给每条 far 唯一录入序号修好数据构造，断言一字未放宽，卷子 28/28 全绿。刻意不动：预测算法 / 权重 / ALGO_VER / 导入锚定 / 判重口径 / 云同步协议 / 数据结构 / 墓碑与 LWW 规则本体；draw.html / supabase.js / xlsx.bundle.js 零改动。构建戳 p61 → p62，版本号 v61.14 → v61.15，两端对齐。\n' +
@@ -28424,6 +28426,17 @@ function _bizSlotMs(str, nowMs) {
     if (ms - now.getTime() > 300 * 24 * 3600 * 1000) ms = Date.UTC(y - 1, mo, da, hh - 8, mi, se);
     return ms;
 }
+/* 【145】判断时段是否严格对齐（起始分钟落在 0 / 30，且秒为 0）。
+   只用于「末局顺延」这条链路决定沿用哪套节奏：对齐数据集走【I1】的严格对齐口径，
+   历史遗留的「结束+30秒」漂移数据集沿用自身节奏，避免被拉回整点造成时间倒退/重叠。 */
+function _slotIsAligned(str) {
+    var m = String(str || '').match(/(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return true;                       // 认不出的按原口径处理，不冒险
+    var mi = parseInt(m[4], 10), se = m[5] ? parseInt(m[5], 10) : 0;
+    if (se !== 0) return false;
+    var q = (gameIntervalMinutes === 60) ? 60 : 30;
+    return (mi % q) === 0;
+}
 function getTimeSlotAfterLast(roundsAfter) {
     var nowMs = Date.now();
     var baseMs = nowMs;
@@ -28431,9 +28444,23 @@ function getTimeSlotAfterLast(roundsAfter) {
     // 旧版用物理末局：跨端合并/中间补录把时间更晚的局放到数组中间后，
     // 推算基准反而更早，新导入的局时间就会落在历史中间（用户实拍的根因）。
     var _cvL = _chronoView(P.history || []);
+    var _lastSlot = _cvL.recs.length ? _cvL.recs[_cvL.recs.length - 1].timeSlot : '';
     if (_cvL.recs.length) {
-        var _bm = _bizSlotMs(_cvL.recs[_cvL.recs.length - 1].timeSlot, nowMs);
+        var _bm = _bizSlotMs(_lastSlot, nowMs);
         if (_bm !== null) baseMs = _bm;
+    }
+    /* ===== 【145】沿用数据集自身节奏：末局非对齐（历史遗留「结束+30秒」口径）时，
+       下一局从【末局结束时刻 + gameBreakSeconds】起算，之后每局按
+       (局时长 + 休息) 推进，用 getTimeSlot(d,false) 保留秒，不再对齐回整点/半点。
+       用户实拍末局 08:55:00-09:25:00，旧代码给 09:00:00-09:30:00（倒退 25 分钟且重叠），
+       现在给 09:25:30-09:55:30，与 5618~5621 的节奏连续。
+       对齐数据集不进本分支，【I1】防的「对齐/漂移两套身份键→重复局」不受影响；
+       录入(_pickEntryTimeSlot)与导入追加(29139)共用本函数，两端节奏自动一致。 ===== */
+    if (_lastSlot && !_slotIsAligned(_lastSlot) && baseMs !== nowMs) {
+        var _stepMs = (gameIntervalMinutes * 60 + gameBreakSeconds) * 1000;
+        var _endMs = baseMs + gameIntervalMinutes * 60 * 1000;
+        var _nextMs = _endMs + gameBreakSeconds * 1000 + (roundsAfter - 1) * _stepMs;
+        try { return getTimeSlot(new Date(_nextMs), false); } catch (e) {}
     }
     /* 每局严格 gameIntervalMinutes 分钟、且对齐整点/半点，不再累加 30 秒局间休息。
        旧版 +30 秒/局会逐局漂移（10:50:30 → 11:21:00 → 11:51:30 …），而手动补录
@@ -28464,10 +28491,52 @@ function _pickEntryTimeSlot() {
         // 必须对齐回整点/半点：getTimeSlotAfterLast 每局累加 30 秒局间休息，
         // 连补会漂成 09:01 / 09:31，与 Excel 导入的 09:00 / 09:30 身份键对不上，
         // 一端手动补录、一端导入时就会被判成两局（跨端去重的隐藏漏口）。
+        /* 【145】末局非对齐时 nextSlot 已带真实秒，不可再对齐回整点（会抹掉
+           「结束+30秒」节奏，重新造成时间倒退/重叠）。对齐数据集保持原口径。 */
+        var _lastS = '';
+        try { var _cvE = _chronoView(P.history || []);
+              if (_cvE.recs.length) _lastS = _cvE.recs[_cvE.recs.length - 1].timeSlot || ''; } catch (e) {}
+        if (_lastS && !_slotIsAligned(_lastS)) return nextSlot;
         return getTimeSlot(new Date(b), true);
     } catch(e) {}
     return null;
 }
+/* ===== 【144】录入时刻 vs 历史时段「巨大差距」提醒 =====
+   用户实拍：操作日志显示 23 点录入、实际也是 23 点，历史记录里却显示 17 点。
+   两个数字来自不同口径：日志 s.time = new Date().toISOString()，面板用
+   toLocaleString('zh-CN') 按【设备本地时区】显示；历史表时段来自 timeSlot，
+   由 getTimeSlot()/bizDayParts() 按【UTC+8 墙钟】折算（补录则按末局顺延）。
+   设备时间/时区与 UTC+8 不一致、本机时钟被改、或一次顺延补录很多局时，
+   两者会差好几小时，用户只能自己对着两个面板发现。
+   本函数只做「只读比对 + 结构化返回」，不改任何数据、不改任何时间口径、不弹窗。 */
+var TIME_DRIFT_WARN_MIN = 120;      // 2 小时：远大于 30 分钟对齐误差，避免误报
+function _timeDriftCheck(rec, nowDate, isBackfill) {
+    try {
+        var now = (nowDate instanceof Date) ? nowDate : new Date();
+        var ts = (typeof splitTimeSlot === 'function') ? splitTimeSlot(rec && rec.timeSlot) : {date:'',time:''};
+        var hm = String((ts && ts.time) || '').match(/^(\d{1,2}):(\d{2})/);
+        if (!hm) return { has:false, reason:'no-slot' };
+        var localMin = now.getHours() * 60 + now.getMinutes();        // 与日志面板同口径
+        var slotMin  = parseInt(hm[1],10) * 60 + parseInt(hm[2],10);  // 与历史表同口径
+        if (!isFinite(localMin) || !isFinite(slotMin)) return { has:false, reason:'bad' };
+        var raw = Math.abs(localMin - slotMin);
+        var diff = Math.min(raw, 1440 - raw);                          // 环形：23:59 vs 00:00 = 1 分钟
+        return {
+            has: diff >= TIME_DRIFT_WARN_MIN,
+            localHM: ('0'+Math.floor(localMin/60)).slice(-2)+':'+('0'+(localMin%60)).slice(-2),
+            slotHM:  ('0'+Math.floor(slotMin/60)).slice(-2)+':'+('0'+(slotMin%60)).slice(-2),
+            diffMin: diff,
+            diffTxt: (Math.floor(diff/60)>0 ? Math.floor(diff/60)+'小时' : '') + (diff%60 ? ((Math.floor(diff/60)>0?' ':'')+(diff%60)+'分') : ''),
+            isBackfill: !!isBackfill, slotDate: (ts && ts.date) || ''
+        };
+    } catch(e) { return { has:false, reason:'err' }; }
+}
+/* 控制台复查入口：只读，不弹窗、不写数据、不改时段 */
+window._timeDriftDiag = function() {
+    var h = (P && P.history) || [];
+    return _timeDriftCheck(h.length ? h[h.length-1] : null, new Date(), false);
+};
+
 // ==================== v50.35：按日期覆盖导入 ====================
 // 日期键统一带「相对数据集年份锚点的偏移」，跨年时 12月/1月 不会混成同一天。
 // 口径与 _recDateParts / _recYearOffset（v50.20 跨年修复）完全一致：
@@ -29622,14 +29691,37 @@ function _doAddRecord(_btn, a, b, c, pW, iW, _guard) {
             }
             _committed = true;
             _addLastKey = _key; _addLastAt = _now;
+            /* 【144】只读比对：操作时刻（日志口径）↔ 本局时段（历史表口径）。
+               超阈值时把成功反馈换成醒目提醒，只告知、不拦截、不回滚、不改时段。 */
+            var _drift = null, _driftWarn = false;
+            try {
+                _drift = _timeDriftCheck(P.history[P.history.length - 1], new Date(), !!_entrySlot);
+                _driftWarn = !!(_drift && _drift.has && !window._timeDriftWarned);
+                if (_driftWarn) window._timeDriftWarned = true;
+            } catch(e) {}
             // ★ 成功反馈最先给。后续每一项独立 try，任何异常都不得把「成功」改写成「请再点一次」
             var profitTxt = pW ? ('，获胜收益：' + pW) : '';
             var investTxt = iW ? ('，获胜投资：' + iW) : '';
             var _slotTxt = _entrySlot
                 ? ('\n⏱️ 本局时间 ' + _entrySlot + '（按上局顺延补录）')
                 : ('\n⏱️ 本局时间 ' + (P.history[P.history.length - 1] || {}).timeSlot);
-            showRecordResult(true, '录入成功', '第' + P.history.length + '局已录入\nA：' + a + '分 B：' + b + '分 C：' + c + '分' + profitTxt + investTxt +
-                _slotTxt + '\n\n停手5秒后自动上传云端（连续录入会重新计时）...', 4000);
+            if (_driftWarn) {
+                /* 【144】不传 autoCloseMs → 手动关闭，让用户把两个时间读完。
+                   仍走 showRecordResult（结果框层级 1100011 已在【134】标尺内），
+                   不新增弹窗、不动 MutationObserver、不碰门禁压暗态。 */
+                showRecordResult(true, '⚠️ 录入成功 · 时间相差 ' + _drift.diffTxt + '，请核对',
+                    '第' + P.history.length + '局已录入\nA：' + a + '分 B：' + b + '分 C：' + c + '分' + profitTxt + investTxt + _slotTxt +
+                    '\n\n⚠️ 时间差距提醒：\n· 操作日志 / 实际录入时刻：' + _drift.localHM + '（本机时间）' +
+                    '\n· 历史记录里本局时段：' + _drift.slotHM + '（' + (_drift.slotDate || '时段日期') + '，按 UTC+8 墙钟）' +
+                    '\n· 两者相差 ' + _drift.diffTxt +
+                    (_drift.isBackfill
+                        ? '\n\n本次是「按上局顺延补录」，时段早于录入时刻属顺延设计。若并非有意补录，请核对上局时段与设备时间；如需改时段，历史表点时段列的虚线下划线即可编辑。'
+                        : '\n\n常见原因：设备系统时间 / 时区与 UTC+8 不一致，或本机时钟被改过。建议开启网络自动对时并核对设备时区；如需改时段，历史表点时段列的虚线下划线即可编辑。') +
+                    '\n\n本局已正常保存，不影响任何数据，可照常使用。此提醒每次打开页面只弹一次；控制台 _timeDriftDiag() 可随时复查。');
+            } else {
+                showRecordResult(true, '录入成功', '第' + P.history.length + '局已录入\nA：' + a + '分 B：' + b + '分 C：' + c + '分' + profitTxt + investTxt +
+                    _slotTxt + '\n\n停手5秒后自动上传云端（连续录入会重新计时）...', 4000);
+            }
             _lastRecordTime = Date.now();
             try {
                 var _ipw = document.getElementById('inputProfitWinner'); if (_ipw) _ipw.value = '';
