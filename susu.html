@@ -6,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.17</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.20</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -199,7 +199,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.17</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.20</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -251,7 +251,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.17 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.20 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -343,13 +343,26 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <input type="file" class="ib-file" id="importFile" accept=".xlsx,.xls,.csv">
       <div class="ib-info" id="importParseInfo">请选择 .xlsx / .xls / .csv 文件。兼容多种表头：A/B/C（或商会A/B/C、盐行/宝阁/粮堂），可选「日期」「时间段」「获胜收益」（收益/挣）、「获胜投资」（资金/通宝/本金）等列；日期也支持分组行写法。</div>
       <div class="ib-detail" id="importAnchorDetail"></div>
-      <div class="ib-note">📦 <b>导入前自动全量备份</b>：把当前全部局数与系统状态整份存到云端（前缀 <code>susubak_</code>）。备份失败则<b>中止导入</b>，绝不先改数据。备份在主系统「▣ 云端备份与恢复」→「susu 导入备份」里列出、<b>单份手动删除</b>或还原；云端自动只保留最近 5 份。还原会精确撤销本页导入的新局，其他设备录入的局保留。</div>
+      <div class="ib-note">📦 <b>导入前自动全量备份</b>：把当前全部局数与系统状态整份存到云端（前缀 <code>susubak_</code>）。备份超时会自动重试；仍失败会问你是否「无备份继续」，<b>绝不先改数据</b>。备份在主系统「▣ 云端备份与恢复」→「susu 导入备份」里列出、<b>单份手动删除</b>或还原；云端自动只保留最近 5 份。还原会精确撤销本页导入的新局，其他设备录入的局保留。</div>
       <div class="ib-progress" id="importProgress"><i id="importProgressBar"></i></div>
       <div class="ib-result" id="importResult"></div>
     </div>
     <div class="import-modal-actions">
       <button class="btn-modal-cancel" onclick="closeImportModal()">关闭</button>
       <button class="btn-modal-confirm" id="importConfirmBtn" onclick="doImport()" disabled style="background:#00a878;color:#fff;">⬇️ 确认增量导入</button>
+    </div>
+  </div>
+</div>
+
+<!-- 【146】导入降级确认：备份重试全失败时，让用户自己决定要不要无备份继续。
+     层级 10011，压在 importModal(10000) 与 importDoneModal(10010) 之上。 -->
+<div class="import-modal-overlay" id="ibConfirmModal" style="z-index:10011">
+  <div class="import-modal" style="max-width:480px">
+    <h3 id="ibConfirmTitle">⚠️ 需要确认</h3>
+    <p class="modal-sub" id="ibConfirmMsg" style="white-space:pre-line;text-align:left;font-size:13.5px;line-height:1.85;"></p>
+    <div class="import-modal-actions">
+      <button class="btn-modal-cancel" onclick="_ibConfirmResolve(false)">取消导入</button>
+      <button class="btn-modal-confirm" id="ibConfirmOk" onclick="_ibConfirmResolve(true)" style="background:#00a878;color:#fff;">仍要导入（无备份）</button>
     </div>
   </div>
 </div>
@@ -392,8 +405,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.17';
-var SUSU_BUILD = 'p64';
+var SUSU_APP_VERSION = 'v61.20';
+var SUSU_BUILD = 'p67';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1904,7 +1917,11 @@ function dataApi(path, opt){
   if (opt && opt.prefer) h['Prefer'] = opt.prefer;
   var q = path + (opt && opt.query ? ((path.indexOf('?')>=0?'&':'?') + String(opt.query).replace(/^\?/,'')) : '');
   var ctrl = new AbortController();
-  var timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 15000);
+  /* 【146】云端全量备份是单条 jsonb upsert，5500 局约 2MB，15 秒常被客户端或
+     服务端 statement_timeout 掐断（实拍 57014）。这里只给备份/导入写入路径开专用超时，
+     其余 30+ 处 dataApi 调用默认仍是 15000，逐字不变。 */
+  var _to = (opt && opt.timeoutMs > 0) ? opt.timeoutMs : 15000;
+  var timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, _to);
   return fetch(DATA_SB_URL + '/rest/v1/' + q, {
     method: (opt && opt.method) || 'GET', headers: h,
     body: (opt && opt.body) ? JSON.stringify(opt.body) : undefined,
@@ -1921,9 +1938,9 @@ function dataApi(path, opt){
   });
 }
 /* PostgREST upsert：on_conflict=id + Prefer: resolution=merge-duplicates,return=minimal */
-function dataUpsert(rows){
+function dataUpsert(rows, timeoutMs){
   return dataApi(TABLE + '?on_conflict=id',
-    {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:rows});
+    {method:'POST', prefer:'resolution=merge-duplicates,return=minimal', body:rows, timeoutMs:timeoutMs});
 }
 /* 导入/备份/还原专用：必须拿到此刻云端最新数据，不能复用 5 分钟缓存，
    也不能被后台自动同步的 _cloudPullRunning 节流挡回去（页面刚打开时最容易撞上，
@@ -2402,7 +2419,8 @@ async function createFullBackup(reason, extra){
     mainRest:mainRest, recIds:recIds, susuRids:susuRids,
     importInfo:extra || null
   };
-  await dataUpsert([{id:id, data:payload}]);
+  /* 【146】备份专用 90 秒，不缩短任何网络等待；服务端若仍超时由 doImport 重试/降级兜底。 */
+  await dataUpsert([{id:id, data:payload}], 90000);
   return {id:id, count:hist.length, payload:payload};
 }
 async function listBackups(){
@@ -2736,6 +2754,62 @@ function _impBuildRows(addRecs, hist){
     return {id:'rec_' + rid, data:{r:rec}};
   });
 }
+/* 【146】返回 Promise<boolean> 的自定义确认（不用原生 confirm，避免移动端被拦/样式割裂）。 */
+var _ibConfirmResolve = null;
+function ibConfirm(title, msg, okText){
+  return new Promise(function(resolve){
+    try{
+      document.getElementById('ibConfirmTitle').textContent = title;
+      document.getElementById('ibConfirmMsg').textContent = msg;
+      var ok = document.getElementById('ibConfirmOk');
+      if (ok && okText) ok.textContent = okText;
+      _ibConfirmResolve = function(v){
+        _ibConfirmResolve = null;
+        try{ document.getElementById('ibConfirmModal').classList.remove('open'); }catch(e){}
+        resolve(!!v);
+      };
+      document.getElementById('ibConfirmModal').classList.add('open');
+    }catch(e){ resolve(false); }
+  });
+}
+/* 【146】云端全量备份：重试 3 次（8/20/40 秒退避），仍失败则问用户要不要无备份继续。
+   返回 {id,count,payload} 或 null（用户选择无备份）；用户点「取消导入」返回 false。
+   绝不因为备份这一步失败就把整单导入废掉——这是之前「导入不了」的真身。 */
+async function _impBackupWithFallback(reason, extra){
+  var waits = [0, 8000, 20000, 40000], lastErr = '';
+  for (var k=0;k<waits.length;k++){
+    if (waits[k]) await new Promise(function(r){ setTimeout(r, waits[k]); });
+    try{
+      _impSetProgress('② 正在创建云端全量备份…' + (k ? '（第 ' + (k+1) + ' 次尝试）' : ''), 25);
+      return await createFullBackup(reason, extra);
+    }catch(e){
+      lastErr = (e && e.message) ? e.message : String(e);
+      try{ console.warn('[导入备份] 第 ' + (k+1) + ' 次失败（不影响数据）：' + lastErr); }catch(_){}
+    }
+  }
+  _impSetProgress('⚠️ 备份超时，可降级', 25);
+  var go = await ibConfirm('⚠️ 云端全量备份失败',
+    '已重试 4 次仍无法创建导入前备份：\n' + lastErr + '\n\n' +
+    '此刻还没有写入任何新局，数据未改动。\n' +
+    '选「仍要导入（无备份）」会正常把新局写进云端，但这次没有自动回滚点；' +
+    '建议先到主系统点「↑ 导出数据」存一份 Excel 保底。\n' +
+    '选「取消导入」则什么都不做，可换个网络稍后再试。',
+    '仍要导入（无备份）');
+  if (go) return null;
+  return false;
+}
+/* 【146】写入阶段部分成功时的一键撤销：把本次已写入的 rec_ 行墓碑化（不物理删），
+   带 updated_at 保证未装触发器的存量库里其它端也能拉到撤销标记。 */
+async function _impUndoPartial(ids){
+  if (!ids || !ids.length) return 0;
+  var iso = new Date().toISOString();
+  for (var i=0;i<ids.length;i+=50){
+    var batch = ids.slice(i,i+50).map(function(rid){ return {id:rid, data:{del:1}, updated_at:iso}; });
+    await dataUpsert(batch, 30000);
+  }
+  try{ await refreshViewFromCloud(); }catch(e){}
+  return ids.length;
+}
 async function doImport(){
   if (_impState.busy) return;
   if (!_impState.recs || !_impState.align || !_impState.align.matched) return;
@@ -2782,19 +2856,34 @@ async function doImport(){
     if (!addRecs.length) throw new Error('系统已有全部数据，无需导入（数据未改动）');
     _impSetProgress('② 正在创建云端全量备份…', 25);
     var _before = hist.length, _added = addRecs.length, _after = _before + _added;
-    var bak = await createFullBackup('Excel 增量导入前自动备份', {
+    var bak = await _impBackupWithFallback('Excel 增量导入前自动备份', {
       file:_impState.fileName, source:_impState.source, added:_added,
       before:_before, after:_after,
       anchorTail:align.tailLen, anchorRow:align.anchorIndex+1,
       skipped:_impState.skipped, timeInferred:_impState.timeInferred
     });
-    _impState.lastBackupId = bak.id;
+    if (bak === false){
+      /* 用户主动取消：一行没写，也不记成失败导入 */
+      res.className = 'ib-result';
+      res.textContent = '已取消：备份未创建，本次没有写入任何数据。';
+      _impSetInfo('已取消导入（数据未改动）', '');
+      return;
+    }
+    _impState.lastBackupId = bak ? bak.id : '';
     // 旁路裁剪：云端只保留最近 5 份导入备份，绝不删本次刚建的这份
-    try { pruneSusuBackups(bak.id); } catch(_) {}
-    _impSetProgress('③ 已备份 ' + bak.count + ' 局，正在写入 ' + addRecs.length + ' 条新局…', 45);
+    if (bak) { try { pruneSusuBackups(bak.id); } catch(_) {} }
+    _impSetProgress('③ ' + (bak ? '已备份 ' + bak.count + ' 局，' : '无备份，') +
+                    '正在写入 ' + addRecs.length + ' 条新局…', 45);
     var rows = _impBuildRows(addRecs, hist);
+    var _writtenIds = [];
+    /* 【146】每批成功后立刻记账：中途失败时 catch 才知道云端已经写了几条，
+       不能等全跑完再记（真浏览器实测：第 2 批失败时旧写法误报「数据未被改动」）。 */
+    window._impLastWrittenIds = [];
     for (var i=0;i<rows.length;i+=50){
-      await dataUpsert(rows.slice(i, i+50));
+      var chunk = rows.slice(i, i+50);
+      await dataUpsert(chunk, 60000);
+      chunk.forEach(function(x){ _writtenIds.push(x.id); });
+      window._impLastWrittenIds = _writtenIds.slice();
       _impSetProgress('③ 正在写入新局 ' + Math.min(i+50, rows.length) + '/' + rows.length + '…',
                       45 + Math.round(45 * Math.min(i+50, rows.length) / rows.length));
     }
@@ -2804,7 +2893,8 @@ async function doImport(){
     res.className = 'ib-result ok';
     res.textContent = '✅ 已增量导入 ' + _added + ' 局，当前共 ' + VIEW.history.length + ' 局。\n' +
       '📝 已记入日志：' + _before + ' 局 → ' + _after + ' 局，共 ' + _added + ' 条（管理员面板可查谁 / 时间）。\n' +
-      '📦 全量备份：' + bak.id + '（备份时 ' + bak.count + ' 局）\n' +
+      (bak ? '📦 全量备份：' + bak.id + '（备份时 ' + bak.count + ' 局）\n'
+           : '⚠️ 本次无云端自动备份（备份超时后你选择了继续），如需回滚请用本地导出文件\n') +
       '云端导入备份只保留最近 5 份，更早的已自动清理；如需单份删除或撤销，到主系统「▣ 云端备份与恢复」→「susu 导入备份」。';
     // 旁路写云端导入日志：失败绝不影响已完成的导入，也不阻塞结果展示
     try {
@@ -2814,7 +2904,7 @@ async function doImport(){
         file:_impState.fileName, format:(_impState.source === 'csv' ? 'CSV' : 'Excel'),
         anchorTail:align.tailLen, anchorRow:align.anchorIndex+1,
         skipped:_impState.skipped, timeInferred:_impState.timeInferred,
-        backupId:bak.id
+        backupId:bak ? bak.id : ''
       });
     } catch(_) {}
     _impSetInfo('✅ 导入完成 · 只新增了锚点之后的 ' + _added + ' 局 · 备份与日志已写入', 'good');
@@ -2822,7 +2912,8 @@ async function doImport(){
     showImportDone('✅ 增量导入成功',
       '本次新增 ' + _added + ' 局\n' +
       _before + ' 局 → ' + _after + ' 局（当前共 ' + VIEW.history.length + ' 局）\n' +
-      '📦 云端全量备份：' + bak.id + '（备份时 ' + bak.count + ' 局）\n' +
+      (bak ? '📦 云端全量备份：' + bak.id + '（备份时 ' + bak.count + ' 局）\n'
+           : '⚠️ 本次无云端备份（备份超时后选择继续）\n') +
       '📝 已记入导入日志，管理员面板可查\n\n' +
       '原有记录未改动；主系统会在下一轮同步自动收到这 ' + _added + ' 局。');
     var f = document.getElementById('importFile'); if (f) f.value = '';
@@ -2831,10 +2922,32 @@ async function doImport(){
   }catch(e){
     var msg = (e && e.message) ? e.message : String(e);
     res.className = 'ib-result bad';
-    res.textContent = '❌ 导入中止：' + msg + '\n' +
-      (_impState.lastBackupId
-        ? '⚠️ 备份 ' + _impState.lastBackupId + ' 已创建，但写入可能只完成了一部分。请先到主系统「▣ 云端备份与恢复」还原这份备份，再重新导入。'
-        : '数据未被改动。');
+    var _w = (window._impLastWrittenIds || []).length;
+    var _tail = _w
+      ? '⚠️ 已写入 ' + _w + ' 条，导入可能只完成了一部分。请到主系统核对后再决定是否重导，勿直接重复导入。'
+      : '数据未被改动。';
+    res.textContent = '❌ 导入中止：' + msg + '\n' + _tail +
+      (_impState.lastBackupId ? '\n📦 本次备份 ' + _impState.lastBackupId + ' 可在主系统「▣ 云端备份与恢复」还原。' : '');
+    if (_w){
+      try{
+        var ub = document.createElement('button');
+        ub.className = 'btn-modal-cancel';
+        ub.style.marginTop = '8px';
+        ub.textContent = '↩ 一键撤销本次导入（' + _w + ' 条）';
+        ub.onclick = async function(){
+          ub.disabled = true; ub.textContent = '正在撤销…';
+          try{
+            var n = await _impUndoPartial(window._impLastWrittenIds || []);
+            res.textContent = '↩ 已撤销本次写入的 ' + n + ' 条（写墓碑同步到其它端）。\n' +
+                              '可重新选择文件再导入。';
+            _impSetInfo('已撤销本次导入写入', '');
+          }catch(err){ ub.disabled = false; ub.textContent = '↩ 一键撤销本次导入';
+                       res.textContent += '\n撤销失败：' + ((err&&err.message)||err); }
+        };
+        res.appendChild(document.createElement('br'));
+        res.appendChild(ub);
+      }catch(_){}
+    }
     _impSetInfo('❌ ' + msg, 'bad');
     try {
       writeImportLog({
@@ -2846,7 +2959,8 @@ async function doImport(){
     } catch(_) {}
   }finally{
     _impState.busy = false;
-    btn.disabled = true;
+    /* 【146】失败后不再把确认按钮一直灰着要用户重新选文件：预览仍在就直接可重试。 */
+    btn.disabled = !(_impState.align && _impState.align.matched);
   }
 }
 
