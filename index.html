@@ -10,7 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.20（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.24（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -958,12 +958,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.20</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.24</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.20 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.24 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.20 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.24 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2633,13 +2633,17 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v61.20';
+  var APP_VERSION = 'v61.24';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p67';
+  var APP_BUILD = 'p71';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.20 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.24 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【150】【v61.24 · 用户实拍「日志回滚到5651 又自动恢复5667局，备份也恢复失败」：回滚/恢复与自动同步之间缺权威状态机】四张截图串起一条完整链路：上传成功「已增量上传 38 条（均为历史待传 38 条：还原/补传/收敛残留）当前共 5667 局」、操作日志两份 5651 局快照、云端备份面板「正在固化云端基线（第3次，5667局）…」、恢复成功「共 5667 条记录…（清理残留增量行 38 条）另保留备份后新录的 24 局（已重新排队上传）」。**逐条回原文查出 6 个确凿缺陷，根是同一个：回滚/恢复只改本地，云端 main 仍是旧的权威快照。**① **快照回滚 epoch 回退**：restoreSnapshotObject 写 `P._syncEpoch = d._syncEpoch||0`，回滚到 5651 局那份快照时epoch 退回 36；云端 main 5667 局带 `_fullBaseline` 标记且 5667>=5651，cloudLoad 的 `_blMarkOk` 判据直接采纳云端覆盖本地 —— 这就是「回滚到 5651 又自动恢复 5667」，与网络、判重、导入无关。现 epoch 抬到 `max(快照, 本地, 云端已知)+1`，并新增 `_finalizeRollbackToCloud` 把回滚结果写成新的权威 main（复用【95】：`cloudSave(true,true,true)` 跳过会触发 cloudLoad 的纪元预检、跳过上传前合并云端旧局），事务屏障 + 恢复待固化屏障让 20 秒轮询 / 5 分钟对账 / 增量合并期间让路；成功提示写明「其他设备刷新后会对齐」，失败不谎报、保持暂停并给出「全量上传」或 abandonRestoreCloudWrite() 出口。② **回滚把全历史标脏成 5651 条 restore 待传**：5 秒自动增量上传把整批推成 rec_ 行，撞大批量闸门 / 反复回流，正是「已增量上传 38 条：还原/补传/收敛残留」同源。回滚是权威覆盖，改为 markAllClean()。③ **云端备份恢复固化成功后只清 _dirtyLocal、没清 _dirtyRids 队列**：整批 rid 下一轮又推成 rec_ 行、归零再清理（实拍「清理残留增量行 38 条」），其它设备拉到就变回旧局数。成功分支补 markAllClean() 并回填 _cloudMainEpoch。④ **固化重试期间本地没冻结**：mainData.history 直接引用 P.history，_flushAlive 只判 _flushDone/cancelled/seq；重试窗口数分钟内若自动拉取把 5667 局灌回同一数组，重试写进云端 main 的就是被污染后的数据 ——「正在固化云端基线（第3次，5667局）」正是这条。现 mainData.history 冻结成 slice、_flushAlive 加长度判据、flushCloud 开头校验长度变化即停手且零写回、给明确提示；_flushDelays 去掉 300000 无限档，6 次到顶停止并给出口。⑤ **本地自动备份恢复同类缺陷**：_restoreLocalBackupDo 同样回退 epoch 且只改本地不写云端，现与操作日志回滚同口径权威化（两处快照回滚入口 + W2 快照回滚全部接上固化）。⑥ **确认框没说清最终局数**：用户按 5651 局备份点恢复，结果弹窗写「共 5667 条 + 另保留 24 局」，以为恢复失败。现写明「最终局数不一定等于目标备份局数…结果可能是目标备份+保留局…请勿因为数字不等于目标局数就重复点恢复」，零新增云端请求。**零改动**：cloudSave 主链 / 增量上传协议 / resetCloudIncrRows / 判重口径 / 导入锚定 / 预测算法与权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 数据结构 / 三端其它文件。**验证**：【150】常驻专项 37/37（含改前备份对照：epoch=36、脏队列 5651 条、_blMarkOk 复现）、真浏览器 PC+Mobile、当前基线门禁与【140】~【148】全套、语法 21+1 块；受影响的两套旧卷子按书面例外升级（文案语义不放宽、退避上限新增断言），其余红断言仍是旧迭代线基线（写死 v52.0/p50/v50.40-board24/v53.27 回滚点），非本轮回归。构建戳 p70 → p71，版本号 v61.23 → v61.24，两端对齐。**边界如实说**：固化仍要写一份约 9MB 的 jsonb main，弱网 / Supabase 服务端 statement_timeout 下会重试；本版给出 6 次上限、明确出口与「本机数据未损坏」提示，不会静默写错数据，但没让慢网变快。真机 GPU / iOS 惯性 / 弱网并发 / 多设备混版仍不在 headless 覆盖范围。\n' +
+    '【149】【v61.23 · 版本回滚「经常失败 / 成功后又变回滚前」：大文件真 bug 修复】用户反馈「日志我每次回滚经常回滚失败，哪怕回滚成功后也会自动变成回滚前的状态」。**公网实测定根因**（2026-12-18 查该仓库）：线上 index.html 已 **2,483,919 字节（约 2.37 MB）**，GitHub Contents API 对 >1MB 文件返回 encoding 为 none、content 为空串（只给 sha 与 download_url，内容必须走 Git Data API / raw）。而旧版回滚第 3 步直接把 `old.content` 塞进 PUT —— **PUT 的 content 是空串**：要么 422 / 409 报「回滚失败」，要么把线上写成空文件，这就是「经常回滚失败」的真身，与判重、同步、导入、预测都无关。**修法（三级取内容 + 空内容防线）**：① Contents API 有 base64 时直接用；② 大文件走 `GET /git/blobs/{old.sha}`（contents 返回的 sha 即 blob sha）；③ 仍拿不到则 fetch 该 commit 时刻的 `download_url` / raw 文件，按发布同口径 Uint8Array 分块 + btoa 编码；④ **解码字节数与 old.size 偏差 >64 字节一律中止**，绝不 PUT 空内容或半截文件，失败文案写明「线上文件未被改动」。**另修三处失败放大器**：cur sha 的 GET 补 `ref=branch` + 缓存破坏参数 + `.ok`/401/`sha` 存在性校验（旧版裸 `.json()`，token 过期或 CDN 旧 sha 直接让 PUT 失败）；PUT 补 3 次重试，409 sha 冲突时重取 cur.sha 再试（发布路径早有此机制，回滚漏了）；错误文案区分 401/409 给出可操作指引。**「成功又变回滚前」的两个真实来源，如实写进弹窗**：回滚本身产生一条 `rollback to XXX` 提交且 path 同为 index.html，会排到历史列表**第 1 位**，旧提示「选最新的序号回来即可」是错的——选 1 = 回滚后的旧版（没变化），要回到回滚前得选 **2**；现给回滚提交加 `[回滚提交]` 标注并改正文案。另外回滚只覆盖线上 index.html、本机页面仍是新版、susu.html / draw.html 不动，Pages 有 1~2 分钟缓存，这期间反复刷新看到的仍是旧缓存不是失败；此时若点「▲ 发布到GitHub」会把本机新版推回去，观感就是「自动变回滚前」，弹窗明确提示勿点。**零改动**：发布链路、云同步协议、导入锚定、判重、备份/恢复、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、数据结构；susu.html 仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零字节改动。**验证**：真 Chromium 端到端 13/13 —— 构造线上 2.37MB 文件（Contents 返回空内容、Blob API 404、raw 回退）、真点「版本回滚」走完整确认链，实测 PUT content 3,311,892 base64 字符（=2,483,919 字节）、首次 409 后重取 sha 重试成功、内容不完整时零 PUT 且明确报「线上文件未被改动」；【149】常驻专项 28/28、当前基线门禁与【140】~【148】全套、语法 21+1 块全过。**边界如实说**：真浏览器验收用构造响应拦截了 GitHub API / raw，真实推送没测；raw.githubusercontent.com 不可达时已改为明确报错并提示「用发布把本机旧版推上去代替回滚」，不会静默写空文件；回滚仍只针对 index.html 一个文件，不回滚其它页面。构建戳 p69 → p70，版本号 v61.22 → v61.23，两端对齐。\n' +
+    '【148】【v61.22 · 继续修 bug：susu 导入时段推算与主系统口径漂移（真 bug） + 存量回归收敛】用户要求「修复bug」。回上一轮登记的三类存量问题逐条查，结果**查出一条此前没人报、但正在造成重复局的真产品 bug**：【145】给主系统 getTimeSlotAfterLast 加了「末局非对齐 → 沿用数据集自身 +30 秒节奏」的自适应分支，但素素页的独立实现 _impGetTimeSlotAfterLast 没跟上，仍一律走 _impSlotFromAligned 严格对齐。真跑复现（末局 12月18日 10:27:30-10:57:30）：index 给 10:58:00-11:28:00，susu 给 10:30:00-11:00:00——**倒退 27 分钟且与末局重叠**，同一批局在两端生成两套时段身份键，正是【I1】/【141】反复出现的「susu 导入后重复局」同类根因；用户这份历史恰好就是漂移口径，必然踩中。**修法（等价移植，不放宽）**：susu 新增 _impBreakSeconds=30 与 _impSlotIsAligned（与 index _slotIsAligned / gameBreakSeconds 逐字同口径），_impGetTimeSlotAfterLast 在末局非对齐时走「末局结束 + 局间休息」起算、之后按 (局时长+休息) 推进、用 _impGetTimeSlot(d,false) 保留秒；对齐数据集仍走 _impSlotFromAligned 严格口径，【I1】防重复局的收敛不变。真跑四组数据集（漂移/对齐 × 30/60 分钟局）五个顺延位两端逐位一致；susu 其余六个时段函数逐字未动。**顺带把上一轮登记的存量回归债收干净（全是测试基建过期，非产品 bug）**：_sync_watchdog_test 3 红（写死 ALGO_VER v50.40-board24、期望 online 而产品【132】定版 degraded）→ 31/31；_shared_core_test 2 红（同上 + _draw_contract 的 DRAW_BUILD 追 index 戳）→ 31/31；_import_parity_99_test 缺【145】新增 _slotIsAligned 与 gameBreakSeconds 桩直接崩溃 → 14/14；_draw_contract 改为「DRAW_BUILD 与独立业务基准 draw-baseline.html 同版」，门禁块可逆 + CSS/JS/snippet 逐字比对仍锁死 draw 业务零改动，如实承认 v61 线三端构建戳解耦是既定设计。所有断言改为从 _version_contract.js 动态取值或与改前备份比对，**没删、没放宽任何产品断言**。**零改动**：index 业务代码、判重口径、导入锚定、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构、draw.html / supabase.js / xlsx.bundle.js。**验证**：【148】常驻专项 22/22（含改前备份对照证明不是空测）、真浏览器 PC+Mobile、当前基线门禁与【140】~【147】全套、语法 21+1+2 块。构建戳 p68 → p69，版本号 v61.21 → v61.22，两端对齐。**边界如实说**：这是按末局节奏自适应的口径收敛，不是全局改回「每局+30秒」；真机 GPU / iOS 惯性触摸 / 弱网并发 / 多设备混版 / 真实 Supabase 往返仍不在 headless 覆盖范围。\n' +
+    '【147】【v61.21 · 用户实拍体检「云端 5627 局 / 本机 6 局，自动拉取确实没采纳大快照」：暂停态死锁修好】体检输出定案：版本 v61.20、本机 6 局、云端 main 5627 局（更新时间 2026-12-18T04:44:40Z、纪元 42、基线标记 5627）、本机纪元 36、云端 rec_ 行数 0，且「自动同步开关 false」「显式暂停 true」「首拉取完成 false」——不是网络问题、不是判重问题，是 **覆盖导入/清空后的同步暂停跨刷新卡死**：_setImportHold() 把 _autoSyncEnabled=false 与 window._autoSyncHold=true 写进 mm_import_hold_v1 跨刷新保留；_cloudLoadBody 开头 bare return「请先点上传云端」把启动 5 秒自动拉取、20 秒轮询、手动「↻ 拉取最新」全挡死；唯一解除路径 _clearImportHold() 只在 cloudSave 成功时调用（18707 行）——本机 6 局时这一步会把 6 局推成权威快照、抹掉云端 5627 局，用户不敢点也不该点；状态栏却仍写「⏳ 已进入系统，5秒后自动拉取云端最新」，纯误导。**修法（只加安全出口，不动保护本体）**：① 新增只读 _staleHoldVerdict：云端带 _fullBaseline 或纪元更大、云端 ≥100 局且至少本机两倍并多 100 局以上、本机 <100 局，三条同时满足才判「暂停已过期」；② 把暂停闸门移到读到 main 之后（只读、零写回），明显更完整且手动拉取时弹一次确认，写明云端/本机局数与纪元、确认才 _clearImportHold() 并继续采纳云端权威快照，取消零改动；自动拉取只给可见状态栏提示，绝不自动放弃本机数据；③ 不明显时原保护逐字不变（本机是刚导入/清空的新库，云端旧库仍不许冲掉）；④ 启动状态栏不再谎称「5秒后自动拉取」，暂停态改为如实说明并指向「↻ 拉取最新」；⑤ syncDiagnostics 把暂停的两种下一步都写清。**零改动**：覆盖导入保护、判重口径、导入锚定、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构、超时常量、_clearImportHold/_setImportHold 本体。**验证**：【147】常驻专项真跑产品函数（过期判定三条边界、改前 bare return 对照、确认/取消两分支、自动拉取不自动放行、覆盖导入保护不回归）；真浏览器整页 PC 1440×900 与 Mobile 390×844@3x 双端点「↻ 拉取最新」→ 确认 → 本机恢复云端局数。构建戳 p67 → p68，版本号 v61.20 → v61.21，两端对齐。**边界如实说**：本机独有局按既有 _preserveLocalBeyond 保护最多保留 100 局并重新排队上传，不是「放弃本机」；云端不比本机权威时仍必须按原流程手动全量上传，本版没有放宽任何自动拉取。\n' +
     '【146】【v61.20 · susu 导入不再被「备份超时」整单掐死】用户反馈「susu 导入还是有问题，导入不了」。**回原文核对**：v61.11 这条迭代线上的 susu.html 从未移植过旧工作区做过的备份超时修复——doImport 第 ② 步 `await createFullBackup(...)` 把整份 5500+ 局 history + predHistory + mainRest + recIds 塞进一条 jsonb upsert（约 2MB），dataApi 客户端超时写死 15 秒，服务端 statement_timeout 更易先掐断（用户早前实拍 `57014 canceling statement due to statement timeout`）；一旦抛错就进 catch，文案「数据未被改动」，**整单导入作废、重试多少次都一样**，确认按钮还被 finally 永远置灰、必须重新选文件。**这就是「导入不了」的真身，不是锚定失败、不是格式问题。****改动（只动导入失败处置，不动任何判重口径）**：① dataApi 增加可选 opt.timeoutMs，默认仍 15000，仅备份/导入写入路径开专用超时（备份 90 秒、写局 60 秒、撤销 30 秒），其余 30+ 处调用逐字不变；② 新增 _impBackupWithFallback：备份重试 4 次（0/8/20/40 秒退避），仍失败弹自定义确认框，由你选「仍要导入（无备份）」或「取消导入」；文案如实写明此刻尚未写入任何新局、建议先导出 Excel 保底；③ 选继续则 bak=null，跳过备份裁剪、成功文案如实标「本次无云端自动备份」；选取消则一行不写、不记失败日志；④ 写入阶段每批成功后立刻把已写 rid 记账到 window._impLastWrittenIds（**真浏览器抓到并修掉**：旧写法等全部批次跑完才记，第 2 批失败时云端已写 50 条却误报「数据未被改动」）；⑤ 失败文案按已写条数分级，并给「↩ 一键撤销本次导入」按钮，按 rid 写 {del:1} 墓碑且带 updated_at，保证未装触发器的存量库里其它端也能拉到撤销标记；⑥ finally 不再无条件把确认按钮置灰，预览仍在就直接可重试。**刻意不动**：createFullBackup 的备份结构（主系统还原要用完整 history/predHistory/mainRest，压字段会毁还原）、impAlignByTail / _impFinalizeAdd / _impDedupeAdd / _impBuildRows / _impExtraBeyondBase / _impGetTimeSlotAfterLast 逐字未动、导入锚定与判重口径、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构；index.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**验证**：【146】常驻专项 35/35（重试退避、降级/取消两条分支、墓碑带时间戳、静态契约、旧版确实整单中止的对照）；真浏览器端到端 18/18（备份 57014 全失败→选继续→新局真的写入云端、选取消→零写入、写入第 2 批失败→「已写入 50 条」+ 撤销按钮 + 墓碑、备份正常不回归，零 pageerror）；语法 index 21 块 + susu 1 块全过。构建戳 p66 → p67，版本号 v61.19 → v61.20，两端对齐。**边界如实说**：这轮修的是「失败得莫名其妙、失败后没有出路」，没有让 2MB 备份在慢网下变快；选无备份继续时确实没有自动回滚点，务必先导出数据。\n' +
     '【145】【v61.19 · 新录入恢复「接着上一局结束时间 +30 秒」】用户实拍历史表 5618~5621 为 07:23:30-07:53:30 → 07:54:00-08:24:00 → 08:24:30-08:54:30 → 08:55:00-09:25:00（标准「结束+30秒」节奏），而新录的 5622 却是 09:00:00-09:30:00：**比上一局结束还早 25 分钟且与之重叠**，质疑「现在新录入为啥不会接着上一局的结束时间加30秒了」。**真跑复现**：注入产品真实函数，末局 08:55:00-09:25:00、固定现在 10:00，getTimeSlotAfterLast(1) 改前给 09:00:00-09:30:00、_pickEntryTimeSlot 同值，期望 09:25:30。**根因**：v51.16/【I1】为修「一端 Excel 导入对齐时段、一端手动补录漂移 → 同局两套身份键 → 重复局」（实拍 4809/4810、4811/4812），把顺延改成「严格 gameIntervalMinutes 分钟、对齐整点/半点、不再累加 30 秒局间休息」，且基准先向下对齐；末局 08:55:00 被拉回 08:30，+1 局 = 09:00，于是时间倒退。但用户这份数据整体就是漂移口径，继续漂移才与同批一致，强行对齐反而制造重叠、破坏时间序——两种口径不能一刀切。**改动（自适应，不是简单回退）**：新增 _slotIsAligned(str) 判定末局是否严格对齐（起始分钟落在 0/30 且秒为 0）；getTimeSlotAfterLast 在末局非对齐时走「沿用数据集节奏」分支：下一局从【末局结束时刻 + gameBreakSeconds】起算，之后每局按 (局时长 + 休息) 推进，用 getTimeSlot(d,false) 保留秒、不再对齐回整点；_pickEntryTimeSlot 同步不再把 nextSlot 强制对齐。录入与导入追加共用本函数，两端节奏自动一致。**真跑结果**：漂移数据集改后 09:25:30-09:55:30 / 09:56:00-10:26:00 / 10:26:30-10:56:30，节奏完全连续；对齐数据集（【I1】防重复局场景）g1/g2/g3 与 _pickEntryTimeSlot 四项**逐位一致**，不回归。**刻意不动**：getTimeSlot / bizDayParts / parseTimeSlot / _bizSlotMs / _chronoView 本体、严格对齐分支、判重【78】与 LWW、导入锚定、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：这是按末局自身节奏自适应的口径，不是全局改回「每局+30秒」；对齐数据集仍走【I1】的严格对齐口径以守住跨端去重，只有历史遗留的漂移数据集才沿用漂移节奏。构建戳 p65 → p66，版本号 v61.18 → v61.19，两端对齐。\n' +
     '【144】【v61.18 · 录入时刻与历史时段相差巨大时弹窗提醒】用户实拍：操作日志显示 23 点录入、实际也是 23 点，历史记录里却显示 17 点，要求「像这种巨大差距应该弹窗提醒一下」。**根是两个数字口径不同**：日志 s.time = new Date().toISOString()，面板按【设备本地时区】toLocaleString 显示；历史表时段来自 timeSlot，由 getTimeSlot()/bizDayParts() 按【UTC+8 墙钟】折算，补录则按上局顺延。设备时间/时区与 UTC+8 不一致、本机时钟被改、或一次顺延补录很多局时，两者差好几小时，用户只能自己对两个面板发现。**改动**：新增只读纯函数 _timeDriftCheck(rec, nowDate, isBackfill)，取「本机时刻 getHours/getMinutes」与「时段起始 HH:MM」算环形最小分钟差（23:59 vs 00:00 算 1 分钟，避免跨天误报），差 ≥ 120 分钟即返回结构化结果；录入成功分支调它，超阈值且本次打开页面未提醒过时，把反馈换成醒目弹窗，写明两个具体时间、相差几小时、以及按补录/实时录入分档的可能原因与自查建议（开启网络自动对时、核对设备时区、历史表时段列点虚线下划线可编辑）。**只告知、不拦截、不回滚、不改时段口径**：本局照常保存、照常标记待上传、照常 5 秒后同步；仍走既有 showRecordResult（结果框层级 1100011 已在【134】标尺内），不新增弹窗、不动 MutationObserver、不碰门禁压暗态；警示版不传 autoCloseMs 改为手动关闭，让用户把两个时间读完，普通成功提示仍 4 秒自动关。会话内只弹一次，控制台 _timeDriftDiag() 可随时只读复查末局。**刻意不动**：getTimeSlot / bizDayParts / _pickEntryTimeSlot / parseTimeSlot 等全部时间口径（改了会毁 5000+ 局判重与导入）、判重【78】、导入锚定、预测算法/权重/ALGO_VER、云同步协议、数据结构；susu.html 本轮仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零改动。**边界如实说**：这是诊断提醒不是自动校时，不会把 17 点改成 23 点；阈值 2 小时远大于 30 分钟对齐误差，正常实时录入与跨半点边界不会误报；顺延补录也会提醒但文案明确说明属设计。构建戳 p64 → p65，版本号 v61.17 → v61.18，两端对齐。\n' +
@@ -2780,9 +2784,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.20，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.24，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.20 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.24 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2827,7 +2831,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.20 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.24 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -5445,6 +5449,23 @@ function _clearImportHold() {
     window._autoSyncHold = false;
     setAutoSync(true);
 }
+/* 【147】只读判定「覆盖导入/清空后的同步暂停」是否已过期（云端权威快照明显更完整）。
+   三条同时满足才判过期：① 云端带管理员全量基线标记或纪元更大；② 云端 ≥100 局、
+   至少是本机两倍且比本机多 100 局以上；③ 本机不足 100 局（否则本机可能是刚导入的新库，
+   绝不能让云端旧库冲掉它）。纯只读、零写回、零新增定时器，只在暂停态调用。 */
+function _staleHoldVerdict(d) {
+    var _out = { stale:false, cloudLen:0, cloudEpoch:0,
+                 localEpoch:(typeof P !== 'undefined' && P._syncEpoch) || 0,
+                 localLen:(typeof P !== 'undefined' && P.history) ? P.history.length : 0 };
+    if (!d || !Array.isArray(d.history)) return _out;
+    _out.cloudLen = d.history.length;
+    _out.cloudEpoch = d._syncEpoch || 0;
+    var _authoritative = !!d._fullBaseline || _out.cloudEpoch > _out.localEpoch;
+    if (_authoritative && _out.cloudLen >= 100 && _out.localLen < 100 &&
+        _out.cloudLen > _out.localLen * 2 && _out.cloudLen > _out.localLen + 100) _out.stale = true;
+    return _out;
+}
+window._staleHoldVerdict = _staleHoldVerdict;
 // 启动自检：刷新后仍保持暂停，直到用户手动「☁️ 全量上传」成功才解除
 try {
     if (localStorage.getItem(IMPORT_HOLD_KEY)) { _autoSyncEnabled = false; window._autoSyncHold = true; }
@@ -14658,15 +14679,23 @@ function restoreSnapshotObject(s) {
         if (d.stateTransition && typeof d.stateTransition === 'object') P._stateTransition = d.stateTransition;
         if (typeof d.driftState === 'string') P._driftState = d.driftState;
         if (d.driftObserveStart !== undefined) P._driftObserveStart = d.driftObserveStart;
-        P._syncEpoch = d._syncEpoch || 0;
+        /* 【150】回滚快照带回旧 epoch 会让云端 5667 局的 main 立刻把刚回滚的 5651 局
+           采纳回去（_blMarkOk / cloudHistLen>=localHistLen 判定），回滚永远"失败"。
+           回滚是一次权威覆盖：epoch 必须高于回滚前的本地与云端已知值，由随后
+           _finalizeRollbackToCloud 把它写成新的云端 main。 */
+        P._syncEpoch = Math.max(d._syncEpoch || 0, P._syncEpoch || 0, window._cloudMainEpoch || 0) + 1;
         P._adminOverride = d._adminOverride || null;
         if (P.predHistory.length > 0) P.lastPrediction = P.predHistory[P.predHistory.length-1].guild;
         P._migrateRids(); // v39.0: 旧数据补rid
         P._rebuildStatsFromPred(); // v39.0: 重建统计数组保证对齐
         // v38.2: 恢复快照后标记，下次上传跳过合并，直接覆盖云端
         window._skipNextMerge = true;
-        // v46.0: 快照恢复的数据全部标记待增量上传（rid幂等，不会翻倍）
-        try { if (typeof _dirtyRids !== 'undefined') { (P.history || []).forEach(function(r) { if (r && r._rid) markDirtyRid(r._rid, 'restore'); }); } } catch(e) {}
+        /* 【150】旧版把回滚后全历史标脏成 5 千多条 'restore' 待传：5 秒自动增量上传
+           会把整批推成 rec_ 行，撞大批量闸门 / 反复回流（实拍「均为历史待传 38 条：
+           还原/补传/收敛残留」）。回滚是权威覆盖，云端 main 会由
+           _finalizeRollbackToCloud 一次性写入，脏队列必须清空。 */
+        try { markAllClean(); } catch(e) {}
+        try { (P.history || []).forEach(function(r){ if (r) { r._dirtyLocal = 0; } }); } catch(e) {}
         renderAll();
         debouncedSave();
         return true;
@@ -15003,7 +15032,9 @@ if (!supabaseClient) {
                 // v36.1：打开系统后延迟5秒再自动拉取——避免打开瞬间立即发请求，
                 // 让页面先渲染、本地数据先加载完，5秒后再静默拉取云端最新。
                 // 本次启动只拉取、不上传；等拉取完成后才恢复"录入停手5秒自动上传"。
-                updateCloudStatus('online', '⏳ 已进入系统，5秒后自动拉取云端最新（本次只拉取、不上传）…');
+                updateCloudStatus('online', (!_autoSyncEnabled || window._autoSyncHold)
+                    ? '⏳ 已进入系统，但同步暂停保护仍在（覆盖导入/清空后跨刷新保留）；点「↻ 拉取最新」可查看云端与本机局数并选择是否恢复…'
+                    : '⏳ 已进入系统，5秒后自动拉取云端最新（本次只拉取、不上传）…');
                 setTimeout(function() {
                     if (!supabaseClient || _testMode) { _firstCloudSyncDone = true; return; }
                     updateCloudStatus('syncing', '正在从云端拉取最新数据（仅拉取，暂不上传）…');
@@ -15332,11 +15363,50 @@ async function _cloudLoadBody(silent) {
     if (!supabaseClient) { if (!silent) updateCloudStatus('error', '未配置云端'); return false; }
     // v38.2: 覆盖导入后 _autoSyncEnabled=false 期间，禁止任何拉取（含手动点按钮），
     // 否则云端旧数据会把刚覆盖的新数据冲掉。等用户手动点「上传云端」后自动恢复。
-    if (!_autoSyncEnabled) { if (!silent) updateCloudStatus('online', '⚠️ 覆盖导入后，请先点「☁️ 上传云端」再拉取，避免旧数据冲掉新导入的数据'); return false; }
     if (!silent) updateCloudStatus('syncing', '正在从云端拉取最新数据...');
     try {
         var res = await supabaseClient.from(CLOUD_TABLE).select('data, updated_at').eq('id', CLOUD_ROW_ID).maybeSingle();
         var data = res.data, error = res.error;
+        /* 【147】暂停态不再死锁。旧闸门在函数开头 bare return：覆盖导入 / 清空后
+           _setImportHold() 把 _autoSyncEnabled=false 与 _autoSyncHold=true 写进 localStorage
+           跨刷新保留，之后「启动 5 秒自动拉取」「20 秒轮询」「手动点↻拉取最新」全被挡死，
+           唯一解除路径是 cloudSave 成功（即把本机残缺数据推成权威快照）——本机 6 局 /
+           云端 5627 局时这一步会抹掉云端数据，用户不敢点也不该点，同步就此永久停摆。
+           现在先读 main（只读、零写回）判「云端权威快照是否明显更完整」：
+           · 明显更完整 + 手动拉取 → 弹一次确认，确认才解除暂停并继续本次采纳
+           · 明显更完整 + 自动拉取 → 只给可见状态栏提示，绝不自动放弃本机数据
+           · 不明显（本机是刚导入/清空的新库）→ 原保护逐字不变，仍禁止拉取
+           覆盖导入保护、判重口径、云同步协议、数据结构一律未动。 */
+        if (!_autoSyncEnabled || window._autoSyncHold) {
+            var _hold = _staleHoldVerdict(data && data.data);
+            if (_hold.stale) {
+                var _hn = (P.history || []).length;
+                if (!silent) {
+                    var _okHold = await appConfirmAsync(
+                        '同步暂停保护仍在（覆盖导入 / 清空后跨刷新保留），但云端权威快照有 ' + _hold.cloudLen +
+                        ' 局、纪元 ' + _hold.cloudEpoch + '，本机只有 ' + _hn + ' 局、纪元 ' + _hold.localEpoch + '。\n\n' +
+                        '点「确定」＝解除暂停并拉取云端 ' + _hold.cloudLen + ' 局；本机独有的局按既有保护最多保留 100 局并重新排队上传。\n' +
+                        '点「取消」＝保持现状，不改动任何数据。\n\n' +
+                        '若你刚清空 / 覆盖导入、确实要用本机数据覆盖云端，请按原流程点「☁️ 全量上传（管理员）」；' +
+                        '在确认云端更完整之前，别把本机 ' + _hn + ' 局推成权威快照。',
+                        { title: '同步暂停保护疑似过期', okText: '拉取云端 ' + _hold.cloudLen + ' 局' });
+                    if (!_okHold) {
+                        updateCloudStatus('online', '⏸ 已保持同步暂停，未改动任何数据；需要恢复时再点「↻ 拉取最新」');
+                        return false;
+                    }
+                    _clearImportHold();
+                    techLog('[147] 用户确认解除过期暂停，本次拉取继续采纳云端权威快照');
+                } else {
+                    updateCloudStatus('online', '⏸ 同步暂停保护仍在（跨刷新保留），但云端权威快照 ' + _hold.cloudLen +
+                        ' 局明显完整于本机 ' + _hn + ' 局；点「↻ 拉取最新」可安全恢复，' +
+                        '若确实要用本机数据覆盖云端则按原流程点「☁️ 全量上传（管理员）」');
+                    return false;
+                }
+            } else {
+                if (!silent) updateCloudStatus('online', '⚠️ 覆盖导入后，请先点「☁️ 上传云端」再拉取，避免旧数据冲掉新导入的数据');
+                return false;
+            }
+        }
         /* 【102】main 快照里的 rid 本身就是「已同步」，对账不许再当从未上传。 */
         try { if (data && data.data && Array.isArray(data.data.history)) _rememberCloudMain(data.data.history); } catch(e) {}
         // v51.15 ㊸：常规增量同步也缓存云端全量基线（导入锚定第三候选）。
@@ -15442,6 +15512,7 @@ async function _cloudLoadBody(silent) {
             // ===== v48.9: 管理员全量基线短路 =====
             // 旧端 3948 局全量上传 → 新端 3946：拉过来了，但被本地墓碑/业务键去重/
             // 云端残留墓碑层层删掉。基线即真相，识别到权威覆盖时直接原样采纳并硬校验。
+            try { window._cloudMainEpoch = data.data._syncEpoch || 0; } catch(e) {}
             var _blMark = data.data._fullBaseline;
             // v50.8: 旧 main 携带的基线标记只代表「上次全量上传时的权威快照」。当本地比云端更长
             // （存在尚未上传的新局）时，不能仅凭这个旧标记触发基线采纳——否则回填会用云端旧数组
@@ -17417,8 +17488,8 @@ window.diagPullGap = async function () {
 // 定位卡在「上传 / 拉取 / 暂停 / 熔断 / 首拉取 / 离线」哪一环；只读不改任何数据。
 window.syncDiagnostics = function() {
     var blockers = [];
-    if (!_autoSyncEnabled) blockers.push('同步开关被关闭（覆盖导入/清空后暂停，需手动上传云端恢复）');
-    if (window._autoSyncHold) blockers.push('显式暂停中');
+    if (!_autoSyncEnabled) blockers.push('同步开关被关闭（覆盖导入/清空后暂停；云端明显更完整时点「↻ 拉取最新」可安全恢复，需上传本机数据则点「☁️ 全量上传」）');
+    if (window._autoSyncHold) blockers.push('显式暂停中（跨刷新保留）');
     if (window._syncFuseBlown) blockers.push('刷新循环熔断中（60 秒后重开页面自动恢复）');
     if (_syncIncrRunning) blockers.push('上一次增量上传仍在运行中');
     if (!_firstCloudSyncDone) blockers.push('首次云端拉取尚未完成');
@@ -19492,13 +19563,18 @@ function bindCloudEvents() {
             if (!commits.length) { showRecordResult(true, '无历史', '仓库里还没有提交记录。'); btn.disabled=false; btn.textContent=orig; return; }
 
             // 2. 列出历史
+            /* 【149】回滚本身也会产生一条新提交（message='rollback to …'），且 path 同为 index.html，
+               会排到本列表第 1 位。旧提示写「选最新的序号回来即可」是错的：选 1 = 回滚后的旧版（没变化），
+               要回到「回滚前」必须选 2。这里把回滚提交标出来，文案如实写明。 */
             var lines = commits.map(function(c, i) {
                 var d = new Date(c.commit.author.date).toLocaleString('zh-CN');
                 var msg = (c.commit.message || '').split('\n')[0].substring(0, 40);
-                return (i+1) + '. ' + d + '\n     ' + msg + '  [' + c.sha.substring(0,7) + ']';
+                var isRb = /^rollback to /.test(msg);
+                return (i+1) + '. ' + d + '\n     ' + (isRb ? '[回滚提交] ' : '') + msg + '  [' + c.sha.substring(0,7) + ']';
             }).join('\n');
             var choice = prompt('最近 ' + commits.length + ' 次发布（1=最新）：\n\n' + lines + '\n\n' +
-                '────────────\n输入要回滚到的序号（如 2=上一版），点取消关闭：');
+                '────────────\n输入要回滚到的序号（如 2=上一版），点取消关闭：\n' +
+                '⚠️ 标「[回滚提交]」的是上一次回滚动作本身产生的提交；回滚只改 index.html 这一个文件。');
             if (choice === null) { btn.disabled=false; btn.textContent=orig; return; }
             var idx = parseInt(choice.trim(), 10) - 1;
             if (isNaN(idx) || idx < 0 || idx >= commits.length) {
@@ -19509,34 +19585,101 @@ function bindCloudEvents() {
             if (!await appConfirmAsync('确定回滚到这个版本？\n\n时间：' + new Date(target.commit.author.date).toLocaleString('zh-CN') +
                 '\n说明：' + target.commit.message.split('\n')[0] +
                 '\n短码：' + target.sha.substring(0,7) +
-                '\n\n⚠️ 这会用该版本覆盖当前线上文件。')) { btn.disabled = false; btn.textContent = orig; return; }
+                '\n\n⚠️ 这会用该版本覆盖当前线上 index.html（其它文件不动）。')) { btn.disabled = false; btn.textContent = orig; return; }
 
-            // 3. 拉目标版本的内容（content 字段已是 base64）
+            // 3. 拉目标版本的内容
+            /* 【149】真 bug（线上实测）：index.html 已 2,483,919 字节（约 2.37 MB），
+               GitHub Contents API 对 >1MB 文件返回 encoding:'none'、content:''，
+               旧代码直接把 old.content（空串）PUT 上去 → 要么 422「回滚失败」，要么把线上写成空文件。
+               这就是「每次回滚经常失败」的根因。改为三级取内容 + 大小校验，拿不到就中止，绝不 PUT 空内容。 */
             btn.textContent = '拉取旧版本…';
-            var cr = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + ghCfg.path + '?ref=' + target.sha);
-            if (!cr.ok) throw new Error('拉取历史版本失败：' + cr.status);
+            var cr = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + encodeURIComponent(ghCfg.path) + '?ref=' + target.sha);
+            if (!cr.ok) {
+                var ce = await cr.json().catch(function(){ return {}; });
+                throw new Error('拉取历史版本失败：' + (ce.message || cr.status));
+            }
             var old = await cr.json();
+            var b64 = null, srcDesc = '';
+            if (old.content && old.encoding === 'base64') {
+                b64 = String(old.content).replace(/\s/g, ''); srcDesc = 'Contents API';
+            }
+            // 3a) 大文件走 Git Blob API（contents 返回的 sha 就是 blob sha）
+            if (!b64 && old.sha) {
+                var br = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/git/blobs/' + old.sha);
+                if (br.ok) {
+                    var blob = await br.json();
+                    if (blob.content && blob.encoding === 'base64') {
+                        b64 = String(blob.content).replace(/\s/g, ''); srcDesc = 'Git Blob API';
+                    }
+                }
+            }
+            // 3b) 再退到 raw 文件内容（该 commit 时刻的原始字节），与发布同口径编码
+            if (!b64) {
+                var rawUrl = old.download_url ||
+                    ('https://raw.githubusercontent.com/' + ghCfg.owner + '/' + ghCfg.repo + '/' + target.sha + '/' + ghCfg.path);
+                var rr2 = await fetch(rawUrl + (rawUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + Date.now());
+                if (!rr2.ok) throw new Error('取回历史版本内容失败：HTTP ' + rr2.status +
+                    '（Contents / Git Blob API 未返回内容，raw.githubusercontent.com 也不可达）。\n' +
+                    '可改用「▲ 发布到GitHub」把本机留存的旧版 index.html 直接推上去代替回滚；' +
+                    '本次未改动线上文件。');
+                var buf = await rr2.arrayBuffer();
+                var bytes = new Uint8Array(buf);
+                var bin = '', CH = 0x8000;
+                for (var oi = 0; oi < bytes.length; oi += CH) {
+                    bin += String.fromCharCode.apply(null, bytes.subarray(oi, Math.min(oi + CH, bytes.length)));
+                }
+                b64 = btoa(bin); srcDesc = 'raw 文件（' + bytes.length + ' 字节）';
+            }
+            // 3c) 大小校验：内容缺失 / 明显不符一律中止，防止把线上写成空文件或半截文件
+            var gotBytes = 0;
+            try { gotBytes = Math.floor(b64.length * 3 / 4) - (b64.slice(-2) === '==' ? 2 : (b64.slice(-1) === '=' ? 1 : 0)); } catch (e2) {}
+            if (!b64 || !old.size || Math.abs(gotBytes - old.size) > 64) {
+                throw new Error('历史版本内容不完整（应 ' + old.size + ' 字节，实际约 ' + gotBytes + ' 字节），已中止回滚，线上文件未被改动。');
+            }
 
-            // 4. 拉当前文件 sha（PUT 覆盖必须带）
+            // 4. 拉当前文件 sha（PUT 覆盖必须带；带 ref 与缓存破坏参数，避免读到 60 秒 CDN 旧 sha）
             btn.textContent = '准备回滚…';
-            var cur = await (await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + ghCfg.path)).json();
+            var curRes = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + encodeURIComponent(ghCfg.path) + '?ref=' + ghCfg.branch + '&t=' + Date.now());
+            if (curRes.status === 401) {
+                ghCfg.token = ''; ghSaveCfg();
+                throw new Error('Bad credentials：token 无效或过期，已自动清除。请重新点「▲ 发布到GitHub」粘贴新 token。');
+            }
+            if (!curRes.ok) throw new Error('读取当前线上文件失败：HTTP ' + curRes.status);
+            var cur = await curRes.json();
+            if (!cur.sha) throw new Error('未取到当前线上文件 sha，已中止（避免误建成新文件）。');
 
-            // 5. PUT 回滚
-            var pr = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + ghCfg.path, 'PUT', {
-                message: 'rollback to ' + target.sha.substring(0,7) + ' @ ' + new Date().toLocaleString('zh-CN'),
-                content: old.content,
-                branch: ghCfg.branch,
-                sha: cur.sha
-            });
-            if (pr.ok) {
+            // 5. PUT 回滚（409 sha 冲突是瞬态：Contents API 有短缓存，重取 sha 再试，共 3 次）
+            var pr = null, pe2 = null;
+            for (var ra = 1; ra <= 3; ra++) {
+                btn.textContent = '回滚中…（第' + ra + '次）';
+                pr = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + encodeURIComponent(ghCfg.path), 'PUT', {
+                    message: 'rollback to ' + target.sha.substring(0,7) + ' @ ' + new Date().toLocaleString('zh-CN'),
+                    content: b64,
+                    branch: ghCfg.branch,
+                    sha: cur.sha
+                });
+                if (pr.ok) { pe2 = null; break; }
+                pe2 = await pr.json().catch(function(){ return {message: 'HTTP ' + pr.status}; });
+                if (pr.status === 401 || pr.status === 403 || pr.status === 404) break;
+                if (ra < 3) {
+                    await new Promise(function(res){ setTimeout(res, 3000); });
+                    var re = await ghApi('/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/contents/' + encodeURIComponent(ghCfg.path) + '?ref=' + ghCfg.branch + '&t=' + Date.now());
+                    if (re.ok) { var rc = await re.json(); if (rc.sha) cur.sha = rc.sha; }
+                }
+            }
+            if (pr && pr.ok) {
                 showRecordResult(true, '回滚成功',
-                    '已回滚到版本 ' + target.sha.substring(0,7) + '\n\n等 1~2 分钟 Pages 刷新后生效。\n如果回滚错了，再点「📜 版本回滚」选最新的序号回来即可。');
+                    '已回滚到版本 ' + target.sha.substring(0,7) + '\n内容来源：' + srcDesc + '（' + gotBytes + ' 字节，已校验完整）\n\n'
+                  + '⚠️ 请等 1~2 分钟 GitHub Pages 刷新，期间反复刷新看到的仍是旧缓存，不是「回滚失败」，别重复点回滚。\n'
+                  + '⚠️ 回滚只覆盖线上 index.html；本机这个页面仍是新版，susu.html / draw.html 也没动。'
+                  + '这段时间内不要点「▲ 发布到GitHub」，否则会把本机新版重新推回去（看起来像「自动变回滚前」）。\n'
+                  + '如需回到回滚前的版本：再点「📜 版本回滚」，选序号 2 —— 序号 1 是刚才这次回滚自己产生的提交。');
             } else {
-                var pe = await pr.json();
-                throw new Error(pe.message || ('HTTP ' + pr.status));
+                var hint2 = (pr && pr.status === 409) ? '\n→ sha 冲突（线上刚被其它设备/发布改动过），已自动重试 3 次仍失败，稍后再试。' : '';
+                throw new Error((pe2 && pe2.message ? pe2.message : ('HTTP ' + (pr ? pr.status : '?')) ) + hint2);
             }
         } catch(e) {
-            showRecordResult(false, '回滚失败', e.message || e);
+            showRecordResult(false, '回滚失败', (e.message || e) + '\n\n线上文件未被改动（除已明确提示回滚成功的那次）。');
         }
         btn.disabled = false; btn.textContent = orig;
     });
@@ -20355,13 +20498,56 @@ function _doRestoreActual(s) {
     createSnapshot('回滚前自动备份');
     if (restoreSnapshotObject(s)) {
         try { _finalizeLastSnapCount(); } catch(e) {} // v39.6: 回滚后修正count为回滚后局数
-        document.getElementById('snapshotStatusMsg').textContent = '✅ 回滚成功！';
+        try { _finalizeRollbackToCloud('操作日志快照回滚'); } catch(e) {}
+        document.getElementById('snapshotStatusMsg').textContent = '✅ 回滚成功！正在固化云端…';
         renderSnapshotList();
         setTimeout(closeSnapshotModal, 800);
     } else {
         alert('回滚失败：快照数据不完整');
     }
 }
+/* 【150】快照回滚 / 版本回滚后的云端固化：把回滚结果写成新的权威 main。
+   没有这一步，回滚只改本地，云端 5667 局的 main 会在下一轮自动拉取里
+   凭 _fullBaseline 标记 + cloudHistLen>=localHistLen 把本地 5651 覆盖回去，
+   表现就是「日志回滚到 5651，又自动恢复 5667」「备份也恢复失败」。
+   复用【95】权威上传路径：skipPrecheck 跳过会触发 cloudLoad 的纪元预检，
+   authoritative 跳过上传前合并云端旧局；事务屏障 + 恢复待固化屏障让
+   20 秒轮询 / 5 分钟对账 / 增量合并在此期间让路，绝不把旧数据灌回来。 */
+function _finalizeRollbackToCloud(reason){
+    try {
+        var _len = (P.history || []).length;
+        if (typeof window._beginFullUploadTx === 'function') window._beginFullUploadTx();
+        if (typeof window._beginRestoreCloudHold === 'function') window._beginRestoreCloudHold(_len);
+        /* 【150】必须让写出去的 main 带正确 count 的 _fullBaseline：
+           cloudSave 组包时非管理员取 P._fullBaseline，若留着旧的 {count:5667} 或 null，
+           其它设备拉取时 _blMarkOk 不成立 / 标记局数与 history 不符，回滚就只在本机生效。 */
+        try { P._fullBaseline = { count: _len, at: Date.now() }; } catch(e) {}
+        try { techLog('[回滚固化] ' + (reason||'回滚') + '：' + _len + ' 局待写云端权威基线'); } catch(e) {}
+        Promise.resolve(cloudSave(true, true, true)).then(function(ok){
+            if (ok === false) {
+                try { window._endFullUploadTx('回滚固化失败'); } catch(e) {}
+                try { setMsg('#e67e22', '⚠️ 回滚已在本机生效（' + _len +
+                    ' 局），但云端基线写入未完成；本端同步保持暂停以免被旧数据覆盖。' +
+                    '请在正常网络下点一次「☁️ 全量上传（管理员）」固化。'); } catch(e) {}
+                try { showRecordResult(false, '回滚已生效，云端待固化',
+                    '本机已回滚到 ' + _len + ' 局。\n\n云端基线写入未成功，本端自动同步已暂停保护这次回滚。' +
+                    '\n请换一条正常网络后点一次「☁️ 全量上传（管理员）」；' +
+                    '\n或控制台执行 abandonRestoreCloudWrite() 放弃固化（云端仍是旧基线）。', 15000); } catch(e) {}
+                return;
+            }
+            try { window._endFullUploadTx('固化完成'); } catch(e) {}
+            try { window._endRestoreCloudHold(); } catch(e) {}
+            try { showRecordResult(true, '回滚已同步到云端',
+                '已回滚到 ' + _len + ' 局，并写成新的云端权威基线。\n' +
+                '其他设备刷新后会对齐到这一份；不要再点「恢复」回 5667 局那份备份。', 12000); } catch(e) {}
+        }).catch(function(e){
+            try { window._endFullUploadTx('回滚固化异常'); } catch(_){}
+            try { console.warn('[回滚固化] 异常', e && e.message); } catch(_){}
+        });
+    } catch(e) { try { console.warn('[回滚固化] 启动失败', e && e.message); } catch(_){} }
+}
+window._finalizeRollbackToCloud = _finalizeRollbackToCloud;
+
 function verifyBackupPwd() {
     var pwd = document.getElementById('backupPwdInput').value;
     if (!checkAdminPwd(pwd)) {
@@ -21079,7 +21265,8 @@ function _restoreLocalBackupDo(idx) {
         ['similar','loss','profit','invest','markov','bayes','trend','rebound'].forEach(function(k){ if(!P.advancedModelPerf[k]) P.advancedModelPerf[k]=[]; });
         P.windowPerf = b.data.windowPerf || {};
         P.learnIterations = b.data.learnIterations || 0;
-        P._syncEpoch = b.data._syncEpoch || 0;
+        /* 【150】同操作日志回滚：旧 epoch + 只改本地 = 下一轮自动拉取被云端 main 覆盖。 */
+        P._syncEpoch = Math.max(b.data._syncEpoch || 0, P._syncEpoch || 0, window._cloudMainEpoch || 0) + 1;
         P.reflectionLog = b.data.reflectionLog || [];
         P._bestBrier = b.data._bestBrier || null;
         P.patternHitCache = b.data.patternHitCache || {};
@@ -21090,7 +21277,10 @@ function _restoreLocalBackupDo(idx) {
         renderAll();
         try { renderHistory(); } catch(e) {}
         try { _finalizeLastSnapCount(); } catch(e) {} // v39.6: 恢复备份后修正count
-        alert("✅ 本地备份已恢复（" + P.history.length + " 局）");
+        try { markAllClean(); } catch(e) {}
+        window._skipNextMerge = true;
+        try { _finalizeRollbackToCloud('本地自动备份恢复'); } catch(e) {}
+        alert("✅ 本地备份已恢复（" + P.history.length + " 局），正在固化到云端");
     } catch(e) {
         alert("恢复失败：" + e.message);
     }
@@ -21116,7 +21306,7 @@ function restoreFromBackup(backupId, bakCount) {
         msg += '该备份比当前多 ' + (-drop) + ' 局（备份之后的局会自动保留并重新上传）。\n';
     }
     if (!hasN) msg += '⚠️ 该备份未记录局数，无法预判是否会倒退，请谨慎恢复。\n';
-    msg += '\n备份之后新录的局会自动保留并重新上传（最多 100 局，超出部分见上方提示）。\n';
+    msg += '\n⚠️ 最终局数不一定等于目标备份局数：恢复后系统会自动把「备份之后新录的局」补回本机并重新排队上传（最多 100 局，超出部分见上方提示），所以结果可能是「目标备份 + 保留局」。完成弹窗会写明实际局数与保留条数，请勿因为数字不等于目标局数就重复点「恢复」。\n';
     msg += '恢复前会自动创建一份本地快照，可在「▤ 操作日志」里回滚。';
     var okText = (drop > 100) ? '仍要恢复' : '确认恢复';
     return _bakConfirm('恢复云端备份', msg, okText,
@@ -21374,7 +21564,9 @@ async function _restoreFromBackupDo(backupId) {
             window._beginFullUploadTx(); txStarted = true;
         }
         var mainData = {
-            history: P.history, predHistory: P.predHistory, accuracy: P.accuracy,
+            /* 【150】必须冻结成副本：旧版直接引用 P.history，固化重试期间若别的链路
+               往同一数组 push 了局，重试写进云端 main 的就是被污染后的数据。 */
+            history: P.history.slice(), predHistory: P.predHistory, accuracy: P.accuracy,
             profitAccuracy: P.profitAccuracy,
             profitBrierHistory: P.profitBrierHistory || [],
             investAccuracy: P.investAccuracy || [],
@@ -21399,11 +21591,18 @@ async function _restoreFromBackupDo(backupId) {
            现在：本地落地即视为恢复成功的一半；写云端失败不撤屏障、不谎报、
            指数退避自动重试，成功后才释放同步。 */
         var _flushAttempt = 0, _flushTimer = 0, _flushDone = false;
-        var _flushDelays = [0, 5000, 15000, 40000, 90000, 180000, 300000];
+        var _flushDelays = [0, 5000, 15000, 40000, 90000, 180000];
         var _holdKey = 'restoreCloudHoldPending';
-        var _flushAlive = function () { return !_flushDone && !cancelled && seq === window._restoreSeq; };
+        var _holdLen = mainData.history.length;
+        /* 【150】固化期间本地必须冻结：重试窗口长达数分钟，若期间自动拉取 / 增量合并
+           把 5667 局灌回 P.history，重试就会把错的局数当成「恢复后的权威基线」写进云端，
+           用户看到的就是「恢复到 5651 又自动变 5667」。局数一变立即停手并给明确出口。 */
+        var _flushAlive = function () {
+            return !_flushDone && !cancelled && seq === window._restoreSeq &&
+                   (P.history || []).length === _holdLen;
+        };
         var _holdOn = function () {
-            try { window._beginRestoreCloudHold(P.history.length); } catch (e) {}
+            try { window._beginRestoreCloudHold(_holdLen); } catch (e) {}
         };
         var _holdOff = function () {
             _flushDone = true;
@@ -21443,7 +21642,18 @@ async function _restoreFromBackupDo(backupId) {
         _holdOn();
 
         async function flushCloud() {
-            if (!_flushAlive()) return;
+            if (_flushDone || cancelled || seq !== window._restoreSeq) return;
+            if ((P.history || []).length !== _holdLen) {
+                _holdOff(); endTx('固化期间本地数据已变化');
+                setMsg('#e74c3c', '⚠️ 固化已停止：等待云端写入期间本机局数从 ' + _holdLen +
+                    ' 变成 ' + (P.history || []).length + ' 局。为避免把变化后的数据当成恢复基线写进云端，本次未继续写入。' +
+                    '\n请核对当前数据，再点一次「☁️ 全量上传（管理员）」固化。');
+                try { showRecordResult(false, '固化已停止',
+                    '云端恢复等待写入期间，本机数据发生了变化（' + _holdLen + ' → ' + (P.history||[]).length + ' 局）。' +
+                    '\n系统没有把变化后的数据写进云端，也没有回滚本机。' +
+                    '\n请核对后点一次「☁️ 全量上传（管理员）」固化当前状态。', 15000); } catch(e) {}
+                return;
+            }
             _flushAttempt++;
             setMsg('#302b63', '⏳ 正在固化云端基线（第 ' + _flushAttempt + ' 次，' + P.history.length + ' 局）…');
             try {
@@ -21466,8 +21676,14 @@ async function _restoreFromBackupDo(backupId) {
                     var _iso = new Date(_ru).toISOString();
                     window._knownMainUa = _iso;
                     window._selfFullUploadUa = _iso;   // 本端自己写的 main，不触发自动覆盖
+                    window._cloudMainEpoch = P._syncEpoch || 0;
                     var _srvMs = new Date(_ru).getTime();
                     (P.history || []).forEach(function (r) { if (r && r._rid) { r._ua = _srvMs; r._dirtyLocal = 0; } });
+                    /* 【150】旧版只清 _dirtyLocal，没清 _dirtyRids 队列：恢复固化成功后
+                       整批 rid 仍在待传，下一轮自动增量上传又推成 rec_ 行、归零再清理
+                       （实拍「已增量上传 38 条：还原/补传/收敛残留」「清理残留增量行 38 条」），
+                       其它设备拉到就变回旧局数。权威 main 已写入，脏队列必须整体清空。 */
+                    markAllClean();
                 } catch (e) {}
                 /* 【96】归零云端残留 rec_ 行，用事务冻结的 rid 集合；完成后才释放同步屏障。 */
                 var _tx = window._fullUploadTx;
@@ -21498,7 +21714,18 @@ async function _restoreFromBackupDo(backupId) {
                 var em = (e && e.message) ? e.message : String(e);
                 var isTimeout = /statement timeout|57014|canceling statement|timeout/i.test(em);
                 var wait = _flushDelays[Math.min(_flushAttempt, _flushDelays.length - 1)];
-                if (!wait) wait = 300000;
+                if (!wait || _flushAttempt >= _flushDelays.length) {
+                    /* 【150】不再无限「第 N 次」重试：到上限保持屏障、给明确出口。 */
+                    try { clearTimeout(_flushTimer); } catch (e2) {}
+                    endTx('固化重试达上限');
+                    setMsg('#e74c3c', '⚠️ 云端固化已重试 ' + _flushAttempt + ' 次仍未成功，已停止自动重试。' +
+                        '\n本机数据未损坏（' + (P.history||[]).length + ' 局），本端同步保持暂停以免被云端旧基线覆盖。' +
+                        '\n请在正常网络下点一次「☁️ 全量上传（管理员）」；或点此放弃固化。');
+                    try { showRecordResult(false, '云端固化未完成',
+                        '已重试 ' + _flushAttempt + ' 次仍写不进云端，已停止自动重试。\n' +
+                        '本机数据正常，不会被自动同步覆盖。\n请换网络后点「☁️ 全量上传（管理员）」固化。', 15000); } catch(e2) {}
+                    return;
+                }
                 _flushTimer = setTimeout(flushCloud, wait);
                 var _why = isTimeout ? '服务端写入超时（不是数据损坏）' : '云端写入失败';
                 _setHoldMsg('⏳ ' + _why + '：' + em +
@@ -32570,7 +32797,8 @@ function w2SnapRollback(idx){
       if(!await appConfirmAsync('⚠️ 二次确认：回滚将用该时间点数据覆盖当前全部记录！\n\n建议先点「👁 查看」确认无误。\n确定回滚到此快照吗？')) return;
       try{ createSnapshot('回滚前自动备份'); }catch(e){}
       if(typeof restoreSnapshotObject==='function' && restoreSnapshotObject(s)){
-        w2Toast('✅ 已回滚到此快照');
+        try { _finalizeRollbackToCloud('W2 快照回滚'); } catch(e) {}
+        w2Toast('✅ 已回滚到此快照，正在固化云端');
         renderSnapList();
       }else{
         w2Toast('回滚失败');
