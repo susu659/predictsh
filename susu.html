@@ -6,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.20</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.24</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -199,7 +199,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.20</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.24</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -251,7 +251,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.20 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.24 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -405,8 +405,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.20';
-var SUSU_BUILD = 'p67';
+var SUSU_APP_VERSION = 'v61.24';
+var SUSU_BUILD = 'p71';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1384,6 +1384,21 @@ function _impGetTimeSlot(date, align){
   return mo + '月' + da + '日 ' + p2(hh)+':'+p2(sm)+':'+p2(sSec) + '-' +
          p2(Math.floor(end/3600)%24) + ':' + p2(Math.floor((end%3600)/60)) + ':' + p2(end%60);
 }
+/* 【148】与 index 的 _slotIsAligned / gameBreakSeconds 同口径。
+   【145】给主系统加了「末局非对齐 → 沿用数据集自身 +30 秒节奏」的自适应分支，
+   但素素页这套独立实现没跟上：末局 10:27:30-10:57:30 时主系统给 10:58:00-11:28:00，
+   素素页仍给 10:30:00-11:00:00（倒退且重叠），两端为同一批局生成两套时段身份键，
+   正是【I1】/【141】反复出现的重复局来源。对齐数据集仍走严格对齐口径，不放宽。 */
+var _impBreakSeconds = 30;
+function _impSlotIsAligned(str){
+  var m = String(str || '').match(/(\d{1,2})月(\d{1,2})日\s*(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (!m) return true;                       // 认不出的按原口径处理，不冒险
+  var mi = parseInt(m[4],10), se = m[5] ? parseInt(m[5],10) : 0;
+  if (se !== 0) return false;
+  var gi = _impGameInterval();
+  var q = (gi === 60) ? 60 : 30;
+  return (mi % q) === 0;
+}
 /* 统一口径：每局严格 _impGameInterval() 分钟、对齐整点/半点，不再累加 30 秒/局。
    旧版逐局漂移（10:50:30 / 11:21:00）与主系统补录的 11:00 / 11:30 是两套时段，
    身份键不同 → 同一局留两份（实拍 4809/4810、4811/4812）。基准先对齐再推进。 */
@@ -1408,6 +1423,18 @@ function _impGetTimeSlotAfterLast(roundsAfter, hist){
     var ord = (typeof chronoOrder === 'function') ? chronoOrder(hist) : null;
     var last = (ord && ord.length) ? hist[ord[ord.length-1]] : hist[hist.length-1];
     if (last) lastTs = last.timeSlot;
+  }
+  /* 【148】与主系统【145】同口径自适应：末局是历史遗留「结束+30秒」漂移节奏时，
+     下一局从【末局结束 + 局间休息】起算，之后按 (局时长 + 休息) 推进，用
+     _impGetTimeSlot(d,false) 保留秒、不再对齐回整点/半点；对齐数据集不进本分支，
+     【I1】防的「对齐/漂移两套身份键 → 重复局」不受影响。 */
+  var _bm = lastTs ? _impBizSlotMs(lastTs) : null;
+  if (lastTs && _bm !== null && !_impSlotIsAligned(lastTs)) {
+    var _gi = _impGameInterval();
+    var _stepMs = (_gi * 60 + _impBreakSeconds) * 1000;
+    var _endMs = _bm + _gi * 60 * 1000;
+    var _nextMs = _endMs + _impBreakSeconds * 1000 + (roundsAfter - 1) * _stepMs;
+    try { return _impGetTimeSlot(new Date(_nextMs), false); } catch (e) {}
   }
   return _impSlotFromAligned(_impAlignedBaseMs(new Date(), lastTs), roundsAfter);
 }
