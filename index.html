@@ -10,7 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.24（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.32（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -958,12 +958,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.24</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.32</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.24 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.32 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.24 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.32 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1090,6 +1090,7 @@ for delete to anon using (
     <div style="padding:12px 18px;border-top:1px solid #e6e8f2;display:flex;gap:10px;flex-wrap:wrap;">
       <button id="healthCopy" class="cloud-btn" style="background:#3949ab;color:#fff;padding:8px 14px;">复制诊断</button>
       <button id="healthExport" class="cloud-btn" style="background:#2e7d32;color:#fff;padding:8px 14px;">导出文本</button>
+      <button id="healthProbe" class="cloud-btn" style="background:#00695c;color:#fff;padding:8px 14px;min-height:44px !important;" title="主动点一次才发请求：5 条纯 GET 实测真实 Supabase 往返（TTFB / main 字节数与耗时 / 522 等故障特征），结果追加到本面板且随复制诊断 / 导出文本一起带走。零写请求、不改数据、不触发重试链">🌐 真实云端往返</button>
       <button id="healthClose" class="cloud-btn" style="background:#607d8b;color:#fff;padding:8px 14px;">关闭</button>
     </div>
   </div>
@@ -2426,6 +2427,93 @@ function syncBrief(){
    行为一致）；② 本地缺失时，外部源一起发、谁先回来用谁，不再串行累加超时；
    ③ 超时按链路画像放宽（慢网 12 秒 / 正常 6 秒）；④ 全失败给状态栏可见提示。 */
 window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0, lastErr: '' };
+
+  /* ========== 【158】低 IO 同步档（免费 Supabase 项目专用，功能口径零改动） ==========
+     只改「后台定时器什么时候发请求」，不改任何请求内容、不改协议、不改数据。
+     · active：用户最近 60 秒有动作 / 有待传脏队列 → 与改前逐字同节奏
+     · idle  ：页面开着没人动 → 重活每 3 轮（60 秒）一次、对账 20 分钟
+     · quiet ：连续失败 3 次或网关 5xx → 每 15 轮（5 分钟）仅一次轻量探测
+     · hidden：沿用既有 _bgPaused（document.hidden），不改
+     管理员基线感知（轻量 main 读）在 active / idle 两档仍每 20 秒跑一次，
+     保证「管理员全量上传 → 其它端 20 秒内自动覆盖」这条功能一格不降。 */
+  var _IO_ACTIVE_MS   = 60000;   // 用户动作后 60 秒内算 active
+  var _IO_IDLE_TICKS  = 3;       // 20s × 3 = 60s 一次重活
+  var _IO_QUIET_TICKS = 15;      // 20s × 15 = 5min 一次探测
+  var _IO_QUIET_FAILS = 3;       // 连续失败 3 次进入安静
+  var _IO_QUIET_MS    = 5 * 60000;
+  window._ioStat = { ticks:0, heavy:0, skipped:0, quietEnter:0, quietExit:0,
+                     gatewayErr:0, probes:0, resync:0, lastMode:'active' };
+  window._ioLastUserAt = Date.now();
+  window._ioTickSeq = 0;
+  window._ioQuietUntil = 0;
+  window._ioNeedResync = false;
+  window._ioLastHbAt = 0;
+  function _ioModeNow(){
+    try {
+      if (window._bgPaused && window._bgPaused()) return 'hidden';
+      var s = window._netStat || {}, fails = s.consecutiveFail || 0;
+      if (fails >= _IO_QUIET_FAILS || Date.now() < (window._ioQuietUntil || 0)) return 'quiet';
+      if (Date.now() - (window._ioLastUserAt || 0) < _IO_ACTIVE_MS) return 'active';
+      if (window._pendingCloudSave) return 'active';
+      try { if (typeof _dirtyRids !== 'undefined' && Object.keys(_dirtyRids || {}).length) return 'active'; } catch(e) {}
+      return 'idle';
+    } catch(e) { return 'active'; }   // 任何异常一律按最保守的「正常节奏」放行
+  }
+  function _ioNoteActivity(){ try { window._ioLastUserAt = Date.now(); } catch(e) {} }
+  try {
+    ['pointerdown','mousedown','keydown','wheel','touchstart'].forEach(function(ev){
+      try { document.addEventListener(ev, _ioNoteActivity, { passive:true, capture:true }); } catch(e) {}
+    });
+  } catch(e) {}
+  /* 每轮必调（放在所有 return 之前），保证 tick 计数不受既有闸门影响。
+     返回 true = 本轮允许跑「重活」（全扫 / 对账 / 增量合并）。 */
+  function _ioHeavyTick(){
+    var m = _ioModeNow(), st = window._ioStat || {};
+    window._ioTickSeq = (window._ioTickSeq || 0) + 1;
+    try {
+      st.ticks++; st.lastMode = m;
+      if (m === 'hidden') { st.skipped++; return false; }
+      if (m === 'quiet') {
+        if ((window._ioTickSeq % _IO_QUIET_TICKS) === 0) { st.probes++; st.heavy++; return true; }
+        st.skipped++; return false;
+      }
+      if (m === 'idle' && (window._ioTickSeq % _IO_IDLE_TICKS) !== 0) { st.skipped++; return false; }
+      st.heavy++; return true;
+    } catch(e) { return true; }   // 绝不因诊断代码静默停掉同步
+  }
+  function _ioReconcileMs(){
+    var m = _ioModeNow();
+    if (m === 'quiet' || m === 'hidden') return Infinity;
+    if (m === 'idle') return 20 * 60000;
+    return 5 * 60000;            // 【101】定版：活跃档仍是 5 分钟
+  }
+  function _ioOnSuccess(){
+    try {
+      var st = window._ioStat || {};
+      window._ioQuietUntil = 0;
+      st.quietExit++;
+      window._ioNeedResync = true;
+      /* 服务端恢复后立刻补一轮增量同步，不用等下一个调度点；
+         cloudPollIncremental 自带并发/熔断守卫，重复调用安全。 */
+      try { if (typeof cloudPollIncremental === 'function') { st.resync++; cloudPollIncremental(); } } catch(e) {}
+    } catch(e) {}
+  }
+  function _ioDiag(){
+    var st = window._ioStat || {}, s = window._netStat || {};
+    return { 档位:_ioModeNow(), 轮询轮数:st.ticks||0, 重活轮数:st.heavy||0, 降频跳过:st.skipped||0,
+      探测次数:st.probes||0, 进入安静:st.quietEnter||0, 退出安静:st.quietExit||0,
+      网关错误:st.gatewayErr||0, 恢复补拉:st.resync||0, 连续失败:s.consecutiveFail||0,
+      最后错误:s.lastErr||'', 安静窗剩余秒:Math.max(0,Math.round(((window._ioQuietUntil||0)-Date.now())/1000)),
+      下一探测轮:_IO_QUIET_TICKS - ((window._ioTickSeq||0) % _IO_QUIET_TICKS),
+      说明:'active=原节奏；idle=重活60s/对账20min；quiet=5min一次探测；hidden=页面不可见' };
+  }
+  window._ioMode = _ioModeNow;
+  window._ioHeavyTick = _ioHeavyTick;
+  window._ioReconcileMs = _ioReconcileMs;
+  window._ioOnSuccess = _ioOnSuccess;
+  window._ioDiag = _ioDiag;
+  window._ioNoteActivity = _ioNoteActivity;
+
 window._sdkSource = '未加载';
 window._xlsxSource = '未加载';
 function _netSlow() {
@@ -2633,13 +2721,21 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v61.24';
+  var APP_VERSION = 'v61.32';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p71';
+  var APP_BUILD = 'p79';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.24 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.32 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【159】【v61.32 · 「真实云端往返体检」这一半做成产品内一次点击，不再甩脚本给用户】上一轮登记「真云端体检只完成一半」：桩上的 13/13 与 61/61 全是模拟，真实 Supabase 往返没量到。本轮先把出口查到证书级：curl 对该项目 4 个端点全部 HTTP/2 403 且响应只有 content-type 与 date 两头，openssl s_client 显示 TLS 证书 issuer=CN ZeroProxy MITM CA / subject=CN zeroproxy.local —— 连接被本地中间人网关终止，根本没有到达 Supabase/Cloudflare；web_fetch 对 httpbin.org 与该项目同样取不到，仅 susu659.github.io 在白名单内可读（实测线上仍是 v61.24 / p71 / 首条【150】）。结论：真实往返这个问题在沙盒里不是努力不够，是平台策略物理禁止，必须有一次来自用户设备网络的请求。**修法（把「要用户贴 108 行 Console 脚本」降成「点一下按钮」）**：在既有「🩺 系统健康」面板底部新增「🌐 真实云端往返」，点击才发 5 条纯 GET（3 次轻探测量真实 TTFB、1 次 main 完整行量真实字节数与下载耗时并解析云端局数/纪元/_fullBaseline、1 次 rec_ 增量行探测），逐条给出 522/525/503/57014、Failed to fetch/超时、401/403 的自动判定与可操作下一步，并附带 _ioDiag() 低 IO 档快照；结果缓存进 window.__cloudProbeResult，追加到面板文本末尾，因此既有「复制诊断」「导出文本」天然把体检结果一起带走，用户只需点一下再把文本发回。**严格零影响**：全程 method GET、零 upsert/insert/delete、不落 localStorage、不调任何产品写入函数、不触发产品重试链与 20 秒轮询、不改 P.history；不挂任何定时器，只有主动点击才发请求，不给免费项目增加常驻负载；按钮挂在既有 flex-wrap 底栏、min-height 44px 满足移动端触控，面板沿用【157】的右上角 × / ESC / 遮罩关闭，新增弹窗一个都没有。**零改动**：ALGO_VER（仍 v61.5-chronoAlign）、class Predictor、20 项核心函数体、判重口径、导入锚定与落库、云同步协议、4 套屏障、18 道闸门、低 IO 档全部参数与阈值、数据结构；susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。**验证**：体检脚本本地 vm 真跑 16/16（健康 / 522 / Failed to fetch / 慢响应超时四种 fetch 行为，含零写静态契约）；【159】常驻专项、真 Chromium PC+Mobile 点按钮端到端、一键验收与【140】~【158】全套、语法 21+1+2 块。**边界如实说**：真实云端往返仍需用户点一次按钮并回传文本，我侧出口策略挡死；真机 GPU / iOS 惯性 / 多设备混版 / 小时级静置仍不在自动化覆盖内。\n' +
+    '【158】【v61.31 · 用户要求「项目本身做好，不要影响功能，我只用免费项目」：免费 Supabase 专用低 IO 同步档】实拍 Dashboard `STATUS Unhealthy` / `7.7% Success Rate` / `Disk IO budget is being consumed on susu2` / `select 1` 报 `Connection terminated due to connection timeout` / API 返 522，定案是**免费 NANO 算力的磁盘 IO 突发额度被持续打满，数据库实例被压垮**，不是 URL/key/CORS/前端功能 bug；但前端「设备数 × 定时器数」的高频重试正是把它磨到崩的主要负载来源。本轮不升配、不改任何云端配置，**只把这台乘法器降下来**。**① 三档自适应节奏**：新增 `_ioMode()` 按「用户最近 60 秒有无动作 / 有无待传脏队列 / 连续失败次数 / 页面可见性」判 active / idle / quiet / hidden；active（你在用）完全保持原 20 秒轮询 + 5 分钟全量对账 + 30 秒心跳；idle（页面开着没人动）把重活降到每 60 秒一轮、对账降到 20 分钟；hidden 沿用既有 `_bgPaused`。**管理员全量上传 20 秒内自动覆盖的能力一格不降**：`autoAcceptAdminBaseline()` 的轻量 main 读在 idle 档仍每 20 秒跑一次，只降频后面的重活。**② 服务端故障安静模式**：连续失败 3 次（或网关 522/525/503/57014）进入 quiet，20 秒定时器每 15 轮（5 分钟）仅发**一次**轻量探测，不跑全量扫、不跑对账、不跑心跳写、不跑 5 次/8 次的递归重试链 —— 这次事故的 143 请求/小时 92% 失败正是重试洪水。探测成功即解除安静窗并立刻补一轮增量同步，用户主动点「↻ 拉取最新」/ 录入后 5 秒上传 / 回滚固化等**任何主动请求成功也立刻解除**，不等待 5 分钟。**③ 重试上限收紧**：`CLOUD_PULL_MAX_RETRY` 5→3、`CLOUD_MAX_RETRY` 8→4，且 quiet 档两处重试链直接短路（零写回、零状态污染）。**④ 心跳写降频**：PATCH last_seen 在 idle 档 90 秒一次、quiet 档不发（在线判定阈值本就是 2 分钟，功能等价），active 档仍 30 秒。**⑤ 可观测**：`_ioDiag()` 只读给出当前档位、计数、连续失败、下一探测时间；`_ioStat` 记 ticks/heavy/skipped/quiet 进出与网关错误数。**零改动（功能性）**：录入后 5 秒上传、cloudSaveIncremental 触发、cloudLoad 主链与 `_cloudLoadBody`、`cloudSweepRecRows` 分页/游标/recSeen 幂等、`mergeRemoteRecRows`、`_acceptFullBaseline`、5 分钟按 id 全量对账的兜底本身（只改触发频率，活跃档逐字不变）、管理员基线感知、回滚/恢复固化、4 套屏障、18 道闸门、导入锚定与落库、判重口径、预测算法/权重/`ALGO_VER`（仍 `v61.5-chronoAlign`）、数据结构、云同步协议、三端弹窗与移动端适配。**验证**：【158】常驻专项（档位边界 / 探测窗口 / 重试短路 / 心跳 gate / 改前备份对照 / 改动范围白名单）、真 Chromium 改前/改后用共享云端 REST 桩计数（active 请求节奏逐位一致；idle 与 522 安静档请求数显著下降；恢复后自动补拉且不丢局）、当前基线门禁与【140】~【157】全套、语法 21+1+2 块全过。构建戳 p77 → p78，版本号 v61.30 → v61.31，两端对齐；susu / draw.html / supabase.js / xlsx.bundle.js 业务零字节改动。**边界如实说**：本版降的是前端请求量，**没有增加 Supabase 的 Disk IO 额度**，也不改服务端；云端验收的 REST 仍是桩、真实 Supabase 往返未测；真机 GPU / iOS 惯性触摸 / 多设备混版不在覆盖内。免费项目仍需避免多设备长时间同时常开标签页。\n' +
+    '【157】【v61.30 · 用户要求「各种弹窗不要受限、要有关闭按钮；移动端不流畅、样式不适配、经常按钮弹窗都找不到地方关闭；功能性 流畅性 前瞻性 预测性 全面检测升级」】先做真 Chromium PC 1440x900 / Mobile 390x844 逐弹窗量化（15 个弹窗 × ×按钮几何 / elementFromPoint 命中 / 底栏可达 / 遮罩关闭 / ESC / 滚动高度），查出 **5 类确凿缺口**，全部修掉并做改前/改后对照。**① 真缺陷（最贴合用户那句抱怨）**：右上角「正在重建历史预测 / 已自动补齐最近 100 局 / 正在回填预测字段」提示浮层是 body 直接子节点、内联 `z-index:99999`、`top:16px right:16px`，比普通弹窗的 `z-index:10000` 还高；390 宽屏下正好盖住弹窗右上角 44px 的 ✕ —— 真跑 `elementFromPoint(351,73)` 命中 `#rebuildTip` 而不是 `.modal-x-btn`，点 × 无反应。现弹窗打开期间由 `syncBodyLock()` 给这类纯提示浮层打 `.m157-hint-yield`（降到 z-index:9 且 `pointer-events:none`），关掉弹窗立即恢复；不动任何创建/销毁提示的业务代码。用类名而非 `[style*=]` 属性选择器，因为浏览器把内联 style 规范化成 `z-index: 99999` （冒号后带空格）会让属性选择器失配——这条是真跑踩出来的。**② 长弹窗底部按钮被顶出视口**：导入 / 导出 / 插入弹窗移动端 `scrollHeight/clientHeight` 1058/774、1045/774、848/774，底部「取消 / 确认」初始 y=1006~1061（视口只有 844），要滚 259~314px 才看得到。现 `.import-modal .import-modal-actions` 在窄屏 `position:sticky` 钉底（白底 + 轻阴影 + overscroll-behavior:contain），内容照常滚，关闭与确认任何时刻都在屏内；`#onlineModalOverlay` 原有 ID 级 sticky 规则优先级更高，逐字保留。**③ configPanel 抽屉没有 ×、ESC 也关不掉**；**④ healthOverlay 只有底部「关闭」，头部无右上角 ×**。现把两者纳入统一注册表，注入同一套 44px 触控区 `.modal-x-btn`，沿用各自原有收起语义（configPanel 只移除 open、healthOverlay 只置 display:none，不新增业务清理）；healthOverlay 的 × 挂在白色面板头部条而非全屏遮罩，避免 absolute 跑到视口右上角。**⑤ ESC 关错层**：旧逻辑只比【内联】`style.zIndex`，两个同为 CSS `z-index:10000` 的弹窗叠开时按 DOM 顺序取；真跑复现「先开 exportModal 再开 backupModalOverlay，ESC 关掉的是下层、上层还开着」。现用 `getComputedStyle().zIndex` 读真实层级，层级相同再按【打开先后】（每弹窗一个只观察自身 class/style 的 MutationObserver，开销恒定），彻底修掉关错层。**前瞻性**：`window.__modalCloseRegistry` 对外开放，后续新增弹窗只登记一行即同时获得 × / 遮罩 / ESC / 移动端底栏常驻 / 背景滚动锁；新增只读诊断 `_modalHealth()` 一眼看清当前弹窗、最上层、× 与底栏是否可达；弹窗打开期间 `html/body.m157-modal-lock` 只切 `overflow:hidden`（不用 position:fixed、不重置 scrollY、不影响 sticky 与渲染守卫）锁住背景滚动链，configPanel 抽屉只让提示层让路、不锁背景（用户还要滚页面看参数）。**功能性 / 流畅性 / 预测性零改动**：`ALGO_VER` 仍 `v61.5-chronoAlign`，class Predictor 全量、20 项核心函数体、判重口径、导入锚定/落库、云同步协议、数据结构、4 套屏障、18 道闸门逐字未动；移动端 144 个按钮仅 1 个低于 40px（原有「⋯ 更多」36px），无横向溢出，滚动 12 轮零 longtask、`body.is-scrolling` 只写 1 次 classList，本轮不引入新动画/新定时器。**验证**：【157】常驻专项、改前缺陷复现 3/8→8/8、真 Chromium PC+Mobile 15 弹窗全表（× 44×44 全部在视口且 hit=true / 底栏可达 / 遮罩 Y / ESC Y）、26 套关键门禁、12 套真浏览器（含真 Excel 端到端 21/21）、语法 21+1+2 块全过。构建戳 p76 → p77，版本号 v61.29 → v61.30，两端对齐；susu / draw / supabase.js / xlsx.bundle.js 零业务改动。**边界如实说**：云端验收的 Supabase REST 仍是桩；真机 GPU / iOS 惯性触摸 / 多端同时点忽略或恢复的事务冲突不在覆盖内；锚定「多处命中取最后一处」等既定取舍不变。\n' +
+    '【155】【v61.29 · 用户要求「全部验证 修复」：真 Chromium 共享云端状态查出 P0 死锁并修掉，四条要求逐条串链验证】把之前登记「测不到」的混版 / 并发 / 弱网 / 恢复不被还原做成了多设备真验证：Node 侧维护一份共享云端状态（main + rec_ 行），两个真页面通过 REST 桩指向同一份状态，A = 当前版、B = 改前备份 v61.27（真实混版），产品 cloudLoad / cloudSave / cloudSweepRecRows 全真跑。**查出的 P0（真 bug，改前/改后对照实锤）**：`cloudLoad` 持有 `_cloudPullRunning` 拉取锁时调 `_acceptFullBaseline` / `_cloudLoadBody`，这两处又 `await new Promise(resolve => P.rebuildHistoryAsync(null, resolve))` 等待启动期重建；而 `rebuildHistoryAsync` 的 `_rebuildShouldYield()` 见 `_cloudPullRunning` 为真就无限让路（每 200ms 重试、10 分钟墙钟兜底后也只是暂缓、**不调 onDone**）→ 重建永不推进 → onDone 永不调用 → `cloudLoad` 的 Promise 永不 resolve → `.finally()` 不执行 → 拉取锁永久卡住 → 之后所有同步被「已有拉取进行中」挡死，只能刷新页面。这是「打开不自动拉取 / 得手动」的**第五种根因**，与前四次（【79】/【101】/【147】/【153】）完全不同。真 Chromium 改前对照：`__done` 无、`pullRunning=true`、`rebuildPending=true` 卡死；改后 `done=true`、`pullRunning=false`、6 次真实云端请求跑完。**修法（三重保护，数据/预测/权重口径一字不改）**：① `_rebuildShouldYield` 的拉取锁让路加 `!window._rebuildIgnorePullLock` 豁免；② 新增 `_awaitRebuildSafely()` 统一替代两处裸 await：置豁免 → `Promise.race([重建完成, 20 秒超时])` → 清豁免；③ 超时则 `_rebuildAbortSeq+1` 并清 `_rebuildPending/_rebuildHist/_rebuildModelWeights`，`_scheduleNext`/`processBatch` 开头校验代次，让在途回调直接 return，杜绝「旧启动快照重建结果」迟到覆盖刚采纳的云端权威基线。其余让路条件（弹窗 / 滚动 / 用户动作）逐字不变，`rebuildHistoryAsync` 的批次、写回、统计重建本体未动。**四条要求串联验证（真 Chromium 18/18）**：A 首次自动拉取（无死锁）→ 日志快照回滚 651 局并固化云端权威基线（纪元 43、`_fullBaseline.count=651`）→ 弱网 2 次失败被产品重试消化且不谎报 → 旧端 v61.27 混版刷新后采纳 651 局、连拉两轮不漂移、**没被还原成 667** → 用产品 `_recRowData` 组包 10 条真实增量行并发写入，B 全扫合并得 661 局、再拉一轮仍 661（零重复膨胀）、尾 10 局 `_insSeq` 非递减、零 pageerror。另量化了审查报告里「给不出概率」的周期巧合：5518 行文件 × 100 种子，均匀随机 10 态 ABC 分布下末 10 局片段二次命中 **0%**、平均命中 1 处；固定周期循环分布下 **100%**、平均 552 处 —— 证实这是【84】定版「取最后一处」+ ABC 只有 24 态的固有属性，不是代码缺陷，预览已写 K 处行号。**如实登记**：并发场景首版构造数据缺 `d.h` 内容指纹且时段与基线重叠，被产品判重口径正确收敛，误报 2 条红；改用产品 `_recRowData` 真实组包后全绿，不是放宽断言。**零改动**：判重口径、锚定三候选、精确去重、导入落库与备份降级、云同步协议、增量游标与 recSeen、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、数据结构、4 套屏障、18 道闸门。**验证**：【155】常驻专项、真 Chromium 改前/改后死锁对照、共享云端 18/18、当前基线门禁与【140】~【154】全套、8+ 套真浏览器、语法 21+1+2 块全过。全量 104 套卷子里 72 套非绿 / 189 条红断言仍是写死 `v52.0`/`p50`/`v50.40-board24`/`v53.27` 的旧迭代线基线，属独立测试工程，未夹带刷绿。**边界如实说**：共享云端验收的 Supabase REST 是桩、局数按比例缩放到 667/651（真 Chromium 页面内存限制），真实云端往返、真机 GPU / iOS 惯性 / 长时间静置仍不在覆盖范围；云端基线确实未固化时仍不自动推权威快照。构建戳 p75 → p76，版本号 v61.28 → v61.29，两端对齐；draw.html / supabase.js / xlsx.bundle.js 零字节改动。\n' +
+    '【154】【v61.28 · 全面审查「同步/导入/机制是否合理」后，把查出的全部缺口一次修完】用户要求「全部修复」。本轮不改任何业务口径，只补机制缝隙与统一状态视图。审查报告另附《同步导入机制全面审查_v61.28.md》。**① 暂停中间态仍陷死锁（中高）**：【147】的 `_staleHoldVerdict` 有「本机 <100 局」硬阈值，真跑产品函数确证：本机 100 / 150 局、云端 5627 局、纪元 42>36、带 `_fullBaseline` 时仍判 `stale=false`，唯一解除路径是 cloudSave 成功 = 把本机推成权威、可能抹掉云端，与 6 局实拍那次是同一类死锁换了局数区间。修法**不自动放行任何路径**：只在【手动拉取】时给一次显式确认出口，写明两端局数与纪元，用户点「拉取云端 N 局」才 `_clearImportHold()` 并继续采纳云端；点取消零改动且状态栏列出全部出口。自动拉取、覆盖导入保护（本机比云端完整）、`_staleHoldVerdict` 本体一字未动。**② 【153】弱网失败后不再自动收敛（中）**：`_resumeRestoreCloudHold` 的 `.catch()` 原先只写状态栏，而 `_resumeRestoreHoldTried` 在入口已置 true，同会话不会再核对；真跑 `Failed to fetch` 桩：返回 false、watch 挂起 0 次，网络恢复后仍要手动点一次。现在 catch 里同样挂 `_resumeRestoreHoldWatch`，两条失败路径一致，状态栏「暂无法核对」文案不变。**③ 【152】顺序判据遇上【151】之前已固化的乱序基线（中，条件触发）**：extra 由遍历 hist 得到，【151】明确不重排已固化的乱序 main，两者叠加会让顺序判据整体落空 → 真·基准外局被当新增多导重复局。真跑（带真实 `_insSeq`/`_rid`/时段字段，仅把物理序反转模拟乱序基线）：改前正常基线新增 3 / 乱序基线新增 21，改后两端四组全部新增 3。修法是**双轨顺序判据 + 条件规范化**：优先信 extra 原始物理序（正常库/局部导出零改动），不命中才用「_insSeq 优先 / 月日+时段起始秒+_rid 兜底」的零依赖规范化轨兜底；两轨都不命中一律按真新增保留，【152】判据语义一字未放宽。两端逐字同源。**④ 机制收口（根治「得手动」的第五次复发）**：一条自动拉取被 18 道跳过闸门串拦，上面还压着 4 套独立屏障（全量上传事务 / 恢复待固化 / 导入暂停 / 刷新熔断）与 5 套兜底定时器，用户只能看到单条状态栏文案。新增只读 `_syncHoldState()` 把 holders/why/exits/autoResume 聚合成一份对象，`cloudLoad` 屏障分支、启动状态栏、`syncDiagnostics()` 与手动拉取取消分支共用：状态栏能说清「被谁拦 + 全部安全出口」，控制台 `_syncHoldState()` 可直接查；4 套屏障本体、18 道闸门、所有自动放行语义零改动。**⑤ 文字债**：【153】代码注释仍写「自动补写一次权威基线」，与实际落地的零写回只读收敛不符，已改一致。**零改动**：判重口径、锚定三候选与「多处命中取最后一处」、精确去重、导入落库与备份降级、云同步协议、增量行拉取游标与 recSeen、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、数据结构。**验证**：【154】常驻专项（改前备份对照、四组修复真跑、两端源码行同源、改动范围白名单）、真 Chromium 改前/改后对照（中间态手动拉取确认恢复 / 取消零改动 / 自动拉取不擅自放行 / 统一状态视图）、当前基线门禁与【140】~【153】全套、两端一致性、语法 21+1+2 块全过。**边界如实说**：云端基线确实未固化时本版仍不会自动把本机数据推成权威快照（刻意保护），只给显式确认出口与只读收敛看门狗；真实 Supabase 往返、真机 GPU / iOS 惯性 / 弱网并发 / 多设备混版仍不在覆盖内。构建戳 p74 → p75，版本号 v61.27 → v61.28，两端对齐；draw.html / supabase.js / xlsx.bundle.js 零字节改动。\n' +
+    '【153】【v61.27 · 「为什么不会第一次打开自动拉取了？得手动」：刷新残留的固化屏障把启动拉取静默挡死】用户反馈打开页面不再自动从云端拉最新，必须手动点一次。**真浏览器复现 + 读源码定位，确证是【150】/【106】恢复待固化屏障的半截状态机**：上轮回滚/恢复固化把 `restoreCloudHoldPending` 写进 localStorage 跨刷新保留，刷新后 `_restoreCloudHold.active=true`，`_fullUploadTxActive()` 因此为真。于是启动 5 秒的 `cloudLoad(true)` 在 `cloudLoad` 开头被 `if (_fullUploadTxActive()) return false` **完全静默挡掉**（silent 分支连状态栏都不写），而调用方刚把状态栏写成「正在从云端拉取最新数据（仅拉取，暂不上传）…」→ 状态栏永久卡在假同步中；`.finally()` 还照常置 `_firstCloudSyncDone=true` 并 clearTimeout 15 秒看门狗、打日志「首次云端拉取已结束」，看起来像拉过了；20 秒轮询开头也整轮 return，手动「↻ 拉取最新」按钮同样先查屏障只给「稍候」。**真浏览器改前对照**：残留屏障下 0 次真实拉取完成、状态栏卡住、hold 一直不解除；无屏障时正常发出 4 次云端请求并写「✅ 已拉取云端」。刷新后原实现只挂了一个控制台函数 `abandonRestoreCloudWrite`，没有任何自动收敛路径 —— 用户既看不到原因，也没有页面内出口。**修法（零写回、不破坏【95】/【106】保护）**：① 新增 `_resumeRestoreCloudHold()`，启动 5 秒定时器先过它：**只读**查一次云端 main 的局数/纪元，若云端已写成同一份（或更新的）权威基线 → 说明上次固化其实成功了、只是本地标记没清，零写回解除屏障，首次全量扫拉取照常跑；② 若云端仍是旧基线 → 绝不擅自把本机数据推成 9MB 权威快照，给可见状态栏原因 + 两个出口（「☁️ 全量上传（管理员）」/ `abandonRestoreCloudWrite()`），并挂 `_resumeRestoreHoldWatch` 每 20 秒只读核对一次（最多 15 次/5 分钟）：你在别的端把基线固化后，本端自动解除屏障并补做一次首次拉取，不用回来手动点；③ `cloudLoad` 的屏障分支对 silent 不再 bare return，写明确原因与出口，短时全量上传事务仍保持原静默让路（【95】不变）；④ `_endRestoreCloudHold` 顺手清 `pendingAfterReload`，避免收敛逻辑重复触发。**零改动**：20 秒轮询闸门、15 秒看门狗、`_forceFullSweep` 全量扫（【101】）、`_firstCloudSyncDone` 收尾、上传/合并/判重/锚定/预测算法与权重 / `ALGO_VER`、数据结构；susu 业务零改动，`draw.html` / `supabase.js` / `xlsx.bundle.js` 零字节改动。**验证**：真 Chromium 改前/改后 **20/20** —— A 云端已固化：改前假同步中 + hold 不解除，改后自动解除、3 次真实 main 拉取、零 upsert；B 云端仍旧：零 upsert + 可见原因 + 屏障保持，模拟别端固化后只读看门狗自动解除并补拉取；【153】常驻专项 30/30（真跑两分支与看门狗、改前备份对照、启动时序不变量）；当前基线门禁与【140】~【152】全套、两端一致性、语法 21+1+2 块全过。**边界如实说**：若云端基线确实还没固化，本版仍不会自动把本机数据推成权威快照（这是保护数据的刻意取舍），但会写明原因、给出出口，并在别端固化后自动恢复同步；弱网下只读核对本身也可能失败，届时状态栏写明「暂无法核对」并保留手动出口，不会静默。构建戳 p73 → p74，版本号 v61.26 → v61.27，两端对齐。\n' +
+    '【152】【v61.26 · 「经常有增量显示没有增量，susu 和 index 都会」：两端同源的内容核对真 bug】用户反馈增量导入明明该有新增局，两端却都显示「文件没有比系统更新的局，无需导入」/「增量导入无新增」，确认按钮变灰。**真跑产品函数确证，两端同一份代码**：index 的 `_consumeImportExtra` 与 susu 的 `_impConsumeExtra` 逐字同源，都在锚定命中后用「本页有、云端基线没有」的基准外局建一个**键多重集**，去消费文件锚点后的连续前缀：① 整段前缀只看同源率 ≥80% + 开头连续两行命中；② 逐行连续前缀命中 ≥2 行就跳。键在文件带收益/投资列时是五项，缺列时**退化成纯 ABC 三项** —— ABC 只有 24 态，真新增局的键只要碰巧落在池里就被当成「系统已有」跳过。这正是【60】当年废除、㊻/【83】/【84】又从后门逐步放回来的「按内容猜」同一类问题。**改前真跑复现**：云端基线 30 局 + 基准外 18 局 + 文件锚点后 5 条真新增（与基准外局多重集相同、顺序不同）→ 两端都 0 新增、跳过 5、byContentMatch=true；20 条真新增被吞 8 条；3 条真新增的 p12 型也会踩整段前缀分支。真浏览器改前对照（susu 真页面 + index 真页面）如实复现「无需导入」文案与确认按钮 disabled。**修法（两端同源、只加顺序判据，不动键与阈值）**：新增 `_orderHit(i)` —— 第 i 行必须等于**第 i 个**基准外局（局部导出 = 旧基线 + 本页新录局，本来就是逐行顺序出现）；① 整段前缀的 80% 同源率改为**顺序同源率**，② 逐行前缀同样要求顺序命中且循环上限不超过基准外局数量。顺序不一致一律按真新增保留。**改后真跑**：5/20/3 条真新增全保留、cloud 候选同样不误吞、两端结果逐位一致；**历史实拍场景零回归**：【83】4943/4966 型（21 基准外局 + 1 真新增）仍只新增 1 局、㊻ chrono 候选 + 基准外 8 局仍只新增 16 局、严格五项档行为逐字不变、「允许个别行被编辑过」的整段前缀分支仍可达（顺序同源率 95% 时照常跳过）。**零改动**：锚定三候选与「多处命中取最后一处」定版规则、精确去重、判重口径、云同步协议、增量行拉取游标、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、数据结构。**验证**：【152】常驻专项 31/31（含改前备份对照、四组误吞场景、四组历史场景、两端源码行同源、改动范围白名单）；真 Chromium **PC + Mobile 32/32**，改前/改后两份完整 html 真页面真调 `renderImportPreview()` 与 `_finalizeImportAdd()`，读真实 DOM 文案与按钮状态：改前「无需导入」+ 禁用，改后「其后 5 局为新增」+ 可用、零 pageerror；当前基线门禁与【140】~【151】全套、两端一致性、语法 21+1+2 块全过。**边界如实说**：如果你说的是「增量同步状态栏 / 拉取结果报本次无新增」而不是导入预览，那是另一条链（`cloudSweepRecRows` 的 recSeen 幂等过滤与 `_lastPollIso` 游标、以及【150】恢复待固化屏障残留），本轮核查过：recSeen 只在本地已有该 rid 且服务端时间未变时跳过、游标有未来时间 cap 与 1970 全扫兜底、未发现确凿漏单；若仍复现，请给 F12 体检输出按现象查，不把两条链混为一谈。云端已有的旧数据 / 已固化的基线不会被本版重排。构建戳 p72 → p73，版本号 v61.25 → v61.26，两端对齐；draw.html / supabase.js / xlsx.bundle.js 零字节改动。\n' +
+    '【151】【v61.25 · 增量导入成功但新增局「全是乱序或者错的」：rec_ 行字典序真 bug】用户反馈「经常增量导入成功 但是增量全是乱序或者错的」。**真跑产品函数复现，不是猜**：susu 同批导入用 `_impBuildRows` 生成 rec_ 行，旧版 `_impGenRid(i)` = `Date.now().toString(36) + 5位随机串 + 下划线 + i` —— 同一毫秒生成的同批 rid，字典序由**随机串**主导；而 `cloudSweepRecRows` 按 `.order(id, ascending)` 分页拉取，`mergeRemoteRecRows` 按 rows 顺序 `P.history.push(rec)`。构造 18 条按 id 排序真跑：5 个随机种子逆序对 51~88，文件行序被彻底打乱；真浏览器改前对照 5500 局 + 18 条新增，尾 18 条逆序对 55~59，`history.slice(-8)` 近 8 局预测窗口取成 5515,5502,5514… 而不是正确的 5511..5518。**这就是「乱序」和「错的」同一个根**：时间序显示层靠 `_chronoView`（用 `_insSeq` + 时段）还能排回来，但物理数组被随机化后，近 N 局预测窗口、模式检测、统计、导出行序、后续导入锚定的物理末尾全部按错顺序消费，全量上传固化 main 后这个乱序会永久写进云端基线、其它端一起错。**修法（只改 susu 一处 rid 生成）**：把固定宽度行序号放在随机串之前 —— `Date.now().toString(36) + 下划线 + 五位序号 + 5位随机`，同批 id 字典序 = 文件行序，不同批次仍由毫秒前缀定序，随机串只保唯一性；用 slice(-5) 而非 padStart，与项目老内核降级口径一致。不改云同步协议、不改主系统、不改锚定/判重/预测口径、不改数据结构；`_insSeq`（maxSeq+i+1）与 `_ua`（now+i）本来就按文件序，与新 id 序天然对齐。**验证**：18/50/120/1000 条四档、5 个种子零逆序；真跑产品 `mergeRemoteRecRows` 合并 18 条后 `P.history` 尾 18 条 `_insSeq` 严格递增、近 8 局窗口正确、`_chronoView` 时间序与物理序逐位一致；真 Chromium PC 1440×900 + Mobile 390×844@3x **24/24**（含改前备份对照：逆序对 55/59、预测窗口错序）；【151】常驻专项、当前基线门禁与【140】~【150】全套、语法 21+1 块全过。**边界如实说**：只对新导入批次生效，云端已有的旧格式 rec_ 行 / 已固化的乱序 main 不会自动重排 —— 若之前已经把乱序数组全量上传过，需点一次「☁️ 全量上传（管理员）」前先核对时间序，或在主系统按时间序重新导出再走覆盖导入；本版不擅自重排历史数据。另：锚定「多处命中取最后一处」是【84】用户定版规则，预览已有 K 处行号警示，若某次新增区恰好又出现末 10 局连续片段会被当锚点（已知边界，非本轮改动），核对预览行号即可识别；改锚长会把局部导出变成导不了，按上轮真跑对照维持不动。构建戳 p71 → p72，版本号 v61.24 → v61.25，两端对齐；index 业务归一后逐字一致，draw.html / supabase.js / xlsx.bundle.js 零字节改动。\n' +
     '【150】【v61.24 · 用户实拍「日志回滚到5651 又自动恢复5667局，备份也恢复失败」：回滚/恢复与自动同步之间缺权威状态机】四张截图串起一条完整链路：上传成功「已增量上传 38 条（均为历史待传 38 条：还原/补传/收敛残留）当前共 5667 局」、操作日志两份 5651 局快照、云端备份面板「正在固化云端基线（第3次，5667局）…」、恢复成功「共 5667 条记录…（清理残留增量行 38 条）另保留备份后新录的 24 局（已重新排队上传）」。**逐条回原文查出 6 个确凿缺陷，根是同一个：回滚/恢复只改本地，云端 main 仍是旧的权威快照。**① **快照回滚 epoch 回退**：restoreSnapshotObject 写 `P._syncEpoch = d._syncEpoch||0`，回滚到 5651 局那份快照时epoch 退回 36；云端 main 5667 局带 `_fullBaseline` 标记且 5667>=5651，cloudLoad 的 `_blMarkOk` 判据直接采纳云端覆盖本地 —— 这就是「回滚到 5651 又自动恢复 5667」，与网络、判重、导入无关。现 epoch 抬到 `max(快照, 本地, 云端已知)+1`，并新增 `_finalizeRollbackToCloud` 把回滚结果写成新的权威 main（复用【95】：`cloudSave(true,true,true)` 跳过会触发 cloudLoad 的纪元预检、跳过上传前合并云端旧局），事务屏障 + 恢复待固化屏障让 20 秒轮询 / 5 分钟对账 / 增量合并期间让路；成功提示写明「其他设备刷新后会对齐」，失败不谎报、保持暂停并给出「全量上传」或 abandonRestoreCloudWrite() 出口。② **回滚把全历史标脏成 5651 条 restore 待传**：5 秒自动增量上传把整批推成 rec_ 行，撞大批量闸门 / 反复回流，正是「已增量上传 38 条：还原/补传/收敛残留」同源。回滚是权威覆盖，改为 markAllClean()。③ **云端备份恢复固化成功后只清 _dirtyLocal、没清 _dirtyRids 队列**：整批 rid 下一轮又推成 rec_ 行、归零再清理（实拍「清理残留增量行 38 条」），其它设备拉到就变回旧局数。成功分支补 markAllClean() 并回填 _cloudMainEpoch。④ **固化重试期间本地没冻结**：mainData.history 直接引用 P.history，_flushAlive 只判 _flushDone/cancelled/seq；重试窗口数分钟内若自动拉取把 5667 局灌回同一数组，重试写进云端 main 的就是被污染后的数据 ——「正在固化云端基线（第3次，5667局）」正是这条。现 mainData.history 冻结成 slice、_flushAlive 加长度判据、flushCloud 开头校验长度变化即停手且零写回、给明确提示；_flushDelays 去掉 300000 无限档，6 次到顶停止并给出口。⑤ **本地自动备份恢复同类缺陷**：_restoreLocalBackupDo 同样回退 epoch 且只改本地不写云端，现与操作日志回滚同口径权威化（两处快照回滚入口 + W2 快照回滚全部接上固化）。⑥ **确认框没说清最终局数**：用户按 5651 局备份点恢复，结果弹窗写「共 5667 条 + 另保留 24 局」，以为恢复失败。现写明「最终局数不一定等于目标备份局数…结果可能是目标备份+保留局…请勿因为数字不等于目标局数就重复点恢复」，零新增云端请求。**零改动**：cloudSave 主链 / 增量上传协议 / resetCloudIncrRows / 判重口径 / 导入锚定 / 预测算法与权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 数据结构 / 三端其它文件。**验证**：【150】常驻专项 37/37（含改前备份对照：epoch=36、脏队列 5651 条、_blMarkOk 复现）、真浏览器 PC+Mobile、当前基线门禁与【140】~【148】全套、语法 21+1 块；受影响的两套旧卷子按书面例外升级（文案语义不放宽、退避上限新增断言），其余红断言仍是旧迭代线基线（写死 v52.0/p50/v50.40-board24/v53.27 回滚点），非本轮回归。构建戳 p70 → p71，版本号 v61.23 → v61.24，两端对齐。**边界如实说**：固化仍要写一份约 9MB 的 jsonb main，弱网 / Supabase 服务端 statement_timeout 下会重试；本版给出 6 次上限、明确出口与「本机数据未损坏」提示，不会静默写错数据，但没让慢网变快。真机 GPU / iOS 惯性 / 弱网并发 / 多设备混版仍不在 headless 覆盖范围。\n' +
     '【149】【v61.23 · 版本回滚「经常失败 / 成功后又变回滚前」：大文件真 bug 修复】用户反馈「日志我每次回滚经常回滚失败，哪怕回滚成功后也会自动变成回滚前的状态」。**公网实测定根因**（2026-12-18 查该仓库）：线上 index.html 已 **2,483,919 字节（约 2.37 MB）**，GitHub Contents API 对 >1MB 文件返回 encoding 为 none、content 为空串（只给 sha 与 download_url，内容必须走 Git Data API / raw）。而旧版回滚第 3 步直接把 `old.content` 塞进 PUT —— **PUT 的 content 是空串**：要么 422 / 409 报「回滚失败」，要么把线上写成空文件，这就是「经常回滚失败」的真身，与判重、同步、导入、预测都无关。**修法（三级取内容 + 空内容防线）**：① Contents API 有 base64 时直接用；② 大文件走 `GET /git/blobs/{old.sha}`（contents 返回的 sha 即 blob sha）；③ 仍拿不到则 fetch 该 commit 时刻的 `download_url` / raw 文件，按发布同口径 Uint8Array 分块 + btoa 编码；④ **解码字节数与 old.size 偏差 >64 字节一律中止**，绝不 PUT 空内容或半截文件，失败文案写明「线上文件未被改动」。**另修三处失败放大器**：cur sha 的 GET 补 `ref=branch` + 缓存破坏参数 + `.ok`/401/`sha` 存在性校验（旧版裸 `.json()`，token 过期或 CDN 旧 sha 直接让 PUT 失败）；PUT 补 3 次重试，409 sha 冲突时重取 cur.sha 再试（发布路径早有此机制，回滚漏了）；错误文案区分 401/409 给出可操作指引。**「成功又变回滚前」的两个真实来源，如实写进弹窗**：回滚本身产生一条 `rollback to XXX` 提交且 path 同为 index.html，会排到历史列表**第 1 位**，旧提示「选最新的序号回来即可」是错的——选 1 = 回滚后的旧版（没变化），要回到回滚前得选 **2**；现给回滚提交加 `[回滚提交]` 标注并改正文案。另外回滚只覆盖线上 index.html、本机页面仍是新版、susu.html / draw.html 不动，Pages 有 1~2 分钟缓存，这期间反复刷新看到的仍是旧缓存不是失败；此时若点「▲ 发布到GitHub」会把本机新版推回去，观感就是「自动变回滚前」，弹窗明确提示勿点。**零改动**：发布链路、云同步协议、导入锚定、判重、备份/恢复、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、数据结构；susu.html 仅版本号对齐，draw.html / supabase.js / xlsx.bundle.js 零字节改动。**验证**：真 Chromium 端到端 13/13 —— 构造线上 2.37MB 文件（Contents 返回空内容、Blob API 404、raw 回退）、真点「版本回滚」走完整确认链，实测 PUT content 3,311,892 base64 字符（=2,483,919 字节）、首次 409 后重取 sha 重试成功、内容不完整时零 PUT 且明确报「线上文件未被改动」；【149】常驻专项 28/28、当前基线门禁与【140】~【148】全套、语法 21+1 块全过。**边界如实说**：真浏览器验收用构造响应拦截了 GitHub API / raw，真实推送没测；raw.githubusercontent.com 不可达时已改为明确报错并提示「用发布把本机旧版推上去代替回滚」，不会静默写空文件；回滚仍只针对 index.html 一个文件，不回滚其它页面。构建戳 p69 → p70，版本号 v61.22 → v61.23，两端对齐。\n' +
     '【148】【v61.22 · 继续修 bug：susu 导入时段推算与主系统口径漂移（真 bug） + 存量回归收敛】用户要求「修复bug」。回上一轮登记的三类存量问题逐条查，结果**查出一条此前没人报、但正在造成重复局的真产品 bug**：【145】给主系统 getTimeSlotAfterLast 加了「末局非对齐 → 沿用数据集自身 +30 秒节奏」的自适应分支，但素素页的独立实现 _impGetTimeSlotAfterLast 没跟上，仍一律走 _impSlotFromAligned 严格对齐。真跑复现（末局 12月18日 10:27:30-10:57:30）：index 给 10:58:00-11:28:00，susu 给 10:30:00-11:00:00——**倒退 27 分钟且与末局重叠**，同一批局在两端生成两套时段身份键，正是【I1】/【141】反复出现的「susu 导入后重复局」同类根因；用户这份历史恰好就是漂移口径，必然踩中。**修法（等价移植，不放宽）**：susu 新增 _impBreakSeconds=30 与 _impSlotIsAligned（与 index _slotIsAligned / gameBreakSeconds 逐字同口径），_impGetTimeSlotAfterLast 在末局非对齐时走「末局结束 + 局间休息」起算、之后按 (局时长+休息) 推进、用 _impGetTimeSlot(d,false) 保留秒；对齐数据集仍走 _impSlotFromAligned 严格口径，【I1】防重复局的收敛不变。真跑四组数据集（漂移/对齐 × 30/60 分钟局）五个顺延位两端逐位一致；susu 其余六个时段函数逐字未动。**顺带把上一轮登记的存量回归债收干净（全是测试基建过期，非产品 bug）**：_sync_watchdog_test 3 红（写死 ALGO_VER v50.40-board24、期望 online 而产品【132】定版 degraded）→ 31/31；_shared_core_test 2 红（同上 + _draw_contract 的 DRAW_BUILD 追 index 戳）→ 31/31；_import_parity_99_test 缺【145】新增 _slotIsAligned 与 gameBreakSeconds 桩直接崩溃 → 14/14；_draw_contract 改为「DRAW_BUILD 与独立业务基准 draw-baseline.html 同版」，门禁块可逆 + CSS/JS/snippet 逐字比对仍锁死 draw 业务零改动，如实承认 v61 线三端构建戳解耦是既定设计。所有断言改为从 _version_contract.js 动态取值或与改前备份比对，**没删、没放宽任何产品断言**。**零改动**：index 业务代码、判重口径、导入锚定、预测算法/权重/ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、数据结构、draw.html / supabase.js / xlsx.bundle.js。**验证**：【148】常驻专项 22/22（含改前备份对照证明不是空测）、真浏览器 PC+Mobile、当前基线门禁与【140】~【147】全套、语法 21+1+2 块。构建戳 p68 → p69，版本号 v61.21 → v61.22，两端对齐。**边界如实说**：这是按末局节奏自适应的口径收敛，不是全局改回「每局+30秒」；真机 GPU / iOS 惯性触摸 / 弱网并发 / 多设备混版 / 真实 Supabase 往返仍不在 headless 覆盖范围。\n' +
@@ -2784,9 +2880,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.24，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.32，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.24 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.32 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2831,7 +2927,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.24 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.32 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -12062,6 +12158,10 @@ class Predictor {
     // v26.2：异步分批重建predHistory，快速模式跳过相似盘匹配，每批50条
     rebuildHistoryAsync(onProgress, onDone) {
         if (!this._rebuildPending || !this._rebuildHist) { if (onDone) onDone(); return; }
+        /* 【155】启动期重建代次：_abortRebuildPending() 会把 seq +1 并清标记，
+           本轮已排队的 _scheduleNext / requestIdleCallback 回调据此直接 return，
+           绝不让「用旧启动快照重建出来的结果」迟到覆盖刚采纳的云端权威基线。 */
+        var _mySeq = window._rebuildAbortSeq || 0;
         var hist = this._rebuildHist;
         var rebuildP = new Predictor();
         rebuildP._fastRebuild = true; // 开启快速模式：跳过O(n²)相似盘匹配
@@ -12087,10 +12187,17 @@ class Predictor {
             try { if (typeof _popupGuardOpen === 'function' && _popupGuardOpen()) return true; } catch(e) {}
             try { if (typeof _v49IsScrolling === 'function' && _v49IsScrolling()) return true; } catch(e) {}
             try { if (window.__v49UserAction) return true; } catch(e) {}
-            try { if (typeof _cloudPullRunning !== 'undefined' && _cloudPullRunning) return true; } catch(e) {}
+            /* 【155】P0 死锁：cloudLoad 持有 _cloudPullRunning 锁时调 _acceptFullBaseline /
+               _cloudLoadBody，而这两处又 await 本重建完成；旧版这里无条件让路 →
+               重建永不推进 → onDone 永不调用 → cloudLoad 的 Promise 永不 resolve →
+               .finally() 不执行 → 拉取锁永久卡住，之后所有同步被「已有拉取进行中」挡死。
+               _awaitRebuildSafely 主动等重建时置豁免，其余场景的让路语义逐字不变。 */
+            try { if (typeof _cloudPullRunning !== 'undefined' && _cloudPullRunning &&
+                       !window._rebuildIgnorePullLock) return true; } catch(e) {}
             return false;
         }
         function _scheduleNext() {
+            if ((window._rebuildAbortSeq || 0) !== _mySeq || !self._rebuildPending) return;
             if (Date.now() - _wallStart > REBUILD_MAX_WALL_MS) {
                 /* 超时只暂停：不写回、不落完整态标记、_rebuildPending 保留，
                    下次打开从头重跑（幂等、零数据风险）。 */
@@ -12116,6 +12223,7 @@ class Predictor {
             }
         }
         function processBatch() {
+            if ((window._rebuildAbortSeq || 0) !== _mySeq || !self._rebuildPending) return;
             var end = Math.min(idx + batchSize, hist.length);
             for (; idx < end; idx++) {
                 var h = hist[idx];
@@ -13989,8 +14097,8 @@ var _lastCloudSaveTime = 0;
 var _pendingCloudSave = false;
 var _cloudThrottleTimer = null;
 var _cloudSaveRetryCount = 0;
-var CLOUD_MAX_RETRY = 8; // 上传最大重试次数
-var CLOUD_PULL_MAX_RETRY = 5; // v31.4：拉取最大自动重试次数
+var CLOUD_MAX_RETRY = 4; // 上传最大重试次数（【158】免费项目降载：8→4，quiet 档另短路）
+var CLOUD_PULL_MAX_RETRY = 3; // v31.4：拉取最大自动重试次数（【158】5→3，quiet 档另短路）
 var _cloudPullRetryCount = 0; // v31.4：拉取重试计数
 var _networkRetryTimer = null; // v31.4：网络恢复后自动重试拉取的定时器
 // v36.1：首次启动保护——打开系统后首次云端拉取完成前，只拉取、不自动上传，
@@ -14936,8 +15044,27 @@ var _cloudFetchWithTimeout = function(url, opts) {
             if (!s) return;
             var ms = Date.now() - t0;
             s.rtt.push(ms); if (s.rtt.length > 8) s.rtt.shift();
-            if (ok) { s.ok++; s.consecutiveFail = 0; s.lastErr = ''; }
-            else { s.fail++; s.consecutiveFail++; s.lastErr = (err && err.message) ? err.message : String(err || ''); }
+            if (ok) {
+              s.ok++;
+              /* 【158】服务端恢复：任何一次主动请求成功都立刻解除安静窗，并标记需要补拉。 */
+              if (s.consecutiveFail > 0 || Date.now() < (window._ioQuietUntil || 0)) {
+                try { if (typeof window._ioOnSuccess === 'function') window._ioOnSuccess(); } catch(e2) {}
+              }
+              s.consecutiveFail = 0; s.lastErr = '';
+            }
+            else { s.fail++; s.consecutiveFail++; s.lastErr = (err && err.message) ? err.message : String(err || '');
+              /* 【158】网关层故障（522 / 525 / 503 / 57014）与连续失败一并进入安静档，
+                 不再让 20 秒轮询 + 递归重试链把挂掉的免费实例继续打满。 */
+              try {
+                var _em = s.lastErr;
+                if (/HTTP 5(22|25|03)|57014|statement timeout|Failed to fetch|Load failed/i.test(_em))
+                  window._ioStat.gatewayErr++;
+                if (s.consecutiveFail >= _IO_QUIET_FAILS) {
+                  window._ioQuietUntil = Date.now() + _IO_QUIET_MS;
+                  window._ioStat.quietEnter++;
+                }
+              } catch(e2) {}
+            }
         } catch (e) {}
     }
     /* 【97】老内核 / 部分移动定制浏览器没有 AbortController（铁通宽带用户常用
@@ -15032,11 +15159,17 @@ if (!supabaseClient) {
                 // v36.1：打开系统后延迟5秒再自动拉取——避免打开瞬间立即发请求，
                 // 让页面先渲染、本地数据先加载完，5秒后再静默拉取云端最新。
                 // 本次启动只拉取、不上传；等拉取完成后才恢复"录入停手5秒自动上传"。
+                /* 【154】启动状态栏也用统一状态视图，不再只说单条暂停提示 */
+                var _hsBoot = (typeof _syncHoldState === 'function') ? _syncHoldState() : null;
                 updateCloudStatus('online', (!_autoSyncEnabled || window._autoSyncHold)
-                    ? '⏳ 已进入系统，但同步暂停保护仍在（覆盖导入/清空后跨刷新保留）；点「↻ 拉取最新」可查看云端与本机局数并选择是否恢复…'
+                    ? ('⏳ 已进入系统，但同步暂停保护仍在（覆盖导入/清空后跨刷新保留）；' +
+                       (_hsBoot ? _hsBoot.exits.join('；') : '点「↻ 拉取最新」可查看云端与本机局数并选择是否恢复') + '…')
                     : '⏳ 已进入系统，5秒后自动拉取云端最新（本次只拉取、不上传）…');
                 setTimeout(function() {
                     if (!supabaseClient || _testMode) { _firstCloudSyncDone = true; return; }
+                    /* 【153】刷新后若残留待固化屏障，先只读核对 / 自动补写，
+                       再走原来的首次全量扫拉取；不再让 cloudLoad 静默空转。 */
+                    var _boot = function () {
                     updateCloudStatus('syncing', '正在从云端拉取最新数据（仅拉取，暂不上传）…');
                     /* 【79】15 秒硬看门狗：不再让用户对着「同步中...」干等好几分钟，
                        也不让录入的新局因为首拉取没结束而永远传不上去。 */
@@ -15073,6 +15206,14 @@ if (!supabaseClient) {
                             }, 1000);
                         }
                     });
+                    };
+                    if (typeof window._resumeRestoreCloudHold === 'function') {
+                        try {
+                            Promise.resolve(window._resumeRestoreCloudHold()).then(_boot, _boot);
+                            return;
+                        } catch (e) {}
+                    }
+                    _boot();
                 }, 5000);
             }
             // v46.0：轻量轮询——增量行30秒一次（只拉 rec_ 增量行，通常<1KB）；
@@ -15081,6 +15222,10 @@ if (!supabaseClient) {
             if (_autoSyncTimer) { clearInterval(_autoSyncTimer); _autoSyncTimer = null; }
             if (!_testMode) {
                 _autoPullTimer = setInterval(async function() {
+                    /* 【158】档位判定放在所有 return 之前：每轮都推进计数，不受既有闸门影响。
+                       异常/老内核一律返回 active + true，绝不因降载代码静默停同步。 */
+                    var _ioM = (typeof window._ioMode === 'function') ? window._ioMode() : 'active';
+                    var _ioHeavy = (typeof window._ioHeavyTick === 'function') ? window._ioHeavyTick() : true;
                     /* 【95】事务期间整轮跳过（管理员基线检测 / 5 分钟对账 / 增量轮询）。 */
                     if (typeof window._fullUploadTxActive === 'function' && window._fullUploadTxActive()) return;
                     /* 【97】连续 3 次请求失败 → 隔一轮再拉（等效 40 秒），
@@ -15093,16 +15238,31 @@ if (!supabaseClient) {
                     // v50.35：弹窗打开期间跳过本轮，下一轮（20 秒后）自动恢复，不丢数据。
                     if (window._bgPaused && _bgPaused()) return;   // v51.0：后台休眠
                     if (window._popupGuardOpen && _popupGuardOpen()) return;
+                    /* 【158】quiet 档：每 15 轮（5 分钟）只发一次轻量 main 探测，
+                       不跑全量扫 / 对账 / 心跳写 / 重试链。探测成功立刻补一轮增量同步。 */
+                    if (_ioM === 'quiet') {
+                        if (_ioHeavy) {
+                            try { await autoAcceptAdminBaseline(); } catch(e) {}
+                            if (window._netStat && window._netStat.consecutiveFail === 0) {
+                                if (typeof window._ioOnSuccess === 'function') window._ioOnSuccess();
+                            }
+                        }
+                        return;
+                    }
                     // ===== v49.5 ④: 管理员全量上传 → 其他端 20 秒内自动全部覆盖 =====
                     // 放在所有「本地忙碌/同步中」跳过判断之前，保证不会被录入手忙漏掉。
+                    // 【158】active / idle 两档仍每 20 秒跑这一条轻量读，功能不降。
                     if (await autoAcceptAdminBaseline()) return;
+                    /* 【158】idle 档重活降频；管理员基线感知已在上面照常跑完。 */
+                    if (!_ioHeavy) return;
                     if (Date.now() - _lastLocalChange < 30000) return;
                     if (!supabaseClient || !cloudOnline || _testMode) return;
                     if (_cloudSaving || _syncIncrRunning) return;
                     if (!_autoSyncEnabled) return; // v38.2: 覆盖导入后禁止自动拉取合并
                     var _now = Date.now();
                     // v46.6: 每5分钟做一次全量对账（不依赖时间游标，根治时钟偏差漏单/各端局数不一致）
-                    if (!_pollIncrRunning && _now - (window._lastReconcile || 0) > 5 * 60000) {
+                    var _ioReconcileMs = (typeof window._ioReconcileMs === 'function') ? window._ioReconcileMs() : 5 * 60000;
+                    if (!_pollIncrRunning && _now - (window._lastReconcile || 0) > _ioReconcileMs) {
                         window._lastReconcile = _now;
                         /* 【101】每 5 分钟一次「按 id 全量扫 + 全量对账」兜底：
                            时间游标只用于 20 秒增量轮询，绝不能成为唯一入口。旧版这里
@@ -15226,8 +15386,9 @@ async function _acceptFullBaseline(d, silent, cloudHistLen, localHistLen, srvUa)
     try { _idbSaveProtected(d); } catch(e) {}
     try { P.safeLocalStorageSet(STORE_KEY, P._localSnapshot(d)); } catch(e) {}
     try { P.saveLocal(); } catch(e) {}
+    /* 【155】不再裸 await 启动期重建（与 _cloudPullRunning 锁互等会永久死锁） */
     if (P._rebuildPending) {
-        await new Promise(function(resolve){ P.rebuildHistoryAsync(null, resolve); });
+        await _awaitRebuildSafely();
     }
     try {
         var _rhc = document.getElementById('historyContainer');
@@ -15335,12 +15496,50 @@ async function autoAcceptAdminBaseline() {
         return false;
     } catch(e) { return false; }
 }
+/* 【155】P0：cloudLoad 持有拉取锁期间等启动期重建，必须有豁免 + 超时 + 作废三重保护。
+   旧版两处直接 `await new Promise(resolve => P.rebuildHistoryAsync(null, resolve))`，
+   而重建的 _rebuildShouldYield 见 _cloudPullRunning 就让路 → 永久死锁（详见上方注释）。
+   这里：① 置 _rebuildIgnorePullLock 让重建可推进；② 20 秒超时兜底，绝不让 cloudLoad 挂死；
+   ③ 超时后作废启动期重建（云端权威数据已 restoreFromData，旧本地启动快照无需再重建），
+      并靠代次让在途回调失效，杜绝迟到写回覆盖基线。数据/预测/权重口径一字不改。 */
+function _awaitRebuildSafely() {
+    if (!P._rebuildPending) return Promise.resolve();
+    var _p = new Promise(function(resolve){ try { P.rebuildHistoryAsync(null, resolve); } catch(e) { resolve(); } });
+    var _t = new Promise(function(resolve){ setTimeout(resolve, 20000); });
+    try { window._rebuildIgnorePullLock = true; } catch(e) {}
+    return Promise.race([_p, _t]).then(function(){
+        try { window._rebuildIgnorePullLock = false; } catch(e) {}
+        if (P._rebuildPending) {
+            try {
+                window._rebuildAbortSeq = (window._rebuildAbortSeq || 0) + 1;
+                P._rebuildPending = false; P._rebuildHist = null; P._rebuildModelWeights = null;
+                techLog('[155] 启动期重建等待超时，已作废旧快照重建（云端权威基线已恢复）');
+            } catch(e) {}
+        }
+    }, function(e){
+        try { window._rebuildIgnorePullLock = false; } catch(e2) {}
+    });
+}
+window._awaitRebuildSafely = _awaitRebuildSafely;
 var _cloudPullRunning = false;
 window._cloudPullSeq = window._cloudPullSeq || 0;
 async function cloudLoad(silent) {
     /* 【95】权威上传事务期间，本端任何拉取都让路（不排队、不刷屏）。 */
     if (typeof window._fullUploadTxActive === 'function' && window._fullUploadTxActive()) {
-        if (!silent) { try { updateCloudStatus('online', '⏳ 全量上传正在进行（云端基线固化中），拉取已暂缓；完成后自动恢复'); } catch(e) {} }
+        /* 【153】silent（启动首次拉取）也不能静默：调用方刚把状态栏写成
+           「正在从云端拉取最新数据…」，这里 bare return 后状态栏永远卡在假同步中，
+           .finally() 还会置 _firstCloudSyncDone 并清看门狗，看起来像已经拉过。
+           待固化屏障给明确原因与出口；短时全量上传事务仍保持原静默让路。 */
+        if (window._restoreCloudHold && window._restoreCloudHold.active) {
+            /* 【154】统一状态视图：把「被谁拦」和所有安全出口一次说清 */
+            var _hsBar = (typeof _syncHoldState === 'function') ? _syncHoldState() : null;
+            try { updateCloudStatus('online', '⏸ 云端基线待固化' +
+                    (_hsBar ? '（' + _hsBar.who.join(' + ') + '）' : '') +
+                    '，自动同步暂缓（本机数据未改动）：点「☁️ 全量上传（管理员）」固化后自动恢复，或控制台执行 abandonRestoreCloudWrite() 放弃固化' +
+                    (_hsBar && _hsBar.autoResume ? '；另有自动恢复路径' : '')); } catch(e) {}
+        } else if (!silent) {
+            try { updateCloudStatus('online', '⏳ 全量上传正在进行（云端基线固化中），拉取已暂缓；完成后自动恢复'); } catch(e) {}
+        }
         return false;
     }
     if (_cloudPullRunning) { techLog('[云端拉取] 已有拉取进行中，跳过本次触发'); return false; }
@@ -15403,8 +15602,35 @@ async function _cloudLoadBody(silent) {
                     return false;
                 }
             } else {
-                if (!silent) updateCloudStatus('online', '⚠️ 覆盖导入后，请先点「☁️ 上传云端」再拉取，避免旧数据冲掉新导入的数据');
-                return false;
+                /* 【154】_staleHoldVerdict 的「本机 <100 局」是【147】按 6 局实拍定的冗余保险，
+                   但它把 100~2700 局这一段「云端明显更完整且纪元更新」的中间态全排除了：
+                   唯一解除路径仍是 cloudSave 成功 = 把本机推成权威、可能抹掉云端。
+                   这里不自动放行任何路径，只在【手动拉取】时给一次显式确认出口：
+                   写明两端局数与纪元，用户点确定才 _clearImportHold() 并继续采纳云端。 */
+                var _hn2 = (P.history || []).length;
+                var _cloudMore = _hold.cloudLen >= 100 && _hold.cloudLen > _hn2 &&
+                    (_hold.cloudEpoch > _hold.localEpoch || !!(data && data.data && data.data._fullBaseline));
+                if (!silent && _cloudMore) {
+                    var _okMore = await appConfirmAsync(
+                        '同步暂停保护仍在（覆盖导入 / 清空后跨刷新保留），但云端权威快照有 ' + _hold.cloudLen +
+                        ' 局、纪元 ' + _hold.cloudEpoch + '，本机只有 ' + _hn2 + ' 局、纪元 ' + _hold.localEpoch + '。\n\n' +
+                        '点「确定」＝解除暂停并拉取云端 ' + _hold.cloudLen + ' 局；本机独有的局按既有保护最多保留 100 局并重新排队上传。\n' +
+                        '点「取消」＝保持现状，不改动任何数据；若确实要用本机数据覆盖云端，请按原流程点「☁️ 全量上传（管理员）」。',
+                        { title: '同步暂停保护 · 云端更完整', okText: '拉取云端 ' + _hold.cloudLen + ' 局' });
+                    if (!_okMore) {
+                        var _hsCancel = (typeof _syncHoldState === 'function') ? _syncHoldState() : null;
+                        updateCloudStatus('online', '⏸ 已保持同步暂停，未改动任何数据；' +
+                            (_hsCancel ? _hsCancel.exits.join('；') : '需要恢复时再点「↻ 拉取最新」'));
+                        return false;
+                    }
+                    _clearImportHold();
+                    techLog('[154] 用户确认云端更完整，解除暂停并继续采纳云端权威快照');
+                } else {
+                    var _hsElse = (typeof _syncHoldState === 'function') ? _syncHoldState() : null;
+                    if (!silent) updateCloudStatus('online', '⚠️ 覆盖导入后，请先点「☁️ 上传云端」再拉取，避免旧数据冲掉新导入的数据' +
+                        (_hsElse ? '；' + _hsElse.exits.join('；') : ''));
+                    return false;
+                }
             }
         }
         /* 【102】main 快照里的 rid 本身就是「已同步」，对账不许再当从未上传。 */
@@ -15426,7 +15652,8 @@ async function _cloudLoadBody(silent) {
                                 msg.indexOf('aborted') >= 0 || msg.indexOf('timeout') >= 0 ||
                                 msg.indexOf('超时') >= 0 || msg.indexOf('网络') >= 0 ||
                                 msg.indexOf('Load failed') >= 0 || msg.indexOf('network') >= 0);
-                if (_isNetErr && _cloudPullRetryCount < CLOUD_PULL_MAX_RETRY) {
+                if (_isNetErr && _cloudPullRetryCount < CLOUD_PULL_MAX_RETRY &&
+                    !(typeof window._ioMode === 'function' && window._ioMode() === 'quiet')) {
                     _cloudPullRetryCount++;
                     var _delay = 1500 * _cloudPullRetryCount;
                     updateCloudStatus('syncing', '📶 网络不稳定，' + (_delay/1000) + '秒后自动重试（第' + _cloudPullRetryCount + '/' + CLOUD_PULL_MAX_RETRY + '次）...');
@@ -15662,7 +15889,7 @@ async function _cloudLoadBody(silent) {
             }
             // v26.1：云端数据predHistory被截断时异步重建
             if (P._rebuildPending) {
-                await new Promise(function(resolve){ P.rebuildHistoryAsync(null, resolve); });
+                await _awaitRebuildSafely();
                 renderAll();
                 // v36.1：拉取后本地重建predHistory只写本地，不触发上传（这不是用户新数据）
                 try { P.saveLocal(); } catch(e) {}
@@ -15697,7 +15924,8 @@ async function _cloudLoadBody(silent) {
                           _emsg.indexOf('aborted') >= 0 || _emsg.indexOf('timeout') >= 0 ||
                           _emsg.indexOf('超时') >= 0 || _emsg.indexOf('网络') >= 0 ||
                           _emsg.indexOf('Load failed') >= 0 || _emsg.indexOf('network') >= 0);
-        if (_isNetErr2 && _cloudPullRetryCount < CLOUD_PULL_MAX_RETRY) {
+        if (_isNetErr2 && _cloudPullRetryCount < CLOUD_PULL_MAX_RETRY &&
+            !(typeof window._ioMode === 'function' && window._ioMode() === 'quiet')) {
             _cloudPullRetryCount++;
             var _delay2 = 1500 * _cloudPullRetryCount;
             updateCloudStatus('syncing', '📶 网络异常，' + (_delay2/1000) + '秒后自动重试（第' + _cloudPullRetryCount + '/' + CLOUD_PULL_MAX_RETRY + '次）...');
@@ -17517,6 +17745,8 @@ window.syncDiagnostics = function() {
         拉取定时器在跑: !!_autoPullTimer,
         距上次自动拉取完成秒: window._autoPullLastOkAt ? Math.round((Date.now() - window._autoPullLastOkAt) / 1000) : null,
         增量游标: _lastPollIso || '(无)',
+        /* 【154】4 套屏障聚合成一份可读视图：被谁拦、为什么、有哪些安全出口 */
+        屏障状态: (typeof _syncHoldState === 'function') ? _syncHoldState() : null,
         游标是否被判为未来已回退: !!(window._pollCursorReset),
         上次上传时间: cloudLastSync ? cloudLastSync.toLocaleString() : null,
         当前状态: dirtyCount === 0 ? '正常态：无待传数据（不是拦截）' : ('有 ' + dirtyCount + ' 条待传'),
@@ -18421,7 +18651,11 @@ try {
 } catch(e) {}
 function _endRestoreCloudHold() {
     try {
-        if (window._restoreCloudHold) window._restoreCloudHold.active = false;
+        if (window._restoreCloudHold) {
+            window._restoreCloudHold.active = false;
+            /* 【153】刷新残留标记一并归零，避免 _resumeRestoreCloudHold 被重复触发 */
+            window._restoreCloudHold.pendingAfterReload = false;
+        }
         localStorage.removeItem('restoreCloudHoldPending');
     } catch(e) {}
 }
@@ -18435,6 +18669,88 @@ window._beginRestoreCloudHold = function (len) {
     } catch(e) {}
 };
 window._endRestoreCloudHold = _endRestoreCloudHold;
+/* 【153】刷新后残留的「恢复 / 回滚待固化屏障」自动收敛。
+   旧版只在 localStorage 里留 restoreCloudHoldPending，刷新后 active=true，
+   却没有任何自动收敛路径：启动 5 秒的 cloudLoad(true) 被 _fullUploadTxActive()
+   静默 return，状态栏还停在 setTimeout 刚写的「正在从云端拉取最新数据…」，
+   .finally() 又置 _firstCloudSyncDone=true 并清掉看门狗（看起来像拉过了）；
+   20 秒轮询整轮 return，手动「↻ 拉取最新」按钮同样被屏障挡成「稍候」。
+   表现就是「第一次打开不会自动拉取了，得手动」。
+   这里只读核对一次云端 main：① 云端已写成同一份（或更新的）权威基线 →
+   零写回解除屏障，启动拉取照常跑；② 云端仍是旧基线 → 绝不擅自把本机数据
+   推成权威快照（【95】/【106】保护一字不动），改为挂【154】只读收敛看门狗，
+   待别端固化后自动解除屏障并补做一次首次拉取。 */
+/* 【153】待固化屏障的只读收敛看门狗：每 20 秒查一次云端 main 的局数/纪元，
+   最多 15 次（5 分钟）。只在云端已写成权威基线时零写回解除屏障并补一次拉取；
+   绝不上传、绝不改本机数据。与 20 秒轮询互不干扰（屏障解除后轮询自然恢复）。 */
+function _resumeRestoreHoldWatch(lastCloudLen, lastLocalEpoch) {
+    if (window._resumeRestoreHoldWatchTimer) return;
+    var _tries = 0;
+    window._resumeRestoreHoldWatchTimer = setInterval(function () {
+        var h = window._restoreCloudHold;
+        if (!h || !h.active || !supabaseClient || _testMode || ++_tries > 15) {
+            try { clearInterval(window._resumeRestoreHoldWatchTimer); } catch (e) {}
+            window._resumeRestoreHoldWatchTimer = 0;
+            return;
+        }
+        supabaseClient.from(CLOUD_TABLE).select('data,updated_at')
+            .eq('id', CLOUD_ROW_ID).maybeSingle().then(function (res) {
+                var d = res && res.data && res.data.data;
+                var cl = (d && Array.isArray(d.history)) ? d.history.length : 0;
+                var ce = (d && d._syncEpoch) || 0;
+                var le = (typeof P !== 'undefined' && P) ? (P._syncEpoch || 0) : 0;
+                if (cl > 0 && cl >= (h.baselineLen || 0) && ce >= le) {
+                    _endRestoreCloudHold();
+                    try { clearInterval(window._resumeRestoreHoldWatchTimer); } catch (e) {}
+                    window._resumeRestoreHoldWatchTimer = 0;
+                    try { updateCloudStatus('online', '✅ 云端基线已固化（' + cl + ' 局），自动同步已恢复，正在拉取最新…'); } catch (e) {}
+                    try { techLog('[153] 只读核对命中，固化屏障自动解除，补做首次拉取'); } catch (e) {}
+                    setTimeout(function () { try { cloudLoad(true); } catch (e) {} }, 300);
+                }
+            }).catch(function () {});
+    }, 20000);
+}
+window._resumeRestoreCloudHold = function () {
+    var h = window._restoreCloudHold;
+    if (!h || !h.active || !h.pendingAfterReload || window._resumeRestoreHoldTried)
+        return Promise.resolve(false);
+    window._resumeRestoreHoldTried = true;
+    if (!supabaseClient || _testMode) return Promise.resolve(false);
+    return supabaseClient.from(CLOUD_TABLE).select('data,updated_at')
+        .eq('id', CLOUD_ROW_ID).maybeSingle().then(function (res) {
+            var d = res && res.data && res.data.data;
+            var cloudLen = (d && Array.isArray(d.history)) ? d.history.length : 0;
+            var cloudEpoch = (d && d._syncEpoch) || 0;
+            var localEpoch = (typeof P !== 'undefined' && P) ? (P._syncEpoch || 0) : 0;
+            var localLen = (typeof P !== 'undefined' && P && P.history) ? P.history.length : 0;
+            if (cloudLen > 0 && cloudLen >= (h.baselineLen || 0) && cloudEpoch >= localEpoch) {
+                _endRestoreCloudHold();
+                try { updateCloudStatus('online', '✅ 上次恢复/回滚的云端基线已固化（' + cloudLen +
+                        ' 局），自动同步已恢复，正在拉取最新…'); } catch (e) {}
+                try { techLog('[153] 刷新后残留固化屏障已自动解除：云端 ' + cloudLen +
+                        ' 局 / epoch ' + cloudEpoch + '，首次拉取继续'); } catch (e) {}
+                return true;
+            }
+            /* 云端仍是旧基线：绝不擅自把本机数据推成 9MB 权威快照（【95】/【106】
+               保护原样不动）。给可见原因 + 出口，并挂一个【只读】后台核对：
+               你在别的端点「☁️ 全量上传」把基线固化后，本端自动解除屏障并补拉取，
+               不再需要回来手动点一次。零写回、零新增云端上传。 */
+            try { updateCloudStatus('online', '⏸ 云端基线待固化（云端 ' + cloudLen + ' 局 / 本机 ' +
+                    localLen + ' 局），自动同步暂缓：点「☁️ 全量上传（管理员）」固化后自动恢复，' +
+                    '或控制台执行 abandonRestoreCloudWrite() 放弃固化；本机数据未改动'); } catch (e) {}
+            _resumeRestoreHoldWatch(cloudLen, localEpoch);
+            return false;
+        }).catch(function (e) {
+            try { updateCloudStatus('online', '⚠️ 上次恢复/回滚的固化状态暂无法核对（' +
+                    ((e && e.message) ? e.message : String(e)) + '）：自动同步暂缓；点「☁️ 全量上传（管理员）」可恢复'); } catch (e2) {}
+            /* 【154】弱网失败路径与「云端仍旧」路径必须同样能自动收敛：
+               入口已置 _resumeRestoreHoldTried，同会话不会再核对；若不挂只读看门狗，
+               网络恢复后仍要手动点一次，正是【153】要修的现象在弱网下的残留。 */
+            try { _resumeRestoreHoldWatch(0, 0); } catch (e3) {}
+            return false;
+        });
+};
+
 /* 刷新后仍待固化：给一个明确出口，避免同步被永久暂停且无提示 */
 if (window._restoreCloudHold && window._restoreCloudHold.pendingAfterReload) {
     window.abandonRestoreCloudWrite = function () {
@@ -18444,6 +18760,45 @@ if (window._restoreCloudHold && window._restoreCloudHold.pendingAfterReload) {
             '同步可能覆盖本地。请在正常网络下尽快点一次「☁️ 全量上传（管理员）」固化。'); } catch (e) {}
     };
 }
+/* 【154】统一同步屏障状态视图（只读，零写回、零新增定时器）。
+   4 套独立屏障 + 熔断 + 测试模式过去各自在状态栏、诊断、弹窗里写自己的话，
+   用户只能看到单条文案，无法知道「被谁拦、为什么、有哪些安全出口」。
+   这里把 holders / why / exits 聚合成一份对象，状态栏、诊断与手动拉取共用；
+   4 套屏障本体、18 道跳过闸门、所有自动放行语义一字不动。 */
+function _syncHoldState() {
+    var H = [], exits = [], autoResume = false;
+    try {
+        if (window._fullUploadTx && window._fullUploadTx.active) {
+            H.push({key:'fullUploadTx', label:'全量上传事务', why:'本机数据正在固化为云端权威基线'});
+            autoResume = true;
+        }
+        if (window._restoreCloudHold && window._restoreCloudHold.active) {
+            H.push({key:'restoreCloudHold', label:'恢复/回滚待固化', why:'云端基线尚未写成上次恢复后的局数'});
+            exits.push('点「☁️ 全量上传（管理员）」固化后自动恢复');
+            exits.push('控制台 abandonRestoreCloudWrite() 放弃固化');
+            if (window._resumeRestoreHoldWatchTimer) autoResume = true;
+        }
+        if (!_autoSyncEnabled || window._autoSyncHold) {
+            H.push({key:'importHold', label:'导入/清空同步暂停', why:'跨刷新保留，防止云端旧数据冲掉刚导入/清空的结果'});
+            exits.push('点「↻ 拉取最新」查看云端与本机局数并选择是否恢复');
+            exits.push('要用本机覆盖云端则点「☁️ 全量上传（管理员）」');
+        }
+        if (window._syncFuseBlown) {
+            H.push({key:'fuse', label:'刷新循环熔断', why:'60 秒内第 3 次页面加载'});
+            exits.push('60 秒后重开页面自动恢复，或手动点「⬆️ 增量上传」');
+            autoResume = true;
+        }
+        if (_testMode) H.push({key:'testMode', label:'测试模式', why:'数据仅保存在本地，不上传云端'});
+    } catch(e) {}
+    if (autoResume) exits.unshift('已有自动恢复路径（事务完成 / 只读核对命中 / 60 秒后重开）');
+    var who = H.map(function(x){ return x.label; });
+    var text = H.length
+        ? ('⏸ 自动同步暂缓：' + who.join(' + ') + '；' + exits.join('；'))
+        : '✅ 无同步屏障（各道闸门均通过）';
+    return { blocked: H.length > 0, holders: H, who: who, why: H.map(function(x){return x.why;}),
+             exits: exits, autoResume: autoResume, text: text };
+}
+window._syncHoldState = _syncHoldState;
 function _fullUploadTxActive() {
     try {
         return !!(window._fullUploadTx && window._fullUploadTx.active) ||
@@ -18759,7 +19114,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         ).select('updated_at');   // v49.0 S1: 取服务端时间戳回填 _ua
         if (res.error) {
             var _errMsg = res.error.message || JSON.stringify(res.error);
-            if (_cloudSaveRetryCount < CLOUD_MAX_RETRY && !(_errMsg.indexOf('401') >= 0 || _errMsg.indexOf('403') >= 0 || _errMsg.indexOf('Invalid') >= 0 || _errMsg.indexOf('JWT') >= 0)) {
+            if (_cloudSaveRetryCount < CLOUD_MAX_RETRY && !(typeof window._ioMode === 'function' && window._ioMode() === 'quiet') && !(_errMsg.indexOf('401') >= 0 || _errMsg.indexOf('403') >= 0 || _errMsg.indexOf('Invalid') >= 0 || _errMsg.indexOf('JWT') >= 0)) {
                 _cloudSaveRetryCount++;
                 updateCloudStatus('syncing', '上传失败，' + (1.5*_cloudSaveRetryCount) + '秒后重试（第' + _cloudSaveRetryCount + '次）...');
                 _cloudSaving = false;
@@ -18882,7 +19237,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
     } catch(e) {
         var _isAuthErr = e.message && (e.message.indexOf('401') >= 0 || e.message.indexOf('403') >= 0 || e.message.indexOf('Invalid API key') >= 0);
         var _isNetErr3 = e.message && (e.message.indexOf('超时') >= 0 || e.message.indexOf('网络') >= 0 || e.message.indexOf('Failed to fetch') >= 0 || e.message.indexOf('aborted') >= 0 || e.message.indexOf('timeout') >= 0);
-        if (!_isAuthErr && _isNetErr3 && _cloudSaveRetryCount < CLOUD_MAX_RETRY) {
+        if (!_isAuthErr && _isNetErr3 && _cloudSaveRetryCount < CLOUD_MAX_RETRY && !(typeof window._ioMode === 'function' && window._ioMode() === 'quiet')) {
             _cloudSaveRetryCount++;
             updateCloudStatus('syncing', '网络异常，' + (2*_cloudSaveRetryCount) + '秒后重试（第' + _cloudSaveRetryCount + '次）...');
             _cloudSaving = false;
@@ -19788,6 +20143,14 @@ function _rescheduleHeartbeat() {
 }
 function sendHeartbeat() {
 if (window._bgPaused && _bgPaused()) return;   // v51.0：后台休眠，前台恢复时补一次
+    /* 【158】心跳是 PATCH 写操作（最吃 Disk IO）：quiet 档不发，idle 档 90 秒一次；
+       在线判定阈值本就是 2 分钟，active 档仍 30 秒，功能等价。 */
+    try {
+      var _im = (typeof window._ioMode === 'function') ? window._ioMode() : 'active';
+      if (_im === 'quiet' || _im === 'hidden') return;
+      if (_im !== 'active' && Date.now() - (window._ioLastHbAt || 0) < 90000) return;
+      window._ioLastHbAt = Date.now();
+    } catch(e) {}
     try {
         var _api = window._cloudApi;
         var _devId = window._cloudDeviceId ? window._cloudDeviceId() : '';
@@ -28471,6 +28834,53 @@ function _consumeImportExtra(addRecs, hist, align, base){
                    (_cmStrict ? '|' + String(r.profitWinner || r.profit || '') + '|' +
                                 String(r.investWinner || r.invest || '') : '');
         };
+        /* 【152】顺序判据：基准外局在文件锚点后应是【逐行顺序出现】的（局部导出 = 旧基线 + 本页新录局）。
+           旧版拿基准外局的键做多重集 + 80% 同源率去「猜」哪些行系统已有：ABC 只有 24 态
+           （缺收益/投资列时更只剩这一档），真新增局的键只要碰巧落在池里就被当成已存在跳过，
+           实拍「有增量却显示没有增量 / 系统已有全部数据，无需导入」两端同根。
+           现在第 i 行必须等于【时间序规范化后】第 i 个基准外局才认，顺序不一致一律按真新增保留。 */
+        /* 【154】基准外局时间序规范化：extra 由遍历 hist 得到，顺序取决于 hist 的物理序。
+           【151】之前固化过的乱序 main 会让 extra 整体反转，而【152】的顺序判据默认
+           「第 i 个基准外局 == 文件锚点后第 i 行」——两者一叠加，真·基准外局会被
+           当成新增多导一批重复局（真跑：正常基线 21 行→新增 3，乱序基线→新增 21）。
+           这里用自带的零依赖键（_insSeq 优先 / 月日 + 时段起始秒 + _rid 兜底）把 extra 备份规范到
+           时间序，与两端 chronoOrder / _chronoView 同口径；仅作兜底轨，正常基线原序逐字不变。
+           不引入外部函数、不改锚定、不改判据阈值。 */
+        var _cmChronoKey = function(r){
+            var t = String((r && r.timeSlot) || '');
+            var dm = t.match(/(\d{1,2})月(\d{1,2})日/);
+            var d = dm ? (parseInt(dm[1],10) * 100 + parseInt(dm[2],10)) : 0;
+            var hm = t.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+            var s = hm ? (parseInt(hm[1],10) * 3600 + parseInt(hm[2],10) * 60 + parseInt(hm[3] || '0',10)) : 0;
+            return d * 100000 + s;
+        };
+        /* 全带 _insSeq 时它就是产品写死的文件行序（_impBuildRows: maxSeq+i+1），
+           比时段更可靠；否则退到时段键。已经按行序排列时【不排序】，保证正常基线逐字不变。 */
+        var _cmAllSeq = extra.length > 0 && extra.every(function(r){
+            return r && typeof r._insSeq === 'number' && isFinite(r._insSeq);
+        });
+        var _cmSeqKey = _cmAllSeq ? function(r){ return r._insSeq; } : _cmChronoKey;
+        var _cmOrdered = extra.every(function(r,i){ return i === 0 || _cmSeqKey(extra[i-1]) <= _cmSeqKey(r); });
+        var extraOrdered = _cmOrdered ? extra : extra.slice().sort(function(a,b){
+            var ta = _cmSeqKey(a), tb = _cmSeqKey(b);
+            if (ta !== tb) return ta - tb;
+            var sa = (a && typeof a._insSeq === 'number' && isFinite(a._insSeq)) ? a._insSeq : null;
+            var sb = (b && typeof b._insSeq === 'number' && isFinite(b._insSeq)) ? b._insSeq : null;
+            if (sa !== null && sb !== null && sa !== sb) return sa - sb;
+            var ra = String((a && a._rid) || ''), rb = String((b && b._rid) || '');
+            if (ra !== rb) return ra < rb ? -1 : 1;
+            return 0;
+        });
+        /* 【154】双轨顺序判据：优先信 extra 的原始物理序（正常库 / 局部导出本来就是行序），
+           只有它不命中时才用【时间序/录入序号规范化】后的 extraOrdered 兜底 ——
+           【151】之前固化的乱序 main 会把 extra 物理序整体反转，此时规范化能恢复文件行序；
+           两轨都不命中一律按真新增保留，【152】的顺序判据语义一字未放宽。 */
+        var _orderHit = function(i){
+                if (i >= extra.length) return false;
+                var k = _cmKey(res.add[i]||{});
+                if (k === _cmKey(extra[i]||{})) return true;
+                return i < extraOrdered.length && k === _cmKey(extraOrdered[i]||{});
+            };
         var _mkPool = function(){
             var p = Object.create(null);
             extra.forEach(function(r){ if (r) { var k = _cmKey(r); p[k] = (p[k] || 0) + 1; } });
@@ -28478,14 +28888,14 @@ function _consumeImportExtra(addRecs, hist, align, base){
         };
         /* 【84】① 整段前缀：锚点后行数 > 基准外局数时，前 extraLen 行应是
            「本页已有、云端基线没有」的局。允许个别行被编辑过（ABC 不一致），
-           只要同源率 ≥80% 就整段跳过。判据只用【基准外局数量】，不用文件长度 /
+           只要【顺序同源率】≥80% 就整段跳过。判据只用【基准外局数量】，不用文件长度 /
            系统局数，符合「导入文件不必比历史记录长」。 */
         if (res.add.length > extra.length && extra.length >= 2) {
             var _pn = extra.length, _ph = 0, _pool2 = _mkPool();
             var _lead = 0, _leadBroken = false;
             for (var _pi = 0; _pi < _pn; _pi++) {
                 var _pk = _cmKey(res.add[_pi] || {});
-                if (_pool2[_pk] > 0) {
+                if (_orderHit(_pi) && _pool2[_pk] > 0) {
                     _pool2[_pk]--; _ph++;
                     if (!_leadBroken) _lead++;
                 } else _leadBroken = true;
@@ -28505,9 +28915,9 @@ function _consumeImportExtra(addRecs, hist, align, base){
         /* 【83】② 逐行连续前缀：命中就从池里扣一个并跳过，第一个不命中立即停，
            其后全部按新增保留；连续命中 < 2 行时一行不跳，防「3 局变 2 局」。 */
         var _cmPool = _mkPool(), _cmHit = 0;
-        for (var _cmi = 0; _cmi < res.add.length; _cmi++) {
+        for (var _cmi = 0; _cmi < res.add.length && _cmi < extra.length; _cmi++) {
             var _ck = _cmKey(res.add[_cmi] || {});
-            if (_cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
+            if (_orderHit(_cmi) && _cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
             break;
         }
         if (_cmHit >= 2) {
@@ -33537,6 +33947,15 @@ html{scroll-behavior:auto !important}
   .ds-table{min-width:620px}
   .ds-close{position:absolute;top:8px;right:8px;width:44px;height:44px;min-width:44px;font-size:18px}
   .modal-x-btn{width:44px !important;min-width:44px !important;height:44px;font-size:21px;margin:-6px -6px 0 8px}
+  /* 【157】长弹窗的「取消 / 确认 / 关闭」不再被顶到视口外：操作条 sticky 钉底，
+     弹窗内容照常滚，用户任何时刻都能一眼看到并点到关闭与确认。
+     只作用于移动端窄屏；#onlineModalOverlay 自己那条 ID 级规则优先级更高，保持原样。 */
+  .import-modal .import-modal-actions{bottom:0}
+  /* 【157】抽屉 / 只读面板也统一右上角 ×（44px 触控区），与二级弹窗同一套样式 */
+  #configPanel.modal-x-host{position:relative;padding-top:52px !important}
+  #healthOverlay .modal-x-host{position:relative;padding-right:56px !important}
+  #healthOverlay .modal-x-btn{position:absolute;top:6px;right:8px;margin:0}
+  #configPanel .modal-x-btn{position:absolute;top:8px;right:8px;margin:0}
   /* 操作日志：改逐条卡片，5 列一屏看全，不用左右拖 */
   #ologTableWrap{max-height:60vh !important;overflow-x:hidden !important}
   #snapshotModalOverlay .pred-history-table{min-width:0 !important;width:100% !important;display:block}
@@ -33604,11 +34023,41 @@ html{scroll-behavior:auto !important}
   .w2-more-panel{max-height:64vh !important;width:min(240px,72vw);min-width:0}
   .w2-more-panel .cloud-btn{white-space:normal;text-align:left;min-height:44px}
 }
+/* 【157】弹窗打开期间锁住背景滚动链，避免移动端「一滑整页跟着跑 / 弹窗找不到」；
+     只改 overflow，不用 position:fixed，不重置 scrollY，不影响 sticky 与渲染守卫。 */
+html.m157-modal-lock,body.m157-modal-lock{overflow:hidden !important}
+/* 【157】真缺陷：右上角「正在重建 / 已自动补齐 / 正在回填」提示浮层
+     （body 直接子节点、内联 z-index:99999、top:16px right:16px）比普通弹窗的
+     z-index:10000 还高，移动端 390 宽屏下正好盖住弹窗右上角 44px 的 ✕ 关闭按钮 ——
+     这就是「经常按钮弹窗都找不到地方关闭」的一个直接真因（真 Chromium 复现：
+     elementFromPoint 命中 #rebuildTip 而非 .modal-x-btn）。
+     弹窗打开期间由 syncBodyLock() 给这类浮层打 .m157-hint-yield，自动降到弹窗之下
+     且不吃指针事件；关掉弹窗立即恢复。用类名而非 [style*=] 选择器，避免浏览器把
+     内联 style 规范化成 "z-index: 99999" 后属性选择器失配（真跑踩过）。
+     不动任何创建/销毁提示的业务代码，未来同类浮层也自动让路。 */
+body > div.m157-hint-yield{z-index:9 !important;pointer-events:none !important}
+/* 【157】长弹窗底部「取消 / 确认 / 关闭」常驻可见（PC + 移动端同一套）：
+   sticky 钉在弹窗滚动容器底部，内容照常滚，任何时刻都能点到关闭与确认。
+   #onlineModalOverlay 自己那条 ID 级 sticky 规则优先级更高，逐字保留。 */
+.import-modal .import-modal-actions{
+  position:sticky;bottom:-18px;z-index:6;background:#fff;
+  padding:10px 0 8px;margin-top:10px;
+  box-shadow:0 -8px 16px rgba(255,255,255,.94);
+  overscroll-behavior:contain;
+}
 </style>
 <script>
-/* ================== v50.35：所有二级弹窗统一右上角关闭 ==================
-   只做 UI 收口：每个弹窗沿用自己原有的 close 函数（保留取消/清理语义），
-   另补「点遮罩空白处关闭」与 ESC 关闭。底部原有按钮一个不动。 */
+/* ================== 【157】v61.30 弹窗关闭状态机（沿用 v50.35 语义，补齐四类缺口） ==================
+   用户实拍诉求：各种弹窗不要受限、要有关闭按钮；移动端经常找不到地方关闭。
+   真 Chromium 390x844 逐弹窗量出的四个确凿缺口（改前复现见 _gate_157_before.js）：
+     ① 长弹窗（导入 / 导出）底部「取消 / 确认」初始在视口外 200~300px，要滚到底才看得到；
+     ② configPanel 抽屉没有 ×、ESC 也关不掉；
+     ③ healthOverlay 只有底部「关闭」，头部没有右上角 ×；
+     ④ ESC 只比【内联】z-index，两个同为 CSS z-index:10000 的弹窗叠开时按 DOM 顺序取，
+        先开 exportModal 再开 backupModalOverlay 时 ESC 关掉的是下层、上层还开着（关错层）。
+   本段只做 UI 收口：每个弹窗沿用自己原有的 close 函数（保留取消 / 清理语义），
+   底部原有按钮一个不动。预测算法 / 权重 / ALGO_VER / 判重 / 导入锚定与落库 /
+   云同步协议 / 数据结构 / 4 套屏障 / 18 道闸门全部零改动。 */
 (function(){
   var CLOSE = {
     'importModalOverlay':   function(){ closeImportModal(); },
@@ -33627,64 +34076,157 @@ html{scroll-behavior:auto !important}
                                         else { var m=document.getElementById('w2QuickModal'); if(m) m.classList.remove('w2-show'); } },
     'w2SnapView':           function(){ var m=document.getElementById('w2SnapView'); if(m) m.classList.remove('w2-show'); },
     'recalcScopeOverlay':   function(){ var b=document.getElementById('recalcCancel'); if(b) b.click();
-                                        else { var o=document.getElementById('recalcScopeOverlay'); if(o&&o.parentNode) o.parentNode.removeChild(o); } }
+                                        else { var o=document.getElementById('recalcScopeOverlay'); if(o&&o.parentNode) o.parentNode.removeChild(o); } },
+    /* 【157】两个此前没被通用机制覆盖的面板：沿用各自原有收起语义，不新增业务清理 */
+    'configPanel':          function(){ var c=document.getElementById('configPanel'); if(c) c.classList.remove('open'); },
+    'healthOverlay':        function(){ var h=document.getElementById('healthOverlay'); if(h) h.style.display='none'; }
   };
+  /* 【157】前瞻性：注册表对外开放，后续新增弹窗只需登记一行即同时获得 × / 遮罩 / ESC /
+     移动端底部操作条常驻 / 背景滚动锁，不必再改主链。 */
+  window.__modalCloseRegistry = CLOSE;
+  var SEL = '.import-modal-overlay,.ds-modal-overlay,.w2-mask,.modal-overlay';
+  var PANEL_IDS = ['configPanel','healthOverlay'];   // 非 overlay 类、但必须有 × 与 ESC 的面板
+  var _seq = 0;
+  function isOpen(o){
+    if (!o) return false;
+    if (o.id === 'healthOverlay') return o.style.display !== 'none';
+    if (o.id === 'configPanel') return o.classList.contains('open');
+    return o.classList.contains('open') || o.classList.contains('w2-show');
+  }
+  /* 【157】④ 真实层级：getComputedStyle 读 CSS 里的 z-index，不再只看内联。
+     z 相同时按【打开先后】（每弹窗一个只观察自身 class/style 的 observer，开销恒定），
+     彻底修掉「ESC 关错层」；都取不到时退回 DOM 顺序（与旧版一致）。 */
+  function layerZ(o){
+    var z = 0;
+    try { z = parseInt(getComputedStyle(o).zIndex, 10); } catch(e) {}
+    return isFinite(z) ? z : 0;
+  }
+  function watchSeq(o){
+    if (!o || o.__m157Watch) return;
+    o.__m157Watch = 1;
+    try {
+      var obs = new MutationObserver(function(){
+        if (isOpen(o)) o.__m157Seq = ++_seq;
+        syncBodyLock();
+      });
+      obs.observe(o, { attributes: true, attributeFilter: ['class','style'] });
+      o.__m157Obs = obs;
+    } catch(e) {}
+  }
+  function topLayer(){
+    /* 同步取出挂起的 class/style 变更：MutationObserver 回调是微任务，若「打开弹窗」
+       与「按 ESC」落在同一个任务里，seq 还没赋就会退回 DOM 顺序。takeRecords() 在这里
+       按变更先后补齐次序，真实点击（跨任务）与极端同帧时序都成立。 */
+    try {
+      var _watch = document.querySelectorAll(SEL + ',#configPanel,#healthOverlay');
+      for (var w = 0; w < _watch.length; w++) {
+        var _o = _watch[w];
+        if (_o.__m157Obs && _o.__m157Obs.takeRecords().length && isOpen(_o)) _o.__m157Seq = ++_seq;
+      }
+    } catch(e) {}
+    var all = document.querySelectorAll(SEL + ',#configPanel.open,#healthOverlay');
+    var best = null, bz = -Infinity, bs = -1;
+    for (var i = 0; i < all.length; i++) {
+      var o = all[i];
+      if (!isOpen(o)) continue;
+      if (o.id === 'rebuildLoadingOverlay' || o.classList.contains('access-overlay')) continue;
+      var z = layerZ(o), sq = o.__m157Seq || 0;
+      if (z > bz || (z === bz && sq >= bs)) { bz = z; bs = sq; best = o; }
+    }
+    return best;
+  }
+  /* 【157】背景滚动锁：只切 html/body 的 overflow，不碰 position、不重置 scrollY。
+     与已有 overscroll-behavior:contain 叠加，移动端弹窗内滑动不再带动整页。 */
+  function syncBodyLock(){
+    var n = 0, hint = n;
+    try {
+      var all = document.querySelectorAll(SEL + ',#healthOverlay');
+      for (var i = 0; i < all.length; i++) if (isOpen(all[i])) n++;
+    } catch(e) {}
+    /* configPanel 是抽屉而非全屏遮罩：不该锁背景滚动（用户要滚页面看参数），
+       但它同样需要提示浮层让路，所以只计入 hint、不计入 n。 */
+    try { var cp = document.getElementById('configPanel');
+          if (cp && cp.classList.contains('open')) hint++; } catch(e) {}
+    hint += n;
+    try { document.documentElement.classList.toggle('m157-modal-lock', n > 0); } catch(e) {}
+    try { document.body.classList.toggle('m157-modal-lock', n > 0); } catch(e) {}
+    /* 右上角纯提示浮层让路：只认 body 直接子 DIV 且内联 z-index 恰为 99999，
+       用 el.style.zIndex 判（不依赖属性选择器在不同浏览器里的 style 序列化）。 */
+    try {
+      var kids = document.body.children;
+      for (var k = 0; k < kids.length; k++) {
+        var d = kids[k];
+        if (d && d.tagName === 'DIV' && d.style && d.style.zIndex === '99999')
+          d.classList.toggle('m157-hint-yield', hint > 0);
+      }
+    } catch(e) {}
+  }
   function hide(o){
     try {
-      if (CLOSE[o.id]) CLOSE[o.id]();
-      else { o.classList.remove('open'); o.classList.remove('w2-show'); }
-    } catch(e){ o.classList.remove('open'); o.classList.remove('w2-show'); }
+      if (o && o.id && CLOSE[o.id]) CLOSE[o.id]();
+      else if (o) { o.classList.remove('open'); o.classList.remove('w2-show'); }
+    } catch(e) { if (o) { o.classList.remove('open'); o.classList.remove('w2-show'); } }
     if (window._closeW2More) window._closeW2More();   // v50.35: 关弹窗时菜单不许残留
     if (window._popupFlush) setTimeout(window._popupFlush, 0);
+    syncBodyLock();
   }
   function panelOf(o){
     return o.querySelector('.import-modal,.ds-modal,.w2-modal') || o.firstElementChild;
   }
-  var SEL = '.import-modal-overlay,.ds-modal-overlay,.w2-mask,.modal-overlay';
+  function addX(host, o){
+    if (!host || host.querySelector('.modal-x-btn,.ds-close,.w2-quick-close')) return false;
+    host.classList.add('modal-x-host');
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'modal-x-btn';
+    b.setAttribute('aria-label', '关闭弹窗'); b.title = '关闭'; b.textContent = '✕';
+    b.addEventListener('click', function(ev){ ev.stopPropagation(); hide(o); });
+    host.insertBefore(b, host.firstChild);
+    return true;
+  }
   function ensure(root){
     var nodes = [], list = [];
-    try { list = (root && root.querySelectorAll) ? root.querySelectorAll(SEL) : []; } catch(e){}
-    if (root && root.nodeType === 1 && root.matches && root.matches(SEL)) nodes.push(root);
+    try { list = (root && root.querySelectorAll) ? root.querySelectorAll(SEL + ',#' + PANEL_IDS.join(',#')) : []; } catch(e){}
+    if (root && root.nodeType === 1 && root.matches &&
+        (root.matches(SEL) || PANEL_IDS.indexOf(root.id) >= 0)) nodes.push(root);
     for (var i = 0; i < list.length; i++) if (list[i] !== root) nodes.push(list[i]);
     for (var n = 0; n < nodes.length; n++) {
       (function(o){
         if (!o || o.id === 'rebuildLoadingOverlay' || o.classList.contains('access-overlay')) return;
-        var p = panelOf(o);
+        watchSeq(o);
+        /* healthOverlay 的 × 挂在白色面板的【头部条】上（不是全屏遮罩本身），
+           否则 absolute 会相对 fixed 遮罩定位、跑到视口右上角而不是面板头部。 */
+        var p = (o.id === 'healthOverlay')
+                  ? (o.firstElementChild && o.firstElementChild.firstElementChild)
+                  : (PANEL_IDS.indexOf(o.id) >= 0) ? o : panelOf(o);
         if (!p) return;
         /* 当日快照 / 快速录入本来就有右上角 ✕，不重复加，只补点遮罩与 ESC */
-        if (p.querySelector('.modal-x-btn') || p.querySelector('.ds-close') || p.querySelector('.w2-quick-close')) {
+        var hasOwn = p.querySelector('.modal-x-btn') || p.querySelector('.ds-close') || p.querySelector('.w2-quick-close');
+        if (hasOwn) {
           if (!o.__v5034MaskClose) {
             o.__v5034MaskClose = true;
             o.addEventListener('click', function(ev){ if (ev.target === o) hide(o); });
           }
           return;
         }
-        p.classList.add('modal-x-host');
-        var b = document.createElement('button');
-        b.type = 'button'; b.className = 'modal-x-btn';
-        b.setAttribute('aria-label', '关闭弹窗'); b.title = '关闭'; b.textContent = '✕';
-        b.addEventListener('click', function(ev){ ev.stopPropagation(); hide(o); });
-        p.insertBefore(b, p.firstChild);
+        addX(p, o);
         if (!o.__v5034MaskClose) {
           o.__v5034MaskClose = true;
           o.addEventListener('click', function(ev){ if (ev.target === o) hide(o); });
         }
       })(nodes[n]);
     }
+    syncBodyLock();
   }
   function init(){ ensure(document); }
-  // v51.0：动态节点新增时旧版每次都 setTimeout(init,0) 全页 querySelectorAll，
-    // 表格/弹窗成批渲染会连扫几十次。16ms 内合并成一次，语义不变（1200ms 全扫兜底仍在）。
-    var _initPend = false;
-    function _schedInit(){
-      if (_initPend) return;
-      _initPend = true;
-      setTimeout(function(){ _initPend = false; init(); }, 16);
-    }
+  var _initPend = false;
+  function _schedInit(){
+    if (_initPend) return;
+    _initPend = true;
+    setTimeout(function(){ _initPend = false; init(); }, 16);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   setTimeout(init, 1200);   /* w2 等后置模块挂载后再扫一次 */
-  /* 只监听 body 直接子节点增删：动态弹窗出现时立即补按钮 */
   try {
     new MutationObserver(function(muts){
       for (var i = 0; i < muts.length; i++) {
@@ -33692,7 +34234,8 @@ html{scroll-behavior:auto !important}
         for (var j = 0; j < add.length; j++) {
           var nd = add[j];
           if (nd && nd.nodeType === 1 &&
-              (nd.matches(SEL) || nd.querySelector('.import-modal,.ds-modal,.w2-modal'))) {
+              (nd.matches(SEL) || nd.matches('#configPanel,#healthOverlay') ||
+               nd.querySelector('.import-modal,.ds-modal,.w2-modal'))) {
             ensure(nd);
             _schedInit();
           }
@@ -33700,18 +34243,32 @@ html{scroll-behavior:auto !important}
       }
     }).observe(document.body, { childList: true });
   } catch(e){}
-  /* ESC 关最上层弹窗（内联 z-index 最大的优先，结果/确认弹窗 100010） */
+  /* ESC 只关【真实最上层】：CSS z-index + 打开次序，不再按 DOM 顺序误关下层。 */
   document.addEventListener('keydown', function(ev){
     if (ev.key !== 'Escape' && ev.key !== 'Esc') return;
     if (window._closeW2More) window._closeW2More();   // v50.35: ESC 也收菜单
-    var all = document.querySelectorAll('.import-modal-overlay.open,.ds-modal-overlay.open,.w2-mask.w2-show,.modal-overlay.open');
-    var target = null, best = -1;
-    for (var i = 0; i < all.length; i++) {
-      var z = parseInt(all[i].style.zIndex || '0', 10) || 0;
-      if (z >= best) { best = z; target = all[i]; }
-    }
+    var target = topLayer();
     if (target) { ev.preventDefault(); hide(target); }
   });
+  /* 【157】只读健康诊断：一眼看清当前有哪些弹窗、谁在最上、× 与底部操作条是否可达。 */
+  window._modalHealth = function(){
+    var out = [];
+    var all = document.querySelectorAll(SEL + ',#configPanel,#healthOverlay');
+    for (var i = 0; i < all.length; i++) {
+      var o = all[i], p = (PANEL_IDS.indexOf(o.id) >= 0) ? o : panelOf(o);
+      var x = p && p.querySelector('.modal-x-btn,.ds-close,.w2-quick-close');
+      var acts = p && p.querySelector('.import-modal-actions');
+      var info = { id: o.id || '(no-id)', open: isOpen(o), z: layerZ(o), seq: o.__m157Seq || 0 };
+      if (x) { var q = x.getBoundingClientRect();
+        info.x = { w: Math.round(q.width), h: Math.round(q.height),
+          inView: q.top >= 0 && q.bottom <= innerHeight && q.left >= 0 && q.right <= innerWidth }; }
+      if (acts) { var a = acts.getBoundingClientRect();
+        info.actions = { top: Math.round(a.top), inView: a.top >= 0 && a.bottom <= innerHeight }; }
+      out.push(info);
+    }
+    return { vp: [innerWidth, innerHeight], top: (function(){ var t = topLayer(); return t ? (t.id || '') : null; })(),
+      bodyLock: document.documentElement.classList.contains('m157-modal-lock'), layers: out };
+  };
   window.__v5034EnsureModalClose = init;
 })();
 </script>
@@ -33996,9 +34553,119 @@ function openDrawFromIndex(e){
     try { __syncAuditLines().forEach(function(x){ lines.push(x); }); } catch (e) {}
     lines.push('');
     lines.push('（面板纯只读；导出文本不写入任何云端表或业务缓存）');
+    /* 【159】真实云端往返体检结果：由「🌐 真实云端往返」按钮主动触发后缓存，
+       面板重绘 / 复制诊断 / 导出文本都会带上，不落任何业务键。 */
+    try {
+      var pr = window.__cloudProbeResult;
+      if (pr && pr.文本) { lines.push(''); lines.push(pr.文本); }
+    } catch (e) {}
     return lines.join('\n');
   }
   window.__healthText = __healthText;
+
+  /* ========== 【159】真实云端往返体检（只读；把「桩验收」补成你设备上的真实往返） ==========
+     为什么必须放在产品里：验收环境的出网被 ZeroProxy MITM 网关终止
+     （TLS 证书 issuer=ZeroProxy MITM CA / subject=zeroproxy.local，HTTP/2 403 仅
+      content-type 与 date 两头，无任何 Supabase/Cloudflare 响应头），真实云端请求
+      从沙盒物理上发不出去。本函数让这一半在【用户设备】上一次点击即完成。
+     严格只读：5 条 method:'GET'、零 upsert/insert/delete、不落 localStorage、
+     不调用任何产品写入函数、不触发产品重试链与 20 秒轮询、不动 P.history。
+     刻意不挂任何定时器：只有点按钮才发请求，不给免费项目增加常驻负载。 */
+  window.__cloudProbeBusy = false;
+  window.__cloudProbeResult = null;
+  window._realCloudProbe = async function () {
+    if (window.__cloudProbeBusy) return null;
+    window.__cloudProbeBusy = true;
+    var L = ['── 真实云端往返体检（只读 · 5 条 GET · 零写请求）──'];
+    var reqs = [], okCount = 0;
+    function classify(status, msg) {
+      var t = String(msg || '');
+      if (/HTTP 5(22|25|03)|522|525|57014|statement timeout|canceling statement/i.test(t)) return '服务端/网关故障（522/525/503/57014）';
+      if (/Failed to fetch|Load failed|NetworkError|ERR_|AbortError|aborted|请求超时/i.test(t)) return '链路不可达（本机网络 / 出口策略 / 项目暂停 / 超时）';
+      if (status === 401 || status === 403) return '认证或 RLS（401/403）';
+      if (status >= 500) return '服务端 ' + status;
+      if (status >= 400) return '请求 ' + status;
+      return '正常';
+    }
+    async function one(name, url, key, timeoutMs) {
+      var r = { 名称: name, 开始: Math.round(performance.now()), 超时ms: timeoutMs };
+      var ctrl = null, timer = null, t0 = performance.now();
+      try {
+        if (typeof AbortController !== 'undefined') {
+          ctrl = new AbortController();
+          timer = setTimeout(function(){ try { ctrl.abort(); } catch(e){} }, timeoutMs);
+        }
+        t0 = performance.now();
+        var res = await fetch(url, { method:'GET',
+          headers: { apikey:key, Authorization:'Bearer ' + key, 'Content-Type':'application/json' },
+          signal: ctrl ? ctrl.signal : undefined });
+        r.TTFBms = Math.round(performance.now() - t0);
+        r.状态 = res.status;
+        var txt = '';
+        try { txt = await res.text(); } catch(e) { r.读体异常 = String(e && e.message || e); }
+        r.总耗时ms = Math.round(performance.now() - t0);
+        r.字节数 = txt.length;
+        r.响应片段 = txt.slice(0, 120);
+        r.判定 = classify(res.status, r.响应片段);
+        if (res.status >= 200 && res.status < 300) okCount++;
+        if (name.indexOf('完整行') >= 0) {
+          try {
+            var j = JSON.parse(txt), d = (j && j[0] && j[0].data) || null;
+            r.main局数 = d && Object.prototype.toString.call(d.history) === '[object Array]' ? d.history.length : null;
+            r.main纪元 = d ? (d._syncEpoch || 0) : null;
+            r.main基线标记 = d && d._fullBaseline ? d._fullBaseline.count : null;
+            r.main更新时间 = j && j[0] ? j[0].updated_at : null;
+          } catch(e) { r.解析 = '响应体非预期 JSON（如实记录，不影响判定）'; }
+        }
+      } catch(e) {
+        r.总耗时ms = Math.round(performance.now() - t0);
+        r.错误 = String((e && (e.name ? e.name + ': ' + e.message : e.message)) || e);
+        r.判定 = classify(0, r.错误);
+      } finally { if (timer) clearTimeout(timer); }
+      reqs.push(r);
+      L.push('  ' + name + '：' + (r.判定 || '?') + ' ｜ 状态 ' + (r.状态 == null ? '-' : r.状态) +
+             ' ｜ TTFB ' + (r.TTFBms == null ? '-' : r.TTFBms) + 'ms ｜ 总 ' + r.总耗时ms + 'ms' +
+             (r.字节数 != null ? ' ｜ ' + r.字节数 + 'B' : '') +
+             (r.main局数 != null ? ' ｜ 云端 ' + r.main局数 + ' 局 / 纪元 ' + r.main纪元 + ' / 基线 ' + r.main基线标记 : '') +
+             (r.错误 ? ' ｜ ' + r.错误.slice(0, 90) : ''));
+    }
+    try {
+      var c = (typeof getCloudConfig === 'function') ? getCloudConfig() : null;
+      if (!c || !c.url || !c.key) throw new Error('读不到云端配置');
+      var base = String(c.url).replace(/\/+$/, '');
+      L.push('  云端 ' + base + ' ｜ key 前 8 位 ' + String(c.key).slice(0, 8) +
+             ' ｜ 本机 ' + ((typeof P !== 'undefined' && P.history) ? P.history.length : '?') + ' 局');
+      var light = '/rest/v1/prediction_data?select=id,updated_at&id=eq.main&limit=1';
+      var full  = '/rest/v1/prediction_data?select=id,data,updated_at&id=eq.main&limit=1';
+      var rec   = '/rest/v1/prediction_data?select=id&id=gte.rec_&id=lt.rec~&limit=1';
+      await one('轻探测 1', base + light, c.key, 15000);
+      await one('轻探测 2', base + light, c.key, 15000);
+      await one('轻探测 3', base + light, c.key, 15000);
+      await one('main 完整行', base + full, c.key, 90000);
+      await one('rec_ 增量行', base + rec, c.key, 15000);
+    } catch(e) { L.push('  体检中止（零写请求）：' + String(e && e.message || e)); }
+    var tags = [];
+    for (var i = 0; i < reqs.length; i++) if (tags.indexOf(reqs[i].判定) < 0) tags.push(reqs[i].判定);
+    L.push('  小结：' + okCount + '/' + reqs.length + ' 正常 ｜ 判定集合 ' + tags.join(' / ') +
+           ' ｜ 真实 main 下载 ' + (reqs[3] ? reqs[3].总耗时ms + 'ms / ' + (reqs[3].字节数 == null ? '?' : reqs[3].字节数) + 'B' : '-'));
+    L.push('  结论：' + (okCount === 5 ? '真实云端往返健康。请把本段文本（点「复制诊断」）发回，即可按真实数字定 low-IO 档阈值。' :
+      (okCount === 0 ? '真实云端往返全部失败，属链路/服务端事实，不是前端代码回归。期间别点全量/增量上传；按分类处理后重跑本按钮。' :
+       '部分成功，逐条看上面 5 行定位。')));
+    try {
+      var io = (typeof window._ioDiag === 'function') ? window._ioDiag() : null;
+      if (io) L.push('  低 IO 档：' + io.档位 + ' ｜ 轮询 ' + io.轮询轮数 + ' ｜ 网关错误 ' + io.网关错误 +
+                     ' ｜ 连续失败 ' + io.连续失败 + ' ｜ 恢复补拉 ' + io.恢复补拉);
+    } catch(e) {}
+    var text = L.join('\n');
+    window.__cloudProbeResult = { 文本: text, 请求: reqs, 成功: okCount, 时间: new Date().toLocaleString() };
+    try {
+      var tx = document.getElementById('healthText');
+      if (tx) tx.textContent = (typeof __healthText === 'function') ? __healthText() : text;
+    } catch(e) {}
+    try { console.log('[真实云端往返体检]', window.__cloudProbeResult); } catch(e) {}
+    window.__cloudProbeBusy = false;
+    return window.__cloudProbeResult;
+  };
 
   function __healthShow() {
     try {
@@ -34048,6 +34715,18 @@ function openDrawFromIndex(e){
     if (_b2) _b2.addEventListener('click', __healthHide);
     if (_b3) _b3.addEventListener('click', __healthCopy);
     if (_b4) _b4.addEventListener('click', __healthExport);
+    var _b5 = document.getElementById('healthProbe');
+    if (_b5) _b5.addEventListener('click', function () {
+      try {
+        if (window.__cloudProbeBusy) return;
+        _b5.textContent = '⏳ 正在实测…';
+        Promise.resolve().then(function(){ return window._realCloudProbe(); }).then(function(){
+          try { _b5.textContent = '🌐 真实云端往返'; } catch(e){}
+        }).catch(function(e){
+          try { _b5.textContent = '🌐 真实云端往返'; console.warn('[体检]', e && e.message); } catch(e2){}
+        });
+      } catch (e) {}
+    });
     if (_ov) _ov.addEventListener('click', function (e) { if (e.target === _ov) __healthHide(); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' || e.key === 'Esc') __healthHide();
