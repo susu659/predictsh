@@ -6,7 +6,7 @@
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.24</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.32</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -199,7 +199,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.24</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.32</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -251,7 +251,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.24 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.32 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -405,8 +405,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.24';
-var SUSU_BUILD = 'p71';
+var SUSU_APP_VERSION = 'v61.32';
+var SUSU_BUILD = 'p79';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1505,7 +1505,16 @@ function _impDateFromSlot(dStr){
   return y+'-'+String(mo).padStart(2,'0')+'-'+String(da).padStart(2,'0');
 }
 function _impGenRid(i){
-  return Date.now().toString(36) + Math.random().toString(36).slice(2,7) + '_' + String(i||0);
+  /* 【151】同批导入的 rec_ 行在云端由 .order('id', {ascending:true}) 拉取，
+     主系统 mergeRemoteRecRows 按拉取顺序 push 进 P.history，而 P.history 的物理尾切片
+     （近 N 局预测窗口 / 统计 / 导出 / 后续导入锚定）直接消费这个顺序。
+     旧版把 5 位随机串放在行序号之前：同一毫秒生成的同批 rid 字典序由随机串决定，
+     18 条实测逆序对 51~88，文件行序被彻底打乱 —— 用户说的「增量导入成功但全是乱序/错的」。
+     现把【固定宽度行序号】放在随机串之前：同批 id 字典序 = 文件行序；
+     不同批次仍由毫秒前缀定序，随机串只保唯一性。用 slice(-5) 而非 padStart，
+     与项目老内核降级口径一致。 */
+  return Date.now().toString(36) + '_' + ('00000' + (i||0)).slice(-5) +
+         Math.random().toString(36).slice(2,7);
 }
 function _impDevFingerprint(){
   try { return localStorage.getItem('mm_entry_dev_v1') || getDevId(); } catch(e){ return getDevId(); }
@@ -1829,6 +1838,53 @@ function _impConsumeExtra(addRecs, hist, align, base){
              (_cmStrict ? '|' + String(r.profitWinner || r.profit || '') + '|' +
                           String(r.investWinner || r.invest || '') : '');
     };
+    /* 【152】顺序判据：基准外局在文件锚点后应是【逐行顺序出现】的（局部导出 = 旧基线 + 本页新录局）。
+       旧版拿基准外局的键做多重集 + 80% 同源率去「猜」哪些行系统已有：ABC 只有 24 态
+       （缺收益/投资列时更只剩这一档），真新增局的键只要碰巧落在池里就被当成已存在跳过，
+       实拍「有增量却显示没有增量 / 系统已有全部数据，无需导入」两端同根。
+       现在第 i 行必须等于【时间序规范化后】第 i 个基准外局才认，顺序不一致一律按真新增保留。 */
+    /* 【154】基准外局时间序规范化：extra 由遍历 hist 得到，顺序取决于 hist 的物理序。
+       【151】之前固化过的乱序 main 会让 extra 整体反转，而【152】的顺序判据默认
+       「第 i 个基准外局 == 文件锚点后第 i 行」——两者一叠加，真·基准外局会被
+       当成新增多导一批重复局（真跑：正常基线 21 行→新增 3，乱序基线→新增 21）。
+       这里用自带的零依赖键（_insSeq 优先 / 月日 + 时段起始秒 + _rid 兜底）把 extra 备份规范到
+       时间序，与两端 chronoOrder / _chronoView 同口径；仅作兜底轨，正常基线原序逐字不变。
+       不引入外部函数、不改锚定、不改判据阈值。 */
+    var _cmChronoKey = function(r){
+        var t = String((r && r.timeSlot) || '');
+        var dm = t.match(/(\d{1,2})月(\d{1,2})日/);
+        var d = dm ? (parseInt(dm[1],10) * 100 + parseInt(dm[2],10)) : 0;
+        var hm = t.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+        var s = hm ? (parseInt(hm[1],10) * 3600 + parseInt(hm[2],10) * 60 + parseInt(hm[3] || '0',10)) : 0;
+        return d * 100000 + s;
+    };
+    /* 全带 _insSeq 时它就是产品写死的文件行序（_impBuildRows: maxSeq+i+1），
+       比时段更可靠；否则退到时段键。已经按行序排列时【不排序】，保证正常基线逐字不变。 */
+    var _cmAllSeq = extra.length > 0 && extra.every(function(r){
+        return r && typeof r._insSeq === 'number' && isFinite(r._insSeq);
+    });
+    var _cmSeqKey = _cmAllSeq ? function(r){ return r._insSeq; } : _cmChronoKey;
+    var _cmOrdered = extra.every(function(r,i){ return i === 0 || _cmSeqKey(extra[i-1]) <= _cmSeqKey(r); });
+    var extraOrdered = _cmOrdered ? extra : extra.slice().sort(function(a,b){
+        var ta = _cmSeqKey(a), tb = _cmSeqKey(b);
+        if (ta !== tb) return ta - tb;
+        var sa = (a && typeof a._insSeq === 'number' && isFinite(a._insSeq)) ? a._insSeq : null;
+        var sb = (b && typeof b._insSeq === 'number' && isFinite(b._insSeq)) ? b._insSeq : null;
+        if (sa !== null && sb !== null && sa !== sb) return sa - sb;
+        var ra = String((a && a._rid) || ''), rb = String((b && b._rid) || '');
+        if (ra !== rb) return ra < rb ? -1 : 1;
+        return 0;
+    });
+    /* 【154】双轨顺序判据：优先信 extra 的原始物理序（正常库 / 局部导出本来就是行序），
+       只有它不命中时才用【时间序/录入序号规范化】后的 extraOrdered 兜底 ——
+       【151】之前固化的乱序 main 会把 extra 物理序整体反转，此时规范化能恢复文件行序；
+       两轨都不命中一律按真新增保留，【152】的顺序判据语义一字未放宽。 */
+    var _orderHit = function(i){
+            if (i >= extra.length) return false;
+            var k = _cmKey(res.add[i]||{});
+            if (k === _cmKey(extra[i]||{})) return true;
+            return i < extraOrdered.length && k === _cmKey(extraOrdered[i]||{});
+        };
     var _mkPool = function(){
       var p = Object.create(null);
       extra.forEach(function(r){ if (r) { var k = _cmKey(r); p[k] = (p[k] || 0) + 1; } });
@@ -1842,13 +1898,13 @@ function _impConsumeExtra(addRecs, hist, align, base){
       var _lead = 0, _leadBroken = false;
       for (var _pi = 0; _pi < _pn; _pi++) {
         var _pk = _cmKey(res.add[_pi] || {});
-        if (_pool2[_pk] > 0) {
+        if (_orderHit(_pi) && _pool2[_pk] > 0) {
           _pool2[_pk]--; _ph++;
           if (!_leadBroken) _lead++;
         } else _leadBroken = true;
       }
       /* 与主系统逐字同口径：≥2 个基准外局 + 开头连续两行都命中 + 同源率 ≥80%
-         才整段跳过，防「3 局变 2 局」单行内容撞车误删真新局。 */
+         才整段跳过，防「3 局变 2 局」单行内容撞车误删真新局；【152】命中须逐行顺序一致，【154】extra 先按时间序规范化。 */
       if (_ph / _pn >= 0.8 && _lead >= 2) {
         res.add = res.add.slice(_pn);
         res.skipped = _pn;
@@ -1861,9 +1917,9 @@ function _impConsumeExtra(addRecs, hist, align, base){
     }
     /* 【83】② 逐行连续前缀，命中 ≥2 行才跳，防单行撞车误删真新局。 */
     var _cmPool = _mkPool(), _cmHit = 0;
-    for (var _cmi = 0; _cmi < res.add.length; _cmi++) {
+    for (var _cmi = 0; _cmi < res.add.length && _cmi < extra.length; _cmi++) {
       var _ck = _cmKey(res.add[_cmi] || {});
-      if (_cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
+      if (_orderHit(_cmi) && _cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
       break;
     }
     if (_cmHit >= 2) {
