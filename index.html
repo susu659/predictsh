@@ -10,7 +10,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.32（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.34（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -958,12 +958,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.32</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.34</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.32 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.34 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.32 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.34 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2721,13 +2721,15 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
   }
 
-  var APP_VERSION = 'v61.32';
+  var APP_VERSION = 'v61.34';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p79';
+  var APP_BUILD = 'p81';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.32 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.34 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【161】【v61.34 · 用户实拍「现在打开、同步、录入都非常卡」：查出【160】引入的真回归并收口，同步反而比改前更快】先用真 Chromium 改前/改后同种子 5716 局量三场景、再用 CDP 与 wrap 全局 JSON.stringify 定位，确凿证据：【160】的上传体精简虽达成 4292KB→3813KB（省 478KB），但它在 cloudSave 里**另起一轮 5716 条对象副本**（逐条复制 16 字段 + probs/sorted 新对象），又为算「已精简 N KB」做了**第二次 4.39MB 全量 JSON.stringify**；大序列化次数 4→5 次、序列化总耗时 65.2→95.2ms、同步 longtask 181→252ms。用户说的卡属实，是本轮回归，不是错觉。**修法（不影响功能）**：把 6 位规整合进本就存在的 _slimPredHist 逐条构造循环，删掉整轮副本；新增 _q6c 按「原数字字符串长度 - 规整后长度」精确累计省下字符数（JSON.stringify 对有限数字的写法与 String(v) 一致，故与实际字节差精确相等），删掉第二次全量 stringify，_savedKB 直接取该累计值。**输出逐字等价**：真浏览器 19/19（25 顶层字段 / 16 单条字段 / history / 19 个学习纪元配置字段逐字一致、规整误差 4.9996e-7、rankSnapshot 与 mp 不变、上传体仍 3813KB、状态栏仍「已精简 478KB」、PC 与 Mobile 一致、零 pageerror）。**实测收益**：大序列化回到 4 次且总耗时 55.6ms（改前 65.2）；cloudSave 494.2→422.6ms（比改前快 14.5%）；同步 longtask 198→191ms；增量上传 267.6→123.4ms；录入 addRecord+renderAll 205.9→190.2ms。**如实说**：打开耗时 0.7~0.8s 与约 100ms 启动 longtask 是 2.6MB HTML 解析 + 启动重建的存量开销，改前改后两次测量互有高低（噪声），本版未动它；录入里 addRecord 约 112~131ms 是预测算法本身，受 ALGO_VER 约束一字未动。**零改动**：ALGO_VER、class Predictor、判重、导入锚定与落库、云同步协议、备份恢复链、4 套屏障、18 道闸门、低 IO 档阈值、字段集合与结构；无需数据库操作、无需重新学习。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p80 → p81。\n' +
+    '【160】【v61.33 · 用户实拍「正在上传云端（约4876KB）」要求「精简 不影响功能」：上传体无损精简】真 Chromium 加载产品页、注入 5716 局产品真实形状数据、真调 cloudSave 抓到真实 upsert payload 逐字段量字节：组包 4291KB 里 predHistory 占 70.0%（3074964 字符）、history 25.2%，其余 26 字段合计 <5%；predHistory 的概率浮点是 17 位有效数字，而界面显示、命中判定、Brier 统计的精度需求远低于此。**修法**：只在即将上传的副本里把「展示/统计型浮点」统一到 6 位小数（probs.A/B/C、sorted[i][1]、profitBrier、profitBrierHistory），并给状态栏写明「已精简 N KB」。**刻意一字不动**：P 内存数据、config / modelWeights / windowPerf 等学习参数、ALGO_VER、纪元与时间戳、字段名与字段集合与顺序、判重 / 导入 / 锚定 / 预测算法与权重 / 云同步协议 / 备份与恢复链 / 4 套屏障 / 18 道闸门 / 低 IO 档阈值。不新增任何字段、不删任何字段、不改 jsonb 结构，旧版本读到规整值照常工作，**无需双读兼容层、无需数据库操作、不影响任何功能**。实测 5716 局组包 4394142 → 3967705 字符（省 9.7%，约 417KB）；按用户实拍 4876KB 同比例约省 470KB。**如实边界**：不动结构的前提下约 10% 就是硬上限；要再大幅下降必须裁掉 predHistory 里 rank/sorted 这类可由 probs 重建的字段并加接收端展开层，那会同时碰到旧端混版兼容与【150】备份/恢复链，属独立一轮，本版不夹带。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p79 → p80。\n' +
     '【159】【v61.32 · 「真实云端往返体检」这一半做成产品内一次点击，不再甩脚本给用户】上一轮登记「真云端体检只完成一半」：桩上的 13/13 与 61/61 全是模拟，真实 Supabase 往返没量到。本轮先把出口查到证书级：curl 对该项目 4 个端点全部 HTTP/2 403 且响应只有 content-type 与 date 两头，openssl s_client 显示 TLS 证书 issuer=CN ZeroProxy MITM CA / subject=CN zeroproxy.local —— 连接被本地中间人网关终止，根本没有到达 Supabase/Cloudflare；web_fetch 对 httpbin.org 与该项目同样取不到，仅 susu659.github.io 在白名单内可读（实测线上仍是 v61.24 / p71 / 首条【150】）。结论：真实往返这个问题在沙盒里不是努力不够，是平台策略物理禁止，必须有一次来自用户设备网络的请求。**修法（把「要用户贴 108 行 Console 脚本」降成「点一下按钮」）**：在既有「🩺 系统健康」面板底部新增「🌐 真实云端往返」，点击才发 5 条纯 GET（3 次轻探测量真实 TTFB、1 次 main 完整行量真实字节数与下载耗时并解析云端局数/纪元/_fullBaseline、1 次 rec_ 增量行探测），逐条给出 522/525/503/57014、Failed to fetch/超时、401/403 的自动判定与可操作下一步，并附带 _ioDiag() 低 IO 档快照；结果缓存进 window.__cloudProbeResult，追加到面板文本末尾，因此既有「复制诊断」「导出文本」天然把体检结果一起带走，用户只需点一下再把文本发回。**严格零影响**：全程 method GET、零 upsert/insert/delete、不落 localStorage、不调任何产品写入函数、不触发产品重试链与 20 秒轮询、不改 P.history；不挂任何定时器，只有主动点击才发请求，不给免费项目增加常驻负载；按钮挂在既有 flex-wrap 底栏、min-height 44px 满足移动端触控，面板沿用【157】的右上角 × / ESC / 遮罩关闭，新增弹窗一个都没有。**零改动**：ALGO_VER（仍 v61.5-chronoAlign）、class Predictor、20 项核心函数体、判重口径、导入锚定与落库、云同步协议、4 套屏障、18 道闸门、低 IO 档全部参数与阈值、数据结构；susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。**验证**：体检脚本本地 vm 真跑 16/16（健康 / 522 / Failed to fetch / 慢响应超时四种 fetch 行为，含零写静态契约）；【159】常驻专项、真 Chromium PC+Mobile 点按钮端到端、一键验收与【140】~【158】全套、语法 21+1+2 块。**边界如实说**：真实云端往返仍需用户点一次按钮并回传文本，我侧出口策略挡死；真机 GPU / iOS 惯性 / 多设备混版 / 小时级静置仍不在自动化覆盖内。\n' +
     '【158】【v61.31 · 用户要求「项目本身做好，不要影响功能，我只用免费项目」：免费 Supabase 专用低 IO 同步档】实拍 Dashboard `STATUS Unhealthy` / `7.7% Success Rate` / `Disk IO budget is being consumed on susu2` / `select 1` 报 `Connection terminated due to connection timeout` / API 返 522，定案是**免费 NANO 算力的磁盘 IO 突发额度被持续打满，数据库实例被压垮**，不是 URL/key/CORS/前端功能 bug；但前端「设备数 × 定时器数」的高频重试正是把它磨到崩的主要负载来源。本轮不升配、不改任何云端配置，**只把这台乘法器降下来**。**① 三档自适应节奏**：新增 `_ioMode()` 按「用户最近 60 秒有无动作 / 有无待传脏队列 / 连续失败次数 / 页面可见性」判 active / idle / quiet / hidden；active（你在用）完全保持原 20 秒轮询 + 5 分钟全量对账 + 30 秒心跳；idle（页面开着没人动）把重活降到每 60 秒一轮、对账降到 20 分钟；hidden 沿用既有 `_bgPaused`。**管理员全量上传 20 秒内自动覆盖的能力一格不降**：`autoAcceptAdminBaseline()` 的轻量 main 读在 idle 档仍每 20 秒跑一次，只降频后面的重活。**② 服务端故障安静模式**：连续失败 3 次（或网关 522/525/503/57014）进入 quiet，20 秒定时器每 15 轮（5 分钟）仅发**一次**轻量探测，不跑全量扫、不跑对账、不跑心跳写、不跑 5 次/8 次的递归重试链 —— 这次事故的 143 请求/小时 92% 失败正是重试洪水。探测成功即解除安静窗并立刻补一轮增量同步，用户主动点「↻ 拉取最新」/ 录入后 5 秒上传 / 回滚固化等**任何主动请求成功也立刻解除**，不等待 5 分钟。**③ 重试上限收紧**：`CLOUD_PULL_MAX_RETRY` 5→3、`CLOUD_MAX_RETRY` 8→4，且 quiet 档两处重试链直接短路（零写回、零状态污染）。**④ 心跳写降频**：PATCH last_seen 在 idle 档 90 秒一次、quiet 档不发（在线判定阈值本就是 2 分钟，功能等价），active 档仍 30 秒。**⑤ 可观测**：`_ioDiag()` 只读给出当前档位、计数、连续失败、下一探测时间；`_ioStat` 记 ticks/heavy/skipped/quiet 进出与网关错误数。**零改动（功能性）**：录入后 5 秒上传、cloudSaveIncremental 触发、cloudLoad 主链与 `_cloudLoadBody`、`cloudSweepRecRows` 分页/游标/recSeen 幂等、`mergeRemoteRecRows`、`_acceptFullBaseline`、5 分钟按 id 全量对账的兜底本身（只改触发频率，活跃档逐字不变）、管理员基线感知、回滚/恢复固化、4 套屏障、18 道闸门、导入锚定与落库、判重口径、预测算法/权重/`ALGO_VER`（仍 `v61.5-chronoAlign`）、数据结构、云同步协议、三端弹窗与移动端适配。**验证**：【158】常驻专项（档位边界 / 探测窗口 / 重试短路 / 心跳 gate / 改前备份对照 / 改动范围白名单）、真 Chromium 改前/改后用共享云端 REST 桩计数（active 请求节奏逐位一致；idle 与 522 安静档请求数显著下降；恢复后自动补拉且不丢局）、当前基线门禁与【140】~【157】全套、语法 21+1+2 块全过。构建戳 p77 → p78，版本号 v61.30 → v61.31，两端对齐；susu / draw.html / supabase.js / xlsx.bundle.js 业务零字节改动。**边界如实说**：本版降的是前端请求量，**没有增加 Supabase 的 Disk IO 额度**，也不改服务端；云端验收的 REST 仍是桩、真实 Supabase 往返未测；真机 GPU / iOS 惯性触摸 / 多设备混版不在覆盖内。免费项目仍需避免多设备长时间同时常开标签页。\n' +
     '【157】【v61.30 · 用户要求「各种弹窗不要受限、要有关闭按钮；移动端不流畅、样式不适配、经常按钮弹窗都找不到地方关闭；功能性 流畅性 前瞻性 预测性 全面检测升级」】先做真 Chromium PC 1440x900 / Mobile 390x844 逐弹窗量化（15 个弹窗 × ×按钮几何 / elementFromPoint 命中 / 底栏可达 / 遮罩关闭 / ESC / 滚动高度），查出 **5 类确凿缺口**，全部修掉并做改前/改后对照。**① 真缺陷（最贴合用户那句抱怨）**：右上角「正在重建历史预测 / 已自动补齐最近 100 局 / 正在回填预测字段」提示浮层是 body 直接子节点、内联 `z-index:99999`、`top:16px right:16px`，比普通弹窗的 `z-index:10000` 还高；390 宽屏下正好盖住弹窗右上角 44px 的 ✕ —— 真跑 `elementFromPoint(351,73)` 命中 `#rebuildTip` 而不是 `.modal-x-btn`，点 × 无反应。现弹窗打开期间由 `syncBodyLock()` 给这类纯提示浮层打 `.m157-hint-yield`（降到 z-index:9 且 `pointer-events:none`），关掉弹窗立即恢复；不动任何创建/销毁提示的业务代码。用类名而非 `[style*=]` 属性选择器，因为浏览器把内联 style 规范化成 `z-index: 99999` （冒号后带空格）会让属性选择器失配——这条是真跑踩出来的。**② 长弹窗底部按钮被顶出视口**：导入 / 导出 / 插入弹窗移动端 `scrollHeight/clientHeight` 1058/774、1045/774、848/774，底部「取消 / 确认」初始 y=1006~1061（视口只有 844），要滚 259~314px 才看得到。现 `.import-modal .import-modal-actions` 在窄屏 `position:sticky` 钉底（白底 + 轻阴影 + overscroll-behavior:contain），内容照常滚，关闭与确认任何时刻都在屏内；`#onlineModalOverlay` 原有 ID 级 sticky 规则优先级更高，逐字保留。**③ configPanel 抽屉没有 ×、ESC 也关不掉**；**④ healthOverlay 只有底部「关闭」，头部无右上角 ×**。现把两者纳入统一注册表，注入同一套 44px 触控区 `.modal-x-btn`，沿用各自原有收起语义（configPanel 只移除 open、healthOverlay 只置 display:none，不新增业务清理）；healthOverlay 的 × 挂在白色面板头部条而非全屏遮罩，避免 absolute 跑到视口右上角。**⑤ ESC 关错层**：旧逻辑只比【内联】`style.zIndex`，两个同为 CSS `z-index:10000` 的弹窗叠开时按 DOM 顺序取；真跑复现「先开 exportModal 再开 backupModalOverlay，ESC 关掉的是下层、上层还开着」。现用 `getComputedStyle().zIndex` 读真实层级，层级相同再按【打开先后】（每弹窗一个只观察自身 class/style 的 MutationObserver，开销恒定），彻底修掉关错层。**前瞻性**：`window.__modalCloseRegistry` 对外开放，后续新增弹窗只登记一行即同时获得 × / 遮罩 / ESC / 移动端底栏常驻 / 背景滚动锁；新增只读诊断 `_modalHealth()` 一眼看清当前弹窗、最上层、× 与底栏是否可达；弹窗打开期间 `html/body.m157-modal-lock` 只切 `overflow:hidden`（不用 position:fixed、不重置 scrollY、不影响 sticky 与渲染守卫）锁住背景滚动链，configPanel 抽屉只让提示层让路、不锁背景（用户还要滚页面看参数）。**功能性 / 流畅性 / 预测性零改动**：`ALGO_VER` 仍 `v61.5-chronoAlign`，class Predictor 全量、20 项核心函数体、判重口径、导入锚定/落库、云同步协议、数据结构、4 套屏障、18 道闸门逐字未动；移动端 144 个按钮仅 1 个低于 40px（原有「⋯ 更多」36px），无横向溢出，滚动 12 轮零 longtask、`body.is-scrolling` 只写 1 次 classList，本轮不引入新动画/新定时器。**验证**：【157】常驻专项、改前缺陷复现 3/8→8/8、真 Chromium PC+Mobile 15 弹窗全表（× 44×44 全部在视口且 hit=true / 底栏可达 / 遮罩 Y / ESC Y）、26 套关键门禁、12 套真浏览器（含真 Excel 端到端 21/21）、语法 21+1+2 块全过。构建戳 p76 → p77，版本号 v61.29 → v61.30，两端对齐；susu / draw / supabase.js / xlsx.bundle.js 零业务改动。**边界如实说**：云端验收的 Supabase REST 仍是桩；真机 GPU / iOS 惯性触摸 / 多端同时点忽略或恢复的事务冲突不在覆盖内；锚定「多处命中取最后一处」等既定取舍不变。\n' +
@@ -2880,9 +2882,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.32，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.34，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.32 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.34 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2927,7 +2929,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.32 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.34 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -19015,15 +19017,30 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         //   - profitPrediction/investPrediction 的 probs 三向概率 + confidence（Brier已存为ph.profitBrier标量，历史表只显示predicted）
         //   - reflectionLog 每条的 windowWeights 快照（全局权重 P.windowWeights 已单独上传）
         // 注意：mp/sorted/rank/probs/correct/rid 等全部保留，模型面板、历史表、回测、rebuild均不受影响。
+        /* 【160】/【161】上传体无损精简：概率浮点统一 6 位小数。
+           【161】并入本就存在的 _slimPredHist 逐条构造循环，不再另起一轮 5716 条副本；
+           _q6c 顺带按「原数字字符串长度 - 规整后长度」精确累计省下的字符数，
+           因此不再需要第二次全量 JSON.stringify 去算「已精简 N KB」。
+           JSON.stringify 对有限数字的写法与 String(v) 一致，故该累计与实际字节差精确相等。 */
+        var _q6 = function(v){ return (typeof v === 'number' && isFinite(v)) ? Math.round(v*1e6)/1e6 : v; };
+        var _savedChars = 0;
+        var _q6c = function(v){
+            if (typeof v !== 'number' || !isFinite(v)) return v;
+            var n = _q6(v);
+            _savedChars += String(v).length - String(n).length;
+            return n;
+        };
         var _slimPredHist = [];
         for (var _spi = 0; _spi < _cloudPredHist.length; _spi++) {
             var _ph = _cloudPredHist[_spi];
             if (!_ph) { _slimPredHist.push(null); continue; }
             var _s = {
                 guild: _ph.guild,
-                probs: _ph.probs,
+                probs: (_ph.probs && typeof _ph.probs === 'object')
+                    ? { A: _q6c(_ph.probs.A), B: _q6c(_ph.probs.B), C: _q6c(_ph.probs.C) } : _ph.probs,
                 rank: _ph.rank,
-                sorted: _ph.sorted,
+                sorted: Array.isArray(_ph.sorted)
+                    ? _ph.sorted.map(function(s){ return Array.isArray(s) ? [s[0], _q6c(s[1])] : s; }) : _ph.sorted,
                 source: _ph.source,
                 pattern: _ph.pattern,
                 mp: _ph.mp,
@@ -19031,7 +19048,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                 correct: _ph.correct,
                 isTie: _ph.isTie,
                 profitCorrect: _ph.profitCorrect,
-                profitBrier: _ph.profitBrier,
+                profitBrier: _q6c(_ph.profitBrier),
                 investCorrect: _ph.investCorrect,
                 _algoVer: _ph._algoVer || 'legacy'   // v50.38: 必须随云端同步保留，否则隔离失效
             };
@@ -19067,7 +19084,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
             accuracy: P.accuracy || [],
             profitAccuracy: P.profitAccuracy || [],
             // v37.0修复: 补全遗漏的稀疏数组上传（之前云同步不保存收益Brier和投资命中率数据）
-            profitBrierHistory: P.profitBrierHistory || [],
+            profitBrierHistory: Array.isArray(P.profitBrierHistory) ? P.profitBrierHistory.map(_q6c) : (P.profitBrierHistory || []),
             investAccuracy: P.investAccuracy || [],
             modelWeights: P.modelWeights,
             modelPerf: P.modelPerf,
@@ -19097,11 +19114,15 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                自洽规则见 _applyMainDeadRids：main.history 里仍存在的 rid 一律不算删除。 */
             _deadRids: _deadRidsForMain()
         };
-        // v31.4：显示数据大小，让用户知道在传多少
+        /* 【161】性能收口：精简已在上面 _slimPredHist 循环内完成，省下的字符数由 _q6c 精确累计。
+           不再另起一轮 5716 条对象副本、不再做第二次 4MB 级 JSON.stringify，
+           上传体仍是与【160】逐字一致的精简结果，状态栏「已精简 N KB」数值等价。 */
+        // v31.4：显示数据大小，让用户知道在传多少；【160】顺带写明本次精简掉的字节
         var _dataSize = 0;
         try { _dataSize = new Blob([JSON.stringify(saveData)]).size; } catch(e) {}
         var _sizeKB = _dataSize > 0 ? Math.round(_dataSize/1024) : 0;
-        updateCloudStatus('syncing', '☁️ 正在上传云端' + (_sizeKB > 0 ? '（约' + _sizeKB + 'KB）' : '') + '...');
+        var _savedKB = _savedChars > 0 ? Math.round(_savedChars/1024) : 0;
+        updateCloudStatus('syncing', '☁️ 正在上传云端' + (_sizeKB > 0 ? '（约' + _sizeKB + 'KB' + (_savedKB > 0 ? '，已精简' + _savedKB + 'KB' : '') + '）' : '') + '...');
 
         // v50.8: 不传 updated_at，由服务端写入——主快照 updated_at 权威一致，
         // 各端 15 分钟「主快照变更检测」不再被客户端时钟偏差误导误刷新
