@@ -3,6 +3,21 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script src="./monitor.js"></script>
+<!-- 【169】错误上报与关键动作面包屑：默认零外发，需管理员在健康面板显式启用；
+     文件缺失时仅少一个诊断能力，不阻塞任何页面功能。 -->
+<script>
+/* 【167】三方依赖 SRI 表（纯静态数据，内联以避免新增文件漏传；无副作用）。
+   加载器仅在命中本表时给 CDN 兜底脚本附加 integrity + crossOrigin；
+   本地 ./ 副本与未登记 URL 一律不受影响，表缺失时同样走原路径。 */
+window.__VENDOR_SRI__ = {
+  "https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+  "https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js": "sha384-dGnL7r9uccC9TdSdE05clTJ6esxMU42XBQ1/BWLzKQOBi7qR1aCMRIi0LzUmexIg",
+  "https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js": "sha384-dGnL7r9uccC9TdSdE05clTJ6esxMU42XBQ1/BWLzKQOBi7qR1aCMRIi0LzUmexIg"
+};
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- v50.35: 双核浏览器（360安全/极速、QQ、搜狗等）强制走极速(Chromium)内核。
      不加这行时，部分版本对本地 file:// 页面会落到 IE 内核，直接整页白屏且不报错。 -->
@@ -10,7 +25,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.34（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.44（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -958,12 +973,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.34</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.44</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.34 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.44 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.34 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.44 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1091,6 +1106,7 @@ for delete to anon using (
       <button id="healthCopy" class="cloud-btn" style="background:#3949ab;color:#fff;padding:8px 14px;">复制诊断</button>
       <button id="healthExport" class="cloud-btn" style="background:#2e7d32;color:#fff;padding:8px 14px;">导出文本</button>
       <button id="healthProbe" class="cloud-btn" style="background:#00695c;color:#fff;padding:8px 14px;min-height:44px !important;" title="主动点一次才发请求：5 条纯 GET 实测真实 Supabase 往返（TTFB / main 字节数与耗时 / 522 等故障特征），结果追加到本面板且随复制诊断 / 导出文本一起带走。零写请求、不改数据、不触发重试链">🌐 真实云端往返</button>
+      <button id="healthMonitor" class="cloud-btn" style="background:#7b1fa2;color:#fff;padding:8px 14px;min-height:44px !important;" title="【169】错误上报（可选）：默认零外发；点一次启用后，前端错误会写入 error_logs 表（需先在 Supabase 执行 migrations/002_error_logs.sql）。再点一次关闭。">🌐 错误上报：关闭</button>
       <button id="healthClose" class="cloud-btn" style="background:#607d8b;color:#fff;padding:8px 14px;">关闭</button>
     </div>
   </div>
@@ -1569,13 +1585,14 @@ for delete to anon using (
 <button class="btn-modal-confirm" id="createCloudBackupBtn" style="background:#2e7d32;flex:1;min-width:120px;" onclick="doCloudBackup()"><span class="ico" aria-hidden="true" style="background-color:#00897B">↑</span> 创建新备份</button>
 <button class="btn-modal-cancel" style="flex:1;min-width:120px;" onclick="loadBackupList()"><span class="ico" aria-hidden="true" style="background-color:#2196F3">↻</span> 刷新列表</button>
 <button class="btn-modal-cancel" style="flex:1;min-width:120px;background:#e65100;color:#fff;" onclick="cleanupAllOldBackups()"><span class="ico" aria-hidden="true" style="background-color:#8D6E63">✖</span> 清理旧备份(保留最近<span id="bakKeepCount">4</span>个)</button>
+<button class="btn-modal-cancel" id="bakBatchDelBtn" style="flex:1;min-width:120px;background:#c62828;color:#fff;min-height:44px;" disabled onclick="_bakBatchDelete()"><span class="ico" aria-hidden="true" style="background-color:#b71c1c">🗑</span> 批量删除选中</button>
 </div>
 <p id="backupStatusMsg" style="font-size:13px;margin:0 0 10px;min-height:18px;"></p>
 <div style="max-height:320px;overflow-y:auto;border:1px solid #e0e0e0;border-radius:8px;">
 <table class="pred-history-table" style="font-size:13px;">
-<thead><tr><th style="padding:8px;">备份时间</th><th style="padding:8px;">历史局数</th><th style="padding:8px;">操作</th></tr></thead>
+<thead><tr><th style="padding:8px;width:34px;"><input type="checkbox" id="bakSelAll" onchange="_bakToggleAll()" style="width:18px;height:18px;cursor:pointer;" title="全选/取消全选"></th><th style="padding:8px;">备份时间</th><th style="padding:8px;">历史局数</th><th style="padding:8px;">操作</th></tr></thead>
 <tbody id="backupListBody">
-<tr><td colspan="3" style="padding:16px;color:#999;">加载中...</td></tr>
+<tr><td colspan="4" style="padding:16px;color:#999;">加载中...</td></tr>
 </tbody>
 </table>
 </div>
@@ -1583,18 +1600,19 @@ for delete to anon using (
 <div id="susuBakArea" style="margin-top:18px;padding:12px 14px;background:#f3f8ff;border-left:4px solid #0a84ea;border-radius:0 8px 8px 0;text-align:left;">
 <div style="font-weight:700;font-size:14px;color:#0a5bb5;margin-bottom:6px;"><span class="ico" aria-hidden="true" style="background-color:#0a84ea">⬇</span> susu 导入备份（每次 Excel 增量导入前自动创建）</div>
 <div style="font-size:12px;color:#5b6070;line-height:1.75;margin-bottom:10px;">
-独立前缀 <code>susubak_</code>，<b>不参与</b>上方「清理旧备份」（上方只保留最近 4 份）。云端<b>只保留最近 5 份</b>导入备份，每次导入后自动清理更早的，打开本面板再兜底裁一次；每行也都可<b>单份手动删除</b>。还原会撤销该备份之后 <b>susu.html 导入</b>的新局；其他设备在这期间录入的局<b>保留</b>。本区沿用本面板的管理员密码校验。
+独立前缀 <code>susubak_</code>，<b>不参与</b>上方「清理旧备份」（上方只保留最近 4 份）。云端<b>只保留最近 5 份</b>导入备份，每次导入后自动清理更早的，打开本面板再兜底裁一次；每行可<b>单份手动删除</b>，也可勾选多行<b>批量删除</b>（【170】新增，均二次确认，删除后不可撤销）。还原会撤销该备份之后 <b>susu.html 导入</b>的新局；其他设备在这期间录入的局<b>保留</b>。本区沿用本面板的管理员密码校验。
 </div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
 <button onclick="loadSusuBakList()" style="background:#2196F3;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;">↻ 刷新列表</button>
 <button onclick="cleanupSusuBak()" style="background:#e65100;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;">🧹 清理旧备份(保留最近<span id="susuBakKeepCount">5</span>份)</button>
+<button id="susuBakBatchDelBtn" onclick="_susuBakBatchDelete()" disabled style="background:#c62828;color:#fff;border:none;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;min-height:44px;">🗑 批量删除选中</button>
 </div>
 <p id="susuBakStatusMsg" style="font-size:12px;line-height:1.7;margin:0 0 10px;min-height:16px;white-space:pre-line;"></p>
 <div style="max-height:260px;overflow-y:auto;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #d6e4f7;border-radius:6px;background:#fff;">
 <table class="pred-history-table" style="font-size:12px;">
-<thead><tr><th style="padding:6px;">备份时间 / 来源</th><th style="padding:6px;">局数</th><th style="padding:6px;">操作</th></tr></thead>
+<thead><tr><th style="padding:6px;width:34px;"><input type="checkbox" id="susuBakSelAll" onchange="_susuBakToggleAll()" style="width:18px;height:18px;cursor:pointer;" title="全选/取消全选"></th><th style="padding:6px;">备份时间 / 来源</th><th style="padding:6px;">局数</th><th style="padding:6px;">操作</th></tr></thead>
 <tbody id="susuBakListBody">
-<tr><td colspan="3" style="padding:14px;color:#999;">验证通过后加载…</td></tr>
+<tr><td colspan="4" style="padding:14px;color:#999;">验证通过后加载…</td></tr>
 </tbody>
 </table>
 </div>
@@ -1610,7 +1628,7 @@ for delete to anon using (
 <div class="import-modal-overlay" id="snapshotModalOverlay">
 <div class="import-modal" style="max-width:680px;">
 <h3><span class="ico" aria-hidden="true" style="background-color:#546E7A">▤</span> 操作日志（跨设备快照回滚）</h3>
-<p class="modal-sub">自动保存每次操作前的快照，可一键回滚；日志已同步云端，各设备操作都会显示。<b>只保留最近 100 条</b>。</p>
+<p class="modal-sub">自动保存每次操作前的快照，可一键回滚；日志已同步云端，各设备操作都会显示。<b id="ologKeepHint">只保留最近 100 条</b>。</p>
 <div style="display:flex;align-items:center;gap:8px;margin:0 0 10px;">
 <p id="snapshotStatusMsg" style="font-size:13px;margin:0;min-height:18px;flex:1;"></p>
 <button onclick="refreshOlog()" style="background:#1a73e8;color:#fff;border:none;padding:4px 12px;border-radius:4px;cursor:pointer;font-size:12px;white-space:nowrap;"><span class="ico" aria-hidden="true" style="background-color:#2196F3">↻</span> 刷新</button>
@@ -1621,6 +1639,15 @@ for delete to anon using (
   <label style="color:#555;">按设备清理：</label>
   <select id="ologDeviceSel" style="padding:4px 8px;max-width:200px;"><option value="">选择设备...</option></select>
   <button onclick="deleteSnapshotsByDevice()" style="background:#f57c00;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;">删除该设备全部</button>
+</div>
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:13px;flex-wrap:wrap;">
+  <label style="color:#555;"><span class="ico" aria-hidden="true" style="background-color:#00897B">▦</span> 保留最近：</label>
+  <select id="ologKeepSel" style="padding:6px 8px;min-height:44px;border:1px solid #ccc;border-radius:4px;font-size:13px;">
+    <option value="5">5 条</option><option value="10">10 条</option><option value="20">20 条</option>
+    <option value="30">30 条</option><option value="50">50 条</option><option value="100">100 条（系统上限）</option>
+  </select>
+  <button class="btn-modal-cancel" onclick="batchCleanOlog()" style="background:#00897B;color:#fff;" title="把本机与云端操作日志都收敛到选定的条数"><span class="ico" aria-hidden="true" style="background-color:#00695C">🧹</span> 批量清理</button>
+  <span id="ologKeepTip" style="color:#777;font-size:12px;">之后每次新日志都会按这个条数自动收敛</span>
 </div>
 <div id="aliasAdminRow" style="display:flex;gap:8px;align-items:center;margin-bottom:8px;font-size:13px;flex-wrap:wrap;">
   <label style="color:#555;"><span class="ico" aria-hidden="true" style="background-color:#F9A825">◆</span>️ 设备备注：</label>
@@ -2511,6 +2538,67 @@ window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0, lastErr: '' };
   window._ioHeavyTick = _ioHeavyTick;
   window._ioReconcileMs = _ioReconcileMs;
   window._ioOnSuccess = _ioOnSuccess;
+/* ========== 【169】错误上报（采纳外部包克制设计，真正接入产品） ==========
+   默认零外发；启用需管理员在「🩺 系统健康」显式点一次，url/key 从已有云配置派生，
+   不新增任何手填项、不改业务函数体、不改预测/同步/导入/备份任何口径。 */
+function _errDiag(){
+  var m = window.MM_Monitor;
+  var cfg = null, st = null, q = [];
+  try { cfg = m && m.config(); } catch(e){}
+  try { st = m && m.stats(); } catch(e){}
+  try { q = (m && m.dump()) || []; } catch(e){}
+  return {
+    已启用: !!cfg, 目标表: cfg ? cfg.table : '—',
+    云端: cfg ? cfg.url.replace(/^https:\/\//,'') : '—',
+    统计: st || {}, 本地待传: q.length,
+    最近3条: q.slice(-3).map(function(x){ return {kind:x.kind,msg:x.msg,count:x.count,app:x.app,ver:x.ver}; }),
+    说明:'默认零外发；启用前必须先在 Supabase SQL Editor 执行 migrations/002_error_logs.sql'
+  };
+}
+window._errDiag = _errDiag;
+function _errSyncBtn(){
+  try {
+    var b = document.getElementById('healthMonitor');
+    if (!b) return;
+    var c = null; try { c = window.MM_Monitor && window.MM_Monitor.config(); } catch(e){}
+    b.textContent = c ? '🌐 错误上报：已启用' : '🌐 错误上报：关闭';
+    b.style.background = c ? '#2e7d32' : '#7b1fa2';
+  } catch(e){}
+}
+function _errToggle(){
+  try {
+    var m = window.MM_Monitor;
+    if (!m) { try{ showToast(false,'错误上报','monitor.js 未加载，检查部署文件是否一起上传'); }catch(e){} return; }
+    var cur = m.config();
+    if (cur) {
+      m.config(null);
+      try{ showToast(true,'错误上报','已关闭：本地留痕保留，不再向云端写任何日志'); }catch(e){}
+      _errSyncBtn();
+      try { var t=document.getElementById('healthText'); if(t) t.textContent=__healthText(); } catch(e){}
+      return;
+    }
+    /* 从已有云配置派生，不让用户手填 url/key：与产品云同步同一项目、同一 publishable key */
+    var cc = null;
+    try { cc = (typeof getCloudConfig === 'function') ? getCloudConfig() : null; } catch(e){}
+    var url = cc && (cc.url || cc.sbUrl) ? String(cc.url || cc.sbUrl).replace(/\/+$/,'') : '';
+    var key = cc && (cc.key || cc.anonKey) ? String(cc.key || cc.anonKey) : '';
+    if (!url || !key) {
+      try{ showToast(false,'错误上报','未读到云配置：请先在「☁️ 云同步」里配置并连接一次'); }catch(e){}
+      return;
+    }
+    var ok = m.config({url:url,key:key,table:'error_logs',trackActions:false});
+    if (!ok) {
+      try{ showToast(false,'错误上报','云配置格式不符合白名单（仅 https 域名 + 合法表名），已保持关闭'); }catch(e){}
+      return;
+    }
+    try{ showToast(true,'错误上报','已启用：错误将 insert-only 写入 error_logs；若未建表会在 Console 留失败计数，不影响功能'); }catch(e){}
+    _errSyncBtn();
+    try { var t2=document.getElementById('healthText'); if(t2) t2.textContent=__healthText(); } catch(e){}
+  } catch(e){ /* 永不因诊断功能抛错影响业务 */ }
+}
+window._errToggle = _errToggle;
+window._errSyncBtn = _errSyncBtn;
+
   window._ioDiag = _ioDiag;
   window._ioNoteActivity = _ioNoteActivity;
 
@@ -2580,6 +2668,8 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
         }, ms);
         timers.push(t);
         s.src = src;
+        /* 【167】命中 SRI 表才附加 integrity/crossOrigin，防 CDN 投毒；本地 ./ 与未登记源零影响 */
+        try { var _sri = window.__VENDOR_SRI__ && window.__VENDOR_SRI__[src]; if (_sri) { s.integrity = _sri; s.crossOrigin = 'anonymous'; } } catch (_sriE) {}
         s.onload = function () {
             if (done || !alive) return;
             alive = false; clearTimeout(t);
@@ -2621,12 +2711,12 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
 (function(){
   /* 本地同域副本优先：任何运营商都不需要解析外部 CDN 域名。
      其余源按「国内可达 → 国际」排，缺失本地文件时并行竞速。 */
+  /* 【167】本地副本升级为 SheetJS 0.20.3（修 CVE-2023-30533 / CVE-2024-22363），
+     外部兜底换成与之同源且已登记 SRI 的固定版本 URL；不再指向 0.18.5 / xlsx-js-style。 */
   var xlsxUrls = [
     './xlsx.bundle.js',
-    'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-    'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-    'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+    'https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js',
+    'https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js'
   ];
   var supabaseUrls = [
     './supabase.js',
@@ -2716,18 +2806,24 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     try { sessionStorage.setItem(SESSION_KEY, raw); } catch(e) {}
     return s;
   }
-  function _clearSession() {
-    try { localStorage.removeItem(SESSION_KEY); } catch(e) {}
-    try { sessionStorage.removeItem(SESSION_KEY); } catch(e) {}
-  }
 
-  var APP_VERSION = 'v61.34';
+  var APP_VERSION = 'v61.44';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p81';
+  var APP_BUILD = 'p91';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.34 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.44 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【172】【v61.44 · 用户反馈「新录入又变整点、不是上一局结束时间+30秒」：查明是【145】自适应判据的周期性漏洞，非后续轮次回归】逐字比对各轮备份，_slotIsAligned / getTimeSlotAfterLast / _pickEntryTimeSlot / _bizSlotMs / getTimeSlot / _chronoView 六个函数体自【145】起一字未动，所以不是新版本改坏；真 Chromium 注入产品真实函数复现出根因：【145】只看**末局单格**是否「分钟落 0/30 且秒 0」，而漂移数据集每局推进 (局时长+休息)=30分30秒，**每约 60 局会周期性出现一格恰好落在整点/半点且秒 0**（实拍序列第 13 局 12月21日 14:00:00-14:30:00、第 73 局 12月22日 20:30:00-21:00:00）。末局刚好是这种「伪对齐」局时，被误判成【I1】的严格对齐数据集 → 下一局给 14:30:00 而不是 14:30:30；更坏的是新录入的局本身又是对齐的，下一次判定继续为真，**整条数据节奏被永久切成整点口径**——这就是「又变整点」。**修复**：新增 _slotTailRhythm(recs)，改看【倒数最多 8 局的实际相邻间隔】判数据集自身节奏：严格 gameIntervalMinutes*60 秒 = 对齐口径（走【I1】严格对齐分支，守住跨端去重）；(局时长+休息) 秒 = 漂移口径（走【145】沿用节奏分支，即使末局伪对齐也不拉回整点）；局数不足 3 / 间隔杂糅 / 无法解析一律返回 unknown 并**退回原 _slotIsAligned(末局) 保守口径**，逐位不回归。getTimeSlotAfterLast 与 _pickEntryTimeSlot 共用同一判据，避免一个给 14:30:30、另一个又对齐回 14:30:00。**零改动**：_slotIsAligned / getTimeSlot / bizDayParts / parseTimeSlot / _bizSlotMs / _chronoView 本体、严格对齐分支、导入追加共用链、判重【78】与 LWW、导入锚定、预测算法与 ALGO_VER（仍 v61.5-chronoAlign）、云同步协议、备份恢复、低 IO 档、4 套屏障、18 道闸门、弹窗关闭层、手机适配、数据结构；数据库零操作、不用重新学习/授权。真跑：伪对齐末局 14:00:00 → 14:30:30（改前 14:30:00）、20:30:00 → 21:00:30（改前 21:00:00），【145】对齐数据集 g1/g2/g3/_pick 四项逐位一致、60 分钟局与自定义休息全部不回归。\n' +
+    '【171】【v61.43 · 用户要求「我想用「▲ 发布到GitHub」按钮做所有部署」：按钮新增「📦 整包发布」】原有单文件发布（contents API / 选目标文件 / 【138】默认原样、不改版本号）逐字保留；新增一条整包通道：目标弹窗加「📦 整包发布（6 个部署文件一次推）」，选解压后的整个部署目录（或 Ctrl 多选 6 个文件），按固定清单 index.html / susu.html / draw.html / supabase.js / xlsx.bundle.js / monitor.js 精确匹配，缺文件 / 超 8MB 直接拦下且明说仓库零改动；二次确认列出 6 个文件名与合计字节，确认后走 **Git Data API 一次原子提交**（读 ref → 读 base tree → 6 个 blob → 1 个 tree → 1 个 commit → force:false 更新 ref）：避开 contents API 大文件限制、不会半途写坏成「只更新了 2 个文件」、分支并发更新 422 时如实提示重试。整包一律内容原样、不弹版本号 prompt、不改任何版本标识（【138】发布≠升版）；401 自动清失效 token 并给出更换入口。不碰预测算法 / ALGO_VER / 同步 / 导入 / 备份恢复 / 日志 / 弹窗关闭层 / 低 IO 档；数据库零操作。**上线引导**：线上旧版按钮仍可单文件发布，先用它把本版 index.html 推上去并强刷，之后所有部署都点整包发布选目录即可。\n' +
+    '【170】【v61.42 · 用户实拍「⚠️ 疑似残缺」备份与多份 susu 导入备份，要求「解决后加上批量删除」】：先如实回答「疑似残缺」不是待修 bug——它是【118】起就有的**防误恢复保护标记**：以当前系统局数为参照，少 ≥50 局的备份标黄并写明「比当前少 N 局」，恢复前还会弹局数倒退确认，防止点一份旧备份把整个系统拉回更早局数；被标记的份数据本身没坏，【168】分片修复后新备份完整、旧 _v:1 单行备份仍能还原。截图里「10719 局 → 10720 局」的导入备份与当前「已录入 5805 局」是真实的历史落差（曾到过 10720 局），代码层面没有待修的回归，是否曾主动清空/回滚/换库需用户确认，本轮不擅自改数据。**本轮实事**：备份面板上方 backup_ 区与下方 susu 导入备份区各加一套「勾选 / 全选 / 🗑 批量删除选中（N）」，二次确认写明条数与不可撤销，逐条删除 + RLS 静默拦截复查（被拦截/失败如实报数、不谎报），susu 区连带删【168】分片，删完自动刷新列表并清空勾选。**只删勾选的份**：不自动删任何行、不做隐式「删全部旧份」、不动 cleanupAllOldBackups / cleanupSusuBak / pruneSusuBakRows 的轮转口径、不动恢复/还原链、不改任何业务函数体；新按钮 min-height:44px 与既有弹窗关闭层/ESC 适配一致，零 pageerror。\n' +
+    '【169】【v61.41 · 用户纠正边界「没说不能动数据库和新增部署文件，只用免费项目也可以动，好的就要采纳」：把外部优化包里此前被边界排除的三项好改进补齐】：① **错误上报真正接入**：采纳对方设计克制的 monitor.js（ES5 / 永不抛错 / 60 秒同指纹去重 / localStorage 80 条离线队列 / 默认零外发 / 不采输入内容与完整 URL），但对方三页出现 0 次调用属空转，本版在 index/susu/draw 三页真接入，并修三处：懒启动（未配置不装 15 秒定时器）、按 fp+ts 精确出队（避免并发新入队行被 slice 错位丢掉）、旁路 click 委托自动面包屑（不改任何业务函数体）。② **新增 migrations/001_updated_at_index.sql**：采纳对方 002 的第 1 步，给 prediction_data 的 updated_at 建索引，让按更新时间排序/过滤不再全表扫描超时（57014），纯减负；对方 002 的剥 data / 删第 20 条之外 olog_ 行 / VACUUM 三项会永久毁掉回滚点或在 SQL Editor 报错，一律不采纳。③ **新增 migrations/002_error_logs.sql**：insert-only 错误上报表 + RLS 长度 check，anon 只能写不能读改删；管理员在「🩺 系统健康」点「🌐 错误上报」显式启用，url/key 从已有云配置派生、不用手填，不启用时零网络请求。**四条 P0 仍一条不带**：CSP 不拦「▲ 发布到GitHub」、predict() 概率校准不改且 ALGO_VER 仍 v61.5-chronoAlign、日志快照仍存完整 data 可回滚、OLOG_KEEP 仍 100 且【166】由我选保留 X 条完整可用。【167】/【168】全部成果保留，预测/同步/导入/备份/弹窗/低 IO 档一字未动。\n' +
+    '【168】【v61.40 · 实拍「云端全量备份失败 / HTTP 500 57014」根治：导入前备份改分片写入】：用户实拍素素页导入弹窗「已重试 4 次仍无法创建导入前备份：HTTP 500 {\"code\":\"57014\",...\"message\":\"canceling statement due to statement timeout\"}」。回原文定根因：当前 11081 局时，createFullBackup 把 history + predHistory + recIds 整份（5MB+）塞进单条 susubak_ 的 jsonb 行，一次 dataUpsert 即被服务端 statement_timeout 掐断；【146】开到 90 秒客户端超时也无效，重试 4 次必然全失败，每次导入都被迫选「仍要导入（无备份）」或取消。**修复**：整份 payload 序列化后按 240K 字符切片，逐片一次小 upsert（单片局部重试 2 次），主行只存时间/设备/局数/文件等小元数据且**最后写**——主行出现即分片齐全，列表与还原绝不会看到半份备份；主系统列表识别 _v:2 主行、还原前把 __pNNN 分片拼回完整 payload、删除/自动裁剪/手动清理全部连带删分片，旧 _v:1 单行备份仍可原样还原。备份内容、份数上限 5、导入锚定、落库、日志、回滚点一个不少；不再弹降级框，也不需要用户在 Supabase 改任何配置。**【167】全部改进保留，CSP / 概率校准 / 日志瘦身 / OLOG_KEEP 变更仍一律不做**，预测算法、ALGO_VER、判重、导入锚定、备份恢复、4 套屏障、18 道闸门、低 IO 档、弹窗关闭层一字未动。\n' +
+    '【167】【v61.39 · 参考外部优化包，仅移植经核查不影响原有功能的安全改进】：① 本地 SheetJS 0.18.5 → 0.20.3（修 CVE-2023-30533 / CVE-2024-22363），外部兜底换同源固定版本并新增 vendor-integrity.js 的 SRI 校验（仅命中表才加 integrity/crossOrigin，表缺失零影响）；② cloudSweepRecRows 用 Set(rid) 与 recSeen 单次解析替代逐行 O(n) 扫描，幂等与 5 分钟全量对账逐字保留；③ susu 自动轮询先读 main.updated_at，未变复用内存 main（手动拉取/导入刷新强制拉，锚点口径零改动），注入 60 秒超时 fetch 且保留已有 signal，后台标签页跳过自动拉取并补 visibilitychange 前台补拉；④ draw.html toast 补 escapeHtml。**明确不做**：不注入 CSP（会拦死「▲ 发布到GitHub」与【149】大文件回滚兜底）、不加概率校准层（会破坏 ALGO_VER 代际隔离）、不改日志快照内容与 OLOG_KEEP（【166】「由我选择保留 X 条」与「快照能恢复成功且不被还原」完整保留）、不执行任何删数据的 SQL、不引入 monitor/safe-dom 空转脚本、不改导入链 force 语义与 8 秒缓存。预测算法、ALGO_VER、判重、导入锚定、备份恢复、4 套屏障、18 道闸门、低 IO 档、弹窗关闭层一字未动。\n' +
+    '【166】【v61.38 · 用户要求「操作日志快照做个批量清理的，比如只保留最近 x 条，由我选择」：新增可选保留条数并做成本机+云端长期统一口径】操作日志面板新增「保留最近 X 条」下拉（5/10/20/30/50/100）与「🧹 批量清理」按钮，二次确认后把本机快照与云端 olog_ 行一起收敛到 X 条，并把 X 持久化；之后每次快照上传、打开面板、刷新都按 X 自动裁剪，不会涨回 100 条。未设置时 ologKeep() 恒等于系统上限 100，既有行为逐字不变。清理沿用 pruneOldOlogRows 的分页/每批 50 条/删完复查/RLS 拦截停手，并在 1.8 秒后复查云端真实条数，不谎报；只碰 olog_ 与本机 _snapshots，不碰 main / rec_ / 备份 / 预测算法 / ALGO_VER。' +
+    '【165】【v61.38 · 用户要求「死代码没用的可以优化掉，速度提升，但是不影响使用」：词法级三轮收敛盘点 + 三重交叉核验，只删确凿无用的 39 个函数体（含 2 个嵌套局部函数）、743 行】先用自建词法扫描器把 21 个 script 块的字符串 / 模板 / 注释 / 正则等长挖空，再数 868 个具名函数与函数变量的标识符引用（含 HTML onclick、`window.X` 暴露、数组/回调里的裸名字），并单独统计「字符串与 UI 文本里被提及」的动态入口；每轮再与 34 套静态门禁 + 24 套真浏览器卷子 + 基线 + 一键验收逐名交叉核验，逐个用括号配平提取函数体复核，删完重扫直到确凿候选归零。**三轮收敛**：① 28 个 / 504 行（`_clearSession`、`_recYearOffset`、`$set` / `$text` / `$html` / `$show`、`lengthWeight`、`_profitSeqSimilarity`、`_winnerSeqSimilarity`、`_advFactor`、`_filterNewIndexes`、`isTestMode`、`restoreSnapshot`、`autoSyncCompare`、`cleanupCloudRecRowsNow`（82 行，旧版管理员清理云端冗余增量行入口，无任何按钮绑定）、`_impLooksDate` / `_impLooksTime`、`importFromShared`、`_parseExportDate`、`deduplicateRecords`、`_tailEndDiag`、`importRecords`、`rebuildPredHistoryFrom`、`updateRebuildLoading`、`buildQuickEntry` / `buildSnapCard` / `buildDailyCard` / `buildTuneCard`，后 4 个的调用本来就是注释掉的）；② 连锁死代码 7 个 / 211 行（`$el`、`_recordKey`、`rebuildPredHistoryFromAsync`、`qMark`、`w2CardWrap`、`generateDailyReview`、`generateTuneAdvice`）；③ 4 个 / 28 行（`showRebuildLoading`、`hideRebuildLoading`、`w2RefreshQuickDone`、`saveDaily`）。`closeQuickModal` 与 `ruleText` 是随父函数一并删除的嵌套局部函数。**如实不动**：`calcMaxNoWinStreak` / `calcCurNoWinStreak` 被 `_fix_round_test.js` 冻结契约锁死、`openCompareModal` 在【157】弹窗注册表里；收敛后剩 23 个零引用候选全部是「挂 window / 字符串或 UI 文本里被提及」的高危项，一律保留——包括 `_restoreOrphanBeyond`、`_timeDriftDiag`、`_modalHealth`、`__syncCheck`、`runReleaseSelfCheck`、`doRestoreSnapshot`、`deleteSnapshot`、`loadMoreOlog`、`dedupeRebuildDup`、`_dupDismissGroup`、`__ghostSalvage` 等控制台诊断入口与动态拼装 onclick 的真实入口；注释里对已删函数名的历史提及保留（不影响解析，且属既有冻结文本）。**零改动**：`ALGO_VER` 仍 `v61.5-chronoAlign`，`class Predictor`、判重、导入锚定与落库、云同步协议、备份恢复链、快照/日志时序、4 套屏障、18 道闸门、签名守卫、让路队列、【163】两处错帧、数据结构全部逐字未动；全文件 diff 仅纯 delete 块、743 行、0 行改写（另有 1 行【165】说明与 11 行版本标识替换）；按「函数名:函数体哈希」集合比对，改前独有 41 个定义全部属于本轮删除、改后独有 0 个，改前备份与【165】专项双向锁死。**如实速度口径**：真 Chromium 三轮对照 CDP `ScriptDuration` 中位数 0.5016→0.5141s（+2.5%，采样噪声内）、`TaskDuration` 1.9181→1.9007s、DCL 1308→1302ms、首屏长任务 630/560/600→618/623/619ms，Node V8 纯解析微基准 1.66→1.68ms —— **删不执行的死函数不带来可测量的运行期提速**（V8 本来就懒解析它们），实测收益是文件净减 36,290 字节（1.4%）、script 字符从 1,820,431 降到 1,786,861、743 行冗余代码消失、可维护性提升，且**零劣化**；真正的交互流畅度仍由【163】的错帧调度保障，要再提速需动 `ALGO_VER` 冻结的算法，与「不影响使用」冲突，本轮不碰。数据库零操作、不用重新学习、不用重新授权；susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p83 → p84。\n' +
+    '【163】【v61.38 · 用户要求「所有过一遍，流畅度、卡顿问题也要解决」：全函数体与真 Chromium 函数级剖析，查出录入路径的确凿卡顿并错帧收口】先做全量核查：32 套静态门禁 + 22 套真浏览器基线 69/69 全绿、757 个具名函数体零异常、ALGO_VER 仍 v61.5-chronoAlign；再用真 Chromium 5761 局 wrap 全局函数逐次记 self 耗时，跑「打开 / 录入 / 连续录入 / 滚动 12 轮 / 同步 / 后台 renderAll × 5」六场景 + 细剖 renderCards 内部。**确凿的三段同步阻塞**：点「确定录入」路径 createSnapshot 43.3ms（全量历史 JSON.stringify + saveSnapshots 体积预算降级）、closeRecordConfirmModal 44.5ms（含上者）、_finalizeLastSnapCount 50.2ms（再次 saveSnapshots + push 整份快照）；录入 setTimeout 里 P.addRecord 41.7ms（冻结算法）+ renderCards 88.2ms（P.predict 重算 46~52ms + 面板 DOM）→ 单次录入 4~5 个连续 50~110ms 长任务、合计 276~351ms，浏览器插不进一帧，就是「点一下顿一下」。**同时如实排除两条假设**：① 录入后 `window._predCache=null` 看似作废刚算好的缓存，真跑证否——整轮签名守卫先拦住，第二次 renderAll 零 P.predict；② _chronoView 的 O(n) 缓存键虽被调 28 次 / 18.5ms，但它是 v51.6 ㉞ 就地修改检测的唯一保障，memo 掉会漏检云端合并，不碰。**修法（只动调用时机，不动任何功能）**：把 `_doAddRecord` 里 `renderAll()` 与 `_finalizeLastSnapCount()` 各错开一个宏任务（setTimeout 0）。成功反馈 showRecordResult 已在回调最前给出，输入重置 / data-page / 脏标记 / debouncedSave 照旧同步执行；快照 count 修正与 push 早于 createSnapshot 挂的 800ms 兜底 push，v39.6「只 push 一次、count 为操作后值」语义逐字不变。**真浏览器改前/改后连跑多次**：成功反馈可见 220→171 / 206→157 / 206→173ms（稳定快 16~24%）；录入窗口内长任务合计 327→168 / 287→118 / 236→225ms；最大单长任务 110→64ms；12/12 断言含卡片内容逐字一致、局数 5761→5762、预测快照 5761、快照 count/reason/兜底 push 一致、云端写请求一致、零 pageerror。**如实边界**：P.predict 46~52ms 与 P.addRecord 42ms 是 ALGO_VER 冻结的算法与必要计算，本版一字未动，必要计算总量不减少，改善来自把它们拆进不同宏任务、让浏览器有机会提交交互帧；createSnapshot 43ms 仍在点击确认路径（挪它会动到快照/日志时序，独立排期）；滚动 12 轮本就零长任务、弹窗与移动端沿用【157】。**零改动**：ALGO_VER、class Predictor、判重、导入锚定与落库、云同步协议、备份恢复链、4 套屏障、18 道闸门、低 IO 档阈值、签名守卫、让路队列、数据结构、_chronoView 与 _dispNoOf 缓存口径；无需数据库操作、无需重新学习。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p82 → p83。\n' +
+    '【162】【v61.35 · 用户实拍「每次打开都要重建」仍未解决（850/5761 14%）：查出启动时序错配并收口，打开不再全量重放】真 Chromium 复现（localStorage 精简副本 mm_v190 无 predHistory + IDB 空 + 云端 5 秒返回完整 main 基线）：**改前 4.26 秒弹出「🔄 正在重建历史预测数据… 50/5761」**，P.predHistory=0、_firstCloudSyncDone=false、仅 1 次云端 GET，与用户截图同型。**根因三条串起来**：① v50.2 起 localStorage 只存精简副本（_localSnapshot 不含 predHistory），loadLocal 每次置 _rebuildPending=true 且 P.predHistory=[]；② _idbSaveProtected 只在 _predHistComplete 时写 IDB，而【115】之后不再全量重放、中段快照按设计保留，IDB 长期没有完整副本，补全恒返回 false；③ 启动协调器只等「IDB 补全 + 3 秒」就在约 3~4 秒下结论判「确实缺失」，而启动首次云端拉取 5 秒后才发，且 main 基线本来带完整 predHistory（【160】只规整浮点、不删条数）。云端基线随后回来又被 _awaitRebuildSafely 作废 —— 浮层与几百局计算白跑一遍，每次打开重演。**修法（只动启动时序，不影响功能）**：新增 _waitCloudBaseline 有界等待，等「云端权威基线落地（P.predHistory 非空）」或「首拉取明确结束」，最长 12 秒；无云端配置 / 测试模式立即放行，保留离线兜底；IDB 卡死 guard 12→15 秒。用 getCloudConfig() 判配置而非 supabaseClient（SDK 异步加载、启动早期恒 undefined，会误判成无配置立即放行）。**不新增 localStorage 键、不改 _predHistComplete / _idbSaveProtected / _decide 内任何判据、不改预测算法与数据结构、不动云端协议**。**改前/改后真浏览器对照**：改前 4.3s 弹浮层、50/5761、ph=0、pending=true、firstDone=false、GET=1；改后**零浮层**、ph=5760、hist=5761、pending=false、firstDone=true、GET=4、零写请求、零 pageerror。**如实边界**：云端 12 秒内确实回不来（弱网 / 免费项目暂停）仍会走原全量重放兜底，这是离线可用性的刻意取舍；【80】最近 100 局自动补齐与【112】分批让路调度一字未动。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p81 → p82。\n' +
     '【161】【v61.34 · 用户实拍「现在打开、同步、录入都非常卡」：查出【160】引入的真回归并收口，同步反而比改前更快】先用真 Chromium 改前/改后同种子 5716 局量三场景、再用 CDP 与 wrap 全局 JSON.stringify 定位，确凿证据：【160】的上传体精简虽达成 4292KB→3813KB（省 478KB），但它在 cloudSave 里**另起一轮 5716 条对象副本**（逐条复制 16 字段 + probs/sorted 新对象），又为算「已精简 N KB」做了**第二次 4.39MB 全量 JSON.stringify**；大序列化次数 4→5 次、序列化总耗时 65.2→95.2ms、同步 longtask 181→252ms。用户说的卡属实，是本轮回归，不是错觉。**修法（不影响功能）**：把 6 位规整合进本就存在的 _slimPredHist 逐条构造循环，删掉整轮副本；新增 _q6c 按「原数字字符串长度 - 规整后长度」精确累计省下字符数（JSON.stringify 对有限数字的写法与 String(v) 一致，故与实际字节差精确相等），删掉第二次全量 stringify，_savedKB 直接取该累计值。**输出逐字等价**：真浏览器 19/19（25 顶层字段 / 16 单条字段 / history / 19 个学习纪元配置字段逐字一致、规整误差 4.9996e-7、rankSnapshot 与 mp 不变、上传体仍 3813KB、状态栏仍「已精简 478KB」、PC 与 Mobile 一致、零 pageerror）。**实测收益**：大序列化回到 4 次且总耗时 55.6ms（改前 65.2）；cloudSave 494.2→422.6ms（比改前快 14.5%）；同步 longtask 198→191ms；增量上传 267.6→123.4ms；录入 addRecord+renderAll 205.9→190.2ms。**如实说**：打开耗时 0.7~0.8s 与约 100ms 启动 longtask 是 2.6MB HTML 解析 + 启动重建的存量开销，改前改后两次测量互有高低（噪声），本版未动它；录入里 addRecord 约 112~131ms 是预测算法本身，受 ALGO_VER 约束一字未动。**零改动**：ALGO_VER、class Predictor、判重、导入锚定与落库、云同步协议、备份恢复链、4 套屏障、18 道闸门、低 IO 档阈值、字段集合与结构；无需数据库操作、无需重新学习。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p80 → p81。\n' +
     '【160】【v61.33 · 用户实拍「正在上传云端（约4876KB）」要求「精简 不影响功能」：上传体无损精简】真 Chromium 加载产品页、注入 5716 局产品真实形状数据、真调 cloudSave 抓到真实 upsert payload 逐字段量字节：组包 4291KB 里 predHistory 占 70.0%（3074964 字符）、history 25.2%，其余 26 字段合计 <5%；predHistory 的概率浮点是 17 位有效数字，而界面显示、命中判定、Brier 统计的精度需求远低于此。**修法**：只在即将上传的副本里把「展示/统计型浮点」统一到 6 位小数（probs.A/B/C、sorted[i][1]、profitBrier、profitBrierHistory），并给状态栏写明「已精简 N KB」。**刻意一字不动**：P 内存数据、config / modelWeights / windowPerf 等学习参数、ALGO_VER、纪元与时间戳、字段名与字段集合与顺序、判重 / 导入 / 锚定 / 预测算法与权重 / 云同步协议 / 备份与恢复链 / 4 套屏障 / 18 道闸门 / 低 IO 档阈值。不新增任何字段、不删任何字段、不改 jsonb 结构，旧版本读到规整值照常工作，**无需双读兼容层、无需数据库操作、不影响任何功能**。实测 5716 局组包 4394142 → 3967705 字符（省 9.7%，约 417KB）；按用户实拍 4876KB 同比例约省 470KB。**如实边界**：不动结构的前提下约 10% 就是硬上限；要再大幅下降必须裁掉 predHistory 里 rank/sorted 这类可由 probs 重建的字段并加接收端展开层，那会同时碰到旧端混版兼容与【150】备份/恢复链，属独立一轮，本版不夹带。susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。构建戳 p79 → p80。\n' +
     '【159】【v61.32 · 「真实云端往返体检」这一半做成产品内一次点击，不再甩脚本给用户】上一轮登记「真云端体检只完成一半」：桩上的 13/13 与 61/61 全是模拟，真实 Supabase 往返没量到。本轮先把出口查到证书级：curl 对该项目 4 个端点全部 HTTP/2 403 且响应只有 content-type 与 date 两头，openssl s_client 显示 TLS 证书 issuer=CN ZeroProxy MITM CA / subject=CN zeroproxy.local —— 连接被本地中间人网关终止，根本没有到达 Supabase/Cloudflare；web_fetch 对 httpbin.org 与该项目同样取不到，仅 susu659.github.io 在白名单内可读（实测线上仍是 v61.24 / p71 / 首条【150】）。结论：真实往返这个问题在沙盒里不是努力不够，是平台策略物理禁止，必须有一次来自用户设备网络的请求。**修法（把「要用户贴 108 行 Console 脚本」降成「点一下按钮」）**：在既有「🩺 系统健康」面板底部新增「🌐 真实云端往返」，点击才发 5 条纯 GET（3 次轻探测量真实 TTFB、1 次 main 完整行量真实字节数与下载耗时并解析云端局数/纪元/_fullBaseline、1 次 rec_ 增量行探测），逐条给出 522/525/503/57014、Failed to fetch/超时、401/403 的自动判定与可操作下一步，并附带 _ioDiag() 低 IO 档快照；结果缓存进 window.__cloudProbeResult，追加到面板文本末尾，因此既有「复制诊断」「导出文本」天然把体检结果一起带走，用户只需点一下再把文本发回。**严格零影响**：全程 method GET、零 upsert/insert/delete、不落 localStorage、不调任何产品写入函数、不触发产品重试链与 20 秒轮询、不改 P.history；不挂任何定时器，只有主动点击才发请求，不给免费项目增加常驻负载；按钮挂在既有 flex-wrap 底栏、min-height 44px 满足移动端触控，面板沿用【157】的右上角 × / ESC / 遮罩关闭，新增弹窗一个都没有。**零改动**：ALGO_VER（仍 v61.5-chronoAlign）、class Predictor、20 项核心函数体、判重口径、导入锚定与落库、云同步协议、4 套屏障、18 道闸门、低 IO 档全部参数与阈值、数据结构；susu / draw / supabase.js / xlsx.bundle.js 仅版本号对齐或零改动。**验证**：体检脚本本地 vm 真跑 16/16（健康 / 522 / Failed to fetch / 慢响应超时四种 fetch 行为，含零写静态契约）；【159】常驻专项、真 Chromium PC+Mobile 点按钮端到端、一键验收与【140】~【158】全套、语法 21+1+2 块。**边界如实说**：真实云端往返仍需用户点一次按钮并回传文本，我侧出口策略挡死；真机 GPU / iOS 惯性 / 多设备混版 / 小时级静置仍不在自动化覆盖内。\n' +
@@ -2882,9 +2978,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.34，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.44，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.34 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.44 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -2929,7 +3025,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.34 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.44 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -4403,12 +4499,6 @@ function _datasetYearAnchor(history) {
     return val;
 }
 // 相对锚点的年份偏移：显式年份优先；无年份时「比锚点月日晚」即属上一年。
-function _recYearOffset(rec, anchor) {
-    var parts = _recDateParts(rec);
-    if (!parts || !anchor) return 0;
-    if (parts.y !== null) return parts.y - anchor.y;
-    return (parts.md > anchor.md) ? -1 : 0;
-}
 function _recExplicitYear(rec) {
     if (!rec) return null;
     var d = String(rec.date || ''), t = String(rec.timeSlot || '');
@@ -4757,11 +4847,6 @@ const GUILDS = ['A','B','C'];
 const VALID_VALUES = [0, 0.5, 1, 2, 3];
 const STORE_KEY = 'mm_v190'; // v19.0 近8局窗口·五窗口融合版
 // ========== v16: Safe DOM helpers (prevent null.style crashes) ==========
-function $el(id){var e=document.getElementById(id);return e||null;}
-function $set(id,prop,val){var e=$el(id);if(e){e[prop]=val;}return e;}
-function $text(id,t){var e=$el(id);if(e){e.textContent=t||'';}return e;}
-function $html(id,h){var e=$el(id);if(e){e.innerHTML=h||'';}return e;}
-function $show(id,display){var e=$el(id);if(e){e.style.display=display||'block';}return e;}
 // ========== 配置 ==========
 const CONFIG = {
   showLastSimRecap: true,   // v51.3 ㉚: 上局相似盘复盘块开关（false 可彻底关闭自动重算）
@@ -5019,11 +5104,6 @@ function applyRuntimeState(P, d, preserve) {
     if (typeof updateIntervalUI === 'function') { try { updateIntervalUI(); } catch(e) {} }
 }
 // ========== v17: Match-length weight for similarity (提高权重) ==========
-function lengthWeight(matchLen) {
-    // v48.7: 旧版 8 局以上一律 4.0 封顶、且此函数从未被调用（死代码）。
-    // 现统一代理到超线性长度权重，5=1.0 / 6=1.61 / 8=3.35 / 9=4.52 / 18=26.5。
-    return simLengthWeight(matchLen);
-}
 // ========== v16: Multi-dimensional fusion signal ==========
 // Combines: trend (recent score delta), hot/cold (temp vs long-term freq),
 // streak (tail strength), pattern detector output, similarity vote.
@@ -6500,22 +6580,6 @@ function _extractWinnerProfitSeq(records) {
     return {seq: seq, idxs: idxs};
 }
 // 计算两个收益序列的相似度 (0~1)
-function _profitSeqSimilarity(seq1, seq2) {
-    var len = Math.min(seq1.length, seq2.length);
-    if (len === 0) return 0;
-    var match = 0;
-    for (var i = 0; i < len; i++) {
-        if (seq1[i] === seq2[i]) match += 1.0;
-        else {
-            // 相邻收益（大↔中、中↔小）给0.4分，大↔小给0.1分
-            var v1 = _profitVal(seq1[i]), v2 = _profitVal(seq2[i]);
-            var diff = Math.abs(v1 - v2);
-            if (diff === 1) match += 0.4;
-            else match += 0.1;
-        }
-    }
-    return match / len;
-}
 // 查找历史中与当前获胜收益窗口相似的片段
 // v43.25: 照着相似盘逻辑重写——多窗口扫描 + 序列硬过滤 + 时间衰减加权
 function findSimilarProfitSegments(history, opts) {
@@ -7319,16 +7383,6 @@ function _toWinnerSeq(records) {
     return seq;
 }
 // 计算获胜方序列的相似度 (考虑连胜结构、交替结构)
-function _winnerSeqSimilarity(seq1, seq2) {
-    // v17优化：不同获胜方不给分（原来是0.3），只看精确匹配
-    if (seq1.length !== seq2.length) return 0;
-    var match = 0, total = seq1.length;
-    for (var i = 0; i < total; i++) {
-        if (seq1[i] === seq2[i]) match++;
-        // v17: 不同获胜方不给分，提高匹配质量
-    }
-    return match / total;
-}
 // v28.3: 窗口越长要求越严，避免长窗口低质量匹配混入（前提是匹配）
 function _minSimForLen(wLen) {
     // v45.5: 窗口扩到 18 局，补上 13~18 档的门槛，避免长窗口低质量匹配混入
@@ -9680,7 +9734,6 @@ class Predictor {
         // 分歧时不硬推某一方，而是压低四盘整体占比，把决策交回窗口融合与统计因子。
         // ============================================================
         var patternBlends = [];
-        var _advFactor = function(acc) { return Math.max(0.15, 0.35 + Math.max(0, acc - 0.33) * 4.0); };
         var _topPick = function(p) { if (!p) return null; return p.A >= p.B && p.A >= p.C ? 'A' : p.B >= p.C ? 'B' : 'C'; };
         // 命中率可靠度：贝叶斯收缩（先验 1/3，权重 CONFIG.fourWayPriorN 局）。
         // 样本少自动回归中性，连中几局不会把权重顶爆；长期低于 1/3 则压到 0.18。
@@ -12751,18 +12804,6 @@ function _normalizeByGameIdentity() {
     return removed;
 }
 // 把 incrHist 里本地已存在的记录剔除，返回真正需要追加的索引列表
-function _filterNewIndexes(existingHist, incrHist) {
-    var seen = {};
-    (existingHist || []).forEach(function(r) { var k = _recKey(r); if (k) seen[k] = 1; });
-    var freshIdx = [];
-    (incrHist || []).forEach(function(r, i) {
-        var k = _recKey(r);
-        if (k && seen[k]) return; // 本地已有，跳过
-        if (k) seen[k] = 1;
-        freshIdx.push(i);
-    });
-    return freshIdx;
-}
 // 从数组里按索引列表取出子集（predHistory/accuracy/profitAccuracy 用）
 function _pickByIndexes(arr, idxList) {
     if (!Array.isArray(arr)) return [];
@@ -14109,7 +14150,6 @@ var _firstCloudSyncDone = false;
 // v27.4：测试模式——开启后所有操作只保存在本地，手动点「上传云端」才会上传
 var TEST_MODE_KEY = 'mm_test_mode_v1';
 var _testMode = false;
-function isTestMode() { return _testMode; }
 function setTestMode(enabled) {
     _testMode = enabled;
     try {
@@ -14155,7 +14195,24 @@ var _snapshots = [];
    旧版云端留 500 条、本地留 200 条，且 syncLocalToCloud() 每次打开面板会把本地全量
    upsert 回云端 —— 若只裁云端，刚删掉的旧日志会被立刻推回来，裁剪等于白做。
    三处必须一起改成同一个数。 */
-var OLOG_KEEP = 100;
+var OLOG_KEEP = 100;   // 系统上限，永不超过
+/* 【166】用户可选「只保留最近 X 条」：成为本机 + 云端统一的有效保留口径。
+   未设置时 ologKeep() 恒等于 OLOG_KEEP(100)，所有既有行为逐字不变；
+   设置后持久化到 localStorage，每次新快照上传、打开面板、刷新都会按 X 自动收敛，
+   不会涨回 100 条（这是「批量清理」能长期生效的关键）。 */
+var OLOG_KEEP_USER_KEY = 'mm_olog_keep_v1';
+var OLOG_KEEP_CFG_ID = 'mm_olog_keep_cfg';   // 【166】云端统一口径行（不在任何清理范围内）
+var OLOG_KEEP_MIN = 5;
+var _ologKeepUser = 0;
+try { var _oku = parseInt(localStorage.getItem(OLOG_KEEP_USER_KEY) || '0', 10);
+      if (isFinite(_oku) && _oku > 0) _ologKeepUser = Math.min(OLOG_KEEP, Math.max(OLOG_KEEP_MIN, _oku)); } catch(e) {}
+function ologKeep() { return _ologKeepUser || OLOG_KEEP; }
+function setOlogKeepUser(x) {
+    x = Math.min(OLOG_KEEP, Math.max(OLOG_KEEP_MIN, parseInt(x, 10) || OLOG_KEEP));
+    _ologKeepUser = x;
+    try { localStorage.setItem(OLOG_KEEP_USER_KEY, String(x)); } catch(e) {}
+    return x;
+}
 var _ologPruneDisabled = false;   // DELETE 不可用或「删了但行还在」时，本次会话不再空转
 var _ologPruneRunning  = false;   // 防多局连录 / 连点刷新时多条裁剪链并发
 function loadSnapshots() {
@@ -14181,10 +14238,10 @@ function loadSnapshots() {
             stored.forEach(put);
             var merged = Object.keys(existing).map(function(k){ return existing[k]; });
             merged.sort(function(a,b){ return new Date(a.time) - new Date(b.time); }); // 升序 旧→新
-            _snapshots = merged.slice(-OLOG_KEEP); // v50.36: 只保留最新 100 条
+            _snapshots = merged.slice(-ologKeep()); // v50.36: 只保留最新 ologKeep() 条（【166】可由用户设定）
         } else if (_snapshots && _snapshots.length) {
             _snapshots.sort(function(a,b){ return new Date(a.time) - new Date(b.time); });
-            _snapshots = _snapshots.slice(-OLOG_KEEP);
+            _snapshots = _snapshots.slice(-ologKeep());
         }
     } catch(e) { /* 保留内存中的 _snapshots */ }
 }
@@ -14196,7 +14253,7 @@ function saveSnapshots() {
     // （用户列表里只剩最早那条能塞进去的 9/23 日志）。
     // 现在：优先保住"日志条目永远不丢"，完整 data 只保留最近若干条；
     // 写不下就逐级减少带 data 的条数，最后只写元数据，云端仍有全量。
-    var all = (_snapshots || []).slice(-OLOG_KEEP);
+    var all = (_snapshots || []).slice(-ologKeep());
     function meta(s, withData) {
         var o = { time: s.time, reason: s.reason, count: s.count, device: s.device || '' };
         if (withData && s.data) o.data = s.data;
@@ -14241,7 +14298,7 @@ function saveSnapshots() {
             }
         }
     } catch (e0) {}
-    if (write(0, OLOG_KEEP)) {
+    if (write(0, ologKeep())) {
         if (!_snapQuotaWarned) { console.warn('[快照] 本地空间不足：仅保存日志元数据，完整回滚数据请从云端加载'); _snapQuotaWarned = true; }
         return;
     }
@@ -14404,7 +14461,7 @@ function pushOlogToCloud(snap, retry) {
             updated_at: new Date().toISOString()
         }, {onConflict: "id"}).then(function(){
             // v50.36: 云端保留数统一回落到 100（与导出日志同口径）
-            pruneOldOlogRows(OLOG_KEEP);
+            pruneOldOlogRows();
             // v34.9：每次上传日志顺便更新心跳，不依赖定时器
             try {
                 var _api2 = window._cloudApi;
@@ -14459,7 +14516,7 @@ function flushPendingOlog() {
     // v50.36: 批量补传时多条 push 几乎同时完成，裁剪运行锁会挡掉后到的调用，
     // 若所有 upsert 在锁释放前就写完了，可能漏裁一轮。延迟 3 秒再兜底裁一次，
     // 保证云端最终收敛到 100 条（不阻塞补传，也不影响录入）。
-    try { setTimeout(function(){ pruneOldOlogRows(OLOG_KEEP); }, 3000); } catch(e) {}
+    try { setTimeout(function(){ pruneOldOlogRows(); }, 3000); } catch(e) {}
 }
 /* 保留最近 maxKeep 条云端操作日志，删掉更老的 olog_ 独立行。
    v50.36 加固（与导出日志 elog_ 同款容错）：
@@ -14469,7 +14526,7 @@ function flushPendingOlog() {
    · 并发运行锁；全程旁路，任何异常都不影响录入 / 回滚 / 快照生成
    · v46.1 沿用：主键范围 [olog_, olog~) 走索引，避免 like 全表扫描超时 */
 function pruneOldOlogRows(maxKeep, round, prevKey) {
-    maxKeep = maxKeep || OLOG_KEEP;
+    maxKeep = maxKeep || ologKeep();
     round = round || 0;
     if (typeof supabaseClient === 'undefined' || !supabaseClient) return;
     if (_ologPruneDisabled || _ologPruneRunning || round > 20) return;
@@ -14521,12 +14578,12 @@ function fetchOlogFromCloud(cb, append) {
     var offset = _ologPage * _ologPageSize;
     // v50.36: 面板最多加载 100 条。旧版能一直「加载更多」翻到 500 条，
     // 与云端裁剪口径不一致（权限不足降级时尤其明显）。
-    if (offset >= OLOG_KEEP) {
+    if (offset >= ologKeep()) {
         _ologLoading = false; _ologHasMore = false;
         cb && cb();
         return;
     }
-    var _rangeEnd = Math.min(offset + _ologPageSize - 1, OLOG_KEEP - 1);
+    var _rangeEnd = Math.min(offset + _ologPageSize - 1, ologKeep() - 1);
     // v47.9修复: 改用 supabaseClient 客户端查询（自动携带 apikey 请求头）。
     // 旧版裸 fetch 的 _sbKey 兜底为空字符串，当 sbUrl/sbKey 变量在本作用域不可见时
     // 请求头 apikey 为空 → HTTP 401「No API key found in request」→ 操作日志面板永远停在「正在同步」。
@@ -14567,7 +14624,7 @@ function fetchOlogFromCloud(cb, append) {
                 var k = s.time + '|' + s.reason + '|' + (s.device||'');
                 if (!existingKeys[k]) { _cloudSnaps.push(s); existingKeys[k] = 1; }
             });
-            _ologHasMore = (rows.length >= (_rangeEnd - offset + 1)) && (offset + rows.length < OLOG_KEEP);
+            _ologHasMore = (rows.length >= (_rangeEnd - offset + 1)) && (offset + rows.length < ologKeep());
             _ologPage++;
         } else {
             _ologHasMore = false;
@@ -14601,6 +14658,82 @@ function loadOlogFullData(snap, cb) {
 }
 /* 【119】已删除全局死函数 syncOlogToCloud：全文件 0 调用，且它把「仅元数据」的
    本地快照 upsert 到云端 olog_ 行，一旦被误调用会覆盖其它设备的完整 data。 */
+/* 【166】按用户选定条数批量清理操作日志：本机 + 云端一起收敛，并把这个条数
+   设为长期口径（之后每次快照上传 / 打开面板 / 刷新都自动按它裁剪，不会涨回 100）。
+   只碰 olog_ 行与本机 _snapshots；不碰 main / rec_ / 备份 / 算法 / 预测。 */
+async function batchCleanOlog() {
+    var sel = document.getElementById('ologKeepSel');
+    var want = Math.min(OLOG_KEEP, Math.max(OLOG_KEEP_MIN, parseInt(sel ? sel.value : '', 10) || OLOG_KEEP));
+    var localN = (_snapshots || []).length;
+    var cloudN = (_cloudSnaps || []).length;
+    var msg = document.getElementById('snapshotStatusMsg');
+    if (!await appConfirmAsync(
+        '批量清理操作日志：只保留最近 ' + want + ' 条\n\n' +
+        '当前本机 ' + localN + ' 条、云端（面板已加载）' + cloudN + ' 条。\n' +
+        '将删除本机与云端更早的快照行，之后每次新日志都按 ' + want + ' 条自动收敛，不会涨回 100 条。\n\n' +
+        '⚠️ 较早的回滚点会永久失去（云端单条约 5MB，清理后可释放大量空间与写入压力）。\n' +
+        '建议先「↑ 导出数据」存 Excel 保底。此操作不可撤销！')) return;
+    /* 清掉将被删除快照挂着的延迟 push 定时器，避免 800ms 后又把刚删的行推回云端 */
+    var keepLocal = (_snapshots || []).slice(-want);
+    var keepKeys = {};
+    keepLocal.forEach(function(s){ keepKeys[s.time + '|' + s.reason + '|' + (s.device || '')] = 1; });
+    (_snapshots || []).forEach(function(s){
+        if (!keepKeys[s.time + '|' + s.reason + '|' + (s.device || '')] && s._pendingPushTimer) {
+            clearTimeout(s._pendingPushTimer); s._pendingPushTimer = null;
+        }
+    });
+    _snapshots = keepLocal;
+    /* 面板合并视图是「最新在前」，云端缓存同样按时间倒序取前 want 条 */
+    _cloudSnaps = (_cloudSnaps || []).slice()
+        .sort(function(a, b){ return new Date(b.time) - new Date(a.time); }).slice(0, want);
+    setOlogKeepUser(want);
+    try { saveSnapshots(); } catch(e) {}
+    try {
+        var _kh = document.getElementById('ologKeepHint');
+        if (_kh) _kh.textContent = '只保留最近 ' + want + ' 条';
+        var _kt = document.getElementById('ologKeepTip');
+        if (_kt) _kt.textContent = '当前口径 ' + want + ' 条 · 之后每次新日志自动收敛';
+    } catch(e) {}
+    /* 云端裁剪：pruneOldOlogRows 自带分页、每批 50 条、删完下一轮复查、
+       DELETE 被 RLS 静默拦截时停手不空转。重置自愈标记让「补了权限后点一次」立即生效。 */
+    _ologPruneDisabled = false;
+    /* 把口径写成云端独立行：其它设备打开面板时先读到它再补传快照，
+       否则旧设备本机仍存着 100 条旧快照，会把刚清理掉的日志推回云端。 */
+    try {
+        if (typeof supabaseClient !== 'undefined' && supabaseClient) {
+            supabaseClient.from(CLOUD_TABLE).upsert({
+                id: OLOG_KEEP_CFG_ID,
+                data: { keep: want, at: new Date().toISOString() },
+                updated_at: new Date().toISOString()
+            }, { onConflict: 'id' }).then(function(){}, function(){});
+        }
+    } catch(e) {}
+    try { pruneOldOlogRows(want); } catch(e) {}
+    /* 1.8 秒后复查云端真实剩余条数，不谎报成功 */
+    try {
+        setTimeout(function() {
+            if (typeof supabaseClient === 'undefined' || !supabaseClient) return;
+            supabaseClient.from(CLOUD_TABLE).select('id')
+                .gte('id', 'olog_').lt('id', 'olog~')
+                .then(function(res) {
+                    var m = document.getElementById('snapshotStatusMsg');
+                    if (!m) return;
+                    if (res && res.error) { m.textContent = '⚠️ 清理状态未能复查，请点「刷新」确认'; return; }
+                    var n = (res && res.data) ? res.data.length : 0;
+                    if (n > want && !_ologPruneDisabled) { try { pruneOldOlogRows(want); } catch(e) {} }
+                    m.textContent = n > want
+                        ? '⚠️ 云端仍留有 ' + n + ' 条（目标 ' + want + ' 条）：DELETE 可能被权限策略拦截，请检查 prediction_data 的 DELETE 策略后点「刷新」重试'
+                        : '✅ 已按最近 ' + want + ' 条清理完成 · 云端 ' + n + ' 条，本机 ' + (_snapshots || []).length + ' 条';
+                })
+                .catch(function() {
+                    var m = document.getElementById('snapshotStatusMsg');
+                    if (m) m.textContent = '⚠️ 清理状态复查失败，请点「刷新」确认';
+                });
+        }, 1800);
+    } catch(e) {}
+    renderSnapshotList();
+    if (msg) msg.textContent = '正在按最近 ' + want + ' 条清理云端日志…';
+}
 async function clearAllSnapshots() {
     var total = (_snapshots ? _snapshots.length : 0) + (_cloudSnaps ? _cloudSnaps.length : 0);
     if (!await appConfirmAsync('确定清空全部操作日志（共 ' + total + ' 条）？\n\n包括本机和其他设备的回滚快照，清空后不可恢复！')) return;
@@ -14718,7 +14851,7 @@ function createSnapshot(reason) {
             })
         };
         _snapshots.push(snap);
-        if (_snapshots.length > OLOG_KEEP) _snapshots = _snapshots.slice(-OLOG_KEEP);
+        if (_snapshots.length > ologKeep()) _snapshots = _snapshots.slice(-ologKeep());
         saveSnapshots();
         // v39.6修复：延迟800ms再push，让_finalizeLastSnapCount有机会先把count改成操作后值，
         // 避免"createSnapshot push旧count"与"_finalize push新count"两次upsert同一行发生网络竞态，
@@ -14753,10 +14886,6 @@ function _finalizeLastSnapCount() {
         // v39.6: 即使count没变（如编辑局不改变局数），也要push一次——延迟push已被取消，不push这条日志就丢了
         try { pushOlogToCloud(last); } catch(e) {}
     } catch(e) {}
-}
-function restoreSnapshot(idx) {
-    var s = _snapshots[idx];
-    return s ? restoreSnapshotObject(s) : false;
 }
 function restoreSnapshotObject(s) {
     if (!s || !s.data) return false;
@@ -16215,10 +16344,6 @@ _autoBackupTimer = setInterval(function(){
 // v27.3修复：禁用定时自动对比同步，避免多设备竞态条件导致数据重复
 // 之前的自动对比会在本地多就上传、云端多就拉取，但多设备同时在线时会导致竞态条件
 // 现在：只在用户主动操作（录入/导入/修改）时同步，不再定时自动对比
-async function autoSyncCompare() {
-    // v27.3：禁用定时自动对比，避免多设备同步冲突
-    return;
-}
 
 // ============================================================
 // v46.0 增量同步模块
@@ -17379,6 +17504,16 @@ async function cloudSweepRecRows(full, opts) {
     var minUa = full ? '1970-01-01T00:00:00Z'
         : (_lpMs ? new Date(_lpMs - 30 * 60000).toISOString()
                  : '1970-01-01T00:00:00Z');
+    var _histRidSet = null;
+    try {
+        _histRidSet = new Set();
+        for (var _hri = 0; _hri < P.history.length; _hri++) {
+            var _hrr = P.history[_hri];
+            if (_hrr && _hrr._rid) _histRidSet.add(_hrr._rid);
+        }
+    } catch(e) { _histRidSet = null; }
+    var _seenCache = null;
+    try { _seenCache = _loadRecSeen(); } catch(e) { _seenCache = {}; }
     var cursorId = 'rec_';
     var _maxSeenMs = 0;
     try {
@@ -17403,16 +17538,18 @@ async function cloudSweepRecRows(full, opts) {
             // 整页重绘一次、状态栏刷一次「更新300条」，月累计流量被反复累加。
             // 下载已发生 → 流量照实计；这里只切断重复合并/重绘/报数，
             // 不碰游标、不碰写入、不碰墓碑；漏单仍由 5 分钟按 id 全量对账兜底。
-            var _seenNow = _loadRecSeen();
+            var _seenNow = _seenCache || (_seenCache = _loadRecSeen());
             var _freshRows = [];
             rows.forEach(function(_rw){
                 try {
                     if (!_rw || String(_rw.id || '').indexOf('rec_') !== 0) { _freshRows.push(_rw); return; }
                     var _rid = String(_rw.id).slice(4);
                     var _uaMs = _rw.updated_at ? new Date(_rw.updated_at).getTime() : 0;
-                    var _hasLocal = false;
-                    for (var _li = 0; _li < P.history.length; _li++) {
-                        if (P.history[_li] && P.history[_li]._rid === _rid) { _hasLocal = true; break; }
+                    var _hasLocal = _histRidSet ? _histRidSet.has(_rid) : false;
+                    if (!_histRidSet) {
+                        for (var _li = 0; _li < P.history.length; _li++) {
+                            if (P.history[_li] && P.history[_li]._rid === _rid) { _hasLocal = true; break; }
+                        }
                     }
                     var _seenMs = 0;
                     try { _seenMs = new Date(_seenNow['rec_' + _rid] || 0).getTime(); } catch(e) {}
@@ -17433,10 +17570,12 @@ async function cloudSweepRecRows(full, opts) {
             swept += _sweptRaw;
             // 【56】登记本轮真正合并过的行，下一轮同版本行直接跳过
             try {
-                var _seen2 = _loadRecSeen();
+                var _seen2 = _seenCache || (_seenCache = _loadRecSeen());
                 _mergeRows.forEach(function(_rw){
                     if (!_rw || String(_rw.id || '').indexOf('rec_') !== 0 || !_rw.updated_at) return;
-                    _seen2['rec_' + String(_rw.id).slice(4)] = _rw.updated_at;
+                    var _srid = String(_rw.id).slice(4);
+                    _seen2['rec_' + _srid] = _rw.updated_at;
+                    if (_histRidSet) _histRidSet.add(_srid);
                 });
                 _saveRecSeen(_seen2);
             } catch(e) {}
@@ -18452,88 +18591,6 @@ async function resetCloudIncrRows(mainLen, baselineRids, txStartedAt) {
     }
 }
 
-async function cleanupCloudRecRowsNow() {
-    if (!supabaseClient) { showRecordResult(false, '提示', '未连接云端'); return; }
-    if (!_isAdmin) { showRecordResult(false, '提示', '仅管理员可清理云端历史增量行'); return; }
-    if (!await appConfirmAsync('🧹 清理云端历史增量行？\n\n将删除云端所有「已被主快照覆盖」的 rec_ 冗余增量行，\n保留墓碑行与快照之后的新数据。\n\n⚠️ 前提：main 快照（完整数据）已通过「全量上传」建立。\n此操作不可撤销，确定继续？')) return;
-    showRecordResult(true, '清理中', '正在扫描云端增量行，请稍候...');
-    try {
-        // 1) 读 main 快照时间点（作为"已覆盖"的分界）
-        var mres = await supabaseClient.from(CLOUD_TABLE).select('updated_at').eq('id', CLOUD_ROW_ID).maybeSingle();
-        if (mres.error) { showRecordResult(false, '清理失败', '读取主快照失败：' + mres.error.message); return; }
-        var mainUa = (mres.data && mres.data.updated_at) ? mres.data.updated_at : null;
-        if (!mainUa) { showRecordResult(false, '清理失败', '云端暂无主快照，请先执行一次「全量上传」建立基线'); return; }
-        // 2) 分页扫描全部 rec_ 行，收集待删 id
-        var _delIds = [], _tombKept = 0, _recentKept = 0, _guard = 0, _cur = 'rec_';
-        /* 【107】按 id 主键游标翻页，不用固定 offset：删除会让行前移，
-           旧版 .range(_offset,...) 会整批跳过没扫到的行 —— 这正是
-           「点了好几次清理还是有残留」的另一条入口。 */
-        while (_guard++ < 100) {
-            var res = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
-                .gt('id', _cur).lt('id', 'rec~')
-                .order('id', { ascending: true }).limit(1000);
-            if (res.error) { console.warn('[清理历史增量] 扫描失败:', res.error.message); break; }
-            var rows = res.data || [];
-            if (!rows.length) break;
-            rows.forEach(function(r) {
-                if (r.data && r.data.del === 1) { _tombKept++; return; }           // 墓碑保留
-                // v49.7: 按时间数值比较，避免微秒/时区后缀造成的字符串字典序误判
-                if (r.updated_at && new Date(r.updated_at).getTime() >= new Date(mainUa).getTime()) { _recentKept++; return; } // 快照之后的新数据保留
-                _delIds.push(r.id);
-            });
-            _cur = rows[rows.length - 1].id;
-            if (rows.length < 1000) break;
-        }
-        // 3) 分批删除（每批1000）——v47.11修复: 加 .select('id') 校验实际删除数。
-        // PostgREST 的 delete 即使被 RLS 拦截（实际0行删除）也返回成功，旧版把"意图数"当"实际数"，
-        // 造成日志显示删除成功、下次对账云端行数不变（5158条只增不减）的假象。
-        var deleted = 0, tombed = 0, _delShort = false;
-        for (var i = 0; i < _delIds.length; i += 1000) {
-            var batch = _delIds.slice(i, i + 1000);
-            var dres = await supabaseClient.from(CLOUD_TABLE).delete().in('id', batch).select('id');
-            var _n = 0;
-            if (dres.error) { console.warn('[清理历史增量] 删除失败:', dres.error.message); _delShort = true; }
-            else { _n = (dres.data || []).length; deleted += _n; }
-            /* 【107】DELETE 被 RLS 拦掉时降级写删除标记，断根且不依赖 DELETE 权限 */
-            if (_n < batch.length) {
-                _delShort = true;
-                var _miss = (dres.data && dres.data.length)
-                    ? batch.filter(function(id){ return !(dres.data || []).some(function(y){ return y.id === id; }); })
-                    : batch.slice();
-                if (_miss.length) {
-                    try {
-                        var u = await supabaseClient.from(CLOUD_TABLE).upsert(
-                            _miss.map(function(id){ return { id: id, data: { del: 1 }, updated_at: new Date().toISOString() }; }),
-                            { onConflict: 'id' });
-                        if (!u.error) tombed += _miss.length;
-                    } catch (ue) {}
-                }
-            }
-        }
-        if (_delIds.length && deleted + tombed < _delIds.length) {
-            console.warn('[清理历史增量] 实际清理 ' + (deleted + tombed) + '/' + _delIds.length + ' 条——大概率 Supabase 未开放 DELETE/UPDATE 权限（RLS）。请检查策略是否覆盖 rec_ 前缀；勿用 using(true) 全开，那会连主快照一起暴露成可删。');
-        }
-        if (tombed > 0) techLog('[清理历史增量] DELETE 未开放，已用删除标记固化 ' + tombed + ' 条');
-        var _cleared2 = deleted + tombed;
-        if (_cleared2 < _delIds.length) {
-            showRecordResult(_cleared2 > 0, _cleared2 > 0 ? '部分清理' : '清理未生效',
-                '实际清理 ' + _cleared2 + '/' + _delIds.length + ' 条（物理删 ' + deleted + ' + 删除标记 ' + tombed + '）。\n\n' +
-                '仍有 ' + (_delIds.length - _cleared2) + ' 条既删不掉也标记不了：请管理员检查 prediction_data 的 DELETE/UPDATE 策略是否覆盖 rec_ 前缀，\n' +
-                '不要执行 using(true) 全开（会把 id=main 主快照也暴露成可删）。');
-        } else {
-            showRecordResult(true, '清理完成',
-                '已清理 ' + _cleared2 + ' 条历史增量行（物理删 ' + deleted + ' 条' +
-                (tombed ? '，DELETE 未开放已用删除标记固化 ' + tombed + ' 条' : '') + '）\n' +
-                '保留墓碑 ' + _tombKept + ' 条、快照后新数据 ' + _recentKept + ' 条\n\n' +
-                '云端现为：main 快照（完整数据）+ 少量必要增量行；残留行不再回流');
-        }
-        techLog('[清理历史增量] 完成：实际清理', _cleared2, '/', _delIds.length,
-                '条（物理删', deleted, '标记', tombed, '），保留墓碑', _tombKept, '条，保留快照后', _recentKept, '条');
-    } catch(e) {
-        console.warn('[清理历史增量] 异常:', e && e.message);
-        showRecordResult(false, '清理失败', '异常：' + (e && e.message));
-    }
-}
 
 // ---- 历史预测字段回填：修复旧数据「预测收益/预测投资」显示为横杠 ----
 // 只补缺失字段，不改动已有预测快照（保留历史原貌），分批后台执行不卡UI。
@@ -19539,6 +19596,103 @@ function bindCloudEvents() {
         { p: 'draw.html',       d: '抽签系统' },
         { p: 'xlsx.bundle.js',  d: 'Excel 导出组件' }
     ];
+
+    /* 【171】整包发布：一次原子提交推全部 6 个部署文件。
+       单文件发布（contents API）逐字保留；整包走 Git Data API，无 1MB 限制、不会半途写坏。 */
+    var GH_DEPLOY_FILES = ['index.html','susu.html','draw.html','supabase.js','xlsx.bundle.js','monitor.js'];
+    var GH_ALL_TARGET = '__DEPLOY_ALL__';
+    async function _ghFileB64(f) {
+        var buf = new Uint8Array(await f.arrayBuffer());
+        var bin = '', CH = 0x8000;
+        for (var i = 0; i < buf.length; i += CH) bin += String.fromCharCode.apply(null, buf.subarray(i, i + CH));
+        return btoa(bin);
+    }
+    function ghPublishAll(btn) {
+        return new Promise(function(resolve) {
+            var inp = document.createElement('input');
+            inp.type = 'file'; inp.multiple = true;
+            try { inp.webkitdirectory = true; } catch(e) {}
+            inp.onchange = async function() {
+                var fs = [].slice.call(inp.files || []);
+                var picked = {}, extra = [];
+                for (var i = 0; i < fs.length; i++) {
+                    var n = String(fs[i].name || '').split(/[\\/]/).pop();
+                    if (GH_DEPLOY_FILES.indexOf(n) >= 0) { if (!picked[n]) picked[n] = fs[i]; }
+                    else extra.push(n);
+                }
+                var missing = GH_DEPLOY_FILES.filter(function(n){ return !picked[n]; });
+                if (missing.length) {
+                    showRecordResult(false, '整包发布失败',
+                        '缺少部署文件：' + missing.join('、') + '\n\n'
+                      + '请选择解压后的整个部署目录（应含 6 个文件），或按住 Ctrl 多选这 6 个文件。\n'
+                      + (extra.length ? '目录里另有未采用的文件：' + extra.slice(0,5).join('、') + '\n' : '')
+                      + '仓库未发生任何改动。');
+                    resolve(false); return;
+                }
+                var total = 0, lines = [], tooBig = false;
+                GH_DEPLOY_FILES.forEach(function(n){
+                    total += picked[n].size;
+                    if (picked[n].size > 8*1024*1024) { tooBig = true; lines.push('⚠️ ' + n + ' 超过 8MB'); }
+                    else lines.push('· ' + n + '（' + (picked[n].size/1024).toFixed(0) + ' KB）');
+                });
+                if (tooBig) {
+                    showRecordResult(false, '整包发布失败', '有文件超过 8MB，请确认没选错目录：\n' + lines.join('\n') + '\n\n仓库未发生任何改动。');
+                    resolve(false); return;
+                }
+                if (!confirm('确认整包发布这 6 个部署文件？\n\n' + lines.join('\n')
+                    + '\n合计 ' + (total/1024/1024).toFixed(2) + ' MB\n仓库：' + ghCfg.owner + '/' + ghCfg.repo + ' · ' + ghCfg.branch + ' 分支\n\n'
+                    + '【138】口径：内容原样发布，不改任何版本号/构建戳；一次原子提交，要么 6 个全更新、要么一个都不动。')) {
+                    resolve(false); return;
+                }
+                var orig = btn.textContent; btn.disabled = true;
+                try {
+                    var base = '/repos/' + ghCfg.owner + '/' + ghCfg.repo + '/git';
+                    btn.textContent = '读取分支…';
+                    var rr = await ghApi(base + '/ref/heads/' + ghCfg.branch);
+                    if (rr.status === 401) { ghCfg.token=''; ghSaveCfg(); throw new Error('Bad credentials：token 无效或过期，已自动清除，请重新点发布并粘贴新 token。\n仓库未发生任何改动。'); }
+                    if (!rr.ok) throw new Error('读取分支失败：HTTP ' + rr.status + '（检查 owner/repo/branch 与 token 的 repo 权限）\n仓库未发生任何改动。');
+                    var commitSha = (await rr.json()).object.sha;
+                    var rc0 = await ghApi(base + '/commits/' + commitSha);
+                    if (!rc0.ok) throw new Error('读取当前提交失败：HTTP ' + rc0.status + '\n仓库未发生任何改动。');
+                    var treeSha = (await rc0.json()).tree.sha;
+                    var tree = [];
+                    for (var k = 0; k < GH_DEPLOY_FILES.length; k++) {
+                        var n2 = GH_DEPLOY_FILES[k];
+                        btn.textContent = '上传 ' + (k+1) + '/6 · ' + n2;
+                        var b64 = await _ghFileB64(picked[n2]);
+                        var rb = await ghApi(base + '/blobs', 'POST', { content: b64, encoding: 'base64' });
+                        if (!rb.ok) { var eb = await rb.json().catch(function(){return {};});
+                            throw new Error('生成 ' + n2 + ' 的 blob 失败：' + (eb.message || ('HTTP ' + rb.status)) + '\n仓库未发生任何改动。'); }
+                        tree.push({ path: n2, mode: '100644', type: 'blob', sha: (await rb.json()).sha });
+                    }
+                    btn.textContent = '创建提交树…';
+                    var rt = await ghApi(base + '/trees', 'POST', { base_tree: treeSha, tree: tree });
+                    if (!rt.ok) throw new Error('创建提交树失败：HTTP ' + rt.status + '\n仓库未发生任何改动。');
+                    var rc = await ghApi(base + '/commits', 'POST', {
+                        message: 'deploy ' + (window.APP_VERSION || '') + ' 整包发布（6 个部署文件） @ ' + new Date().toLocaleString('zh-CN'),
+                        tree: (await rt.json()).sha, parents: [commitSha]
+                    });
+                    if (!rc.ok) throw new Error('创建提交失败：HTTP ' + rc.status + '\n仓库未发生任何改动。');
+                    btn.textContent = '更新分支…';
+                    var ru = await ghApi(base + '/refs/heads/' + ghCfg.branch, 'PATCH', { sha: (await rc.json()).sha, force: false });
+                    if (!ru.ok) {
+                        var eu = await ru.json().catch(function(){return {};});
+                        throw new Error((eu.message || ('更新分支失败：HTTP ' + ru.status))
+                          + (ru.status === 422 ? '\n→ 分支在此期间被别处更新，为避免覆盖采用 force:false；仓库未发生任何改动，稍后重试即可。' : '\n仓库未发生任何改动。'));
+                    }
+                    showRecordResult(true, '整包发布成功',
+                        '6 个部署文件已一次原子提交推到 ' + ghCfg.owner + '/' + ghCfg.repo + ' 的 ' + ghCfg.branch + ' 分支：\n\n'
+                      + lines.join('\n') + '\n\n内容原样、版本号/构建戳未改（【138】）。\n'
+                      + '线上地址：https://' + ghCfg.owner + '.github.io/' + ghCfg.repo + '/\n'
+                      + 'Pages 有 1~2 分钟缓存，其他设备 Ctrl+F5 强刷即可。');
+                } catch(e) {
+                    showRecordResult(false, '整包发布失败', e.message || e);
+                }
+                btn.disabled = false; btn.textContent = orig; resolve(true);
+            };
+            inp.click();
+        });
+    }
     var _ghTargetOverlay = null;    // 当前弹窗节点（不靠 getElementById 找动态节点）
     var _ghPendingResolve = null;   // 上一次弹窗的 resolve：连点发布时先把它收掉，避免 Promise 永远挂起
     var _ghTargetCleanup = null;    // 上一次弹窗的清理函数（移除 ESC 监听与 DOM，不留残留）
@@ -19568,6 +19722,8 @@ function bindCloudEvents() {
               +  '<h3 style="margin:0 34px 6px 0;color:#302b63;font-size:17px;">📤 发布到 GitHub</h3>'
               +  '<p style="margin:0 0 12px;color:#666;font-size:12px;line-height:1.7;">'
               +  '选择要覆盖仓库里的<b>哪个文件</b>。内容稍后从本机选择，本机文件名不必相同（中文名也可以）。</p>'
+              +  '<button id="ghOptAll" type="button" style="width:100%;text-align:left;padding:10px 12px;margin-bottom:10px;border:1px solid #7b1fa2;border-radius:9px;background:#f6eaff;color:#6a1b9a;cursor:pointer;font-size:13px;line-height:1.6;min-height:44px;"><b>📦 整包发布（6 个部署文件一次推）</b><br>'
+              +  '<span style="font-size:11px;color:#7a6a99;">选解压后的整个部署目录；一次原子提交，内容原样、不改版本号</span></button>'
               +  '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' + opts + '</div>'
               +  '<label for="ghTargetCustom" style="display:block;font-size:12px;color:#555;margin-bottom:5px;">目标文件名（可直接改）</label>'
               +  '<input id="ghTargetCustom" type="text" spellcheck="false" autocomplete="off" '
@@ -19647,6 +19803,7 @@ function bindCloudEvents() {
             if (okBtn) okBtn.addEventListener('click', function(){
                 var v = custom ? custom.value.trim() : '';
                 var err = document.getElementById('ghTargetErr');
+                if (v === GH_ALL_TARGET) { close(GH_ALL_TARGET); return; }
                 if (!ghValidPath(v)) {
                     if (err) {
                         err.style.display = 'block';
@@ -19660,6 +19817,8 @@ function bindCloudEvents() {
                 ghSaveCfg();
                 close(v);
             });
+            var allBtn = document.getElementById('ghOptAll');
+            if (allBtn) allBtn.addEventListener('click', function(){ close(GH_ALL_TARGET); });
             if (cancelBtn) cancelBtn.addEventListener('click', function(){ close(null); });
             if (xBtn) xBtn.addEventListener('click', function(){ close(null); });
             if (tokenBtn) tokenBtn.addEventListener('click', function(){
@@ -19686,6 +19845,7 @@ function bindCloudEvents() {
         // 先明确选「更新到哪个文件」，再选本机内容来源
         var targetPath = await ghPickTarget();
         if (!targetPath) return;
+        if (targetPath === GH_ALL_TARGET) { await ghPublishAll(ghPubBtn); return; }
         var inp = document.createElement('input');
         inp.type = 'file';
         // 不限制 accept：目标路径已由弹窗指定，本机文件名可以是中文、也可以和目标不同
@@ -20099,7 +20259,7 @@ function syncLocalToCloud(onDone) {
     // v50.36: 本地也只留 100 条；全部补传完成后再触发一次云端裁剪，
     // 避免「刚裁掉 101 条起的旧行，打开面板又被本地全量推回来」的竞态。
     if (typeof supabaseClient === 'undefined' || !supabaseClient) { if (onDone) onDone(); return; }
-    var snaps = (_snapshots || []).slice(-OLOG_KEEP);
+    var snaps = (_snapshots || []).slice(-ologKeep());
     if (!snaps.length) { if (onDone) onDone(); return; }
     /* v50.36-fix: 快速连点打开「操作日志」时，openSnapshotModal 的两次异步源
        （设备别名 + 云端分页）会让 _onReady 被调用 2~3 次，每次都全量 upsert 100 条。
@@ -20139,11 +20299,11 @@ function refreshOlog() {
     if (msg) msg.textContent = '正在刷新...';
     _ologPruneDisabled = false;   // 权限补上后，点刷新可自愈重试裁剪
     fetchOlogFromCloud(function(){
-        pruneOldOlogRows(OLOG_KEEP);   // 兜底：把历史遗留的第 101 条起删掉
+        pruneOldOlogRows();   // 兜底：把历史遗留的第 101 条（或用户设定的第 X+1 条）起删掉
         renderSnapshotList();
         var localN = (_snapshots||[]).length;
         var cloudN = (_cloudSnaps||[]).length;
-        if (msg) msg.textContent = '已刷新 · 本机 ' + localN + ' 条，云端 ' + cloudN + ' 条 · 只保留最近 ' + OLOG_KEEP + ' 条';
+        if (msg) msg.textContent = '已刷新 · 本机 ' + localN + ' 条，云端 ' + cloudN + ' 条 · 只保留最近 ' + ologKeep() + ' 条';
     }, false);
 }
 // ========== 在线用户心跳与列表 ==========
@@ -20409,6 +20569,12 @@ function refreshOnlineList(cachedRows) {
 }
 function openSnapshotModal() {
     loadSnapshots();
+    try {
+        var _ks = document.getElementById('ologKeepSel');
+        if (_ks) _ks.value = String(ologKeep());
+        var _kh = document.getElementById('ologKeepHint');
+        if (_kh) _kh.textContent = '只保留最近 ' + ologKeep() + ' 条';
+    } catch(e) {}
     loadDeviceAliases();
     var msg = document.getElementById('snapshotStatusMsg');
     if (msg) msg.textContent = '正在同步各设备操作日志...';
@@ -20418,7 +20584,33 @@ function openSnapshotModal() {
         _pending--;
         if (_pending > 0) return;
         _ologPruneDisabled = false;   // 管理员补了 DELETE 权限后，打开面板可自愈重试
-        syncLocalToCloud(function(){ pruneOldOlogRows(OLOG_KEEP); });
+        /* 【166】先拉云端统一保留口径，再补传本机快照并按口径裁剪，
+           避免「另一台旧设备打开面板把刚清理的 100 条旧日志推回来」。 */
+        function _afterKeepCfg() {
+            /* 云端口径比本机更严格时，本机内存与落盘也一起收敛，避免面板/诊断与云端不一致 */
+            try {
+                if (_snapshots && _snapshots.length > ologKeep()) {
+                    _snapshots = _snapshots.slice(-ologKeep());
+                    saveSnapshots();
+                }
+            } catch(e) {}
+            syncLocalToCloud(function(){ pruneOldOlogRows(); });
+            try {
+                var _ks = document.getElementById('ologKeepSel');
+                if (_ks) _ks.value = String(ologKeep());
+                var _kh = document.getElementById('ologKeepHint');
+                if (_kh) _kh.textContent = '只保留最近 ' + ologKeep() + ' 条';
+            } catch(e) {}
+        }
+        try {
+            if (typeof supabaseClient === 'undefined' || !supabaseClient) { _afterKeepCfg(); }
+            else supabaseClient.from(CLOUD_TABLE).select('data').eq('id', OLOG_KEEP_CFG_ID).maybeSingle()
+                .then(function(res){
+                    var k = res && res.data && res.data.data && parseInt(res.data.data.keep, 10);
+                    if (isFinite(k) && k > 0) setOlogKeepUser(k);
+                    _afterKeepCfg();
+                }, function(){ _afterKeepCfg(); });
+        } catch(e) { _afterKeepCfg(); }
         renderAliasManager();
         renderSnapshotList();
         var cmsg = document.getElementById('snapshotStatusMsg');
@@ -20427,7 +20619,7 @@ function openSnapshotModal() {
             var cloudN = (_cloudSnaps||[]).length;
             var txt = '本机 ' + localN + ' 条，云端 ' + cloudN + ' 条';
             if (cloudN === 0 && localN > 0) txt += '（其他设备需升级到 v29.2+ 并做一次录入/撤销后才会上传日志）';
-            txt += ' · 只保留最近 ' + OLOG_KEEP + ' 条';
+            txt += ' · 只保留最近 ' + ologKeep() + ' 条';
             cmsg.textContent = txt;
         }
     }
@@ -20794,7 +20986,7 @@ function renderSnapshotList() {
     }
     // v50.36: 面板与云端同口径，最新在前，只显示最近 100 条
     // （deleteSnapshot / doRestoreSnapshot 用 _viewSnaps 下标，slice 后仍然对齐）
-    _viewSnaps = filtered.slice(0, OLOG_KEEP);
+    _viewSnaps = filtered.slice(0, ologKeep());
     var shown = _viewSnaps;
 
     if (shown.length === 0) {
@@ -21005,7 +21197,7 @@ function loadBackupList(silent) {
     if (!supabaseClient) return;
     var tbody = document.getElementById('backupListBody');
     if (!tbody) return;
-    if (!silent) tbody.innerHTML = '<tr><td colspan="3" style="padding:16px;color:#999;">加载中...</td></tr>';
+    if (!silent) tbody.innerHTML = '<tr><td colspan="4" style="padding:16px;color:#999;">加载中...</td></tr>';
     // v36.1: 一次请求，只查 id+时间+局数（data->>_count 提取文本，不拉大JSON）
     // v50.28: like 前缀扫描改为主键范围 [backup_, backup~) + limit，避免全表扫描超时；
     // 手动备份成功后的后台刷新传 silent=true，不再把列表闪成「加载中」。
@@ -21013,10 +21205,11 @@ function loadBackupList(silent) {
         .gte('id', 'backup_').lt('id', 'backup~')
         .order('updated_at', {ascending: false}).limit(200)
         .then(function(res) {
-            if (res.error) { tbody.innerHTML = '<tr><td colspan="3" style="padding:16px;color:#e74c3c;">加载失败：' + escHtml(res.error.message) + '</td></tr>'; return; }
+            if (res.error) { tbody.innerHTML = '<tr><td colspan="4" style="padding:16px;color:#e74c3c;">加载失败：' + escHtml(res.error.message) + '</td></tr>'; try{ _bakSelSync(); }catch(e){} return; }
             var list = res.data || [];
             if (list.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="3" style="padding:16px;color:#999;">暂无备份，点上方「创建新备份」</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="4" style="padding:16px;color:#999;">暂无备份，点上方「创建新备份」</td></tr>';
+                try{ _bakSelSync(); }catch(e){}
                 return;
             }
             /* 【118】旧版在这里按 [backup_, backup~) 全前缀全局排序、删掉第 5 份起的所有行，
@@ -21040,6 +21233,7 @@ function loadBackupList(silent) {
                 var _weak = _hasN && _curN > 0 && (_curN - _n) >= _weakThreshold;
                 var _weakWhy = _weak ? ('比当前 ' + _curN + ' 局少 ' + (_curN - _n) + ' 局，疑似残缺/清空时拍下的快照；恢复会覆盖云端主快照并同步到所有设备') : '';
                 html += '<tr' + (_weak ? ' style="background:#fff3e0;" title="' + escHtml(_weakWhy) + '"' : '') + '>' +
+                    '<td style="padding:8px;"><input type="checkbox" class="bak-sel" data-bak-id="' + escHtml(item.id) + '" onchange="_bakSelSync()" style="width:18px;height:18px;cursor:pointer;" aria-label="选择备份 ' + escHtml(item.id) + '"></td>' +
                     '<td style="padding:8px;font-size:12px;">' + tStr + '</td>' +
                     '<td style="padding:8px;">' + cnt + (_weak ? ' <span style="color:#e65100;font-weight:700;font-size:11px;">⚠️ 疑似残缺</span>' : '') + '</td>' +
                     '<td style="padding:8px;">' +
@@ -21049,8 +21243,10 @@ function loadBackupList(silent) {
                     '</tr>';
             }
             tbody.innerHTML = html;
+            try{ _bakSelSync(); }catch(e){}
         }).catch(function(e) {
-            tbody.innerHTML = '<tr><td colspan="3" style="padding:16px;color:#e74c3c;">加载异常：' + escHtml(e.message) + '</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="4" style="padding:16px;color:#e74c3c;">加载异常：' + escHtml(e.message) + '</td></tr>';
+            try{ _bakSelSync(); }catch(e){}
         });
 }</script>
 <script>
@@ -21259,7 +21455,8 @@ async function pruneSusuBakRows() {
     var old = sorted.slice(SUSU_BAK_KEEP), removed = [];
     for (var i = 0; i < old.length; i++) {
         try {
-            var r = await supabaseClient.from(CLOUD_TABLE).delete().eq('id', old[i].id);
+            var r = await supabaseClient.from(CLOUD_TABLE).delete()
+                .in('id', [old[i].id].concat(_susuBakPartIds(old[i].data)));   /* 【168】连带分片 */
             if (r.error) break;
             removed.push(old[i].id);
         } catch (e) { break; }
@@ -21280,21 +21477,24 @@ async function loadSusuBakList(autoPrune) {
         tbody.innerHTML = '<tr><td colspan="3" style="padding:14px;color:#999;">未配置云同步，无法读取导入备份</td></tr>';
         return;
     }
-    tbody.innerHTML = '<tr><td colspan="3" style="padding:14px;color:#999;">加载中...</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#999;">加载中...</td></tr>';
+    try{ _susuBakSelSync(); }catch(e){}
     try {
         var res = await supabaseClient.from(CLOUD_TABLE)
             .select('id,data,updated_at')
             .gte('id', SUSU_BAK_PREFIX).lt('id', 'susubak~')
-            .order('updated_at', { ascending: false }).limit(200);
+            .order('updated_at', { ascending: false }).limit(500);   /* 【168】分片备份占多行，放宽列表上限 */
         if (res.error) throw res.error;
         _susuBakList = (res.data || []).filter(function (r) {
             return r && r.id && String(r.id).indexOf(SUSU_BAK_PREFIX) === 0 &&
-                   r.data && r.data._kind === 'susu_full_backup' && Array.isArray(r.data.history);
+                   r.data && r.data._kind === 'susu_full_backup' &&
+                   /* 【168】_v:2 分片备份主行只存元数据，history 在 __pNNN 分片里，还原时拼装 */
+                   (Array.isArray(r.data.history) || (r.data._v === 2 && r.data.parts > 0));
         });
         if (autoPrune) { try { await pruneSusuBakRows(); } catch (e) {} }
         renderSusuBakList();
     } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="3" style="padding:14px;color:#e74c3c;">加载失败：' +
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#e74c3c;">加载失败：' +
             escHtml(e && e.message ? e.message : String(e)) + '</td></tr>';
     }
 }
@@ -21304,7 +21504,8 @@ function renderSusuBakList() {
     var keepEl = document.getElementById('susuBakKeepCount');
     if (keepEl) keepEl.textContent = String(SUSU_BAK_KEEP);
     if (!_susuBakList.length) {
-        tbody.innerHTML = '<tr><td colspan="3" style="padding:14px;color:#999;">暂无导入备份。每次在 susu.html 点「⬇️ Excel 增量导入」并确认后会自动创建一份。</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#999;">暂无导入备份。每次在 susu.html 点「⬇️ Excel 增量导入」并确认后会自动创建一份。</td></tr>';
+        try{ _susuBakSelSync(); }catch(e){}
         return;
     }
     var html = '';
@@ -21319,16 +21520,18 @@ function renderSusuBakList() {
         if (imp.added) meta += ' · 本次共 ' + Number(imp.added) + ' 条';
         if (imp.restoreTarget) meta += ' · 还原目标 ' + escHtml(imp.restoreTarget);
         html += '<tr>' +
+            '<td style="padding:8px;"><input type="checkbox" class="susu-bak-sel" data-bak-id="' + escHtml(item.id) + '" onchange="_susuBakSelSync()" style="width:18px;height:18px;cursor:pointer;" aria-label="选择导入备份 ' + escHtml(item.id) + '"></td>' +
             '<td style="padding:8px;font-size:12px;line-height:1.6;">' + tStr +
                 '<div style="color:#7b8094;font-size:11px;word-break:break-all;">' + meta + '</div>' +
                 '<div style="color:#9aa0b4;font-size:10.5px;word-break:break-all;">' + escHtml(item.id) + '</div></td>' +
-            '<td style="padding:8px;">' + Number(d.count || d.history.length || 0) + ' 局</td>' +
+            '<td style="padding:8px;">' + Number(d.count || (d.history && d.history.length) || 0) + ' 局</td>' +
             '<td style="padding:8px;white-space:nowrap;">' +
                 '<button data-bak-id="' + escHtml(item.id) + '" onclick="restoreFromSusuBak(' + _bakJsArg(item.id) + ', this)" style="background:#e65100;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;margin-right:6px;">还原</button>' +
                 '<button data-bak-id="' + escHtml(item.id) + '" onclick="deleteSusuBak(' + _bakJsArg(item.id) + ', this)" style="background:#e74c3c;color:#fff;border:none;padding:4px 10px;border-radius:4px;cursor:pointer;font-size:12px;">删除</button>' +
             '</td></tr>';
     }
     tbody.innerHTML = html;
+    try{ _susuBakSelSync(); }catch(e){}
 }
 /* 把备份数据写回本地 P（字段与 restoreFromBackup 的本地赋值完全一致） */
 function _susuBakApplyToLocal(bak, curMain) {
@@ -21363,6 +21566,42 @@ function _susuBakApplyToLocal(bak, curMain) {
     if (typeof _isAdmin !== 'undefined' && _isAdmin) P._adminOverride = { at: Date.now() };
     try { normalizeWindowWeights(); } catch (e) {}
 }
+/* 【168】分片备份读取/删除辅助：主行 _v:2 + parts:N，分片 id 固定为
+   主行 id + '__p' + 三位序号。旧 _v:1 单行备份返回空数组，口径原样。 */
+function _susuBakPartIds(bak){
+    if (!bak || bak._v !== 2 || !(bak.parts > 0)) return [];
+    var out = [], base = String(bak.id || '');
+    for (var i = 0; i < bak.parts; i++) out.push(base + '__p' + ('00' + i).slice(-3));
+    return out;
+}
+function _susuBakPartIdsOf(id){
+    var it = (_susuBakList || []).filter(function(x){ return x && x.id === id; })[0];
+    return _susuBakPartIds(it && it.data);
+}
+/* 还原前把分片拼回完整 payload；_v:1 原样返回。
+   分片缺失/序号错/JSON 损坏一律显式报错，绝不拿半份数据去还原。 */
+async function _susuBakAssemble(bak){
+    if (!bak || bak._v !== 2 || !(bak.parts > 0)) return bak;
+    var ids = _susuBakPartIds(bak), out = '';
+    for (var off = 0; off < ids.length; off += 50){
+        var part = await _bakTimeout(supabaseClient.from(CLOUD_TABLE)
+            .select('id,data').in('id', ids.slice(off, off + 50)), 30000, '读取备份分片');
+        if (part.error) throw part.error;
+        var map = {};
+        (part.data || []).forEach(function(x){
+            if (x && x.data && typeof x.data.s === 'string') map[x.id] = x.data;
+        });
+        for (var j = off; j < Math.min(off + 50, ids.length); j++){
+            var p = map[ids[j]];
+            if (!p || Number(p.i) !== j) throw new Error('备份分片缺失或损坏：' + ids[j]);
+            out += p.s;
+        }
+    }
+    var full = JSON.parse(out);
+    if (!full || full._kind !== 'susu_full_backup' || !Array.isArray(full.history))
+        throw new Error('备份分片拼接后数据不完整，请改用其它备份');
+    return full;
+}
 function restoreFromSusuBak(id, btn) {
     if (_susuBakIsBusy()) { _susuBakStatus('上一次操作仍在进行…（超过 60 秒会自动解锁），请稍候再点。', '#e67e22'); return; }
     return _bakConfirm('还原 susu 导入备份',
@@ -21379,6 +21618,7 @@ async function _restoreFromSusuBakDo(id, btn) {
         var res = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).select('data').eq('id', id).maybeSingle(), 45000, '读取备份');
         if (res.error) throw res.error;
         var bak = res.data && res.data.data;
+        bak = await _susuBakAssemble(bak);   /* 【168】_v:2 分片备份拼回完整 payload，_v:1 原样 */
         if (!bak || !Array.isArray(bak.history)) throw new Error('备份不存在或数据已损坏');
         // 当前云端 main：备份里没有的字段（尤其预测）用它兜底，避免还原后学习态倒退
         var mres = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).select('data').eq('id', CLOUD_ROW_ID).maybeSingle(), 45000, '读取云端主数据');
@@ -21470,7 +21710,9 @@ async function _deleteSusuBakDo(id, btn) {
     _bakBtnBusy(id, true, '删除中…');
     _susuBakStatus('⏳ 正在删除 ' + id + ' …');
     try {
-        var r = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete().eq('id', id), 15000, '删除备份');
+        /* 【168】删主行时连带删它全部分片，避免孤儿分片占云端空间 */
+        var r = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete()
+            .in('id', [id].concat(_susuBakPartIdsOf(id))), 15000, '删除备份');
         if (r.error) throw r.error;
         // DELETE 可能返回成功但被 RLS 静默拦下（行还在），复查一次再说「已删除」
         var chk = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).select('id').eq('id', id).maybeSingle(), 15000, '复查删除结果');
@@ -21494,6 +21736,70 @@ async function _deleteSusuBakDo(id, btn) {
             '如需清理可在 Supabase SQL Editor 执行：\n' + SUSU_BAK_DELETE_SQL, '#e74c3c');
     } finally { _susuBakUnlock(); _bakBtnBusy(id, false); }
 }
+/* ============ 【170】susu 导入备份「批量删除」（连带【168】分片，二次确认，逐条 + 复查） ============ */
+function _susuBakSelIds(){
+  try { return [].slice.call(document.querySelectorAll('#susuBakListBody input.susu-bak-sel:checked'))
+    .map(function(x){ return x.getAttribute('data-bak-id'); }).filter(Boolean); }
+  catch(e){ return []; }
+}
+function _susuBakSelSync(){
+  try{
+    var n=_susuBakSelIds().length, b=document.getElementById('susuBakBatchDelBtn'),
+        all=document.getElementById('susuBakSelAll'),
+        boxes=document.querySelectorAll('#susuBakListBody input.susu-bak-sel');
+    if(b){ b.disabled=(n===0); b.textContent=n?('🗑 批量删除选中（'+n+'）'):'🗑 批量删除选中'; }
+    if(all){ all.checked=(boxes.length>0 && n===boxes.length); all.indeterminate=(n>0 && n<boxes.length); }
+    return n;
+  }catch(e){ return 0; }
+}
+function _susuBakToggleAll(){
+  try{
+    var all=document.getElementById('susuBakSelAll'), on=!!(all && all.checked);
+    [].forEach.call(document.querySelectorAll('#susuBakListBody input.susu-bak-sel'),function(x){ x.checked=on; });
+    _susuBakSelSync();
+  }catch(e){}
+}
+function _susuBakBatchDelete(){
+  if (_susuBakIsBusy()) { _susuBakStatus('上一次操作仍在进行…（超过 60 秒会自动解锁），请稍候再点。','#e67e22'); return; }
+  if (!supabaseClient) { _susuBakStatus('❌ 删除失败：云同步未初始化','#e74c3c'); return; }
+  var ids=_susuBakSelIds();
+  if(!ids.length){ _susuBakStatus('请先勾选要删除的导入备份'); return; }
+  var head=ids.slice(0,3).join('、')+(ids.length>3?' 等':'');
+  return _bakConfirm('批量删除 susu 导入备份',
+    '将删除勾选的 '+ids.length+' 份导入备份（'+head+'）及其全部分片。\n\n'+
+    '只删勾选的这些份，不影响上方 backup_ 系统备份；\n'+
+    '删除后不可撤销，建议先导出 Excel 保底。',
+    '确认删除（'+ids.length+'）', function(){ return _susuBakBatchDeleteDo(ids); });
+}
+async function _susuBakBatchDeleteDo(ids){
+  _susuBakLock();
+  var done=0, failed=0, blocked=0, lastErr='';
+  _susuBakStatus('正在批量删除 '+ids.length+' 份导入备份…');
+  try{
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i];
+      try{
+        var it=(_susuBakList||[]).filter(function(x){ return x && x.id===id; })[0];
+        var delIds=[id].concat(_susuBakPartIds(it && it.data));   /* 【168】连带分片 */
+        var r=await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete().in('id',delIds),15000,'删除导入备份');
+        if(r.error) throw r.error;
+        var chk=await _bakTimeout(supabaseClient.from(CLOUD_TABLE).select('id').eq('id',id).maybeSingle(),15000,'复查删除结果');
+        if(chk && chk.error) throw chk.error;
+        if(chk && chk.data){ blocked++; continue; }
+        done++;
+      }catch(e){ failed++; lastErr=(e && e.message)?e.message:String(e); }
+      _susuBakStatus('正在批量删除 '+ids.length+' 份导入备份…（已完成 '+(done+failed+blocked)+'）');
+    }
+  }catch(e){ failed++; lastErr=(e && e.message)?e.message:String(e); }
+  finally{ _susuBakUnlock(); }
+  var tail=blocked ? '\n⚠️ '+blocked+' 份 DELETE 被权限策略拦截（行仍在云端）：\n'+SUSU_BAK_DELETE_SQL : '';
+  if(failed) tail+='\n⚠️ '+failed+' 份删除失败：'+lastErr+'；其余已删除的份不受影响。';
+  _susuBakStatus((failed||blocked?'⚠️ ':'✅ ')+'批量删除完成：成功 '+done+' 份，失败 '+failed+' 份，被拦截 '+blocked+' 份（含分片一并清理）。'+tail,
+    failed||blocked?'#e67e22':'#2e7d32');
+  try{ await _bakTimeout(loadSusuBakList(),15000,'刷新备份列表'); }catch(e){}
+  return {done:done,failed:failed,blocked:blocked};
+}
+
 function cleanupSusuBak() {
     if (_susuBakIsBusy()) { _susuBakStatus('上一次操作仍在进行…（超过 60 秒会自动解锁）', '#e67e22'); return; }
     var old = _susuBakList.slice(SUSU_BAK_KEEP);
@@ -21511,7 +21817,8 @@ async function _cleanupSusuBakDo(old) {
     var done = 0, failed = 0;
     try {
         for (var i = 0; i < old.length; i++) {
-            var r = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete().eq('id', old[i].id), 15000, '删除旧备份');
+            var r = await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete()
+                .in('id', [old[i].id].concat(_susuBakPartIds(old[i].data))), 15000, '删除旧备份');   /* 【168】连带分片 */
             if (r.error) throw r.error;
             done++;
         }
@@ -21533,6 +21840,14 @@ if (typeof window !== 'undefined') {
     window.restoreFromSusuBak   = restoreFromSusuBak;
     window.deleteSusuBak        = deleteSusuBak;
     window.cleanupSusuBak       = cleanupSusuBak;
+    window._bakToggleAll         = _bakToggleAll;
+    window._bakBatchDelete       = _bakBatchDelete;
+    window._bakSelSync           = _bakSelSync;
+    window._susuBakToggleAll     = _susuBakToggleAll;
+    window._susuBakBatchDelete   = _susuBakBatchDelete;
+    window._susuBakSelSync       = _susuBakSelSync;
+    window._susuBakBatchDeleteDo = _susuBakBatchDeleteDo;
+    window._bakBatchDeleteDo     = _bakBatchDeleteDo;
     window.loadSusuBakList      = loadSusuBakList;
     window.restoreFromBackup    = restoreFromBackup;
     window.deleteBackup         = deleteBackup;
@@ -22163,6 +22478,77 @@ async function _restoreFromBackupDo(backupId) {
     }
     attempt(false);
 }
+/* ============ 【170】云端备份「批量删除」（只删勾选的，二次确认，逐条 + RLS 复查） ============
+   动机：用户实拍备份列表里多条「⚠️ 疑似残缺」旧份与 susu 导入备份区多份历史导入，
+   逐份点删除要重复确认。本轮只加勾选/全选/批量删除能力：
+     · 不自动删任何行；cleanupAllOldBackups / loadBackupList 的轮转与展示口径一字未动
+     · 不做「一键删全部旧份」的隐式选择，选哪几份就删哪几份
+     · RLS 静默拦截（DELETE 返回成功但行还在）逐份复查，如实报数，不谎报
+     · 与单份删除共用同一张表、同一个 supabaseClient，不新增云端结构 */
+function _bakSelIds(){
+  try { return [].slice.call(document.querySelectorAll('#backupListBody input.bak-sel:checked'))
+    .map(function(x){ return x.getAttribute('data-bak-id'); }).filter(Boolean); }
+  catch(e){ return []; }
+}
+function _bakSelSync(){
+  try{
+    var n=_bakSelIds().length, b=document.getElementById('bakBatchDelBtn'),
+        all=document.getElementById('bakSelAll'),
+        boxes=document.querySelectorAll('#backupListBody input.bak-sel');
+    if(b){ b.disabled=(n===0); b.innerHTML='<span class="ico" aria-hidden="true" style="background-color:#b71c1c">🗑</span> '+
+      (n ? '批量删除选中（'+n+'）' : '批量删除选中'); }
+    if(all){ all.checked=(boxes.length>0 && n===boxes.length); all.indeterminate=(n>0 && n<boxes.length); }
+    return n;
+  }catch(e){ return 0; }
+}
+function _bakToggleAll(){
+  try{
+    var all=document.getElementById('bakSelAll'), on=!!(all && all.checked);
+    [].forEach.call(document.querySelectorAll('#backupListBody input.bak-sel'),function(x){ x.checked=on; });
+    _bakSelSync();
+  }catch(e){}
+}
+function _bakBatchDelete(){
+  if (!supabaseClient) { try{ showRecordResult(false,'删除失败','云同步未初始化'); }catch(e){} return; }
+  var ids=_bakSelIds();
+  if(!ids.length){ try{ showRecordResult(false,'提示','请先勾选要删除的备份'); }catch(e){} return; }
+  var head=ids.slice(0,3).join('、')+(ids.length>3?' 等':'');
+  return _bakConfirm('批量删除云端备份',
+    '将删除勾选的 '+ids.length+' 份云端备份（'+head+'）。\n\n'+
+    '只删勾选的这些份，不影响 susu 导入备份区、手动备份与安全副本；\n'+
+    '「⚠️ 疑似残缺」是防误恢复的提示标记，被标记的份本身仍可正常恢复；\n'+
+    '删除后不可撤销，建议先导出 Excel 保底。',
+    '确认删除（'+ids.length+'）', function(){ return _bakBatchDeleteDo(ids); });
+}
+async function _bakBatchDeleteDo(ids){
+  var msg=document.getElementById('backupStatusMsg');
+  var set=function(t,c){ try{ if(msg){ msg.style.color=c||'#e65100'; msg.textContent=t; } }catch(e){} };
+  set('正在批量删除 '+ids.length+' 份备份…');
+  var done=0, failed=0, blocked=0, lastErr='';
+  try{
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i];
+      try{
+        var r=await _bakTimeout(supabaseClient.from(CLOUD_TABLE).delete().eq('id',id),15000,'删除备份');
+        if(r.error) throw r.error;
+        /* RLS 静默拦截复查：返回成功但行还在，按失败计并汇总，不谎报 */
+        var chk=await _bakTimeout(supabaseClient.from(CLOUD_TABLE).select('id').eq('id',id).maybeSingle(),15000,'复查删除结果');
+        if(chk && chk.error) throw chk.error;
+        if(chk && chk.data){ blocked++; continue; }
+        done++;
+      }catch(e){ failed++; lastErr=(e && e.message)?e.message:String(e); }
+      set('正在批量删除 '+ids.length+' 份备份…（已完成 '+(done+failed+blocked)+'）');
+    }
+  }catch(e){ failed++; lastErr=(e && e.message)?e.message:String(e); }
+  var tail=blocked ? '\n⚠️ '+blocked+' 份 DELETE 被权限策略拦截（行仍在云端），需在 Supabase 检查 DELETE RLS。' : '';
+  if(failed) tail+='\n⚠️ '+failed+' 份删除失败：'+lastErr+'；其余已删除的份不受影响，可刷新列表核对后重试。';
+  if(failed||blocked) set('⚠️ 批量删除完成：成功 '+done+' 份，失败 '+failed+' 份，被拦截 '+blocked+' 份。'+tail,'#e67e22');
+  else set('✅ 已批量删除 '+done+' 份云端备份（只删勾选的份）。','#2e7d32');
+  try{ showRecordResult(!failed&&!blocked,'批量删除',done+' 份已删除'+(failed?'，'+failed+' 份失败':'')+(blocked?'，'+blocked+' 份被拦截':'')); }catch(e){}
+  try{ loadBackupList(); }catch(e){}
+  return {done:done,failed:failed,blocked:blocked};
+}
+
 function deleteBackup(backupId) {
     return _bakConfirm('删除云端备份', '确定删除此备份吗？删除后不可恢复！', '确认删除',
         function () { return _deleteBackupDo(backupId); });
@@ -23383,30 +23769,6 @@ function _impDiagLine(labels){
    注意：不认 5 位整数。真实文件第7列混有 46033/46064/46334 等批次号，
    差值 28~120 天不连续，当成 Excel 日期序列号会把局写成 1月/8月，污染导出与时段效应。
    Excel 序列号日期只在「日期列」里由各自的 normalizeDateStr 处理，不参与分组扫描。 */
-function _impLooksDate(v){
-  if (v===null||v===undefined||v==='') return '';
-  var s=String(v).trim(); if (!s) return '';
-  var m=s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})$/);
-  if (m){
-    var x=parseInt(m[1],10), y=parseInt(m[2],10), mo, da;
-    if (x>12 && y<=12){ da=x; mo=y; }            // 23/10/2026 → 日/月/年
-    else if (y>12 && x<=12){ da=y; mo=x; }        // 10/23/2026 → 月/日/年
-    else { da=x; mo=y; }                          // 有歧义时按中文习惯日/月
-    if (mo>=1&&mo<=12&&da>=1&&da<=31) return mo+'月'+da+'日';
-  }
-  if (/^\d{1,2}月\d{1,2}日$/.test(s)) return s;
-  var m2=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (m2){ var mo2=parseInt(m2[2],10), da2=parseInt(m2[3],10);
-           if (mo2>=1&&mo2<=12&&da2>=1&&da2<=31) return mo2+'月'+da2+'日'; }
-  return '';
-}
-function _impLooksTime(v){
-  if (v===null||v===undefined) return '';
-  // 全角冒号 / 中文破折号在民间表格里很常见（如 05：10-05：40），先归一化再匹配
-  var s=String(v).trim().replace(/[：]/g, ':').replace(/[－—–]/g, '-');
-  if (/^\d{1,2}:\d{2}(?::\d{2})?\s*-\s*\d{1,2}:\d{2}(?::\d{2})?$/.test(s)) return s;
-  return '';
-}
 /* 扫描「日期分组 / 行级时间段标注」。
    · 日期：分组语义，向下填充，但设跨度上限。真实文件 10/31 → 11/13 之间约 595 局
      没有任何日期标注，旧版把 594 局全归到 10月31日，污染当日快照、时段效应与去重键。
@@ -27622,75 +27984,8 @@ if (document.readyState === 'loading') {
 function closeExportModal() { document.getElementById('exportModal').classList.remove('open'); }
 
 // v43.43: 从共享数据表导入数据
-async function importFromShared() {
-    try {
-        const saved = localStorage.getItem('prediction_history_shared');
-        if (!saved) { alert('共享数据表暂无数据'); return; }
-        
-        const data = JSON.parse(saved);
-        if (!Array.isArray(data) || data.length === 0) { alert('共享数据表暂无数据'); return; }
-        
-        if (!await appConfirmAsync('将从共享数据表导入 ' + data.length + ' 条数据，是否继续？\n（注意：会覆盖当前历史记录）')) return;
-        
-        // 转换格式并导入
-        // v50.16修复：① 旧版把收益/投资写成 profit/invest、时间写成 time，与全站数据模型
-        // (profitWinner/investWinner/timeSlot) 不一致，导入后收益/投资/时间全部丢失；
-        // ② 旧版调用的 P.learn() 根本不存在，必抛 TypeError，导致整个导入功能不可用。
-        var _nowRef = new Date();
-        P.history = data.map(function(row, idx) {
-            var _slot = row.timeSlot || '';
-            var _base = null;
-            try {
-                if (_slot) _base = parseTimeSlot(_slot);
-                if (!_base && row.date && row.time) _base = parseTimeSlot(String(row.date) + ' ' + String(row.time));
-            } catch(e) {}
-            if (!_base) _base = _nowRef;
-            var _ts = _slot || getTimeSlot(_base, false);
-            var _dateStr = _base.getFullYear() + '-' + String(_base.getMonth()+1).padStart(2,'0') + '-' + String(_base.getDate()).padStart(2,'0');
-            return {
-                a: parseFloat(row.a) || 0,
-                b: parseFloat(row.b) || 0,
-                c: parseFloat(row.c) || 0,
-                profitWinner: row.profitWinner || row.profit || '',
-                investWinner: row.investWinner || row.invest || '',
-                timeSlot: _ts,
-                date: _dateStr,
-                _rid: _genRid(),
-                _insSeq: _nextInsSeq(),  // v50.32: 按文件行序固化，同步到其它端不打乱
-                _dev: _entryDeviceId()   // v50.35: 导入局带设备指纹
-            };
-        });
-        P.maxStreakEver = calcMaxStreak(P.history);
-        // 清空旧的预测/统计，按新历史完整重建（异步分批，避免大批量时主线程卡死）
-        P.predHistory = []; P.accuracy = [];
-        P.profitAccuracy = []; P.profitBrierHistory = []; P.investAccuracy = [];
-        P.lastPrediction = null;
-        window._predCache = null;
-        rebuildPredHistoryFromAsync(1, function() {
-            try { P.saveLocal(); } catch(e) {}
-            try { renderAll(); } catch(e) {}
-            try { renderHistory(); } catch(e) {}
-            try { _markPredHistReady(P.history, P.predHistory); } catch(e) {}
-        });
-        
-        alert('✅ 导入成功！共导入 ' + P.history.length + ' 条数据（预测快照正在后台重建）');
-        techLog('[共享数据表] 导入成功，共' + data.length + '条');
-    } catch(e) {
-        alert('导入失败：' + e.message);
-        console.error('[共享数据表] 导入失败:', e);
-    }
-}
 
 // 解析日期字符串（如 "8月10日" / "2026-08-10"）为可比较的数值：月*100+日
-function _parseExportDate(dateStr) {
-    if (!dateStr) return null;
-    var s = String(dateStr);
-    var m = s.match(/(\d{1,2})月(\d{1,2})日/);
-    if (m) return parseInt(m[1], 10) * 100 + parseInt(m[2], 10);
-    var y = s.match(/(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
-    if (y) return parseInt(y[2], 10) * 100 + parseInt(y[3], 10);
-    return null;
-}
 // v50.9：按记录取日期——与历史表格 _chronoView._recChronoMs 完全同源。
 // 先把 timeSlot 与 date 拼起来找「M月D日」，再回退 date 的 YYYY-MM-DD，
 // 最后才看 timeSlot 里的 ISO 日期；避免补录记录因某一字段缺失被判到别的日期。
@@ -28471,37 +28766,8 @@ var _pendingImportMode = 'incremental';
 var _pendingImportSource = ''; // 'excel' or 'csv'
 // 生成记录的唯一键（用于去重）
 // 优先用timeSlot，其次用a|b|c分数组合
-function _recordKey(rec) {
-    // v36.1: 改用 date+timeSlot 做唯一键（与 _recKey 一致），不再用ABC组合——ABC组合一天内可能重复
-    if (!rec) return null;
-    var d = rec.date || '';
-    var t = rec.timeSlot || '';
-    if (!d && !t) return null;
-    return 'rec_' + d + '|' + t;
-}
 // 增量去重：从newRecs中过滤掉已存在于existingRecs的记录
 // 返回 {unique: [], duplicates: [], dupCount: number}
-function deduplicateRecords(newRecs, existingRecs) {
-    var existKeys = {};
-    for (var i = 0; i < existingRecs.length; i++) {
-        var k = _recordKey(existingRecs[i]);
-        existKeys[k] = true;
-    }
-    var unique = [];
-    var duplicates = [];
-    var seenInBatch = {}; // 同一批导入内也去重
-    for (var j = 0; j < newRecs.length; j++) {
-        var rec = newRecs[j];
-        var key = _recordKey(rec);
-        if (existKeys[key] || seenInBatch[key]) {
-            duplicates.push(rec);
-        } else {
-            unique.push(rec);
-            seenInBatch[key] = true;
-        }
-    }
-    return {unique: unique, duplicates: duplicates, dupCount: duplicates.length};
-}
 // ========== v30: 尾局锚点序列对齐（增量导入安全校验）==========
 // 需求：增量导入必须用系统历史"最后十局以上"的ABC连续序列与Excel匹配，匹配上才做增量
 var IMPORT_ANCHOR_LEN = 10;  // 锚点局数：取系统最后10局（历史不足10局则取全部）
@@ -28525,15 +28791,6 @@ function _seqMatchAt(recs, start, tail) {
     return true;
 }
 // 诊断：Excel末尾与系统末尾，从最后一局往前连续一致的局数
-function _tailEndDiag(newRecs, history) {
-    var n = Math.min(newRecs.length, history.length, IMPORT_ANCHOR_LEN);
-    var m = 0;
-    for (var i = 1; i <= n; i++) {
-        if (_abcSame(newRecs[newRecs.length - i], history[history.length - i])) m++;
-        else break;
-    }
-    return m;
-}
 // 尾局对齐：在 newRecs 中查找 history 末尾 tailLen 局的连续ABC片段
 // 多个命中时取最后一个（Excel通常含"历史段+新局"），命中点之后才是真正的新增局
 /* v51.21 ㊾：文件前缀与系统整批是否同源（ABC 多重集全等，不比顺序）。
@@ -29096,6 +29353,39 @@ function _slotIsAligned(str) {
     var q = (gameIntervalMinutes === 60) ? 60 : 30;
     return (mi % q) === 0;
 }
+/* 【172】判定「数据集自身节奏」，替代只看末局单格是否对齐的猜测。
+   【145】的 _slotIsAligned(末局) 有周期性漏洞：漂移数据集每局推进 (局时长+休息)，
+   每约 60 局就会有一格恰好落在整点/半点且秒为 0（实拍 14:00:00-14:30:00），
+   被误判成【I1】的严格对齐数据集 → 下一局被拉回整点，且新录入的局又是对齐的，
+   于是整条节奏被永久切成整点口径。改看倒数最多 8 局的实际相邻间隔：
+     step  = gameIntervalMinutes*60*1000            → 'aligned'（严格对齐口径）
+     drift = (gameIntervalMinutes*60+gameBreakSeconds)*1000 → 'drift'（结束+休息口径）
+   局数不足 3 / 间隔杂糅 / 解析不出 → 'unknown'，调用方退回 _slotIsAligned(末局) 的保守口径，
+   保证【145】与【I1】两条既有分支逐位不回归。 */
+function _slotTailRhythm(recs) {
+    recs = recs || [];
+    if (recs.length < 3) return 'unknown';
+    var nowMs = Date.now();
+    var ms = [], n = Math.min(recs.length, 8);
+    for (var i = recs.length - n; i < recs.length; i++) {
+        var v = _bizSlotMs(recs[i] && recs[i].timeSlot, nowMs);
+        if (v === null || v === undefined) return 'unknown';
+        ms.push(v);
+    }
+    var stepMs = gameIntervalMinutes * 60 * 1000;
+    var driftMs = (gameIntervalMinutes * 60 + gameBreakSeconds) * 1000;
+    var ca = 0, cd = 0, other = 0;
+    for (var j = 1; j < ms.length; j++) {
+        var d = ms[j] - ms[j - 1];
+        if (d === stepMs) ca++;
+        else if (d === driftMs) cd++;
+        else other++;
+    }
+    if (other) return 'unknown';
+    if (cd && !ca) return 'drift';
+    if (ca && !cd) return 'aligned';
+    return 'unknown';
+}
 function getTimeSlotAfterLast(roundsAfter) {
     var nowMs = Date.now();
     var baseMs = nowMs;
@@ -29115,7 +29405,11 @@ function getTimeSlotAfterLast(roundsAfter) {
        现在给 09:25:30-09:55:30，与 5618~5621 的节奏连续。
        对齐数据集不进本分支，【I1】防的「对齐/漂移两套身份键→重复局」不受影响；
        录入(_pickEntryTimeSlot)与导入追加(29139)共用本函数，两端节奏自动一致。 ===== */
-    if (_lastSlot && !_slotIsAligned(_lastSlot) && baseMs !== nowMs) {
+    /* 【172】按数据集节奏判定，不再只看末局单格；认不出时退回【145】原判据。 */
+    var _rhythm = _slotTailRhythm(_cvL.recs);
+    var _useDrift = (_rhythm === 'drift') ||
+                    (_rhythm === 'unknown' && _lastSlot && !_slotIsAligned(_lastSlot));
+    if (_useDrift && _lastSlot && baseMs !== nowMs) {
         var _stepMs = (gameIntervalMinutes * 60 + gameBreakSeconds) * 1000;
         var _endMs = baseMs + gameIntervalMinutes * 60 * 1000;
         var _nextMs = _endMs + gameBreakSeconds * 1000 + (roundsAfter - 1) * _stepMs;
@@ -29155,7 +29449,12 @@ function _pickEntryTimeSlot() {
         var _lastS = '';
         try { var _cvE = _chronoView(P.history || []);
               if (_cvE.recs.length) _lastS = _cvE.recs[_cvE.recs.length - 1].timeSlot || ''; } catch (e) {}
-        if (_lastS && !_slotIsAligned(_lastS)) return nextSlot;
+        /* 【172】与 getTimeSlotAfterLast 共用同一节奏判据，避免顺延给漂移时段、
+           这里又把它对齐回整点。认不出时退回【145】原判据。 */
+        var _rhythmE = _slotTailRhythm(_cvE.recs);
+        var _useDriftE = (_rhythmE === 'drift') ||
+                         (_rhythmE === 'unknown' && _lastS && !_slotIsAligned(_lastS));
+        if (_useDriftE) return nextSlot;
         return getTimeSlot(new Date(b), true);
     } catch(e) {}
     return null;
@@ -30254,39 +30553,6 @@ function validateRecord(r) {
     return errors;
 }
 var _importErrors = []; // v26.5：导入错误行记录
-function importRecords(recs,replace,st){
-    if(recs.length===0)throw new Error('无有效数据');
-    _importErrors = [];
-    if(replace){ try{ createSnapshot('覆盖导入前自动备份（'+(P.history?P.history.length:0)+'条）'); _lastImportSnapshotIdx = _snapshots.length - 1; }catch(e){} P.clearAll(); }
-    var hist=replace?recs:P.history.slice().concat(recs);
-    P.clearAll();
-    var cumIR=new Predictor();
-    cumIR.modelWeights=Object.assign({},P.modelWeights);
-    for(var ri=0;ri<hist.length;ri++){
-        var r=hist[ri];
-        var errs = validateRecord(r);
-        if (errs.length > 0) {
-            _importErrors.push({ row: ri+1, a:r.a, b:r.b, c:r.c, errors: errs });
-            continue; // 跳过错误行
-        }
-        cumIR.addRecord(r.a,r.b,r.c,r.timeSlot,r.profitWinner,r.profitA,r.profitB,r.profitC,r.investWinner,r.date,r); // v39.8: 传原始date；v48.4: 沿用rid
-    }
-    P.history=cumIR.history.slice();
-    P.predHistory=cumIR.predHistory.slice();
-    P.accuracy=cumIR.accuracy.slice();
-    // v37.0修复: 补全遗漏的稀疏数组恢复
-    P.profitAccuracy = cumIR.profitAccuracy ? cumIR.profitAccuracy.slice() : [];
-    P.profitBrierHistory = cumIR.profitBrierHistory ? cumIR.profitBrierHistory.slice() : [];
-    P.investAccuracy = cumIR.investAccuracy ? cumIR.investAccuracy.slice() : [];
-    P.modelWeights=Object.assign({},cumIR.modelWeights);
-    P.modelPerf = cumIR.modelPerf ? Object.assign({}, cumIR.modelPerf) : {};
-    P.advancedModelPerf = cumIR.advancedModelPerf || {similar:[],loss:[],profit:[],invest:[],markov:[],bayes:[],trend:[],rebound:[]};
-    ['similar','loss','profit','invest','markov','bayes','trend','rebound'].forEach(function(k){ if(!P.advancedModelPerf[k]) P.advancedModelPerf[k]=[]; });
-    P.windowPerf = cumIR.windowPerf ? Object.assign({}, cumIR.windowPerf) : {win6:[],win7:[],win8:[],win10:[],global:[]};
-    P.learnIterations=cumIR.learnIterations;
-    P.maxStreakEver=calcMaxStreak(P.history);
-    if(P.predHistory.length>0)P.lastPrediction=P.predHistory[P.predHistory.length-1].guild;
-}
 // v27.3：导出功能已合并到统一的导出模态框，此处删除旧的Excel导出按钮代码
 // ========== 按钮事件 ==========
 function showLearningIndicator(show) {
@@ -30390,8 +30656,28 @@ function _doAddRecord(_btn, a, b, c, pW, iW, _guard) {
                 var _hc = document.getElementById('historyContainer') || document.querySelector('.history-table-container');
                 if (_hc) { var _tp = Math.max(1, Math.ceil(P.history.length / 100)); _hc.setAttribute('data-page', _tp); }
             } catch(e) {}
-            try { renderAll(); } catch(e) { console.error('[录入]renderAll失败:', e.message); }
-            try { _finalizeLastSnapCount(); } catch(e) {}
+            /* 【163】录入卡顿收口：真 Chromium 5761 局函数级剖析，录入一次是
+               119~135ms 的**单个同步长任务** + 紧随的 107~109ms 第二个长任务：
+               P.addRecord 约 42ms（冻结算法）、renderCards 79~88ms（含 P.predict
+               重算 46~52ms + 面板 DOM 写入），全部挤在录入按钮的 setTimeout 回调里，
+               浏览器连一帧都插不进去 → 点完按钮「顿一下」、连录时更明显。
+               这里只把**整轮重绘错开一帧**：成功反馈（showRecordResult）已经在本回调
+               最前面给出，输入的重置、data-page、脏标记、debouncedSave 等照旧同步执行；
+               下一帧才 renderAll，让浏览器先提交「录入成功」那一帧，再跑必要重绘。
+               数据、算法、签名守卫、让路队列、面板内容逐字不变，仅改变调用时机。
+               无 rAF 的老内核仍走同步路径，功能不降级。 */
+            /* 用宏任务边界（setTimeout 0）而非 rAF：真跑对照里 rAF 回调会与首帧
+               绘制、既有延迟队列挤进同一个任务，反而出现过 145ms 的更大长任务；
+               宏任务边界让浏览器一定有机会在两个任务之间提交一帧。 */
+            try {
+                setTimeout(function(){ try { renderAll(); } catch(e) { console.error('[录入]renderAll失败:', e.message); } }, 0);
+            } catch(e) { console.error('[录入]renderAll失败:', e.message); }
+            /* 【163】快照收尾（把 count 修正为操作后局数 + push 云端）在 5761 局下
+               约 50ms：saveSnapshots 又要 stringify 多份完整历史副本跑体积预算降级，
+               和录入重绘挤在同一个宏任务里就是连续长任务。这里只错开一个宏任务：
+               createSnapshot 挂的 800ms 兜底 push 会被它 clearTimeout，0ms 远早于
+               800ms，日志「只 push 一次、count 为操作后值」的 v39.6 语义逐字不变。 */
+            try { setTimeout(function(){ try { _finalizeLastSnapCount(); } catch(e) {} }, 0); } catch(e) {}
             // v46.0: 标记本局为待增量上传
             try { var _newRec = P.history[P.history.length - 1]; if (_newRec && _newRec._rid) markDirtyRid(_newRec._rid, 'record'); } catch(e) {}
             try { debouncedSave(); } catch(e) { console.warn('[录入]保存失败:', e.message); }
@@ -31043,9 +31329,38 @@ setTimeout(function() {
     }
     var _idbP = window._idbRestorePromise || Promise.resolve(false);
     var _minWait = new Promise(function(r){ setTimeout(r, 3000); });
-    var _guard = new Promise(function(r){ setTimeout(function(){ r('idb-timeout'); }, 12000); });
-    // 等「IDB 补全 + 至少 3 秒」；IDB 卡死时 12 秒兜底推进，不会永久不出结果
-    Promise.race([Promise.all([_idbP, _minWait]), _guard]).then(_decide).catch(_decide);
+    /* 【162】「每次打开都要重建」的根因与修法（用户实拍 850/5761 14%）。
+       时序：localStorage 精简副本不含 predHistory → loadLocal 置 _rebuildPending=true 且 P.predHistory=[]
+       → 本协调器等「IDB 补全 + 3 秒」就在约 3~4 秒下结论；而启动首次云端拉取 5 秒后才发，
+       且 main 基线里本来带完整 predHistory（【160】只规整浮点，不删条数）。
+       更关键：_idbSaveProtected 只在 _predHistComplete 时写 IDB，而【115】之后不再全量重放、
+       中段快照按设计保留，IDB 长期没有被写入完整副本 → 每次打开 IDB 补全都返回 false
+       → P.predHistory 仍空 → 判「确实缺失」→ 全量重放 5761 局；云端基线随后回来又被
+       _awaitRebuildSafely 作废，浮层与几百局计算白跑一遍，每次打开重演。
+       修法只动启动时序：有界等「云端权威基线落地（predHistory 非空）」或「首拉取明确结束」，
+       最长 15 秒；无云端配置 / 测试模式立即放行，保持离线兜底语义。
+       不新增 localStorage 键、不改 _predHistComplete / IDB 保护 / _decide 内任何判据、
+       不改预测算法与数据结构。 */
+    var _waitCloudBaseline = new Promise(function(resolve){
+        /* 不能用 supabaseClient 判断「有没有云端」：SDK 是异步加载的，启动早期它恒为
+           undefined，会把「SDK 还没好」误判成「无配置」而立即放行，修复等于没做。
+           用 getCloudConfig()（产品内置默认 URL/key 恒有效）判一次即可。 */
+        var _cfgOk = false;
+        try { var _cfg = (typeof getCloudConfig === 'function') ? getCloudConfig() : null;
+              _cfgOk = !!(_cfg && _cfg.url && _cfg.key); } catch(e) {}
+        if (!_cfgOk || _testMode) return resolve(true);
+        var _t0 = Date.now();
+        (function _chk(){
+            try {
+                if ((P.predHistory && P.predHistory.length > 0) || _firstCloudSyncDone) return resolve(true);
+            } catch(e) { return resolve(true); }
+            if (Date.now() - _t0 >= 12000) return resolve(false);
+            setTimeout(_chk, 400);
+        })();
+    });
+    var _guard = new Promise(function(r){ setTimeout(function(){ r('idb-timeout'); }, 15000); });
+    // 等「IDB 补全 + 至少 3 秒 + 云端基线有界等待」；IDB 卡死时 18 秒兜底推进，不会永久不出结果
+    Promise.race([Promise.all([_idbP, _minWait, _waitCloudBaseline]), _guard]).then(_decide).catch(_decide);
 })();
 
 // v26.5：深色模式
@@ -31739,162 +32054,9 @@ function closeEditRecordModal() {
 // predHistory[k] = 预测第 k+2 局时的快照，用到 history[0..k]
 // 修改 history[startIdx] 会影响所有 k >= startIdx 的 predHistory[k]
 // 所以保留 predHistory[0..startIdx-1]，重建 predHistory[startIdx..end]
-function rebuildPredHistoryFrom(startIdx) {
-    if (!P.history || P.history.length === 0) return;
-    startIdx = Math.max(0, startIdx);
-    if (startIdx === 0) startIdx = 1; // 第0条记录本身没有前置预测，从第1条开始重建
-    
-    // 截断：保留前 startIdx 条预测（predHistory[0..startIdx-1]）
-    P.predHistory = P.predHistory.slice(0, startIdx);
-    P.accuracy = P.accuracy.slice(0, startIdx);
-    if (P.profitAccuracy) P.profitAccuracy = P.profitAccuracy.slice(0, startIdx);
-    if (P.profitBrierHistory) P.profitBrierHistory = P.profitBrierHistory.slice(0, startIdx);
-    if (P.investAccuracy) P.investAccuracy = P.investAccuracy.slice(0, startIdx);
-    
-    // 用临时Predictor完整重建（快速模式跳过O(n²)相似盘匹配）
-    var rebuildP = new Predictor();
-    rebuildP._fastRebuild = true;
-    rebuildP.modelWeights = Object.assign({}, P.modelWeights);
-    
-    // 逐条addRecord所有记录，让rebuildP内部完成全部预测和学习
-    for (var i = 0; i < P.history.length; i++) {
-        var h = P.history[i];
-        rebuildP.addRecord(h.a, h.b, h.c, h.timeSlot, h.profitWinner, h.profitA, h.profitB, h.profitC, h.investWinner, h.date, h); // v39.8: 传原始date；v48.4: 传原记录沿用rid
-    }
-    
-    // 从 rebuildP.predHistory[startIdx] 开始追加（前 startIdx 条和原来一致，跳过）
-    for (var j = startIdx; j < rebuildP.predHistory.length; j++) {
-        P.predHistory.push(rebuildP.predHistory[j]);
-    }
-    for (var j = startIdx; j < rebuildP.accuracy.length; j++) {
-        P.accuracy.push(rebuildP.accuracy[j]);
-    }
-    // 稀疏数组：同样从 startIdx 开始追加新增部分
-    // 注意：稀疏数组和accuracy不是1:1的，不能直接用index对应
-    // 保守策略：直接用 rebuildP 的稀疏数组末尾新增部分追加
-    // 由于稀疏数组只有录入了对应数据的局才有条目，这里采用"末尾对齐"策略
-    // 更精确的做法需要逐局判断是否有profit/invest数据，这里简化处理
-    if (rebuildP.profitAccuracy && rebuildP.profitAccuracy.length > startIdx) {
-        // 粗略估计：稀疏数组前半段和P截断后的长度大致匹配，直接追加后半段
-        var newPALen = rebuildP.profitAccuracy.length - Math.min(rebuildP.profitAccuracy.length, startIdx);
-        for (var j = rebuildP.profitAccuracy.length - newPALen; j < rebuildP.profitAccuracy.length; j++) {
-            P.profitAccuracy.push(rebuildP.profitAccuracy[j]);
-        }
-    }
-    if (rebuildP.profitBrierHistory && rebuildP.profitBrierHistory.length > startIdx) {
-        var newPBLen = rebuildP.profitBrierHistory.length - Math.min(rebuildP.profitBrierHistory.length, startIdx);
-        for (var j = rebuildP.profitBrierHistory.length - newPBLen; j < rebuildP.profitBrierHistory.length; j++) {
-            P.profitBrierHistory.push(rebuildP.profitBrierHistory[j]);
-        }
-    }
-    if (rebuildP.investAccuracy && rebuildP.investAccuracy.length > startIdx) {
-        var newIALen = rebuildP.investAccuracy.length - Math.min(rebuildP.investAccuracy.length, startIdx);
-        for (var j = rebuildP.investAccuracy.length - newIALen; j < rebuildP.investAccuracy.length; j++) {
-            P.investAccuracy.push(rebuildP.investAccuracy[j]);
-        }
-    }
-    
-    // 合并学习后的模型权重
-    P.modelWeights = rebuildP.modelWeights;
-    P.lastPrediction = P.predHistory.length > 0 ? P.predHistory[P.predHistory.length - 1].guild : null;
-}
 
 // v37.1: 异步分批重建预测快照，避免大量记录时浏览器主线程卡死
-function showRebuildLoading(msg) {
-    var el = document.getElementById('rebuildLoadingOverlay');
-    if (!el) {
-        el = document.createElement('div');
-        el.id = 'rebuildLoadingOverlay';
-        el.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.45);z-index:9999;display:flex;align-items:center;justify-content:center;';
-        el.innerHTML = '<div style="background:#fff;padding:24px 36px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.2);font-size:15px;color:#333;text-align:center;min-width:280px;"><div style="font-size:28px;margin-bottom:10px;">⏳</div><div id="rebuildLoadingText">' + (msg||'正在处理...') + '</div><div style="margin-top:12px;height:4px;background:#e9ecef;border-radius:2px;overflow:hidden;"><div id="rebuildLoadingBar" style="height:100%;width:0%;background:#6c5ce7;transition:width 0.2s;border-radius:2px;"></div></div></div>';
-        document.body.appendChild(el);
-    } else {
-        el.style.display = 'flex';
-    }
-    var txt = document.getElementById('rebuildLoadingText');
-    if (txt && msg) txt.textContent = msg;
-}
-function updateRebuildLoading(cur, total) {
-    var txt = document.getElementById('rebuildLoadingText');
-    var bar = document.getElementById('rebuildLoadingBar');
-    if (txt) txt.textContent = '正在重新计算预测... ' + cur + '/' + total;
-    if (bar) bar.style.width = Math.round(cur/total*100) + '%';
-}
-function hideRebuildLoading() {
-    var el = document.getElementById('rebuildLoadingOverlay');
-    if (el) el.style.display = 'none';
-}
 
-function rebuildPredHistoryFromAsync(startIdx, onComplete) {
-    if (!P.history || P.history.length === 0) { if(onComplete) onComplete(); return; }
-    startIdx = Math.max(0, startIdx);
-    if (startIdx === 0) startIdx = 1;
-
-    // 截断：保留前 startIdx 条预测
-    P.predHistory = P.predHistory.slice(0, startIdx);
-    P.accuracy = P.accuracy.slice(0, startIdx);
-    if (P.profitAccuracy) P.profitAccuracy = P.profitAccuracy.slice(0, startIdx);
-    if (P.profitBrierHistory) P.profitBrierHistory = P.profitBrierHistory.slice(0, startIdx);
-    if (P.investAccuracy) P.investAccuracy = P.investAccuracy.slice(0, startIdx);
-
-    var rebuildP = new Predictor();
-    rebuildP._fastRebuild = true;
-    rebuildP.modelWeights = Object.assign({}, P.modelWeights);
-
-    var total = P.history.length;
-    var batchSize = 10; // 【114】50→10，统一走空闲帧 + 让路
-    var done = 0;
-    // v37.2: 前 startIdx+1 条记录跳过预测计算（结果不变，纯浪费时间）
-    // 只有从第 startIdx+2 条开始才需要真正跑预测
-    // v50.16修复：predHistory[k] 是"加入第 k 条记录之前"的预测，要补回 predHistory[startIdx]，
-    // 必须在 i === startIdx 时真正跑 predict。旧版写成 startIdx+1，比同步版 rebuildPredHistoryFrom
-    // 多跳 2 条，重建后 predHistory/accuracy 比 history 少 2 条，与 history 永久错位。
-    var skipPredUntil = startIdx - 1; // i <= skipPredUntil 时跳过 predict
-    showRebuildLoading('正在更新...');
-
-    function processBatch() {
-        var end = Math.min(done + batchSize, total);
-        for (var i = done; i < end; i++) {
-            rebuildP._skipPred = (i <= skipPredUntil);
-            var h = P.history[i];
-            rebuildP.addRecord(h.a, h.b, h.c, h.timeSlot, h.profitWinner, h.profitA, h.profitB, h.profitC, h.investWinner, h.date, h); // v39.8: 传原始date；v48.4: 传原记录沿用rid
-        }
-        done = end;
-        // 进度只算真正需要重算的部分
-        var effectiveDone = Math.max(0, done - skipPredUntil - 1);
-        var effectiveTotal = Math.max(1, total - skipPredUntil - 1);
-        var pct = Math.round(effectiveDone / effectiveTotal * 100);
-        if (pct > 100) pct = 100;
-        var txt = document.getElementById('rebuildLoadingText');
-        var bar = document.getElementById('rebuildLoadingBar');
-        if (txt) txt.textContent = '正在更新后续预测... ' + pct + '%';
-        if (bar) bar.style.width = pct + '%';
-
-        if (done < total) {
-            window._yieldBatch(processBatch, { selfOverlay: 'rebuildLoadingOverlay' });
-        } else {
-            // 全部完成，复制结果
-            // 因为前面跳过了 predict，rebuildP.predHistory 里直接就是需要追加的部分
-            P.predHistory = P.predHistory.concat(rebuildP.predHistory);
-            P.accuracy = P.accuracy.concat(rebuildP.accuracy);
-            if (rebuildP.profitAccuracy && rebuildP.profitAccuracy.length > 0) {
-                P.profitAccuracy = P.profitAccuracy.concat(rebuildP.profitAccuracy);
-            }
-            if (rebuildP.profitBrierHistory && rebuildP.profitBrierHistory.length > 0) {
-                P.profitBrierHistory = P.profitBrierHistory.concat(rebuildP.profitBrierHistory);
-            }
-            if (rebuildP.investAccuracy && rebuildP.investAccuracy.length > 0) {
-                P.investAccuracy = P.investAccuracy.concat(rebuildP.investAccuracy);
-            }
-
-            P.modelWeights = rebuildP.modelWeights;
-            P.lastPrediction = P.predHistory.length > 0 ? P.predHistory[P.predHistory.length - 1].guild : null;
-            hideRebuildLoading();
-            if (onComplete) onComplete();
-        }
-    }
-    processBatch();
-}
 
 async function saveEditRecord() {
     if (_editRecordIdx < 0) return;
@@ -32969,136 +33131,8 @@ function buildGroupCopyBtn(){
 
 /* ---------- 模块9：悬浮快速录入 ---------- */
 var qSel = {a:null,b:null,c:null,pw:null,iw:null};
-function qMark(btn, row, val){
-  try{
-    var rowEl = btn.parentNode;
-    var bs = rowEl.querySelectorAll('.w2-bigbtn');
-    for(var i=0;i<bs.length;i++) bs[i].classList.remove('w2-sel');
-    btn.classList.add('w2-sel');
-    qSel[row] = val;
-    w2RefreshQuickDone();
-  }catch(e){}
-}
-function w2RefreshQuickDone(){
-  try{
-    var d = $('w2QuickDone');
-    if(!d) return;
-    d.disabled = !(qSel.a!==null && qSel.b!==null && qSel.c!==null && qSel.pw && qSel.iw);
-  }catch(e){}
-}
-function buildQuickEntry(){
-  try{
-    if($('w2QuickBtn')) return;
-    var fab = document.createElement('button');
-    fab.id = 'w2QuickBtn'; fab.type='button'; fab.title='快速录入';
-    fab.textContent = '⚡';
-    document.body.appendChild(fab);
-
-    var mask = document.createElement('div');
-    mask.className = 'w2-mask'; mask.id = 'w2QuickModal';
-    mask.innerHTML =
-      '<div class="w2-modal">'+
-      '<div class="w2-quick-head"><h4>⚡ 快速录入本局</h4>'+
-      '<button type="button" id="w2QuickClose" class="w2-quick-close" aria-label="关闭快速录入">✕</button></div>'+
-      '<div class="w2-row-title">商会得分（0 / 0.5 / 1 / 2 / 3）</div>'+
-      '<div class="w2-score-row w2-row-a"><span class="w2-glabel" style="color:#e74c3c;">A</span></div>'+
-      '<div class="w2-score-row w2-row-b"><span class="w2-glabel" style="color:#3498db;">B</span></div>'+
-      '<div class="w2-score-row w2-row-c"><span class="w2-glabel" style="color:#2ecc71;">C</span></div>'+
-      '<div class="w2-row-title">获胜收益</div>'+
-      '<div class="w2-score-row w2-pw"></div>'+
-      '<div class="w2-row-title">获胜投资</div>'+
-      '<div class="w2-score-row w2-iw"></div>'+
-      '<button id="w2QuickDone" disabled>✅ 完成录入</button>'+
-      '</div>';
-    document.body.appendChild(mask);
-
-    // v45.3: 统一关闭入口（关闭按钮 / 点遮罩 / ESC），关闭后重置选择，避免残留
-    function closeQuickModal(){
-      try{ mask.classList.remove('w2-show'); }catch(e){}
-      qSel = {a:null,b:null,c:null,pw:null,iw:null};
-      try{ mask.querySelectorAll('.w2-sel').forEach(function(b){ b.classList.remove('w2-sel'); }); }catch(e){}
-      try{ w2RefreshQuickDone(); }catch(e){}
-    }
-    var scores = [0,0.5,1,2,3];
-    // v45.3: 原用 :nth-of-type(2/3/4) 依赖 div 顺序，头部改成 flex 容器后会整体错位；
-    // 改用显式 class，之后增删行都不会把分数按钮塞到标题行里。
-    var rows = {a: mask.querySelector('.w2-row-a'),
-                b: mask.querySelector('.w2-row-b'),
-                c: mask.querySelector('.w2-row-c')};
-    ['a','b','c'].forEach(function(k){
-      var row = rows[k]; if(!row) return;
-      scores.forEach(function(v){
-        var btn = document.createElement('button');
-        btn.type='button'; btn.className='w2-bigbtn'; btn.textContent = String(v);
-        btn.addEventListener('click', function(){ qMark(btn, k, v); });
-        row.appendChild(btn);
-      });
-    });
-    [['pw','w2-pw'],['iw','w2-iw']].forEach(function(cfg){
-      var row = mask.querySelector('.'+cfg[1]);
-      ['大','中','小'].forEach(function(v){
-        var btn = document.createElement('button');
-        btn.type='button'; btn.className='w2-bigbtn'; btn.textContent = v;
-        btn.addEventListener('click', function(){ qMark(btn, cfg[0], v); });
-        row.appendChild(btn);
-      });
-    });
-    fab.addEventListener('click', function(){
-      qSel = {a:null,b:null,c:null,pw:null,iw:null};
-      mask.querySelectorAll('.w2-sel').forEach(function(b){ b.classList.remove('w2-sel'); });
-      w2RefreshQuickDone();
-      mask.classList.add('w2-show');
-    });
-    try{ $('w2QuickClose').addEventListener('click', closeQuickModal); }catch(e){}
-    mask.addEventListener('click', function(e){ if(e.target === mask) closeQuickModal(); });
-    try{
-      document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape' && mask.classList.contains('w2-show')) closeQuickModal();
-      });
-    }catch(e){}
-    $('w2QuickDone').addEventListener('click', function(){
-      try{
-        var iA=$('inputA'), iB=$('inputB'), iC=$('inputC');
-        var iPW=$('inputProfitWinner'), iIW=$('inputInvestWinner');
-        if(!iA||!iB||!iC||!iPW||!iIW){ w2Toast('录入表单未找到'); return; }
-        iA.value = String(qSel.a); iB.value = String(qSel.b); iC.value = String(qSel.c);
-        iPW.value = qSel.pw; iIW.value = qSel.iw;
-        [iA,iB,iC].forEach(function(el){ el.dispatchEvent(new Event('input')); });
-        closeQuickModal();
-        setTimeout(function(){ try{ $('btnAddRecord').click(); }catch(e){ w2Toast('请用主表单录入'); } }, 80);
-      }catch(e){ w2Toast('录入失败：'+e.message); }
-    });
-  }catch(e){ console.warn('[w2] quickEntry', e); }
-}
 
 /* ---------- 模块10：快照历史查看 / 回滚 ---------- */
-function w2CardWrap(title){
-  var c = document.createElement('div');
-  c.className = 'w2-card';
-  c.innerHTML = '<h4>'+title+'</h4>';
-  return c;
-}
-function buildSnapCard(){
-  try{
-    var main = $('tab-main') || document.body;
-    if($('w2SnapCard')) return;
-    var card = w2CardWrap('📜 数据快照历史（任意时间点查看 / 回滚）');
-    card.id = 'w2SnapCard';
-    card.innerHTML = '<h4>📜 数据快照历史</h4>'+
-      '<div style="margin-bottom:8px;"><button class="w2-btn" id="w2SnapRefresh">🔄 刷新列表</button>'+
-      '<span style="font-size:12px;color:#888;margin-left:8px;">👁查看只读预览 · ⏪回滚需管理员模式</span></div>'+
-      '<div id="w2SnapList"></div>';
-    main.appendChild(card);
-    $('w2SnapRefresh').addEventListener('click', renderSnapList);
-    // 查看弹层
-    var vm = document.createElement('div');
-    vm.className='w2-mask'; vm.id='w2SnapView';
-    vm.innerHTML = '<div class="w2-modal" id="w2SnapViewBody"></div>';
-    document.body.appendChild(vm);
-    vm.addEventListener('click', function(e){ if(e.target===vm) vm.classList.remove('w2-show'); });
-    renderSnapList();
-  }catch(e){ console.warn('[w2] snapCard', e); }
-}
 var _w2SnapViewList = [];
 function renderSnapList(fromCloud){
   try{
@@ -33300,158 +33334,8 @@ function buildOffline(){
 }
 
 /* ---------- 模块12：今日复盘日报 ---------- */
-function buildDailyCard(){
-  try{
-    var main = $('tab-main') || document.body;
-    if($('w2DailyCard')) return;
-    var card = w2CardWrap('📊 今日复盘');
-    card.id = 'w2DailyCard';
-    card.innerHTML = '<h4>📊 今日复盘日报</h4>'+
-      '<button class="w2-btn" id="w2DailyBtn">🔄 生成今日复盘</button>'+
-      '<div id="w2DailyBody" style="margin-top:10px;line-height:1.8;"></div>';
-    main.appendChild(card);
-    $('w2DailyBtn').addEventListener('click', generateDailyReview);
-    // 展示已存
-    try{
-      var saved = JSON.parse(localStorage.getItem('w2_daily_v1')||'null');
-      if(saved && saved.date===todayStr() && saved.html){ $('w2DailyBody').innerHTML = saved.html; }
-    }catch(e){}
-  }catch(e){}
-}
-function generateDailyReview(){
-  try{
-    var body = $('w2DailyBody');
-    var t = todayStr();
-    var hist = (P && P.history) || [];
-    var preds = (P && P.predHistory) || [];
-    var rows = [];
-    for(var i=0;i<hist.length;i++){
-      if(hist[i].date === t){
-        // v50.20：跳过 date 与 timeSlot 月日矛盾的记录。addRecord 在 origDate 缺失时
-        // 会把 date 补成「今天」，跨年后重构 12 月旧局就可能混进「当日复盘」。
-        // timeSlot 无月日时不做判断，保持旧行为；正常录入两者恒一致，行为不变。
-        var _w2dm = String(hist[i].timeSlot||'').match(/(\d{1,2})月(\d{1,2})日/);
-        if(_w2dm){
-          var _w2tp = String(t).split('-');
-          if(_w2tp.length>=3 && (parseInt(_w2dm[1],10)!==parseInt(_w2tp[1],10) ||
-             parseInt(_w2dm[2],10)!==parseInt(_w2tp[2],10))) continue;
-        }
-        rows.push({rec: hist[i], ph: preds[i] || null});
-      }
-    }
-    if(!rows.length){ body.innerHTML = '<span style="color:#888;">今日还没有录入任何局。</span>'; return; }
-    var winR=0, winW=0, pfR=0, pfW=0, ivR=0, ivW=0;
-    rows.forEach(function(o){
-      var ph=o.ph, rec=o.rec;
-      if(ph){
-        if(ph.correct===true) winR++; else if(ph.correct===false) winW++;
-        if(ph.profitPrediction && rec.profitWinner){
-          if(ph.profitPrediction.predicted===rec.profitWinner) pfR++; else pfW++;
-        }
-        if(ph.investPrediction && rec.investWinner){
-          if(ph.investPrediction.predicted===rec.investWinner) ivR++; else ivW++;
-        }
-      }
-    });
-    var errCat = [
-      ['获胜方预测', winW],
-      ['收益盘预测', pfW],
-      ['投资盘预测', ivW]
-    ].sort(function(a,b){return b[1]-a[1];});
-    var mainErr = errCat[0][1]>0 ? errCat[0][0] : '无错误';
-    var html = '<div style="background:#fff;border-radius:10px;padding:10px;">'+
-      '今日共录入 <b>'+rows.length+'</b> 局<br>'+
-      '🏆 获胜方：对 <b style="color:#2ecc71;">'+winR+'</b> 局 / 错 <b style="color:#e74c3c;">'+winW+'</b> 局<br>'+
-      '💰 收益盘：对 '+pfR+' / 错 '+pfW+'<br>'+
-      '💎 投资盘：对 '+ivR+' / 错 '+ivW+'<br>'+
-      '🔍 主要出错盘口：<b>'+mainErr+'</b>'+
-      '<div id="w2DailyAi" style="margin-top:8px;font-size:12px;color:#666;">🤖 AI 点评生成中…</div>'+
-      '</div>';
-    body.innerHTML = html;
-    // AI 点评 / 规则点评
-    var stats = '今日录入'+rows.length+'局；获胜方预测对'+winR+'错'+winW+'；收益盘对'+pfR+'错'+pfW+'；投资盘对'+ivR+'错'+ivW+'。主要错误：'+mainErr+'。最近走势：'+hist.slice(-10).map(function(r){return (getWinner(r)||'?');}).join('→');
-    function ruleText(){
-      var tip = '📝 基础建议：';
-      if(winW > winR) tip += '今日获胜方预测命中率偏低，明天注意观察轮换规律与连胜衰减；';
-      if(pfW > pfR) tip += '收益盘判断偏差较大，3分局更倾向"大"收益；';
-      if(ivW > ivR) tip += '投资盘需结合血本方反向参考。';
-      return tip;
-    }
-    if(window._aiCfg && _aiCfg.enabled){
-      w2AiChat('你是预测复盘教练。'+stats+'\n请用不超过120字总结今日表现，并给出3条以内"明天注意事项"，口语化，不要用markdown。', function(text){
-        var el = $('w2DailyAi'); if(!el) return;
-        el.innerHTML = '🤖 <b>AI点评：</b>' + (text || ruleText());
-        saveDaily(html + '<div style="margin-top:8px;font-size:12px;color:#666;">🤖 <b>AI点评：</b>'+(text||ruleText())+'</div>');
-      });
-    }else{
-      $('w2DailyAi').innerHTML = '📝 ' + ruleText() + '<br><span style="color:#999;">（系统内置规则生成，无外部 AI 调用）</span>';
-      saveDaily(body.innerHTML);
-    }
-  }catch(e){ console.warn('[w2] daily', e); }
-}
-function saveDaily(html){
-  try{ localStorage.setItem('w2_daily_v1', JSON.stringify({date: todayStr(), html: html})); }catch(e){}
-}
 
 /* ---------- 模块13：智能参数调优建议 ---------- */
-function buildTuneCard(){
-  try{
-    var main = $('tab-main') || document.body;
-    if($('w2TuneCard')) return;
-    var card = w2CardWrap('💡 AI 调优建议');
-    card.id = 'w2TuneCard';
-    card.innerHTML = '<h4>💡 智能参数调优建议</h4>'+
-      '<button class="w2-btn" id="w2TuneBtn">🔍 分析并给出建议</button>'+
-      '<div id="w2TuneBody" style="margin-top:10px;line-height:1.8;font-size:12px;"></div>';
-    main.appendChild(card);
-    $('w2TuneBtn').addEventListener('click', generateTuneAdvice);
-  }catch(e){}
-}
-function generateTuneAdvice(){
-  try{
-    var body = $('w2TuneBody');
-    var mp = (P && P.modelPerf) || {};
-    var names = {global:'全局',multiWindow:'多窗口',score:'分数',streak:'连胜',rotation:'轮换',alternation:'交替',trend:'趋势',regression:'回归',similarPattern:'相似盘',profitPattern:'收益规律',aiModel:'AI预测'};
-    var mw = (P && P.modelWeights) || {};
-    var tips = [];
-    Object.keys(names).forEach(function(k){
-      var arr = mp[k]; if(!arr || arr.length < 15) return;
-      var n = arr.length;
-      var right = arr.filter(Boolean).length;
-      var acc = right/n;
-      var pct = Math.round(acc*100);
-      if(acc < 0.35) tips.push('🔻 建议<b>调低</b>【'+names[k]+'】权重：命中率仅 '+pct+'%（样本'+n+'，当前权重 '+(mw[k]||0)+'）');
-      else if(acc > 0.5) tips.push('🔺 建议<b>调高</b>【'+names[k]+'】权重：命中率 '+pct+'%（样本'+n+'，当前权重 '+(mw[k]||0)+'）');
-    });
-    // 血本模型
-    var lossArr = (P && P.advancedModelPerf && P.advancedModelPerf.loss) || [];
-    if(lossArr.length>=15){
-      var lr = lossArr.filter(Boolean).length/lossArr.length;
-      tips.push(lr<0.4 ? '🩸 血本（推谁输）模型命中率偏低，建议调低血本模型权重' : '🩸 血本模型表现不错（'+Math.round(lr*100)+'%），可适当调高权重');
-    }
-    // 相似盘样本
-    var simArr = (P && P.advancedModelPerf && P.advancedModelPerf.similar) || [];
-    if(simArr.length>0 && simArr.filter(Boolean).length/simArr.length > 0.55)
-      tips.push('🧬 相似盘匹配命中率高，建议相似盘阈值<b>适当放宽</b>以纳入更多匹配');
-    else
-      tips.push('🧬 相似盘命中率一般，建议阈值<b>保持严格</b>或略调高');
-    if(!tips.length) tips.push('样本不足（各模型<15局），多录入几局后再分析。');
-    var html = tips.map(function(t){return '<div style="background:#fff;border-radius:8px;padding:8px;margin:6px 0;">'+t+'</div>';}).join('');
-    body.innerHTML = html + '<div id="w2TuneAi" style="margin-top:6px;color:#666;">📝 规则建议已生成</div>';
-    if(window._aiCfg && _aiCfg.enabled){
-      var perfBrief = Object.keys(names).map(function(k){
-        var arr = mp[k]; if(!arr||!arr.length) return '';
-        return names[k]+'命中率'+Math.round(arr.filter(Boolean).length/arr.length*100)+'%(n='+arr.length+',权重'+(mw[k]||0)+')';
-      }).filter(Boolean).join('，');
-      w2AiChat('三商会预测系统模型表现：'+perfBrief+'。\n请用不超过100字给出2-3条可执行调优建议（如相似盘阈值调高/调低、血本模型权重调高/调低），口语化。', function(text){
-        var el = $('w2TuneAi'); if(!el) return;
-        el.innerHTML = text ? ('🤖 <b>AI建议：</b>'+text) : '';
-      });
-    }else{
-      $('w2TuneAi').innerHTML = '<span style="color:#999;">（以上为系统内置规则建议，无外部 AI 调用）</span>';
-    }
-  }catch(e){ console.warn('[w2] tune', e); }
-}
 
 /* ---------- renderAll 链式包裹（不覆盖波次一补丁） ---------- */
 function hookW2Render(){
@@ -34580,6 +34464,16 @@ function openDrawFromIndex(e){
       var pr = window.__cloudProbeResult;
       if (pr && pr.文本) { lines.push(''); lines.push(pr.文本); }
     } catch (e) {}
+    /* 【169】错误上报（可选采纳项）：只读展示，不触发任何写入 */
+    try {
+      var ed = _errDiag();
+      lines.push('');
+      lines.push('── 错误上报（可选 · 默认零外发）──');
+      lines.push('  状态：' + (ed.已启用 ? '已启用 → ' + ed.目标表 + ' @ ' + ed.云端 : '关闭（不发任何网络请求）'));
+      lines.push('  本地待传 ' + ed.本地待传 + ' 条 ｜ 已发 ' + (ed.统计.sent||0) + ' ｜ 失败 ' + (ed.统计.failed||0) +
+                 ' ｜ 捕获错误 ' + (ed.统计.errors||0) + ' / 未处理拒绝 ' + (ed.统计.rejections||0));
+      lines.push('  ' + ed.说明 + '（ migrations/002_error_logs.sql ）');
+    } catch (e) {}
     return lines.join('\n');
   }
   window.__healthText = __healthText;
@@ -34736,6 +34630,9 @@ function openDrawFromIndex(e){
     if (_b2) _b2.addEventListener('click', __healthHide);
     if (_b3) _b3.addEventListener('click', __healthCopy);
     if (_b4) _b4.addEventListener('click', __healthExport);
+    var _b6 = document.getElementById('healthMonitor');
+    if (_b6) _b6.addEventListener('click', function(){ try{ _errToggle(); }catch(e){} });
+    try { _errSyncBtn(); } catch(e){}
     var _b5 = document.getElementById('healthProbe');
     if (_b5) _b5.addEventListener('click', function () {
       try {

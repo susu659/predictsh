@@ -3,6 +3,8 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
+    <script src="./monitor.js"></script>
+    <!-- 【169】错误上报与面包屑：默认零外发，门禁片段之前接入，不改抽签功能。 -->
 <!-- DRAW_GATE_BEGIN v51.9 登录门禁：以下整段贴于 <head> 最前，原版样式与功能一字未改 -->
 <!-- ===== 素素商会抽签系统 · 登录门禁片段 =====
      用法：把下面这一整段复制到现有 draw.html 的 <head> 里，越靠前越好（放在其它 CSS/JS 之前）。
@@ -1303,7 +1305,7 @@ html.draw-locked #app{display:none!important}
         let toastTimer = null;
         function toast(msg, type = 'success') {
             els.notification.className = `notification ${type} show`;
-            els.notification.innerHTML = `<span>${msg}</span>`;
+            els.notification.innerHTML = `<span>${escapeHtml(msg)}</span>`;
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => els.notification.classList.remove('show'), 3000);
         }
@@ -1998,7 +2000,7 @@ html.draw-locked #app{display:none!important}
            capture 阶段监听所有内部滚动容器；只在「进入滚动 / 停手」两个边界
            各写一次 classList，整段滚动零 DOM 写入；单个定时器复用停手复查，
            不新增每帧定时器，也不干扰抽签节奏。 */
-        var DRAW_BUILD = 'p49';
+        var DRAW_BUILD = 'p50';
         var _drawScrollClsOn = false, _drawScrollTimer = 0, _drawScrollAt = 0;
         function _drawSetScrollingCls(on) {
             if (on === _drawScrollClsOn) return;

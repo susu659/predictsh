@@ -2,11 +2,26 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<script src="./monitor.js"></script>
+<!-- 【169】错误上报与关键动作面包屑：默认零外发，需管理员在健康面板显式启用；
+     文件缺失时仅少一个诊断能力，不阻塞任何页面功能。 -->
+<script>
+/* 【167】三方依赖 SRI 表（纯静态数据，内联以避免新增文件漏传；无副作用）。
+   加载器仅在命中本表时给 CDN 兜底脚本附加 integrity + crossOrigin；
+   本地 ./ 副本与未登记 URL 一律不受影响，表缺失时同样走原路径。 */
+window.__VENDOR_SRI__ = {
+  "https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+  "https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js": "sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT",
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js": "sha384-dGnL7r9uccC9TdSdE05clTJ6esxMU42XBQ1/BWLzKQOBi7qR1aCMRIi0LzUmexIg",
+  "https://unpkg.com/@supabase/supabase-js@2.45.0/dist/umd/supabase.js": "sha384-dGnL7r9uccC9TdSdE05clTJ6esxMU42XBQ1/BWLzKQOBi7qR1aCMRIi0LzUmexIg"
+};
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.32</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.44</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -199,7 +214,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.32</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.44</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -251,7 +266,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.32 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.44 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -405,8 +420,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.32';
-var SUSU_BUILD = 'p79';
+var SUSU_APP_VERSION = 'v61.44';
+var SUSU_BUILD = 'p91';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -554,6 +569,11 @@ var IMPORT_MIN_ANCHOR = 3;       // 少于 3 局无法安全锚定
 var VALID_VALUES_IMP  = [0, 0.5, 1, 2, 3];   // 与主系统 VALID_VALUES 一致
 var BACKUP_PREFIX     = 'susubak_';           // 独立前缀：不落入系统 backup_/rec_/olog_/elog_ 清理范围
 var BACKUP_KEEP       = 5;                    // 云端仅保留最近 5 份导入备份，导入成功后自动裁剪
+/* 【168】导入前全量备份分片：实拍 11081 局时单条 jsonb 约 5MB+，服务端
+   statement_timeout 掐断（HTTP 500 / 57014），4 次重试必然全失败。
+   每片按字符切（JSON 字符串拼接可还原），主行只留小元数据，逐片 upsert。 */
+var SUSU_BAK_PART_CHARS  = 240000;
+var SUSU_BAK_PART_SUFFIX = '__p';
 var _bakPruneDisabled = false;                // DELETE 不可用或「删了行还在」时本会话不再空转
 var _bakPruneRunning  = false;                // 防并发裁剪
 var INTERVAL_KEY_IMP  = 'mengmeng_game_interval_minutes';  // 与主系统同一键
@@ -1233,6 +1253,8 @@ function loadScriptWithFallback(urls, onOk, onFail){
       try{ s.onload=null;s.onerror=null; }catch(e){} onTimeout&&onTimeout(); },ms);
     timers.push(t);
     s.src=src;
+    /* 【167】命中 SRI 表才附加 integrity/crossOrigin */
+    try { var _sri = window.__VENDOR_SRI__ && window.__VENDOR_SRI__[src]; if (_sri) { s.integrity = _sri; s.crossOrigin = 'anonymous'; } } catch (_sriE) {}
     s.onload=function(){ if(done||!alive)return; alive=false; clearTimeout(t); succeed(src); };
     s.onerror=function(){ if(done||!alive)return; alive=false; clearTimeout(t); onTimeout&&onTimeout(); };
     try{ document.head.appendChild(s); }catch(e){ onTimeout&&onTimeout(); }
@@ -1248,13 +1270,48 @@ function loadScriptWithFallback(urls, onOk, onFail){
     nextLocal();
   } else stageRemote();
 }
-async function pullCloud(){
+/* 【167】统一 fetch 超时：60 秒（覆盖 5.5MB main 下载与弱网恢复期），
+   仅在调用方未带 signal 时附加，绝不覆盖 supabase-js 自带 signal；
+   AbortController 不可用时原样透传，零功能影响。 */
+/* 【167】main 轻探测缓存（仅自动轮询复用） */
+var _cloudMainUa = '', _cloudMainCache = null;
+function _susuFetch(url, opts){
+  try{
+    opts = opts || {};
+    if (!opts.signal && typeof AbortController !== 'undefined') {
+      var c = new AbortController();
+      var t = setTimeout(function(){ try{ c.abort(); }catch(e){} }, 60000);
+      return fetch(url, Object.assign({}, opts, { signal: c.signal })).then(
+        function(r){ clearTimeout(t); return r; },
+        function(e){ clearTimeout(t); throw e; });
+    }
+  }catch(e){}
+  return fetch(url, opts);
+}
+async function pullCloud(useCache){
   if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载');
-  if (!_sbClient) _sbClient = window.supabase.createClient(DATA_SB_URL, DATA_SB_KEY);
+  if (!_sbClient) _sbClient = window.supabase.createClient(DATA_SB_URL, DATA_SB_KEY, { global: { fetch: _susuFetch } });
   var main = null, rows = [];
-  var mres = await _sbClient.from(TABLE).select('data,updated_at').eq('id','main').maybeSingle();
-  if (mres.error) throw mres.error;
-  if (mres.data && mres.data.data) main = mres.data.data;
+  /* 【167】仅自动轮询（useCache=true）先读 main.updated_at（约 30B），未变复用内存 main，
+     省掉每 5 分钟一次 5.5MB 下载；手动拉取、导入前/后刷新一律 useCache 未传 →
+     走下面与原版逐字一致的完整拉取，导入锚点口径零改动。rec_ 增量行循环始终照常跑。 */
+  var _uaRes = null, _mainUa = '';
+  if (useCache === true) {
+    _uaRes = await _sbClient.from(TABLE).select('updated_at').eq('id','main').maybeSingle();
+    if (_uaRes.error) throw _uaRes.error;
+    _mainUa = (_uaRes.data && _uaRes.data.updated_at) ? String(_uaRes.data.updated_at) : '';
+  }
+  if (useCache === true && _mainUa && _mainUa === _cloudMainUa && _cloudMainCache) {
+    main = _cloudMainCache;
+  } else {
+    var mres = await _sbClient.from(TABLE).select('data,updated_at').eq('id','main').maybeSingle();
+    if (mres.error) throw mres.error;
+    if (mres.data && mres.data.data) {
+      main = mres.data.data;
+      _cloudMainCache = main;
+      _cloudMainUa = mres.data.updated_at ? String(mres.data.updated_at) : _mainUa;
+    }
+  }
   // 不再设 2 万行硬上限：返回不足一页即到末尾；另留 500 页保护，防异常时死循环
   for (var off = 0, pages = 0; pages < 500; off += 1000, pages++){
     var r = await _sbClient.from(TABLE).select('id,data,updated_at')
@@ -1271,6 +1328,8 @@ async function pullCloud(){
    同步完成后再把弹窗里的条数/快照就地刷新，避免「长开弹窗就永远不更新」。 */
 async function syncFromCloud(manual){
   if (_cloudPullRunning) return false;
+  /* 【167】后台标签页跳过自动拉取（手动点「↻ 拉取最新」不受影响），切回前台由 visibilitychange 立即补拉 */
+  if (!manual && typeof document !== 'undefined' && document.hidden) return false;
   _cloudPullRunning = true;
   try{
     if (!window.supabase || !window.supabase.createClient){
@@ -1286,7 +1345,7 @@ async function syncFromCloud(manual){
       if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载');
     }
     if (manual) updateSyncPill('⏳ 正在从系统云端拉取最新数据…');
-    var cloud = await pullCloud();
+    var cloud = await pullCloud(!manual);
     _lastPullFailed = false;
     _pillOverride = '';
     // 每次重新读本机存档：同浏览器里主系统刚录的新局也能一并带上
@@ -2050,17 +2109,15 @@ async function ensureDataClient(){
     });
     if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载，请检查网络后重试');
   }
-  if (!_sbClient) _sbClient = window.supabase.createClient(DATA_SB_URL, DATA_SB_KEY);
+  if (!_sbClient) _sbClient = window.supabase.createClient(DATA_SB_URL, DATA_SB_KEY, { global: { fetch: _susuFetch } });
   return _sbClient;
 }
 
 /* ---------- 文件解析（列名/校验/时间口径与主系统一致） ---------- */
 var XLSX_URLS_IMP = [
   './xlsx.bundle.js',
-  'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-  'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-  'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-  'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+  'https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js',
+  'https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js'
 ];
 function ensureXlsx(){
   if (window.XLSX && window.XLSX.read && window.XLSX.utils && window.XLSX.utils.sheet_to_json)
@@ -2493,7 +2550,7 @@ async function createFullBackup(reason, extra){
   });
   var id = BACKUP_PREFIX + _impStamp() + '_' + Math.random().toString(36).slice(2,7);
   var payload = {
-    _kind:'susu_full_backup', _v:1,
+    _kind:'susu_full_backup', _v:2, id:id,
     time:new Date().toISOString(), reason:reason || '',
     device:getDevName() || '未命名设备', devId:getDevId(),
     count:hist.length, _count:hist.length,
@@ -2502,8 +2559,33 @@ async function createFullBackup(reason, extra){
     mainRest:mainRest, recIds:recIds, susuRids:susuRids,
     importInfo:extra || null
   };
-  /* 【146】备份专用 90 秒，不缩短任何网络等待；服务端若仍超时由 doImport 重试/降级兜底。 */
-  await dataUpsert([{id:id, data:payload}], 90000);
+  /* 【168】把整份 payload 序列化后按字符切片：每片约 240K 字符（远小于
+     触发 statement_timeout 的 5MB 单行），逐片一次 upsert；
+     单片失败局部重试 2 次，仍失败才交给外层整单重试（新 id，不留半份）。 */
+  var str = JSON.stringify(payload), chunks = [];
+  for (var ci = 0; ci < str.length; ci += SUSU_BAK_PART_CHARS)
+    chunks.push(str.slice(ci, ci + SUSU_BAK_PART_CHARS));
+  for (var pi = 0; pi < chunks.length; pi++){
+    var pid = id + SUSU_BAK_PART_SUFFIX + ('00' + pi).slice(-3);
+    var row = {id:pid, data:{_kind:'susu_full_backup_part', _v:2, bid:id, i:pi, s:chunks[pi]}};
+    var okp = false, pe = null;
+    for (var pt = 0; pt < 3 && !okp; pt++){
+      try { await dataUpsert([row], 30000); okp = true; }
+      catch(e){ pe = e; if (pt < 2) await new Promise(function(r){ setTimeout(r, 1000 * (pt + 1)); }); }
+    }
+    if (!okp) throw pe;
+    if (chunks.length > 1){
+      try { _impSetProgress('② 正在创建云端全量备份…（分片 ' + (pi+1) + '/' + chunks.length + '）', 25); } catch(e){}
+    }
+  }
+  /* 主行最后写：主行一旦出现，分片必定齐全，列表与还原绝不会看到半份备份。
+     小元数据让列表（时间/设备/局数/文件）无需拉分片即可显示。 */
+  var head = {
+    _kind:'susu_full_backup', _v:2, id:id, parts:chunks.length,
+    time:payload.time, reason:payload.reason, device:payload.device, devId:payload.devId,
+    count:payload.count, _count:payload._count, importInfo:payload.importInfo || null
+  };
+  await dataUpsert([{id:id, data:head}], 30000);
   return {id:id, count:hist.length, payload:payload};
 }
 async function listBackups(){
@@ -2524,23 +2606,37 @@ async function pruneSusuBackups(keepId){
   try{
     var rows = await dataApi(TABLE +
       '?select=id,updated_at&id=gte.' + BACKUP_PREFIX +
-      '&id=lt.' + BACKUP_PREFIX.slice(0,-1) + '~&order=updated_at.desc&limit=200');
+      '&id=lt.' + BACKUP_PREFIX.slice(0,-1) + '~&order=updated_at.desc&limit=500');
     var all = (rows || []).filter(function(r){
       return r && /^susubak_[A-Za-z0-9_]+$/.test(String(r.id || ''));
     });
     all.sort(function(a, b){
       var ta = String(a.updated_at || ''), tb = String(b.updated_at || '');
       if (ta !== tb) return tb > ta ? 1 : -1;
-      return String(b.id).localeCompare(String(a.id));   // 同一时间戳时按 id 倒序兜底
+      return String(b.id).localeCompare(String(a.id));
     });
-    var old = all.slice(BACKUP_KEEP).map(function(r){ return String(r.id); })
-                 .filter(function(id){ return id !== keepId; });
-    if (!old.length) return;
-    for (var i = 0; i < old.length; i += 50){
-      await dataApi(TABLE + '?id=in.(' + old.slice(i, i+50).join(',') + ')', {method:'DELETE'});
+    /* 【168】分片行 id = 主行 id + '__pNNN'，份数只按主行算；
+       删主行时连带删它全部分片，孤儿分片（整单重试留下的碎片）也一并清掉。 */
+    var mainRows = all.filter(function(r){ return !/__p\d{3}$/.test(String(r.id)); });
+    var partsOf = {};
+    all.forEach(function(r){
+      var m = /^(.*)__p\d{3}$/.exec(String(r.id));
+      if (m) (partsOf[m[1]] || (partsOf[m[1]] = [])).push(String(r.id));
+    });
+    var keepSet = {};
+    mainRows.slice(0, BACKUP_KEEP).forEach(function(r){ keepSet[String(r.id)] = 1; });
+    if (keepId) keepSet[String(keepId)] = 1;   // 本次刚建的备份绝不删自己
+    var del = [];
+    mainRows.forEach(function(r){ if (!keepSet[String(r.id)]) del.push(String(r.id)); });
+    Object.keys(partsOf).forEach(function(bid){
+      if (!keepSet[bid]) del = del.concat(partsOf[bid]);
+    });
+    if (!del.length) return;
+    for (var i = 0; i < del.length; i += 50){
+      await dataApi(TABLE + '?id=in.(' + del.slice(i, i+50).join(',') + ')', {method:'DELETE'});
     }
     // 复查一批：RLS 静默不生效就停用本会话，避免每次导入白发一批请求
-    var left = await dataApi(TABLE + '?select=id&id=in.(' + old.slice(0, 50).join(',') + ')');
+    var left = await dataApi(TABLE + '?select=id&id=in.(' + del.slice(0, 50).join(',') + ')');
     if (Array.isArray(left) && left.length) _bakPruneDisabled = true;
   }catch(e){
     _bakPruneDisabled = true;
@@ -3798,10 +3894,8 @@ function renderDailySnapshot(){
 
   loadScriptWithFallback([
     './xlsx.bundle.js',
-    'https://registry.npmmirror.com/xlsx-js-style/1.2.0/files/dist/xlsx.bundle.js',
-    'https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-    'https://unpkg.com/xlsx-js-style@1.2.0/dist/xlsx.bundle.js',
-    'https://cdn.bootcdn.net/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'
+    'https://cdn.jsdelivr.net/npm/@e965/xlsx@0.20.3/dist/xlsx.full.min.js',
+    'https://unpkg.com/@e965/xlsx@0.20.3/dist/xlsx.full.min.js'
   ], function(){ window.XLSX = window.XLSX || null; }, function(){});
 
   // 胶囊上的「当前时间」每秒走一次（只改文案，不拉数据、不重算局数）
@@ -3812,6 +3906,14 @@ function renderDailySnapshot(){
   // 打开页面即默认拉取一次云端（不等授权、不等点击），完成后启动 5 分钟自动拉取
   updateSyncPill('⏳ 正在从系统云端拉取最新数据…');
   syncFromCloud(false).then(function(){ scheduleAutoPull(); });
+  /* 【167】标签页切回前台立即补拉一次，避免「隐藏页跳过 → 最多等 5 分钟」的可见延迟 */
+  try {
+    document.addEventListener('visibilitychange', function(){
+      if (!document.hidden && isAuthed() && STAGE === 'main') {
+        try { syncFromCloud(false); } catch(e) {}
+      }
+    });
+  } catch(e) {}
 })();
 </script>
 </body>
