@@ -1298,6 +1298,65 @@ function _susuFetch(url, opts){
   }catch(e){}
   return fetch(url, opts);
 }
+/* ===== v61.45 main 分片读取（susu 只读端）=====
+   主快照 main 只存元数据 + _shard 清单，history / predHistory 在 mainh_/mainp_ 分片行里；
+   这里按清单拼回并逐片哈希校验，不一致重试 3 次，仍失败则抛错（绝不拿半份数据显示/导出）。 */
+function _sPad4(n){ var s=String(n); while(s.length<4) s='0'+s; return s; }
+function _sCanon(v){
+  if (v === undefined) return 'null';
+  if (v === null || typeof v !== 'object'){ var s=JSON.stringify(v); return s===undefined?'null':s; }
+  if (Object.prototype.toString.call(v) === '[object Array]'){ var a=[]; for(var i=0;i<v.length;i++) a.push(_sCanon(v[i])); return '['+a.join(',')+']'; }
+  var ks=Object.keys(v).sort(), ps=[];
+  for(var j=0;j<ks.length;j++){ if(v[ks[j]]===undefined) continue; ps.push(JSON.stringify(ks[j])+':'+_sCanon(v[ks[j]])); }
+  return '{'+ps.join(',')+'}';
+}
+function _sHashStr(s){ var h1=0x811c9dc5,h2=5381; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); h1^=c; h1=Math.imul(h1,0x01000193)>>>0; h2=(Math.imul(h2,33)+c)>>>0; } return s.length.toString(36)+'.'+h1.toString(36)+'.'+h2.toString(36); }
+async function _sFetchMainHydrated(){
+  for (var attempt=0; attempt<3; attempt++){
+    var mres = await _sbClient.from(TABLE).select('data,updated_at').eq('id','main').maybeSingle();
+    if (mres && mres.error) return mres;
+    if (!mres || !mres.data || !mres.data.data) return mres;
+    var d = mres.data.data, sh = d._shard;
+    if (!sh || Number(sh.ver) !== 1) return mres;   // 未分片旧格式，原样使用
+    var hc = parseInt(sh.hc,10)||0, pc = parseInt(sh.pc,10)||0, ids=[], i;
+    for (i=0;i<hc;i++) ids.push('mainh_'+_sPad4(i));
+    for (i=0;i<pc;i++) ids.push('mainp_'+_sPad4(i));
+    var got = {}, fetchErr = null;
+    try{
+      for (var off=0; off<ids.length; off+=100){
+        var rr = await _sbClient.from(TABLE).select('id,data').in('id', ids.slice(off, off+100));
+        if (rr && rr.error) throw rr.error;
+        var rws = (rr && rr.data) || [];
+        for (var q=0;q<rws.length;q++) if (rws[q] && rws[q].id) got[rws[q].id] = rws[q].data;
+      }
+    }catch(e){ fetchErr = e; }
+    if (fetchErr){
+      if (attempt >= 2) return { error: fetchErr, data: null };
+      continue;
+    }
+    var hist=[], pred=[], bad=false, a;
+    for (i=0;i<hc && !bad;i++){
+      var c = got['mainh_'+_sPad4(i)];
+      if (!c || Number(c.i)!==i || Object.prototype.toString.call(c.items)!=='[object Array]'){ bad=true; break; }
+      if (Object.prototype.toString.call(sh.hh)==='[object Array]' && sh.hh[i] && _sHashStr(_sCanon(c.items))!==sh.hh[i]){ bad=true; break; }
+      for (a=0;a<c.items.length;a++) hist.push(c.items[a]);
+    }
+    for (i=0;i<pc && !bad;i++){
+      var c2 = got['mainp_'+_sPad4(i)];
+      if (!c2 || Number(c2.i)!==i || Object.prototype.toString.call(c2.items)!=='[object Array]'){ bad=true; break; }
+      if (Object.prototype.toString.call(sh.ph)==='[object Array]' && sh.ph[i] && _sHashStr(_sCanon(c2.items))!==sh.ph[i]){ bad=true; break; }
+      for (a=0;a<c2.items.length;a++) pred.push(c2.items[a]);
+    }
+    if (bad){
+      if (attempt >= 2) return { error: new Error('主快照分片校验不一致（可能正被其它端更新），请稍后重试'), data: null };
+      continue;
+    }
+    d.history = hist;
+    d.predHistory = pred;
+    return mres;
+  }
+  return { error: new Error('主快照分片校验不一致（可能正被其它端更新），请稍后重试'), data: null };
+}
 async function pullCloud(useCache){
   if (!window.supabase || !window.supabase.createClient) throw new Error('云端组件未加载');
   if (!_sbClient) _sbClient = window.supabase.createClient(DATA_SB_URL, DATA_SB_KEY, { global: { fetch: _susuFetch } });
@@ -1314,7 +1373,7 @@ async function pullCloud(useCache){
   if (useCache === true && _mainUa && _mainUa === _cloudMainUa && _cloudMainCache) {
     main = _cloudMainCache;
   } else {
-    var mres = await _sbClient.from(TABLE).select('data,updated_at').eq('id','main').maybeSingle();
+    var mres = await _sFetchMainHydrated();   // v61.45: 分片自动拼回 + 哈希校验
     if (mres.error) throw mres.error;
     if (mres.data && mres.data.data) {
       main = mres.data.data;
@@ -3572,11 +3631,13 @@ function colLetter(idx){
   while (idx > 0){ var m = (idx-1)%26; s = String.fromCharCode(65+m) + s; idx = Math.floor((idx-1)/26); }
   return s;
 }
-/* ===== v61.43: 真正带样式的 Excel(.xlsx) 写出器 =====
+/* ===== v61.44: 真正带样式的 Excel(.xlsx) 写出器 =====
    SheetJS 社区版写 xlsx 时会丢弃单元格上的 .s 样式对象（实测导出文件的 styles.xml 只有
    默认样式、单元格也没有 s= 属性），所以颜色一直没有落进文件。这里直接按 OOXML 生成最小
    工作簿：读取 ws 中每个单元格已算好的 .s（font / fill / alignment），去重后写入
-   xl/styles.xml，工作表单元格带 s="N" 引用；zip 用 store 方式手写，无第三方依赖。 */
+   xl/styles.xml，工作表单元格带 s="N" 引用；zip 用 store 方式手写，无第三方依赖。
+   v61.44：不再依赖 SheetJS（自带 mmSheetFromRows 建表）；列宽按内容自动计算；自动筛选、
+   冻结首行、细边框；内置浏览器下载受限时返回 true 供调用方提示。 */
 function _mmXEsc(v) {
     return String(v == null ? '' : v)
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -3659,6 +3720,35 @@ function _mmXCol(c) {
     while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); }
     return s;
 }
+function _mmXColNum(s) {
+    var n = 0;
+    for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64);
+    return n - 1;
+}
+/* 由行对象数组建工作表（等价于原 XLSX.utils.json_to_sheet 的最小实现）：
+   第一行表头取首行对象的键顺序，数据行逐列填值；不依赖 SheetJS。 */
+function mmSheetFromRows(rows) {
+    var ws = {}, keys = [], k;
+    rows = rows || [];
+    if (rows.length) {
+        for (k in rows[0]) if (Object.prototype.hasOwnProperty.call(rows[0], k)) keys.push(k);
+    }
+    for (var r = 0; r < rows.length + 1; r++) {
+        for (var c = 0; c < keys.length; c++) {
+            var v = (r === 0) ? keys[c] : rows[r - 1][keys[c]];
+            if (v === null || v === undefined) v = '';
+            ws[_mmXCol(c) + (r + 1)] = (typeof v === 'number' && isFinite(v)) ? { t: 'n', v: v } : { t: 's', v: String(v) };
+        }
+    }
+    ws['!ref'] = 'A1:' + _mmXCol(Math.max(keys.length - 1, 0)) + (rows.length + 1);
+    return ws;
+}
+function _mmXDispW(s) {
+    s = String(s == null ? '' : s);
+    var w = 0;
+    for (var i = 0; i < s.length; i++) w += (s.charCodeAt(i) > 255 ? 2 : 1);
+    return w;
+}
 function _mmXFontXml(f) {
     f = f || {};
     var s = '<font>';
@@ -3674,7 +3764,10 @@ function _mmXFillXml(fl) {
     var fg = (fl.fgColor && fl.fgColor.rgb) ? fl.fgColor.rgb : 'FFFFFFFF';
     return '<fill><patternFill patternType="' + _mmXEsc(pt) + '"><fgColor rgb="' + _mmXEsc(fg) + '"/><bgColor indexed="64"/></patternFill></fill>';
 }
-function mmBuildStyledXlsx(ws, sheetName) {
+function mmBuildStyledXlsx(ws, sheetName, opts) {
+    opts = opts || {};
+    var useBorder = opts.border !== false;
+    var useFilter = opts.autoFilter !== false;
     var fonts = ['<font><sz val="10"/><color theme="1"/><name val="微软雅黑"/></font>'];
     var fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
     var xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
@@ -3682,7 +3775,7 @@ function mmBuildStyledXlsx(ws, sheetName) {
     var horizOk = { left: 1, center: 1, right: 1, fill: 1, justify: 1, centerContinuous: 1, distributed: 1 };
     var vertOk = { top: 1, center: 1, bottom: 1, justify: 1, distributed: 1 };
     function styleIdx(st) {
-        var key = JSON.stringify(st || {});
+        var key = (useBorder ? 'B|' : 'N|') + JSON.stringify(st || {});
         if (xfMap[key] !== undefined) return xfMap[key];
         var f = (st && st.font) || {};
         var fk = JSON.stringify(f), fi;
@@ -3700,8 +3793,8 @@ function mmBuildStyledXlsx(ws, sheetName) {
             if (al.vertical && vertOk[al.vertical]) alAttr += ' vertical="' + al.vertical + '"';
             if (al.wrapText) alAttr += ' wrapText="1"';
         }
-        var xf = '<xf numFmtId="0" fontId="' + fi + '" fillId="' + fillId + '" borderId="0" xfId="0" applyFont="1"' +
-            (fillId ? ' applyFill="1"' : '') +
+        var xf = '<xf numFmtId="0" fontId="' + fi + '" fillId="' + fillId + '" borderId="' + (useBorder ? 1 : 0) + '" xfId="0" applyFont="1"' +
+            (fillId ? ' applyFill="1"' : '') + (useBorder ? ' applyBorder="1"' : '') +
             (alAttr ? ' applyAlignment="1"><alignment' + alAttr + '/></xf>' : '/>');
         xfs.push(xf);
         xfMap[key] = xfs.length - 1;
@@ -3709,25 +3802,34 @@ function mmBuildStyledXlsx(ws, sheetName) {
     }
     var ref = ws['!ref'] || 'A1:A1';
     var m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(ref);
-    function colNum(s) { var n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64); return n - 1; }
     var c0 = 0, r0 = 0, c1 = 0, r1 = 0;
     if (m) {
-        c0 = colNum(m[1]); r0 = parseInt(m[2], 10) - 1;
-        c1 = m[3] ? colNum(m[3]) : c0; r1 = m[4] ? parseInt(m[4], 10) - 1 : r0;
+        c0 = _mmXColNum(m[1]); r0 = parseInt(m[2], 10) - 1;
+        c1 = m[3] ? _mmXColNum(m[3]) : c0; r1 = m[4] ? parseInt(m[4], 10) - 1 : r0;
+    }
+    var rowHeights = ws['!rows'] || [];
+    // 自动列宽：按每列最宽内容（中文按 2 字符宽）+ 边距，限制在 8~32
+    var colWidths = [];
+    for (var wc = c0; wc <= c1; wc++) {
+        var maxW = 0;
+        for (var wr = r0; wr <= r1; wr++) {
+            var wcell = ws[_mmXCol(wc) + (wr + 1)];
+            if (!wcell || wcell.v === undefined || wcell.v === null) continue;
+            var dw = _mmXDispW(wcell.v);
+            if (dw > maxW) maxW = dw;
+        }
+        var cw = Math.max(8, Math.min(32, maxW + 2));
+        colWidths.push(cw);
     }
     var colsXml = '';
-    if (ws['!cols'] && ws['!cols'].length) {
+    if (colWidths.length) {
         colsXml = '<cols>';
-        for (var ci = 0; ci < ws['!cols'].length; ci++) {
-            var cw = ws['!cols'][ci];
-            if (!cw) continue;
-            var w = parseFloat(cw.wch) || parseFloat(cw.width) || 14;
-            colsXml += '<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + w + '" customWidth="1"/>';
+        for (var ci = 0; ci < colWidths.length; ci++) {
+            colsXml += '<col min="' + (ci + c0 + 1) + '" max="' + (ci + c0 + 1) + '" width="' + colWidths[ci] + '" customWidth="1"/>';
         }
         colsXml += '</cols>';
     }
     var rowsXml = '';
-    var rowHeights = ws['!rows'] || [];
     for (var r = r0; r <= r1; r++) {
         var cellsXml = '';
         for (var c = c0; c <= c1; c++) {
@@ -3750,17 +3852,20 @@ function mmBuildStyledXlsx(ws, sheetName) {
         var rh = (rowHeights[r] && rowHeights[r].hpt) ? ' ht="' + parseFloat(rowHeights[r].hpt) + '" customHeight="1"' : '';
         rowsXml += '<row r="' + (r + 1) + '"' + rh + '>' + cellsXml + '</row>';
     }
+    var filterXml = (useFilter && r1 > r0 && c1 >= c0) ? '<autoFilter ref="' + _mmXEsc(ref) + '"/>' : '';
     var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
         '<dimension ref="' + _mmXEsc(ref) + '"/>' +
         '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
         '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
-        '<sheetFormatPr defaultRowHeight="15"/>' + colsXml + '<sheetData>' + rowsXml + '</sheetData></worksheet>';
+        '<sheetFormatPr defaultRowHeight="15"/>' + colsXml + '<sheetData>' + rowsXml + '</sheetData>' + filterXml + '</worksheet>';
+    var borderXml = '<border><left style="thin"><color rgb="FFD9D9D9"/></left><right style="thin"><color rgb="FFD9D9D9"/></right>' +
+        '<top style="thin"><color rgb="FFD9D9D9"/></top><bottom style="thin"><color rgb="FFD9D9D9"/></bottom><diagonal/></border>';
     var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
         '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
         '<fonts count="' + fonts.length + '">' + fonts.join('') + '</fonts>' +
         '<fills count="' + fills.length + '">' + fills.join('') + '</fills>' +
-        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<borders count="' + (useBorder ? 2 : 1) + '"><border><left/><right/><top/><bottom/><diagonal/></border>' + (useBorder ? borderXml : '') + '</borders>' +
         '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
         '<cellXfs count="' + xfs.length + '">' + xfs.join('') + '</cellXfs>' +
         '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
@@ -3795,25 +3900,27 @@ function mmBuildStyledXlsx(ws, sheetName) {
         { name: 'xl/worksheets/sheet1.xml', data: _mmXUtf8(sheetXml) }
     ]);
 }
+/* 下载 .xlsx；返回 true 表示当前是微信/QQ 等内置浏览器，下载可能被拦截（调用方据此提示） */
 function mmSaveStyledXlsx(ws, sheetName, fname) {
     var bytes = mmBuildStyledXlsx(ws, sheetName);
     var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     if (window.navigator && window.navigator.msSaveOrOpenBlob) {
         window.navigator.msSaveOrOpenBlob(blob, fname);
-        return;
+    } else {
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url; a.download = fname; a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
     }
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    a.href = url; a.download = fname; a.style.display = 'none';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    var ua = '';
+    try { ua = String((window.navigator && window.navigator.userAgent) || ''); } catch (e) {}
+    return /MicroMessenger|QQ\/|MQQBrowser|Weibo|DingTalk|AlipayClient/i.test(ua);
 }
-
 function writeExcel(indices, selectedCols, fname){
-  var XLSX = window.XLSX;
-  if (!XLSX) throw new Error('Excel库未加载成功，请检查网络后刷新页面，或选择CSV格式导出');
+  // v61.44: 自带写出器，不再依赖 SheetJS
   var excelData = [], excelMeta = [];
   indices.forEach(function(i){
     var row = {}, d = buildRowData(i, VIEW.history[i] || {});
@@ -3823,7 +3930,7 @@ function writeExcel(indices, selectedCols, fname){
     }
     excelData.push(row);
   });
-  var ws = XLSX.utils.json_to_sheet(excelData);
+  var ws = mmSheetFromRows(excelData);
   var headerStyle = { font:{name:'微软雅黑',sz:11,bold:true,color:{rgb:'FFFFFFFF'}},
     fill:{patternType:'solid',fgColor:{rgb:'FF302B63'}}, alignment:{horizontal:'center',vertical:'center',wrapText:true} };
   var evenFill = {patternType:'solid',fgColor:{rgb:'FFFAFBFC'}};
@@ -3903,7 +4010,7 @@ function writeExcel(indices, selectedCols, fname){
   ws['!cols'] = selectedCols.map(function(){ return {wch:14}; });
   ws['!rows'] = [{hpt:28}];
   // v61.43: 改用自带样式写出器（SheetJS 社区版 writeFile 会丢弃 .s 颜色）
-  mmSaveStyledXlsx(ws, '历史记录', fname);
+  return mmSaveStyledXlsx(ws, '历史记录', fname);
 }
 /* ---------------- 导出日志上报（旁路：写失败绝不影响导出） ----------------
  * 写入 prediction_data 的独立 elog_ 前缀行，主系统管理员面板读取。
@@ -4045,20 +4152,20 @@ function doCustomExport(){
     if (!boxes.length){ showToast(false,'导出失败','请至少选择一列要导出'); return; }
     var cols = []; for (var i=0;i<boxes.length;i++) cols.push(boxes[i].value);
     var fmt = (document.querySelector('input[name="exportFormat"]:checked') || {}).value || 'excel';
-    // XLSX 由 CDN 异步加载；刚打开页面就点导出时别让用户卡在报错上，自动改出 CSV
+    // v61.44: Excel 导出已不依赖 SheetJS，不再降级 CSV
     var xlsxFallback = false;
-    if (fmt === 'excel' && !window.XLSX){ fmt = 'csv'; xlsxFallback = true; }
     // 文件名里的日期也统一北京时间（国外只读设备导出时不再带本地日历日）
     var dstr = bjYMD();
     var n = info.indices.length;
     if (fmt === 'excel'){
       try{
         var fname = '商会预测数据_' + dstr + '_' + info.desc + '_' + n + '条.xlsx';
-        writeExcel(info.indices, cols, fname);
+        var _inAppDl = writeExcel(info.indices, cols, fname);
         writeExportLog(info, cols, 'Excel', fname, false);
         closeExportModal();
         showToast(true,'导出成功','已导出 ' + n + ' 条记录到Excel\n范围：' + info.desc +
           '' + '\n列：' + cols.length + ' 列\n文件名：' + fname +
+          (_inAppDl ? '\n⚠️ 当前是微信/QQ 等内置浏览器，可能拦截文件下载。若下载栏找不到文件，请点右上角「…」选择「在浏览器打开」后重新导出。' : '') +
           '\n导出时间：' + bjReadable(new Date().toISOString()));
       }catch(e){ showToast(false,'导出失败','Excel导出出错：' + e.message); }
     } else {
