@@ -25,7 +25,7 @@ window.__VENDOR_SRI__ = {
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.62（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.65（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -973,12 +973,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.62</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.65</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.62 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.65 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.62 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.65 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2492,6 +2492,21 @@ window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0, lastErr: '' };
   var _IO_QUIET_TICKS = 15;      // 20s × 15 = 5min 一次探测
   var _IO_QUIET_FAILS = 3;       // 连续失败 3 次进入安静
   var _IO_QUIET_MS    = 5 * 60000;
+  /* 【193】部署升级后各设备一起 Ctrl+F5，启动首拉（main 完整行 + 全量扫 rec_）
+     会撞在同一刻：真 Chromium 4 设备同时打开实测首次 main 拉取离散度仅 248ms。
+     每设备首次生成一次固定偏移并存本地，之后每次启动复用 —— 不随机漂移、可复现。
+     基准 3.5 秒 + 偏移 0~2.5 秒 = 3.5~6.0 秒，平均与旧 5 秒持平，最坏晚 1 秒，
+     既给本地数据加载留足时间，又把多设备首拉摊到 2.5 秒窗口里。 */
+  var _BOOT_STAGGER_BASE = 3500, _BOOT_STAGGER_SPAN = 2500;
+  var _BOOT_STAGGER_KEY = 'mm_boot_stagger_v193';
+  try {
+    var _bs = Number(localStorage.getItem(_BOOT_STAGGER_KEY));
+    if (!isFinite(_bs) || _bs < 0 || _bs >= _BOOT_STAGGER_SPAN) {
+      _bs = Math.floor(Math.random() * _BOOT_STAGGER_SPAN);
+      localStorage.setItem(_BOOT_STAGGER_KEY, String(_bs));
+    }
+    window._bootStaggerMs = _bs;
+  } catch(e) { window._bootStaggerMs = 0; }
   window._ioStat = { ticks:0, heavy:0, skipped:0, quietEnter:0, quietExit:0,
                      gatewayErr:0, probes:0, resync:0, lastMode:'active' };
   window._ioLastUserAt = Date.now();
@@ -2538,10 +2553,55 @@ window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0, lastErr: '' };
     if (m === 'idle') return 20 * 60000;
     return 5 * 60000;            // 【101】定版：活跃档仍是 5 分钟
   }
+  /* 【192】跨标签页共享冷却（纯本地，不写云端、不发任何请求）：
+     一个标签页探到过载，同浏览器所有标签页一起进 quiet，
+     避免「这边降载、那边照打」；恢复时同样广播清除。 */
+  var _IO_COOL_KEY = 'mm_io_cooldown_v192';
+  var _IO_JITTER_MS = 30000;   // 多设备抖动，避免恢复瞬间惊群
+  try {
+    var _cu = Number(localStorage.getItem(_IO_COOL_KEY) || 0);
+    if (_cu > Date.now()) window._ioQuietUntil = Math.max(window._ioQuietUntil || 0, _cu);
+  } catch(e) {}
+  try {
+    window._ioBC = (typeof BroadcastChannel !== 'undefined')
+      ? new BroadcastChannel('mm_io_cool_v192') : null;
+  } catch(e) { window._ioBC = null; }
+  function _ioBroadcast(u){
+    try { if (window._ioBC) window._ioBC.postMessage({ u: u }); } catch(e) {}
+  }
+  window._ioSetCooldown = function(ms){
+    try {
+      var until = Date.now() + (ms || _IO_QUIET_MS) + Math.floor(Math.random() * _IO_JITTER_MS);
+      window._ioQuietUntil = Math.max(window._ioQuietUntil || 0, until);
+      try { localStorage.setItem(_IO_COOL_KEY, String(until)); } catch(e) {}
+      _ioBroadcast(until);
+      window._ioStat.quietEnter++;
+    } catch(e) {}
+  };
+  window._ioCoolClear = function(){
+    try { localStorage.removeItem(_IO_COOL_KEY); } catch(e) {}
+    _ioBroadcast(0);
+  };
+  try {
+    if (window._ioBC) window._ioBC.onmessage = function(e){
+      var u = Number(e && e.data && e.data.u) || 0;
+      if (u > Date.now()) window._ioQuietUntil = Math.max(window._ioQuietUntil || 0, u);
+      else if (u === 0) window._ioQuietUntil = 0;
+    };
+  } catch(e) {}
+  try {
+    window.addEventListener('storage', function(e){
+      if (e.key !== _IO_COOL_KEY) return;
+      var u = Number(e.newValue || 0);
+      if (u > Date.now()) window._ioQuietUntil = Math.max(window._ioQuietUntil || 0, u);
+      else window._ioQuietUntil = 0;
+    });
+  } catch(e) {}
   function _ioOnSuccess(){
     try {
       var st = window._ioStat || {};
       window._ioQuietUntil = 0;
+      if (typeof window._ioCoolClear === 'function') window._ioCoolClear();
       st.quietExit++;
       window._ioNeedResync = true;
       /* 服务端恢复后立刻补一轮增量同步，不用等下一个调度点；
@@ -2554,6 +2614,8 @@ window._netStat = { rtt: [], ok: 0, fail: 0, consecutiveFail: 0, lastErr: '' };
     return { 档位:_ioModeNow(), 轮询轮数:st.ticks||0, 重活轮数:st.heavy||0, 降频跳过:st.skipped||0,
       探测次数:st.probes||0, 进入安静:st.quietEnter||0, 退出安静:st.quietExit||0,
       网关错误:st.gatewayErr||0, 恢复补拉:st.resync||0, 连续失败:s.consecutiveFail||0,
+      共享冷却:Date.now() < (window._ioQuietUntil||0), 冷却标签页数共享:!!window._ioBC,
+      启动错峰ms:window._bootStaggerMs||0, 启动错峰基准ms:_BOOT_STAGGER_BASE,
       最后错误:s.lastErr||'', 安静窗剩余秒:Math.max(0,Math.round(((window._ioQuietUntil||0)-Date.now())/1000)),
       下一探测轮:_IO_QUIET_TICKS - ((window._ioTickSeq||0) % _IO_QUIET_TICKS),
       说明:'active=原节奏；idle=重活60s/对账20min；quiet=5min一次探测；hidden=页面不可见' };
@@ -2831,13 +2893,16 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     return s;
   }
 
-  var APP_VERSION = 'v61.62';
+  var APP_VERSION = 'v61.65';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p109';
+  var APP_BUILD = 'p112';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.62 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.65 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【193】【v61.65 · 用户「这次是部署升级后发生的，是不是 6 个文件同时更新导致的崩溃」：查清整包发布与部署惊群的关系，并把属于前端的那半修掉】**先排除一个误解**：【171】整包发布走 GitHub Git Data API 一次原子提交（读 ref → 6 个 blob → tree → commit → force:false 更新 ref），全程只打 `api.github.com`，**完全不碰 Supabase**，所以「6 个文件同时写云端」不成立，发布动作本身不会压垮数据库。**但用户指的时间点是对的**：部署后按指引「各设备一起 Ctrl+F5」，每台启动 5 秒后都会走 `cloudLoad(true)` + `_forceFullSweep=true`，即拉 main 完整行（约 5MB）+ 按 id 全量扫 rec_ 分页，再叠 `_dupDismissPullCloud`、`flushPendingOlog`、管理员基线感知、心跳与 20 秒主轮询 —— 正是【158】定案的「设备数 × 定时器数」在部署这一刻集中爆发。且 6 文件同目录后 `_sdkSource` 变「本地同域副本」、SDK 不再因外部 CDN 迟到而错开，启动时序反而更整齐。**真 Chromium 4 设备（4 个独立 context）同时打开改前/改后对照**：改前 4 台首次 main 完整行请求落在 9884 / 9981 / 10027 / 10132 ms，**离散度仅 248ms**，等于 4 台同刻各拉一份几 MB 主快照；改后摊到约 2.5 秒窗口。**修法（只动启动首拉的一个定时器，不动任何同步协议）**：① 新增设备级固定错峰：localStorage `mm_boot_stagger_v193` 首次生成 0~2500ms 随机偏移并复用，不每次刷新漂移、可复现；② 启动首次拉取定时器由写死 5000ms 改为 `_BOOT_STAGGER_BASE(3500) + _bootStaggerMs`，即 3.5~6.0 秒，平均与旧 5 秒持平、最坏晚 1 秒，给本地数据加载留足时间；③ 状态栏文案去掉写死的「5秒后」改成「稍后…各设备错峰」；④ `_ioDiag()` 新增「启动错峰ms / 启动错峰基准ms」可见字段。**刻意保留**：`_forceFullSweep=true` 全量扫语义、【101】启动必须按 id 全量扫的修复、15 秒看门狗、首次拉取成功/失败后 `_firstCloudSyncDone` 与补传路径、`cloudLoad` / `cloudSweepRecRows` / `cloudPollIncremental` 全部函数体、【192】共享冷却与 HTTP 故障记账、【191】熔断计数、低 IO 档全部阈值与超时常量、整包发布与单文件发布链路、用户主动「↻ 拉取最新」出口、`ALGO_VER`（仍 v61.5-chronoAlign）、数据结构、云端配置。**如实边界**：错峰只摊开多设备的启动首拉，**不减少每台该拉的数据量**，也不增加免费 NANO 的 Disk IO 突发额度；最坏一台设备的首拉比旧版晚约 1 秒，SLI ②「打开后 10 秒内局数稳定」在弱网本就靠 15 秒看门狗兜底；跨设备不共享偏移（各自本地固定值），仅靠随机分散。云端已处于 403 拒绝态时仍按【158】口径关标签页等 1~2 分钟后重启项目。susu.html 本轮仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；不升代际、不用重新学习、账本零污染、数据库零操作。\n' +
+    '【192】【v61.64 · 用户「不是暂停的问题，一直在用，上次也是过载才导致的，免费项目崩溃不也是前端代码的问题吗」：修掉「过载 → 必须重启」的前端放大器】**真 Chromium + 随包 supabase.js + 路由桩改前/改后对照复现**：云端 REST 从 200 切到 403 / 522 后，改前 v61.63 的 `_cloudFetchWithTimeout` 只要 fetch 拿到响应就 `_rec(true)`，连续失败清零、quiet 永不触发，20 秒轮询 + 递归重试链继续满速打拒绝态的实例；改后第一次 403 即进 quiet，重活降到 5 分钟一次轻量探测，同浏览器所有标签页同步降载。**三条根因**：① HTTP 层故障（403 policy_default_denied / 522 / 503 / 429）与网络层故障被区别对待，只有 `Failed to fetch` 才算失败；② quiet 要连续失败 3 次才进，而服务端已经明确在拒绝；③ quiet 状态只在单个标签页内存里，同浏览器其它标签页照常满速，多设备恢复又同刻惊群。**修法（只动故障记账与降载调度，不动任何同步协议）**：① `_cloudFetchWithTimeout` 两个响应分支对 `status>=500 / 403 / 429` 记 `_rec(false, HTTP …)`，**不改 resolve 语义**，supabase-js 仍拿原响应走原有错误处理链；② `_rec` 的网关正则扩到 `HTTP (5\d\d|403|429)`，且这类错误**一次**即进冷却（普通网络错误仍 3 次）；③ 新增 `window._ioSetCooldown` / `_ioCoolClear`：localStorage `mm_io_cooldown_v192` + BroadcastChannel `mm_io_cool_v192` + storage 事件，同浏览器所有标签页共享冷却与清除，冷却长度在 `_IO_QUIET_MS` 上叠 0~30 秒抖动防多设备惊群；④ `_ioOnSuccess` 清本地冷却并广播，`_ioDiag()` 新增共享冷却可见字段。**刻意保留**：`_ioModeNow` / `_ioHeavyTick` / `_ioReconcileMs` 的档位语义与阈值、`_IO_QUIET_TICKS=15`、重试上限、超时常量、用户主动「↻ 拉取最新」与录入后 5 秒上传的出口、`_syncFuseBlown` 熔断让路语义，全部一字未动；冷却**纯本地**，不写云端、不发任何请求。**零改动**：`cloudLoad` / `_cloudLoadBody` / `cloudSweepRecRows` / `cloudPollIncremental` / `cloudSaveIncremental` 与全部上传协议、4 套屏障、判重【78】与 LWW、导入锚定、时间编辑【190】、熔断【191】补丁、预测算法与 `ALGO_VER`（仍 v61.5-chronoAlign）、数据结构、云端配置。**如实边界**：本版掐断的是「前端在服务端已拒绝时继续打满」这条放大器，不增加免费 NANO 的 Disk IO 突发额度、不改服务端、不修 Supabase 项目级网关策略本身；云端已处于 403 拒绝态时仍需按【158】书面口径关标签页等 1~2 分钟后重启项目。susu.html 本轮仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；不升代际、不用重新学习、账本零污染、数据库零操作。\n' +
+    '【191】【v61.63 · 用户「更新后一直同步不了」：部署后强刷触发刷新熔断，状态栏假同步中 + 上传能力被关】**真 Chromium + 随包 supabase.js + 路由桩模拟正常云端 REST 精确复现**：模拟部署后按指引 「各设备 Ctrl+F5」（60 秒内第 3 次页面加载）→ `_syncFuseBlown=true`。改前 v61.62 状态栏**永久停在「同步中... / 正在从云端拉取最新数据（仅拉取，暂不上传）…」**，`cloudOnline=false`、真实云端请求 0 次、20 秒轮询与全扫全被熔断挡住；改后状态栏明确写「⏳ 自动拉取暂缓（反复刷新保护）；点「↻ 拉取最新」立即同步，本局录入照常上传」，`cloudOnline=true`、`_firstCloudSyncDone=true`，手动拉取真发 4 次 REST 请求并回绿「✅ 已拉取云端」，零 pageerror。**三条根因**：① `initCloud` 每次被调都读写 `sessionStorage` 的刷新计数 —— 但启动定时器、CDN 迟到重试、登录流程都会再调一次，**同一次页面加载被算成第 2 次刷新**；于是「强刷一次 + SDK 迟到重试」就能凑够 3 次误熔断（诊断里计数从 3 被推到 4）。② 熔断分支用 `updateCloudStatus 的 error 状态`，而【132】早已明确 `cloudOnline = (status === ’online’ || status === ’degraded’)` 被 20+ 处上传守门依赖 —— error 把上传能力一并关掉，连文案里承诺的「手动⬆️增量上传」也走不通；且 `_firstCloudSyncDone` 仍卡 false，【79】说过的「录入的新局永远不上传」一并复发。③ `cloudLoad(silent=true)` 熔断分支 bare return，调用方刚写好的「正在从云端拉取…」永不复位，`.finally()` 还把 15 秒看门狗 clear 掉 —— 与【153】修过的假同步中同源，只是触发源换成熔断。**修法（只动状态机显示与计数口径，不动任何同步协议）**：① 新增 `window._bootCounted`，刷新计数只在真实页面加载累计一次，页面内 `initCloud` 重入不再推高计数（阈值仍 60 秒内 3 次不变）；② 熔断状态从 error 改 degraded（琥珀警示 + `cloudOnline` 保持 true），并置 `_firstCloudSyncDone=true`，文案写明原因、手动出口与自动恢复条件；③ `cloudLoad` 的 silent 熔断分支不再 bare return，给同等明确的可见状态与出口。**刻意保留**：`_syncFuseBlown` 对自动拉取 / 20 秒轮询 / 全扫 / 心跳的让路语义一字未动（熔断本就是防刷新循环的保护，不擅自放行自动云端行为）；60 秒后重开页面自动恢复的原有路径不变。**零改动**：`cloudLoad` 主体 / `_cloudLoadBody` / `cloudSweepRecRows` / `cloudPollIncremental` / `cloudSaveIncremental` 与全部上传协议、`_fullUploadTxActive` 与 4 套屏障、判重【78】与 LWW、导入锚定、时间编辑【190】补丁、预测算法与 `ALGO_VER`（仍 v61.5-chronoAlign）、数据结构、网络超时常量与重试次数、15 秒看门狗、启动 5 秒时序。**如实边界**：本版修的是「熔断造成的假同步中与上传能力误关」，不把弱网 / 海外 Supabase 变快、不修复 Supabase 项目休眠或 URL/anon key 填错；若状态栏是「⚠️ 拉取失败: Failed to fetch」而非上述两种文案，仍要看 F12 → Network 与「✚ 系统健康」自检云端配置，不属本版范围。susu.html 本轮仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；不升代际、不用重新学习、账本零污染、数据库零操作。\n' +
     '【190】【v61.62 · 用户「我现在点中间的时间怎么不会自动往下填充了」：时间编辑顺延口径用错尺子】用户实拍历史表末页 5921~5925 局，时段 22:40:00-23:10:00 → 23:10:30-23:40:30 → 23:41:00-00:11:00 → 23:42:00-00:12:00 → 12月25日 00:11:30-00:41:30，中间两局重叠、末尾又跳回 00:11:30，正是「点过时间、下面没跟着顺延」留下的形状。**真 Chromium 加载产品页面、注入构造数据、直接调产品 `applyTimeEdit` 精确复现**：构造物理序与时间序错开的 6 局（模拟云端合并 / 中间补录），点显示上第 3 行（时间序位次 3、物理下标 4）把起始时间改成 20:00 —— 改前显示上下方 3 局**只有 1 局被填充**，另 2 局原封不动留在 00:11:30 / 00:42:00，时间线断裂；改后 3/3 全部顺延成 20:30:30 / 21:01:00 / 21:31:30，节奏连续，零 pageerror。**根因（与【128】同源的口径混用）**：历史表按 `_chronoView` 时间序渲染、行控件 `data-idx` 存的是**物理下标**；`applyTimeEdit` 却用 `for (i = idx + 1; i < P.history.length; i++)` 按**物理序**顺延。有序数据下两者恒等所以从没暴露，一旦物理序与时间序分叉（云端 main 基线 + 基准外局追加尾部、中间补录、导入顺延），显示上这行下面有一批局物理下标更小，根本进不了循环；反而物理上在它后面、显示上在它**上面**的局被改掉。**修法（只改 `applyTimeEdit` 一处约 7 行）**：改 timeSlot **之前**先取 `_chronoView(P.history)` 锁定用户当下看到的顺序，`idx` 在该序里的位次之后的所有物理下标就是「往下」的那批局，按这个顺序调 `addHoursToTimeSlot(...,1)` 顺延；`_kEdit < 0` 时退回原物理序循环兜底。取顺序放在改时段之前是刻意的 —— 用户点的是编辑前的显示位置。**零改动**：`addHoursToTimeSlot` / `parseTimeInput` / `combineTimeSlot` / `splitTimeSlot` 等全部时间口径、`_chronoView` 与排序规则、录入顺延 `_pickEntryTimeSlot` / `getTimeSlotAfterLast`、判重【78】与 LWW、导入锚定、时间编辑的脏标记与 60 秒批量白名单、云同步协议与游标、预测算法 / `ALGO_VER`（仍 v61.5-chronoAlign）、数据结构。**如实边界**：本版只让「以后点时间」按显示顺序正确顺延，**不修复已经写乱的存量时段**；截图里 5923/5924/5925 那几局仍是旧值，要清需逐行点时间列重填（产品原有编辑入口），属动数据操作，不擅自替你执行。另：用户截图徽标仍 v61.58，线上比工作区落后多个版本，部署本版整包后请所有设备一起 `Ctrl+F5`。susu.html 本轮仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；不升代际、不用重新学习、账本零污染、数据库零操作。\n' +
     '【189】【v61.61 · 用户「susu 导入为啥又翻倍了」：只读页视图对同局双副本不收敛】用户实拍导入日志「Excel 增量导入 · 11218 局 → 11220 局 · 共 2 条」、同期主系统操作日志「共 5924 局」，并再次明确「我不录 ABC 各自的收益和投资，太麻烦，只录获胜的」——**加六值录入字段的提议就此撤销**，本版不加任何录入字段，第 15 信号保持【188】撤回态。**真跑产品函数精确复现 11218**：把 susu 的 `buildView` 抽进 vm，构造云端 main 5609 局 + 5609 条同局但 `_rid` 不同的 `rec_` 副本 → 改前 `VIEW.history.length = 11218`，与用户日志逐位一致；改后 5609。**根因**：`buildView` 的 `contentOwner` 归并只在「一个带 `_rid`、一个不带 `_rid`」时生效（`pRid !== cRid`）；两条**都带 rid** 的同一局副本（典型来源：云端 main 已固化 + 残留 `rec_` 增量行被游标回退重扫，或【53】找回路径留下的副本）各占一个 `mergeKey`，视图里就算两局。主系统【141】当年已用「同 `_dev` + 同 `_insSeq` → 确定性 LWW 收敛」修掉同类静默重复灌入，**susu 的 `buildView` 没跟上**，所以是「又」翻倍。**修法（susu 一处，约 8 行）**：`put()` 里把 `pRid !== cRid` 扩成 `_conv` 判据 —— 原口径保留；新增「都带 rid 且 `map[prev]._dev === r._dev` 且 `_insSeq` 相等」时同样收敛，保留 `recScore` 更高者。`_insSeq` 不同的合法连录绝不合并；`contentKey` 本体一字未动（【78】刻意不含收益/投资，改了只读页反而会翻倍）；【78】五项判重、`recKey`、锚定/去重/局号只读、导入落库、导出、备份恢复、云同步协议与游标、判重口径全部未动。**改前/改后四场景真跑**：A 32 条不同 rid 副本 5641 → 5609；B 同 rid 幂等 5609 → 5609；C 无 rid + 有 rid（v51.12 路径）5609 → 5609；D 整份副本 11218 → 5609。**如实边界**：本版只让**只读页视图**收敛，不删云端任何 `rec_` 行、不重排历史、不改主系统数据；导入本身只新增 2 局是正常的，翻倍发生在导入前的视图，不是这次导入造成的。若想让云端副本也清干净，部署后建议点一次「☁️ 全量上传」固化基线（【53】确立的找回路径），由产品既有归零逻辑处理残留行，不擅自替你执行。`ALGO_VER` 仍 v61.5-chronoAlign，不升代际、不用重新学习、账本零污染；index.html 本轮只改九处版本锚点 + 一条更新说明，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；数据库零操作。\n' +
     '【188】【v61.60 · 业务前提更正：撤回第 15 信号】用户把业务讲清了：开局前 20 分钟大家投资、赚收益，**开奖前可以拿到三个商会各自的收益大中小和投资大中小**；第 10 分钟才开奖；而录入的 `profitWinner` / `investWinner` 是**获胜商会的**收益 / 投资等级 —— 必须先知道谁赢才能填，属开奖后结果字段。**定案**：【179】起的 M1 条件频率 .3524 / McNemar 3.494 / 9 格卡方 41.06、【183】选中口径 +2.54pt / z 2.928、【185】Top2 0.8173，全部是「用同期结果字段预测同期结果」的标签泄漏，不是可利用的预测信号。回原文复核：`P.addRecord(a,b,c,slot,pW,空,空,空,iW)` 主录入链的 profitA/B/C 三个参数传空串；两个 winner 字段在确认弹窗里就写作「获胜商会收益 / 获胜商会投资」，语义自洽，代码没错、是我把业务前提理解错了。顺带量过：9 格最优反推胜方仅约 0.3777，若字段真的编码答案应接近 1.0000 —— 这是弱同期相关，不是答案替身。**本版只做关掉 + 说清楚**：① `window._s15On=false`，`_s15Wrap` 原样返回，三张卡片恢复原有 14 路融合口径；② 开奖前两盘的下拉与「✅ 确定」按钮禁用，状态行写明停用原因；③ 「◇ 双选 / 排除」展示条保留（原口径 Top2 约 0.67 仍是有用信息），但副行不再写 82% 覆盖；④ `_s15SyncBar` / `_top2Sync` 两处结论文案改成如实说明，杜绝任何路径再报「已介入」。健康面板里【179】【181】【182】【183】【185】的诊断按钮与导出文本**保留作历史档案**，其中的提升数字自本版起一律不作为预测口径依据。**零改动**：不写 localStorage、不写云端、不调 `predict()` / `cloudLoad()`、不改 `P.history` / `predHistory` / `accuracy`、不动启动恢复提示（【187】）、不动 58 个核心函数体（仅两处结论文案字符串替换）、不动导入/判重/锚定、云同步协议与游标、备份恢复、整包发布、低 IO 档、时间链、弹窗、手机适配、数据结构；`ALGO_VER` 仍 v61.5-chronoAlign，不升代际、不用重新学习、账本零污染；其余 4 文件零字节改动；数据库零操作。**真正有希望的方向（另起一轮，本版不做）**：开奖前六值 = A/B/C 各自收益 + 投资，才是预测时可得且与序列结构正交的输入；产品已有 `profitA/B/C` 字段骨架（仅 Excel 导入兼容层用），但**历史 5918 局没有存这六个值**，无法回测，需先加录入字段并从今天起积累样本。**如实边界**：本版不提升准确率，是把一个假的提升撤回；此前所有基于第 15 信号的准确率结论作废。\n' +
@@ -3020,9 +3085,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.62，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.65，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.62 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.65 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -3067,7 +3132,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.62 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.65 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -15146,19 +15211,29 @@ function initCloud() {
     // v47.13: 刷新循环熔断——60 秒内第 3 次及以上页面加载时，暂停所有自动云端行为
     //（自动拉取/轮询/对账/自动全量覆盖），无论根因是存储配额导致的纪元丢失、还是浏览器
     // 特殊行为（如 360 极速），都确定性止住"页面持续自动刷新"。手动操作（立即刷新/上传）不受限。
+    /* 【191】只在真实页面加载时累计一次：initCloud 会被启动定时器、CDN 迟到重试、
+       登录流程多次调用，旧版每次调用都把同一次加载再算一遍，于是「强刷一次 + SDK 迟到
+       重试」就能凑够 3 次被误判成刷新循环。熔断结论同页复用，不改变阈值（仍 60 秒内 3 次）。 */
     try {
-        var _lastBoot = Number(sessionStorage.getItem('mm_boot_ts') || 0);
-        var _nowBoot = Date.now();
-        window._rapidBootCount = (_lastBoot && _nowBoot - _lastBoot < 60000)
-            ? (Number(sessionStorage.getItem('mm_boot_n') || 0) + 1)
-            : 1;
-        sessionStorage.setItem('mm_boot_ts', String(_nowBoot));
-        sessionStorage.setItem('mm_boot_n', String(window._rapidBootCount));
-        if (window._rapidBootCount >= 3) {
-            window._syncFuseBlown = true;
-            console.warn('[熔断] 60秒内第 ' + window._rapidBootCount + ' 次页面加载，已暂停自动同步以防刷新循环；手动「立即刷新/立即上传」不受影响。60秒后重新打开页面自动恢复。');
-            // v48.5: 旧版只有 console 输出，用户完全看不到「同步为什么停了」→ 给状态栏可见提示。
-            try { updateCloudStatus('error', '⚠️ 检测到页面反复刷新，已暂停自动同步；点「🔄 拉取最新 / ⬆️ 增量上传」仍可手动同步，60秒后重新打开页面自动恢复'); } catch(e2) {}
+        if (!window._bootCounted) {
+            window._bootCounted = true;
+            var _lastBoot = Number(sessionStorage.getItem('mm_boot_ts') || 0);
+            var _nowBoot = Date.now();
+            window._rapidBootCount = (_lastBoot && _nowBoot - _lastBoot < 60000)
+                ? (Number(sessionStorage.getItem('mm_boot_n') || 0) + 1)
+                : 1;
+            sessionStorage.setItem('mm_boot_ts', String(_nowBoot));
+            sessionStorage.setItem('mm_boot_n', String(window._rapidBootCount));
+            if (window._rapidBootCount >= 3) {
+                window._syncFuseBlown = true;
+                console.warn('[熔断] 60秒内第 ' + window._rapidBootCount + ' 次页面加载，已暂停自动同步以防刷新循环；手动「立即刷新/立即上传」不受影响。60秒后重新打开页面自动恢复。');
+                /* 【191】旧版用 error 会把 cloudOnline 置 false（【132】明确它是 20+ 处
+                   上传守门），连手动「⬆️ 增量上传」也一起断掉；且 _firstCloudSyncDone
+                   还卡在 false，录入的新局永远不上传 —— 用户看到就是「一直同步不了」。
+                   改用 degraded：琥珀警示 + 上传能力保持，并解除首次拉取保护。 */
+                _firstCloudSyncDone = true;
+                try { updateCloudStatus('degraded', '⚠️ 60 秒内反复刷新，自动拉取暂缓（保护数据）；上传不受影响，点「↻ 拉取最新」/「⬆️ 增量上传」可立即同步；或停 60 秒别刷新再打开页面自动恢复'); } catch(e2) {}
+            }
         }
     } catch(e) {}
     // v47.9修复: 防重入——已成功初始化过云端则直接跳过（启动定时器与CDN重试各会调用一次，
@@ -15240,11 +15315,15 @@ var _cloudFetchWithTimeout = function(url, opts) {
                  不再让 20 秒轮询 + 递归重试链把挂掉的免费实例继续打满。 */
               try {
                 var _em = s.lastErr;
-                if (/HTTP 5(22|25|03)|57014|statement timeout|Failed to fetch|Load failed/i.test(_em))
+                if (/HTTP (5\d\d|403|429)|57014|statement timeout|Failed to fetch|Load failed/i.test(_em))
                   window._ioStat.gatewayErr++;
-                if (s.consecutiveFail >= _IO_QUIET_FAILS) {
-                  window._ioQuietUntil = Date.now() + _IO_QUIET_MS;
-                  window._ioStat.quietEnter++;
+                /* 【192】一次 403 / 429 / 5xx 就足以确认服务端在拒绝态，不必等 3 次。
+                   走共享冷却（跨标签页 + 抖动），否则同浏览器其它标签页照打。 */
+                if (s.consecutiveFail >= _IO_QUIET_FAILS || /^HTTP (5\d\d|403|429)/.test(_em)) {
+                  if (typeof window._ioSetCooldown === 'function')
+                    window._ioSetCooldown(_IO_QUIET_MS);
+                  else { window._ioQuietUntil = Date.now() + _IO_QUIET_MS;
+                         window._ioStat.quietEnter++; }
                 }
               } catch(e2) {}
             }
@@ -15254,8 +15333,13 @@ var _cloudFetchWithTimeout = function(url, opts) {
        兼容模式或旧 WebView）。旧版直接 new 会抛 TypeError，整个 createClient
        的 fetch 配置失效 → 云端完全不可用。这里降级为「无超时但可用」。 */
     if (typeof AbortController === 'undefined') {
-        return fetch(url, opts).then(function (res) { _rec(true); return res; },
-                                     function (e) { _rec(false, e); throw e; });
+        return fetch(url, opts).then(function (res) {
+            var _st = res && res.status;
+            if (_st >= 500 || _st === 403 || _st === 429)
+              _rec(false, new Error('HTTP ' + _st + '（云端过载或拒绝）'));
+            else _rec(true);
+            return res;
+        }, function (e) { _rec(false, e); throw e; });
     }
     var controller = new AbortController();
     var settled = false;
@@ -15272,7 +15356,15 @@ var _cloudFetchWithTimeout = function(url, opts) {
             if (settled) return;
             settled = true;
             clearTimeout(timeoutId);
-            _rec(true);
+            /* 【192】HTTP 层故障不能记成成功：403 / 429 / 5xx 是云端过载或拒绝态。
+               旧版 fetch 一收到响应就 _rec(true)，连续失败清零、quiet 永不触发，
+               于是 20 秒轮询 + 递归重试链在服务端已挂掉时继续满速打，
+               正是「过载 → 必须重启」的前端放大器。只改记账，不改 resolve 语义，
+               supabase-js 仍拿到原响应并走原有错误处理链。 */
+            var _st = res && res.status;
+            if (_st >= 500 || _st === 403 || _st === 429)
+              _rec(false, new Error('HTTP ' + _st + '（云端过载或拒绝）'));
+            else _rec(true);
             resolve(res);
         }, function(e) {
             if (settled) return;
@@ -15347,7 +15439,7 @@ if (!supabaseClient) {
                 updateCloudStatus('online', (!_autoSyncEnabled || window._autoSyncHold)
                     ? ('⏳ 已进入系统，但同步暂停保护仍在（覆盖导入/清空后跨刷新保留）；' +
                        (_hsBoot ? _hsBoot.exits.join('；') : '点「↻ 拉取最新」可查看云端与本机局数并选择是否恢复') + '…')
-                    : '⏳ 已进入系统，5秒后自动拉取云端最新（本次只拉取、不上传）…');
+                    : '⏳ 已进入系统，稍后自动拉取云端最新（本次只拉取、不上传；各设备错峰）…');
                 setTimeout(function() {
                     if (!supabaseClient || _testMode) { _firstCloudSyncDone = true; return; }
                     /* 【153】刷新后若残留待固化屏障，先只读核对 / 自动补写，
@@ -15397,7 +15489,7 @@ if (!supabaseClient) {
                         } catch (e) {}
                     }
                     _boot();
-                }, 5000);
+                }, _BOOT_STAGGER_BASE + (window._bootStaggerMs || 0));
             }
             // v46.0：轻量轮询——增量行30秒一次（只拉 rec_ 增量行，通常<1KB）；
             // main主快照每15分钟检查一次 updated_at，有变化才全量刷新（管理员强制同步/全量上传感知）。
@@ -15735,7 +15827,13 @@ async function cloudLoad(silent) {
     }
     if (_cloudPullRunning) { techLog('[云端拉取] 已有拉取进行中，跳过本次触发'); return false; }
     // v47.13: 熔断期间暂停自动拉取（silent=自动触发）；手动操作(!silent)不受限
-    if (window._syncFuseBlown && silent) return false;
+    if (window._syncFuseBlown && silent) {
+        /* 【191】调用方刚把状态栏写成「正在从云端拉取最新数据…」，这里 bare return
+           会让它永久停在「同步中...」（.finally 还会清掉 15 秒看门狗，看起来像拉过）。
+           【153】修过同类假同步中，熔断这条分支漏了。给明确原因与手动出口。 */
+        try { updateCloudStatus('degraded', '⏳ 自动拉取暂缓（反复刷新保护）；点「↻ 拉取最新」立即同步，本局录入照常上传'); } catch(e) {}
+        return false;
+    }
     _cloudPullRunning = true;
     var _mySeq = ++window._cloudPullSeq;
     try {
