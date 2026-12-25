@@ -1311,41 +1311,52 @@ function _sCanon(v){
   return '{'+ps.join(',')+'}';
 }
 function _sHashStr(s){ var h1=0x811c9dc5,h2=5381; for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); h1^=c; h1=Math.imul(h1,0x01000193)>>>0; h2=(Math.imul(h2,33)+c)>>>0; } return s.length.toString(36)+'.'+h1.toString(36)+'.'+h2.toString(36); }
+/* v61.46 流式哈希 v2（与 index.html 的 _mmHashVal 逐字同算法；清单 hv:2 时使用，旧清单缺 hv 仍走旧算法） */
+function _sFeedStr(st,s){ for(var i=0;i<s.length;i++){ var c=s.charCodeAt(i); st[0]^=c; st[0]=Math.imul(st[0],0x01000193)>>>0; st[1]=(Math.imul(st[1],33)+c)>>>0; st[2]++; } }
+function _sHashFeed(v,st){
+  if (v===null || v===undefined){ _sFeedStr(st,'Z'); return; }
+  var t=typeof v;
+  if (t==='boolean'){ _sFeedStr(st, v?'T':'F'); return; }
+  if (t==='number'){ _sFeedStr(st,'N'+(isFinite(v)?String(v):'null')+';'); return; }
+  if (t==='string'){ _sFeedStr(st,'S'+v.length+':'+v); return; }
+  if (t!=='object'){ _sFeedStr(st,'Z'); return; }
+  if (Object.prototype.toString.call(v)==='[object Array]'){ _sFeedStr(st,'['); for(var i=0;i<v.length;i++) _sHashFeed(v[i],st); _sFeedStr(st,']'); return; }
+  var ks=Object.keys(v).sort(); _sFeedStr(st,'{');
+  for(var j=0;j<ks.length;j++){ if(v[ks[j]]===undefined) continue; var k=ks[j]; _sFeedStr(st,String(k.length)+':'+k+'='); _sHashFeed(v[ks[j]],st); }
+  _sFeedStr(st,'}');
+}
+function _sHashVal(v){ var st=[0x811c9dc5,5381,0]; _sHashFeed(v,st); return st[2].toString(36)+'.'+st[0].toString(36)+'.'+st[1].toString(36); }
 async function _sFetchMainHydrated(){
   for (var attempt=0; attempt<3; attempt++){
-    var mres = await _sbClient.from(TABLE).select('data,updated_at').eq('id','main').maybeSingle();
-    if (mres && mres.error) return mres;
-    if (!mres || !mres.data || !mres.data.data) return mres;
-    var d = mres.data.data, sh = d._shard;
-    if (!sh || Number(sh.ver) !== 1) return mres;   // 未分片旧格式，原样使用
-    var hc = parseInt(sh.hc,10)||0, pc = parseInt(sh.pc,10)||0, ids=[], i;
-    for (i=0;i<hc;i++) ids.push('mainh_'+_sPad4(i));
-    for (i=0;i<pc;i++) ids.push('mainp_'+_sPad4(i));
-    var got = {}, fetchErr = null;
-    try{
-      for (var off=0; off<ids.length; off+=100){
-        var rr = await _sbClient.from(TABLE).select('id,data').in('id', ids.slice(off, off+100));
-        if (rr && rr.error) throw rr.error;
-        var rws = (rr && rr.data) || [];
-        for (var q=0;q<rws.length;q++) if (rws[q] && rws[q].id) got[rws[q].id] = rws[q].data;
-      }
-    }catch(e){ fetchErr = e; }
-    if (fetchErr){
-      if (attempt >= 2) return { error: fetchErr, data: null };
-      continue;
+    /* v61.46: 一条主键范围查询同时取回 main + mainh_/mainp_ 分片（1 个往返，不再先查 main 再查分片）
+       v61.50: 上界由 'main~' 改为 'mainz' —— 云端排序规则下 '~' 排在字母前，原范围只取回 main 行会漏掉全部分片 */
+    var res = await _sbClient.from(TABLE).select('id,data,updated_at')
+      .gte('id','main').lt('id','mainz').order('id',{ascending:true});
+    if (res && res.error) return res;
+    var rows = (res && res.data) || [], mainRow = null, hmap = {}, pmap = {}, r, id;
+    for (r=0; r<rows.length; r++){
+      var row = rows[r]; if (!row || !row.id) continue;
+      id = String(row.id);
+      if (id === 'main') mainRow = row;
+      else if (/^mainh_[0-9]{4}$/.test(id)) hmap[id] = row.data;
+      else if (/^mainp_[0-9]{4}$/.test(id)) pmap[id] = row.data;
     }
-    var hist=[], pred=[], bad=false, a;
-    for (i=0;i<hc && !bad;i++){
-      var c = got['mainh_'+_sPad4(i)];
-      if (!c || Number(c.i)!==i || Object.prototype.toString.call(c.items)!=='[object Array]'){ bad=true; break; }
-      if (Object.prototype.toString.call(sh.hh)==='[object Array]' && sh.hh[i] && _sHashStr(_sCanon(c.items))!==sh.hh[i]){ bad=true; break; }
-      for (a=0;a<c.items.length;a++) hist.push(c.items[a]);
+    if (!mainRow) return { data: null, error: null };
+    var d = mainRow.data;
+    if (!d || !d._shard || Number(d._shard.ver) !== 1) return { data: { data: d, updated_at: mainRow.updated_at }, error: null };   // 未分片旧格式
+    var sh = d._shard, hc = parseInt(sh.hc,10)||0, pc = parseInt(sh.pc,10)||0, i, a, bad = false;
+    var hist = [], pred = [];
+    for (i=0; i<hc && !bad; i++){
+      var cid = 'mainh_'+_sPad4(i), c = hmap[cid];
+      if (!c || Number(c.i)!==i || Object.prototype.toString.call(c.items)!=='[object Array]'){ bad = true; break; }
+      if (Object.prototype.toString.call(sh.hh)==='[object Array]' && sh.hh[i] && ((Number(sh.hv)===2) ? _sHashVal(c.items) : _sHashStr(_sCanon(c.items)))!==sh.hh[i]){ bad = true; break; }
+      for (a=0; a<c.items.length; a++) hist.push(c.items[a]);
     }
-    for (i=0;i<pc && !bad;i++){
-      var c2 = got['mainp_'+_sPad4(i)];
-      if (!c2 || Number(c2.i)!==i || Object.prototype.toString.call(c2.items)!=='[object Array]'){ bad=true; break; }
-      if (Object.prototype.toString.call(sh.ph)==='[object Array]' && sh.ph[i] && _sHashStr(_sCanon(c2.items))!==sh.ph[i]){ bad=true; break; }
-      for (a=0;a<c2.items.length;a++) pred.push(c2.items[a]);
+    for (i=0; i<pc && !bad; i++){
+      var cid2 = 'mainp_'+_sPad4(i), c2 = pmap[cid2];
+      if (!c2 || Number(c2.i)!==i || Object.prototype.toString.call(c2.items)!=='[object Array]'){ bad = true; break; }
+      if (Object.prototype.toString.call(sh.ph)==='[object Array]' && sh.ph[i] && ((Number(sh.hv)===2) ? _sHashVal(c2.items) : _sHashStr(_sCanon(c2.items)))!==sh.ph[i]){ bad = true; break; }
+      for (a=0; a<c2.items.length; a++) pred.push(c2.items[a]);
     }
     if (bad){
       if (attempt >= 2) return { error: new Error('主快照分片校验不一致（可能正被其它端更新），请稍后重试'), data: null };
@@ -1353,7 +1364,7 @@ async function _sFetchMainHydrated(){
     }
     d.history = hist;
     d.predHistory = pred;
-    return mres;
+    return { data: { data: d, updated_at: mainRow.updated_at }, error: null };
   }
   return { error: new Error('主快照分片校验不一致（可能正被其它端更新），请稍后重试'), data: null };
 }

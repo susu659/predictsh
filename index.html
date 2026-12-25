@@ -19233,6 +19233,45 @@ function _mmHashStr(s) {
     }
     return s.length.toString(36) + '.' + h1.toString(36) + '.' + h2.toString(36);
 }
+/* v61.46 流式哈希 v2：直接遍历对象/数组把确定性字符流喂进双 FNV，不生成中间大字符串，
+   比 _mmHashStr(_mmCanon(x)) 快数倍。格式与键序无关（对象键排序、字符串带长度前缀、
+   数字分号结尾、数组/对象有括号界定）；清单带 hv:2 时读写两端都用它，旧清单缺 hv 仍走旧算法。 */
+function _mmFeedStr(st, s) {
+    for (var i = 0; i < s.length; i++) {
+        var c = s.charCodeAt(i);
+        st[0] ^= c; st[0] = Math.imul(st[0], 0x01000193) >>> 0;
+        st[1] = (Math.imul(st[1], 33) + c) >>> 0;
+        st[2]++;
+    }
+}
+function _mmHashFeed(v, st) {
+    if (v === null || v === undefined) { _mmFeedStr(st, 'Z'); return; }
+    var t = typeof v;
+    if (t === 'boolean') { _mmFeedStr(st, v ? 'T' : 'F'); return; }
+    if (t === 'number') { _mmFeedStr(st, 'N' + (isFinite(v) ? String(v) : 'null') + ';'); return; }
+    if (t === 'string') { _mmFeedStr(st, 'S' + v.length + ':' + v); return; }
+    if (t !== 'object') { _mmFeedStr(st, 'Z'); return; }
+    if (Object.prototype.toString.call(v) === '[object Array]') {
+        _mmFeedStr(st, '[');
+        for (var i = 0; i < v.length; i++) _mmHashFeed(v[i], st);
+        _mmFeedStr(st, ']');
+        return;
+    }
+    var ks = Object.keys(v).sort();
+    _mmFeedStr(st, '{');
+    for (var j = 0; j < ks.length; j++) {
+        if (v[ks[j]] === undefined) continue;
+        var k = ks[j];
+        _mmFeedStr(st, String(k.length) + ':' + k + '=');
+        _mmHashFeed(v[ks[j]], st);
+    }
+    _mmFeedStr(st, '}');
+}
+function _mmHashVal(v) {
+    var st = [0x811c9dc5, 5381, 0];
+    _mmHashFeed(v, st);
+    return st[2].toString(36) + '.' + st[0].toString(36) + '.' + st[1].toString(36);
+}
 function mainBuildShardPlan(saveData, baseShard) {
     saveData = saveData || {};
     var meta = {}, k;
@@ -19241,81 +19280,122 @@ function mainBuildShardPlan(saveData, baseShard) {
     var pred = (Object.prototype.toString.call(saveData.predHistory) === '[object Array]') ? saveData.predHistory : [];
     var hc = Math.ceil(hist.length / MAIN_H_CHUNK), pc = Math.ceil(pred.length / MAIN_P_CHUNK);
     var hh = [], ph = [], hs = [], ps = [], i;
-    var baseOk = !!(baseShard && baseShard.ver === MAIN_SHARD_VER && baseShard.hs === MAIN_H_CHUNK && baseShard.ps === MAIN_P_CHUNK);
+    var baseOk = !!(baseShard && Number(baseShard.ver) === MAIN_SHARD_VER && Number(baseShard.hs) === MAIN_H_CHUNK && Number(baseShard.ps) === MAIN_P_CHUNK
+        && Object.prototype.toString.call(baseShard.hh) === '[object Array]' && Object.prototype.toString.call(baseShard.ph) === '[object Array]');
+    /* v61.50: 兼容 v61.45 旧清单（缺 hv，hh/ph 为键排序规范化串哈希）。旧清单也能逐片比对：
+       内容没变的片不再重传，只写回一份带 hv:2 新哈希的清单；比对不上最多是多传一片，不会漏传。 */
+    var baseLegacy = baseOk && Number(baseShard.hv) !== 2;
     for (i = 0; i < hc; i++) {
         var hitems = hist.slice(i * MAIN_H_CHUNK, (i + 1) * MAIN_H_CHUNK);
-        var h = _mmHashStr(_mmCanon(hitems));
+        var h = _mmHashVal(hitems);
         hh.push(h);
-        if (!baseOk || !baseShard.hh || baseShard.hh[i] !== h) hs.push({ i: i, items: hitems });
+        if (!baseOk) { hs.push({ i: i, items: hitems }); continue; }
+        var bhh = baseShard.hh[i];
+        if (bhh === h) continue;
+        if (baseLegacy && bhh && bhh === _mmHashStr(_mmCanon(hitems))) continue;
+        hs.push({ i: i, items: hitems });
     }
     for (i = 0; i < pc; i++) {
         var pitems = pred.slice(i * MAIN_P_CHUNK, (i + 1) * MAIN_P_CHUNK);
-        var h2 = _mmHashStr(_mmCanon(pitems));
+        var h2 = _mmHashVal(pitems);
         ph.push(h2);
-        if (!baseOk || !baseShard.ph || baseShard.ph[i] !== h2) ps.push({ i: i, items: pitems });
+        if (!baseOk) { ps.push({ i: i, items: pitems }); continue; }
+        var bph = baseShard.ph[i];
+        if (bph === h2) continue;
+        if (baseLegacy && bph && bph === _mmHashStr(_mmCanon(pitems))) continue;
+        ps.push({ i: i, items: pitems });
     }
-    meta._shard = { ver: MAIN_SHARD_VER, hs: MAIN_H_CHUNK, hc: hc, hh: hh, ps: MAIN_P_CHUNK, pc: pc, ph: ph };
+    meta._shard = { ver: MAIN_SHARD_VER, hv: 2, hs: MAIN_H_CHUNK, hc: hc, hh: hh, hl: hist.length, ps: MAIN_P_CHUNK, pc: pc, ph: ph, pl: pred.length };
     return { meta: meta, hs: hs, ps: ps, hh: hh, ph: ph };
 }
-/* 把已读到的 main 行(row = select 出来的整行 {data: payload}) 按分片清单拼回完整 history / predHistory（原地修改 row.data）。
-   返回 {ok:true} 或 {ok:false, reason}（缺片/序号不对/哈希不符 → 调用方重读重试）。 */
-async function mainHydrateShards(row) {
-    if (!row || !row.data) return { ok: true };
-    var d = row.data, sh = d._shard;
-    if (!sh || Number(sh.ver) !== 1) return { ok: true };
-    var hc = parseInt(sh.hc, 10) || 0, pc = parseInt(sh.pc, 10) || 0, i;
-    var ids = [];
-    for (i = 0; i < hc; i++) ids.push('mainh_' + _mmPad4(i));
-    for (i = 0; i < pc; i++) ids.push('mainp_' + _mmPad4(i));
-    var got = {};
-    for (var off = 0; off < ids.length; off += 100) {
-        var rr = await supabaseClient.from(CLOUD_TABLE).select('id,data').in('id', ids.slice(off, off + 100));
-        if (rr && rr.error) throw rr.error;
-        var rws = (rr && rr.data) || [];
-        for (var q = 0; q < rws.length; q++) if (rws[q] && rws[q].id) got[rws[q].id] = rws[q].data;
+/* v61.50: 本次分片写入实际发送字节（RPC 参数 JSON 的 UTF-8 长度：元数据 + 变化分片）。 */
+function mainShardPlanStats(plan, expectedUa) {
+    var sh = plan && plan.meta && plan.meta._shard;
+    var stats = { uploadBytes: 0, sent: ((plan && plan.hs) ? plan.hs.length : 0) + ((plan && plan.ps) ? plan.ps.length : 0), total: (sh ? ((sh.hc || 0) + (sh.pc || 0)) : 0) };
+    try {
+        var payStr = JSON.stringify({ p_expected: expectedUa, p_meta: plan.meta, p_hs: plan.hs, p_ps: plan.ps });
+        stats.uploadBytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(payStr).length : payStr.length;
+    } catch (eSz) { stats.uploadBytes = 0; }
+    return stats;
+}
+/* 由一次性读回的行集合 [main + mainh_/mainp_ 分片] 拼出完整 main payload：
+   返回 {empty:true} 无 main；{ok:true, data, updated_at}；{ok:false, reason}（缺片/序号错/哈希不符）。 */
+function mainAssembleRows(rows) {
+    var mainRow = null, hmap = {}, pmap = {};
+    rows = rows || [];
+    for (var r = 0; r < rows.length; r++) {
+        var row = rows[r]; if (!row || !row.id) continue;
+        var id = String(row.id);
+        if (id === CLOUD_ROW_ID) mainRow = row;
+        else if (/^mainh_[0-9]{4}$/.test(id)) hmap[id] = row.data;
+        else if (/^mainp_[0-9]{4}$/.test(id)) pmap[id] = row.data;
     }
-    var hist = [], pred = [], a;
+    if (!mainRow) return { empty: true };
+    var d = mainRow.data;
+    if (!d || !d._shard || Number(d._shard.ver) !== 1) return { ok: true, data: d, updated_at: mainRow.updated_at };
+    var sh = d._shard;
+    var hc = parseInt(sh.hc, 10) || 0, pc = parseInt(sh.pc, 10) || 0, i, a;
+    var hist = [], pred = [];
     for (i = 0; i < hc; i++) {
-        var c = got['mainh_' + _mmPad4(i)];
-        if (!c || Number(c.i) !== i || Object.prototype.toString.call(c.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 mainh_' + i };
-        if (Object.prototype.toString.call(sh.hh) === '[object Array]' && sh.hh[i] && _mmHashStr(_mmCanon(c.items)) !== sh.hh[i]) return { ok: false, reason: '校验不符 mainh_' + i };
+        var cid = 'mainh_' + _mmPad4(i), c = hmap[cid];
+        if (!c || Number(c.i) !== i || Object.prototype.toString.call(c.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 ' + cid };
+        if (Object.prototype.toString.call(sh.hh) === '[object Array]' && sh.hh[i] && ((Number(sh.hv) === 2) ? _mmHashVal(c.items) : _mmHashStr(_mmCanon(c.items))) !== sh.hh[i]) return { ok: false, reason: '校验不符 ' + cid };
         for (a = 0; a < c.items.length; a++) hist.push(c.items[a]);
     }
     for (i = 0; i < pc; i++) {
-        var c2 = got['mainp_' + _mmPad4(i)];
-        if (!c2 || Number(c2.i) !== i || Object.prototype.toString.call(c2.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 mainp_' + i };
-        if (Object.prototype.toString.call(sh.ph) === '[object Array]' && sh.ph[i] && _mmHashStr(_mmCanon(c2.items)) !== sh.ph[i]) return { ok: false, reason: '校验不符 mainp_' + i };
+        var cid2 = 'mainp_' + _mmPad4(i), c2 = pmap[cid2];
+        if (!c2 || Number(c2.i) !== i || Object.prototype.toString.call(c2.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 ' + cid2 };
+        if (Object.prototype.toString.call(sh.ph) === '[object Array]' && sh.ph[i] && ((Number(sh.hv) === 2) ? _mmHashVal(c2.items) : _mmHashStr(_mmCanon(c2.items))) !== sh.ph[i]) return { ok: false, reason: '校验不符 ' + cid2 };
         for (a = 0; a < c2.items.length; a++) pred.push(c2.items[a]);
     }
     d.history = hist;
     d.predHistory = pred;
-    return { ok: true };
+    return { ok: true, data: d, updated_at: mainRow.updated_at };
 }
-/* 读 main 并自动拼回分片；返回与 supabase select ... maybeSingle() 相同形状的 {data:{data,updated_at}, error} */
+/* 读 main 并自动拼回分片：一条主键范围查询同时取回 main + 所有 mainh_/mainp_ 分片（1 个往返）；
+   逐片哈希校验；并发写入造成清单与分片跨版本则重试，最多 3 次。
+   v61.50 修正上界：原上界 'main~' 在云端库排序规则（en_US.UTF-8）下 '~' 排在字母前，
+   plain 范围只取回 main 行、漏掉 mainh_/mainp_ → 必然报「缺片/校验不一致」。
+   改用字母上界 'mainz'（h < z、p < z，任何排序规则下都包含 3 类 id 且不含其它前缀）。 */
 async function fetchMainHydratedRow() {
     for (var attempt = 0; attempt < 3; attempt++) {
-        var res = await supabaseClient.from(CLOUD_TABLE).select('data,updated_at').eq('id', CLOUD_ROW_ID).maybeSingle();
+        var res = await supabaseClient.from(CLOUD_TABLE).select('id,data,updated_at')
+            .gte('id', CLOUD_ROW_ID).lt('id', CLOUD_ROW_ID + 'z').order('id', { ascending: true });
         if (res && res.error) return res;
-        if (!res || !res.data || !res.data.data) return res;
-        if (!res.data.data._shard) return res;
-        try {
-            var hy = await mainHydrateShards(res.data);
-            if (hy.ok) return res;
-            try { console.warn('[main分片] 清单与分片不一致（' + hy.reason + '），重读第 ' + (attempt + 1) + ' 次'); } catch (e) {}
-        } catch (e2) {
-            if (attempt >= 2) return { error: { message: '读取 main 分片失败: ' + (e2 && e2.message || e2), code: 'SHARD_READ' }, data: null };
-        }
+        var asm = mainAssembleRows((res && res.data) || []);
+        if (asm.empty) return { data: null, error: null };
+        if (asm.ok) return { data: { data: asm.data, updated_at: asm.updated_at }, error: null };
+        try { console.warn('[main分片] 清单与分片不一致（' + asm.reason + '），重读第 ' + (attempt + 1) + ' 次'); } catch (e) {}
     }
     return { error: { message: '主快照分片校验不一致（可能正被其它端更新），请稍后重试', code: 'SHARD_MISMATCH' }, data: null };
 }
+/* v61.50: 只读 main 行的轻量读取（权威全量上传预检用）。
+   已分片且清单带 hl/pl 计数（v61.50 起写入）→ 只取 main 行本身（几十 KB，不拉 48 片历史），
+   预检的局数/纪元/管理员标记/CAS 期望时间戳都在这行里；
+   未分片旧 main 或旧清单（无 hl）→ 回落 fetchMainHydratedRow() 完整读取，语义不变。
+   注意：此返回值里没有 history 数组时，调用方不得把它用于合并或备份内容，只能读计数。 */
+async function fetchMainMetaRow() {
+    try {
+        var res = await supabaseClient.from(CLOUD_TABLE).select('data,updated_at').eq('id', CLOUD_ROW_ID).maybeSingle();
+        if (res && res.error) return res;
+        if (!res || !res.data) return { data: null, error: null };
+        var d = res.data.data, sh = d && d._shard;
+        if (sh && Number(sh.ver) === 1 && sh.hl !== undefined && sh.hl !== null && sh.pl !== undefined && sh.pl !== null) {
+            return { data: { data: d, updated_at: res.data.updated_at }, error: null };
+        }
+    } catch (e) {}
+    return await fetchMainHydratedRow();
+}
 /* 写 main：优先 RPC save_main_v2（分片 + CAS）；函数未建则回落 _writeMainRow（未分片完整快照） */
-async function _writeMainShardAware(saveData, expectedUa, baseShard) {
+async function _writeMainShardAware(saveData, expectedUa, baseShard, prePlan) {
     if (typeof supabaseClient.rpc === 'function') {
         try {
-            var plan = mainBuildShardPlan(saveData, baseShard);
+            var plan = prePlan || mainBuildShardPlan(saveData, baseShard);
+            /* v61.46: 统计本次实际发送字节（meta + 变化分片）与变化片数，供状态栏/流量显示；v61.50: 上次预算过则复用 */
+            var _stats = plan.stats || mainShardPlanStats(plan, expectedUa);
             var rpc = await supabaseClient.rpc('save_main_v2', { p_expected: expectedUa, p_meta: plan.meta, p_hs: plan.hs, p_ps: plan.ps });
             if (rpc && !rpc.error) {
-                return { res: { error: null, data: [{ updated_at: rpc.data }] }, mode: 'rpc_v2' };
+                return { res: { error: null, data: [{ updated_at: rpc.data }] }, mode: 'rpc_v2', stats: _stats };
             }
             var _em = String((rpc && rpc.error && rpc.error.message) || '');
             var _ec = String((rpc && rpc.error && rpc.error.code) || '');
@@ -19407,11 +19487,16 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         if (manual && !skipPrecheck) {
             try {
                 updateCloudStatus('syncing', '🔍 正在检查云端数据...');
-                var _preChk = await fetchMainHydratedRow(); // v61.45: 分片自动拼回
+                /* v61.50: 权威全量上传的预检只需要 main 行元数据（updated_at / _shard 清单 / 纪元 / 局数），
+                   不再每次都把 48 片历史全拉回来（旧做法点一次「全量上传」先下载约 4.6MB 再开传 = 检查很久）。
+                   非权威手动上传仍要完整读（随后要合并远端历史）；旧清单无计数会自动回落完整读取。 */
+                var _preChk = authoritative ? await fetchMainMetaRow() : await fetchMainHydratedRow();
                 _preUa = (_preChk && _preChk.data && _preChk.data.updated_at) ? _preChk.data.updated_at : null;
                 _baseShard = (_preChk && _preChk.data && _preChk.data.data && _preChk.data.data._shard) ? _preChk.data.data._shard : null; // v61.45: 与 _preUa 同一次读取的分片清单基线
                 var _cloudData = (_preChk.data && _preChk.data.data) ? _preChk.data.data : null;
-                var _cloudLen = (_cloudData && _cloudData.history) ? _cloudData.history.length : 0;
+                var _cloudIsFull = !!(_cloudData && Object.prototype.toString.call(_cloudData.history) === '[object Array]');
+                var _cloudLen = _cloudIsFull ? _cloudData.history.length
+                    : ((_cloudData && _cloudData._shard && _cloudData._shard.hl !== undefined && _cloudData._shard.hl !== null) ? (parseInt(_cloudData._shard.hl, 10) || 0) : 0);
                 var _localLen = P.history ? P.history.length : 0;
 
                 // 检查1：数据量异常减少警告 + 备份
@@ -19422,14 +19507,23 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                         _cloudSaving = false;
                         return false;
                     }
-                    // 确认覆盖前，自动备份云端旧版本
+                    // 确认覆盖前，自动备份云端旧版本（轻量预检没带 history 时，此刻才完整读一次用于备份）
                     var _backupId = 'backup_autosave_' + new Date().toISOString().slice(0,19).replace(/[-:T]/g,'');
                     updateCloudStatus('syncing', '🛡️ 正在备份云端旧数据（' + _cloudLen + '条）...');
-                    await supabaseClient.from(CLOUD_TABLE).upsert(
-                        { id: _backupId, data: _cloudData, updated_at: new Date().toISOString() },
-                        { onConflict: 'id' }
-                    );
-                    techLog('自动备份云端旧版本:', _backupId, '(' + _cloudLen + '条)');
+                    var _bkSrc = _cloudIsFull ? _cloudData : null;
+                    if (!_bkSrc) {
+                        var _bkFull = await fetchMainHydratedRow();
+                        _bkSrc = (_bkFull && _bkFull.data && _bkFull.data.data) ? _bkFull.data.data : null;
+                    }
+                    if (_bkSrc) {
+                        await supabaseClient.from(CLOUD_TABLE).upsert(
+                            { id: _backupId, data: _bkSrc, updated_at: new Date().toISOString() },
+                            { onConflict: 'id' }
+                        );
+                        techLog('自动备份云端旧版本:', _backupId, '(' + _cloudLen + '条)');
+                    } else {
+                        techLog('[自动备份] 云端旧版本完整读取失败，跳过备份:', _backupId);
+                    }
                 }
 
                 // 检查2：epoch/管理员更新——复用同一次查询结果，不再二次请求
@@ -19466,6 +19560,11 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
             if (!_remoteForMerge) {
                 var _mergeChk = await fetchMainHydratedRow(); // v61.45: 分片自动拼回
                 _remoteForMerge = (_mergeChk && _mergeChk.data && _mergeChk.data.data) ? _mergeChk.data.data : null;
+                /* v61.50: 复用这次读到的 updated_at + 分片清单，作为 CAS 期望值与增量比对基线（省一次预检往返） */
+                if (!_preUa && _mergeChk && _mergeChk.data) {
+                    _preUa = _mergeChk.data.updated_at || null;
+                    _baseShard = (_mergeChk.data.data && _mergeChk.data.data._shard) ? _mergeChk.data.data._shard : null;
+                }
             }
             if (_remoteForMerge) {
                 var _mergedN = _mergeRemoteHistoryIntoLocal(_remoteForMerge);
@@ -19643,15 +19742,10 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         try { _dataSize = new Blob([JSON.stringify(saveData)]).size; } catch(e) {}
         var _sizeKB = _dataSize > 0 ? Math.round(_dataSize/1024) : 0;
         var _savedKB = _savedChars > 0 ? Math.round(_savedChars/1024) : 0;
-        updateCloudStatus('syncing', '☁️ 正在上传云端' + (_sizeKB > 0 ? '（约' + _sizeKB + 'KB' + (_savedKB > 0 ? '，已精简' + _savedKB + 'KB' : '') + '）' : '') + '...');
-
-        // v50.8: 不传 updated_at，由服务端写入——主快照 updated_at 权威一致，
-        // 各端 15 分钟「主快照变更检测」不再被客户端时钟偏差误导误刷新
-        // v49.7 P0-1: main 行同样要带 updated_at。旧版只 upsert {id,data}，冲突更新时
-        // updated_at 不变 → 其他端 autoAcceptAdminBaseline 永远检测不到「管理员全量上传」。
-        // 有触发器时会被 clock_timestamp() 覆盖为服务端权威时间。
         /* 【C】v61.42：写前取主快照当前 updated_at 作 CAS 期望值（手动预检已读则复用）。
-           RPC save_main 存在 → 乐观并发写入（冲突不覆盖）；未建函数/异常 → 自动回落原生 upsert。 */
+           RPC save_main 存在 → 乐观并发写入（冲突不覆盖）；未建函数/异常 → 自动回落原生 upsert。
+           v61.50: 这段移到状态栏之前，并先算分片计划——「正在上传云端」直接显示
+           本次实际要发的字节与变化分片数（整份快照 4662KB 不是每次都要传）。 */
         if (!_preUa) {
             try {
                 var _uaChk = await supabaseClient.from(CLOUD_TABLE).select('updated_at, data->_shard').eq('id', CLOUD_ROW_ID).maybeSingle();
@@ -19659,7 +19753,28 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                 _baseShard = (_uaChk && _uaChk.data && _uaChk.data._shard) ? _uaChk.data._shard : null;
             } catch(eUa) {}
         }
-        var _wres = await _writeMainShardAware(saveData, _preUa, _baseShard);   // v61.45: 分片增量写入（失败回落完整写入）
+        var _planPre = null, _preStats = null;
+        try {
+            _planPre = mainBuildShardPlan(saveData, _baseShard);
+            _preStats = mainShardPlanStats(_planPre, _preUa);
+            _planPre.stats = _preStats;
+        } catch(ePre) { _planPre = null; _preStats = null; }
+        window.__lastUploadStats = null;
+        if (_preStats) {
+            var _pKB = Math.max(1, Math.round((_preStats.uploadBytes || 0) / 1024));
+            updateCloudStatus('syncing', _preStats.sent === 0
+                ? '☁️ 正在上传云端（数据无变化，仅更新元数据约 ' + _pKB + 'KB）...'
+                : '☁️ 正在上传云端（本次实传约 ' + _pKB + 'KB：元数据 + 变化分片 ' + _preStats.sent + '/' + _preStats.total + '）...');
+        } else {
+            updateCloudStatus('syncing', '☁️ 正在上传云端' + (_sizeKB > 0 ? '（快照约' + _sizeKB + 'KB' + (_savedKB > 0 ? '，已精简' + _savedKB + 'KB' : '') + '）' : '') + '...');
+        }
+
+        // v50.8: 不传 updated_at，由服务端写入——主快照 updated_at 权威一致，
+        // 各端 15 分钟「主快照变更检测」不再被客户端时钟偏差误导误刷新
+        // v49.7 P0-1: main 行同样要带 updated_at。旧版只 upsert {id,data}，冲突更新时
+        // updated_at 不变 → 其他端 autoAcceptAdminBaseline 永远检测不到「管理员全量上传」。
+        // 有触发器时会被 clock_timestamp() 覆盖为服务端权威时间。
+        var _wres = await _writeMainShardAware(saveData, _preUa, _baseShard, _planPre);   // v61.45: 分片增量写入（失败回落完整写入）
         var res = _wres.res;
         if (res && !res.error) window.__mainConflictCnt = 0;
         if (res.error) {
@@ -19704,7 +19819,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         }
         cloudLastSync = new Date();
         _clearImportHold(); // v48.5 + v50.23: 用户主动「上传云端」成功 → 清除持久化暂停标记
-        trackTraffic('out', _dataSize); // v46.0: 流量统计
+        trackTraffic('out', (_wres && _wres.stats && _wres.stats.uploadBytes > 0) ? _wres.stats.uploadBytes : _dataSize); // v46.0/v61.46: 分片写入按实际发送字节统计
         // v49.0 S1: 服务端时间戳回填全部 _ua，统一 LWW 时间源（根治时钟偏差）
         try {
             var _srvUa = (res.data && res.data[0] && res.data[0].updated_at)
@@ -19734,7 +19849,13 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
         _lastIncrSyncCount = P.history.length;
         _saveSyncCounts();
         try { _rememberCloudMain(P.history); } catch(e) {}   /* 【102】全量上传成功后 main == 本地 */
-        updateCloudStatus('online', '最后同步: ' + cloudLastSync.toLocaleTimeString() + ' · 已上传云端（全量' + (_sizeKB > 0 ? ' ' + _sizeKB + 'KB' : '') + '）');
+        var _upDesc = '快照' + (_sizeKB > 0 ? ' ' + _sizeKB + 'KB' : '');
+        if (_wres && _wres.mode === 'rpc_v2' && _wres.stats) {
+            var _stU = _wres.stats, _kbU = Math.max(1, Math.round((_stU.uploadBytes || 0) / 1024));
+            _upDesc = '本次实传 ' + _kbU + 'KB（变化分片 ' + _stU.sent + '/' + _stU.total + (_stU.sent === 0 ? '，数据无变化仅更新元数据' : '') + '）';
+            try { window.__lastUploadStats = { kb: _kbU, sent: _stU.sent, total: _stU.total }; } catch(e) {}
+        }
+        updateCloudStatus('online', '最后同步: ' + cloudLastSync.toLocaleTimeString() + ' · 已上传云端（' + _upDesc + '）');
         // v37.6：自动上传（录入后停手5秒触发）成功后弹窗提示；
         // 手动点「上传云端」按钮自身已有弹窗，不重复弹。
         if (!manual) {
@@ -19796,7 +19917,7 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
                             if (_zero && _zero.ok) {
                                 var _extra = (_zero.stale > 0 ? '（含陈旧残留 ' + _zero.stale + ' 条）' : '') +
                                              (_zero.tombed > 0 ? '（DELETE 未开放，已用删除标记固化 ' + _zero.tombed + ' 条）' : '');
-                                updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · ' +
+                                updateCloudStatus('online', '✅ 全量上传完成 · 全量 ' + _uploadLen + ' 局 · ' + _upDesc + ' · ' +
                                     (_zero.kept > 0 ? '增量保留 ' + _zero.kept + ' 条（本次上传窗口内其他端新录，下一轮同步会合并）' : '增量 0 条') +
                                     '（已清理 ' + _zero.deleted + ' 条旧增量行' + _extra + '）');
                             }
@@ -19956,7 +20077,9 @@ function bindCloudEvents() {
             var ok = await cloudSave(true, false, true);
             if (ok) {
                 var _dedupeNote = window.__lastUploadDedupe ? ('\n⚠️ 上传前自动剔除 ' + window.__lastUploadDedupe + ' 条重复记录（本地局数已同步刷新）') : '';
-                showRecordResult(true, '上传成功', '已将本地数据上传到云端\n共 ' + P.history.length + ' 条记录' + _dedupeNote + '\n其他设备点「拉取最新」即可同步');
+                var _stD = window.__lastUploadStats;
+                var _stNote = (_stD && _stD.sent !== undefined) ? ('\n本次实传 ' + _stD.kb + 'KB（变化分片 ' + _stD.sent + '/' + _stD.total + (_stD.sent === 0 ? '，数据无变化仅更新元数据' : '') + '）') : '';
+                showRecordResult(true, '上传成功', '已将本地数据上传到云端\n共 ' + P.history.length + ' 条记录' + _dedupeNote + _stNote + '\n其他设备点「拉取最新」即可同步');
             } else {
                 var _updInfo = (document.getElementById('cloudInfoText')) ? document.getElementById('cloudInfoText').textContent : '';
                 showRecordResult(false, '上传失败', '上传到云端失败。\n\n排查建议：\n1. 手机网络慢——切换WiFi后重试\n2. 关闭VPN/代理/广告拦截后重试\n3. 开关飞行模式重新联网\n4. 本地数据已保存，不会丢失\n\n当前状态：' + _updInfo);
