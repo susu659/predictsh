@@ -21,7 +21,7 @@ window.__VENDOR_SRI__ = {
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.65</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.67</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -214,7 +214,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.65</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.67</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -266,7 +266,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.65 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.67 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -420,8 +420,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.65';
-var SUSU_BUILD = 'p112';
+var SUSU_APP_VERSION = 'v61.67';
+var SUSU_BUILD = 'p114';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1907,6 +1907,18 @@ function _impConsumeExtra(addRecs, hist, align, base){
              (_cmStrict ? '|' + String(r.profitWinner || r.profit || '') + '|' +
                           String(r.investWinner || r.invest || '') : '');
     };
+    /* 【194】空白 = 未提供，不识别、不参与比对：某一格空白时该字段跳过（用户「空白的不用识别，跳过」），
+       其余字段仍逐位一致才算同一局。两边都有值的行与旧口径逐位等价，不改【78】清理重复局口径。 */
+    var _cmPI = function(r){ return [String((r && (r.profitWinner || r.profit)) || ''),
+                                     String((r && (r.investWinner || r.invest)) || '')]; };
+    var _cmSame = function(f, b){
+      if (!f || !b) return false;
+      if (String(f.a) !== String(b.a) || String(f.b) !== String(b.b) || String(f.c) !== String(b.c)) return false;
+      if (!_cmStrict) return true;
+      var fp = _cmPI(f), bp = _cmPI(b);
+      return (!fp[0] || !bp[0] || fp[0] === bp[0]) && (!fp[1] || !bp[1] || fp[1] === bp[1]);
+    };
+    var _cmABCKey = function(r){ return String(r.a) + '|' + String(r.b) + '|' + String(r.c); };
     /* 【152】顺序判据：基准外局在文件锚点后应是【逐行顺序出现】的（局部导出 = 旧基线 + 本页新录局）。
        旧版拿基准外局的键做多重集 + 80% 同源率去「猜」哪些行系统已有：ABC 只有 24 态
        （缺收益/投资列时更只剩这一档），真新增局的键只要碰巧落在池里就被当成已存在跳过，
@@ -1950,13 +1962,14 @@ function _impConsumeExtra(addRecs, hist, align, base){
        两轨都不命中一律按真新增保留，【152】的顺序判据语义一字未放宽。 */
     var _orderHit = function(i){
             if (i >= extra.length) return false;
-            var k = _cmKey(res.add[i]||{});
-            if (k === _cmKey(extra[i]||{})) return true;
-            return i < extraOrdered.length && k === _cmKey(extraOrdered[i]||{});
+            if (_cmSame(res.add[i], extra[i])) return true;
+            return i < extraOrdered.length && _cmSame(res.add[i], extraOrdered[i]);
         };
+    /* 【194】池只作「extra 侧确有该 ABC 行」的存在性防呆；逐对一致性由 _cmSame 裁决，
+       故键退到 ABC 三项，空白等级不再被当成一个值查池。 */
     var _mkPool = function(){
       var p = Object.create(null);
-      extra.forEach(function(r){ if (r) { var k = _cmKey(r); p[k] = (p[k] || 0) + 1; } });
+      extra.forEach(function(r){ if (r) { var k = _cmABCKey(r); p[k] = (p[k] || 0) + 1; } });
       return p;
     };
     /* 【84】① 整段前缀：锚点后行数 > 基准外局数时，前 extraLen 行是
@@ -1966,7 +1979,7 @@ function _impConsumeExtra(addRecs, hist, align, base){
       var _pn = extra.length, _ph = 0, _pool2 = _mkPool();
       var _lead = 0, _leadBroken = false;
       for (var _pi = 0; _pi < _pn; _pi++) {
-        var _pk = _cmKey(res.add[_pi] || {});
+        var _pk = _cmABCKey(res.add[_pi] || {});
         if (_orderHit(_pi) && _pool2[_pk] > 0) {
           _pool2[_pk]--; _ph++;
           if (!_leadBroken) _lead++;
@@ -1987,7 +2000,7 @@ function _impConsumeExtra(addRecs, hist, align, base){
     /* 【83】② 逐行连续前缀，命中 ≥2 行才跳，防单行撞车误删真新局。 */
     var _cmPool = _mkPool(), _cmHit = 0;
     for (var _cmi = 0; _cmi < res.add.length && _cmi < extra.length; _cmi++) {
-      var _ck = _cmKey(res.add[_cmi] || {});
+      var _ck = _cmABCKey(res.add[_cmi] || {});
       if (_orderHit(_cmi) && _cmPool[_ck] > 0) { _cmPool[_ck]--; _cmHit++; continue; }
       break;
     }
@@ -3559,15 +3572,256 @@ function colLetter(idx){
   while (idx > 0){ var m = (idx-1)%26; s = String.fromCharCode(65+m) + s; idx = Math.floor((idx-1)/26); }
   return s;
 }
+/* ===== v61.43: 真正带样式的 Excel(.xlsx) 写出器 =====
+   SheetJS 社区版写 xlsx 时会丢弃单元格上的 .s 样式对象（实测导出文件的 styles.xml 只有
+   默认样式、单元格也没有 s= 属性），所以颜色一直没有落进文件。这里直接按 OOXML 生成最小
+   工作簿：读取 ws 中每个单元格已算好的 .s（font / fill / alignment），去重后写入
+   xl/styles.xml，工作表单元格带 s="N" 引用；zip 用 store 方式手写，无第三方依赖。 */
+function _mmXEsc(v) {
+    return String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+function _mmXUtf8(str) {
+    str = String(str);
+    if (typeof TextEncoder !== 'undefined') return new TextEncoder().encode(str);
+    var bin = unescape(encodeURIComponent(str)), u = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+}
+var _mmXCrcTbl = null;
+function _mmXCrc32(u8) {
+    if (!_mmXCrcTbl) {
+        _mmXCrcTbl = [];
+        for (var n = 0; n < 256; n++) {
+            var c = n;
+            for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+            _mmXCrcTbl[n] = c >>> 0;
+        }
+    }
+    var crc = 0xFFFFFFFF;
+    for (var i = 0; i < u8.length; i++) crc = _mmXCrcTbl[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function _mmXZip(files) {
+    var parts = [], central = [], offset = 0, i;
+    for (i = 0; i < files.length; i++) {
+        var nameU8 = _mmXUtf8(files[i].name);
+        var data = files[i].data, crc = _mmXCrc32(data), len = data.length;
+        var lh = new Uint8Array(30 + nameU8.length), dv = new DataView(lh.buffer);
+        dv.setUint32(0, 0x04034b50, true);
+        dv.setUint16(4, 20, true);        // version needed
+        dv.setUint16(6, 0x0800, true);    // UTF-8 flag
+        dv.setUint16(8, 0, true);         // stored
+        dv.setUint16(10, 0, true);        // time
+        dv.setUint16(12, 0x0021, true);   // date 1980-01-01
+        dv.setUint32(14, crc, true);
+        dv.setUint32(18, len, true);
+        dv.setUint32(22, len, true);
+        dv.setUint16(26, nameU8.length, true);
+        dv.setUint16(28, 0, true);
+        lh.set(nameU8, 30);
+        parts.push(lh, data);
+        var ch = new Uint8Array(46 + nameU8.length), cv = new DataView(ch.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x0021, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, len, true);
+        cv.setUint32(24, len, true);
+        cv.setUint16(28, nameU8.length, true);
+        cv.setUint32(42, offset, true);
+        ch.set(nameU8, 46);
+        central.push(ch);
+        offset += lh.length + len;
+    }
+    var cdSize = 0;
+    for (i = 0; i < central.length; i++) cdSize += central[i].length;
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    var out = new Uint8Array(offset + cdSize + 22), p = 0;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+    for (i = 0; i < central.length; i++) { out.set(central[i], p); p += central[i].length; }
+    out.set(eocd, p);
+    return out;
+}
+function _mmXCol(c) {
+    var s = '';
+    c = c + 1;
+    while (c > 0) { var m = (c - 1) % 26; s = String.fromCharCode(65 + m) + s; c = Math.floor((c - 1) / 26); }
+    return s;
+}
+function _mmXFontXml(f) {
+    f = f || {};
+    var s = '<font>';
+    if (f.bold) s += '<b/>';
+    if (f.italic) s += '<i/>';
+    s += '<sz val="' + (parseFloat(f.sz) || 10) + '"/>';
+    s += (f.color && f.color.rgb) ? '<color rgb="' + _mmXEsc(f.color.rgb) + '"/>' : '<color theme="1"/>';
+    s += '<name val="' + _mmXEsc(f.name || '微软雅黑') + '"/>';
+    return s + '</font>';
+}
+function _mmXFillXml(fl) {
+    var pt = fl.patternType || 'solid';
+    var fg = (fl.fgColor && fl.fgColor.rgb) ? fl.fgColor.rgb : 'FFFFFFFF';
+    return '<fill><patternFill patternType="' + _mmXEsc(pt) + '"><fgColor rgb="' + _mmXEsc(fg) + '"/><bgColor indexed="64"/></patternFill></fill>';
+}
+function mmBuildStyledXlsx(ws, sheetName) {
+    var fonts = ['<font><sz val="10"/><color theme="1"/><name val="微软雅黑"/></font>'];
+    var fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>'];
+    var xfs = ['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];
+    var fontMap = {}, fillMap = {}, xfMap = {};
+    var horizOk = { left: 1, center: 1, right: 1, fill: 1, justify: 1, centerContinuous: 1, distributed: 1 };
+    var vertOk = { top: 1, center: 1, bottom: 1, justify: 1, distributed: 1 };
+    function styleIdx(st) {
+        var key = JSON.stringify(st || {});
+        if (xfMap[key] !== undefined) return xfMap[key];
+        var f = (st && st.font) || {};
+        var fk = JSON.stringify(f), fi;
+        if (fontMap[fk] === undefined) { fonts.push(_mmXFontXml(f)); fontMap[fk] = fonts.length - 1; }
+        fi = fontMap[fk];
+        var fillId = 0;
+        if (st && st.fill && st.fill.patternType && st.fill.patternType !== 'none') {
+            var glk = JSON.stringify(st.fill);
+            if (fillMap[glk] === undefined) { fills.push(_mmXFillXml(st.fill)); fillMap[glk] = fills.length - 1; }
+            fillId = fillMap[glk];
+        }
+        var al = st && st.alignment, alAttr = '';
+        if (al) {
+            if (al.horizontal && horizOk[al.horizontal]) alAttr += ' horizontal="' + al.horizontal + '"';
+            if (al.vertical && vertOk[al.vertical]) alAttr += ' vertical="' + al.vertical + '"';
+            if (al.wrapText) alAttr += ' wrapText="1"';
+        }
+        var xf = '<xf numFmtId="0" fontId="' + fi + '" fillId="' + fillId + '" borderId="0" xfId="0" applyFont="1"' +
+            (fillId ? ' applyFill="1"' : '') +
+            (alAttr ? ' applyAlignment="1"><alignment' + alAttr + '/></xf>' : '/>');
+        xfs.push(xf);
+        xfMap[key] = xfs.length - 1;
+        return xfMap[key];
+    }
+    var ref = ws['!ref'] || 'A1:A1';
+    var m = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(ref);
+    function colNum(s) { var n = 0; for (var i = 0; i < s.length; i++) n = n * 26 + (s.charCodeAt(i) - 64); return n - 1; }
+    var c0 = 0, r0 = 0, c1 = 0, r1 = 0;
+    if (m) {
+        c0 = colNum(m[1]); r0 = parseInt(m[2], 10) - 1;
+        c1 = m[3] ? colNum(m[3]) : c0; r1 = m[4] ? parseInt(m[4], 10) - 1 : r0;
+    }
+    var colsXml = '';
+    if (ws['!cols'] && ws['!cols'].length) {
+        colsXml = '<cols>';
+        for (var ci = 0; ci < ws['!cols'].length; ci++) {
+            var cw = ws['!cols'][ci];
+            if (!cw) continue;
+            var w = parseFloat(cw.wch) || parseFloat(cw.width) || 14;
+            colsXml += '<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + w + '" customWidth="1"/>';
+        }
+        colsXml += '</cols>';
+    }
+    var rowsXml = '';
+    var rowHeights = ws['!rows'] || [];
+    for (var r = r0; r <= r1; r++) {
+        var cellsXml = '';
+        for (var c = c0; c <= c1; c++) {
+            var addr = _mmXCol(c) + (r + 1), cell = ws[addr];
+            if (!cell || cell.v === undefined || cell.v === null) continue;
+            var si = cell.s ? styleIdx(cell.s) : 0;
+            var sAttr = si ? ' s="' + si + '"' : '';
+            var v = cell.v;
+            if (typeof v === 'number' && isFinite(v)) {
+                cellsXml += '<c r="' + addr + '"' + sAttr + '><v>' + v + '</v></c>';
+            } else if (typeof v === 'boolean') {
+                cellsXml += '<c r="' + addr + '"' + sAttr + ' t="b"><v>' + (v ? 1 : 0) + '</v></c>';
+            } else {
+                var str = String(v);
+                if (str === '') { cellsXml += '<c r="' + addr + '"' + sAttr + '/>'; }
+                else { cellsXml += '<c r="' + addr + '"' + sAttr + ' t="inlineStr"><is><t xml:space="preserve">' + _mmXEsc(str) + '</t></is></c>'; }
+            }
+        }
+        if (!cellsXml && !(rowHeights[r] && rowHeights[r].hpt)) continue;
+        var rh = (rowHeights[r] && rowHeights[r].hpt) ? ' ht="' + parseFloat(rowHeights[r].hpt) + '" customHeight="1"' : '';
+        rowsXml += '<row r="' + (r + 1) + '"' + rh + '>' + cellsXml + '</row>';
+    }
+    var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<dimension ref="' + _mmXEsc(ref) + '"/>' +
+        '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>' +
+        '<selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews>' +
+        '<sheetFormatPr defaultRowHeight="15"/>' + colsXml + '<sheetData>' + rowsXml + '</sheetData></worksheet>';
+    var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<fonts count="' + fonts.length + '">' + fonts.join('') + '</fonts>' +
+        '<fills count="' + fills.length + '">' + fills.join('') + '</fills>' +
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="' + xfs.length + '">' + xfs.join('') + '</cellXfs>' +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
+        '<dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium9" defaultPivotStyle="PivotStyleMedium4"/></styleSheet>';
+    var sName = _mmXEsc(sheetName || 'Sheet1');
+    var workbookXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+        '<sheets><sheet name="' + sName + '" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    var wbRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+        '</Relationships>';
+    var rootRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+        '</Relationships>';
+    var ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+        '</Types>';
+    return _mmXZip([
+        { name: '[Content_Types].xml', data: _mmXUtf8(ctXml) },
+        { name: '_rels/.rels', data: _mmXUtf8(rootRelsXml) },
+        { name: 'xl/workbook.xml', data: _mmXUtf8(workbookXml) },
+        { name: 'xl/_rels/workbook.xml.rels', data: _mmXUtf8(wbRelsXml) },
+        { name: 'xl/styles.xml', data: _mmXUtf8(stylesXml) },
+        { name: 'xl/worksheets/sheet1.xml', data: _mmXUtf8(sheetXml) }
+    ]);
+}
+function mmSaveStyledXlsx(ws, sheetName, fname) {
+    var bytes = mmBuildStyledXlsx(ws, sheetName);
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) {
+        window.navigator.msSaveOrOpenBlob(blob, fname);
+        return;
+    }
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = fname; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+}
+
 function writeExcel(indices, selectedCols, fname){
   var XLSX = window.XLSX;
   if (!XLSX) throw new Error('Excel库未加载成功，请检查网络后刷新页面，或选择CSV格式导出');
-  var excelData = indices.map(function(i){
+  var excelData = [], excelMeta = [];
+  indices.forEach(function(i){
     var row = {}, d = buildRowData(i, VIEW.history[i] || {});
+    excelMeta.push({ correct: d.correct, source: d.source });
     for (var c=0;c<selectedCols.length;c++){
       var k = selectedCols[c]; row[COL_NAMES[k] || k] = d[k] !== undefined ? d[k] : '';
     }
-    return row;
+    excelData.push(row);
   });
   var ws = XLSX.utils.json_to_sheet(excelData);
   var headerStyle = { font:{name:'微软雅黑',sz:11,bold:true,color:{rgb:'FFFFFFFF'}},
@@ -3577,11 +3831,14 @@ function writeExcel(indices, selectedCols, fname){
   var wIdx = selectedCols.indexOf('winner'), cIdx = selectedCols.indexOf('correct');
   var aIdx = selectedCols.indexOf('a'), bIdx = selectedCols.indexOf('b'), cI = selectedCols.indexOf('c');
   var pIdx = selectedCols.indexOf('profit'), iIdx = selectedCols.indexOf('invest');
+  // v61.43: 预测方 / 规律来源 / 日期 / 时间 列索引（与页面历史表同色）
+  var gIdx = selectedCols.indexOf('predGuild'), sIdx = selectedCols.indexOf('source');
+  var dIdx = selectedCols.indexOf('date'), tIdx = selectedCols.indexOf('time');
   for (var h=0; h<selectedCols.length; h++){
     var addr = colLetter(h)+'1'; if (ws[addr]) ws[addr].s = headerStyle;
   }
   for (var ri=0; ri<excelData.length; ri++){
-    var ro = excelData[ri];
+    var ro = excelData[ri], rm = excelMeta[ri] || {};
     for (var cj=0; cj<selectedCols.length; cj++){
       var a = colLetter(cj) + (ri+2); if (!ws[a]) continue;
       var st = JSON.parse(JSON.stringify(cellStyle));
@@ -3593,7 +3850,28 @@ function writeExcel(indices, selectedCols, fname){
       }
       if (cj === cIdx && ro['对错']){
         st.font.bold = true;
-        st.font.color = {rgb: String(ro['对错']).trim()==='✓' ? 'FF2E7D32' : 'FFE74C3C'};
+        st.font.color = {rgb: String(ro['对错']).trim()==='✓' ? 'FF27AE60' : 'FFE74C3C'};
+      }
+      // 预测方列：正确=绿 错误=红 粗体（与页面 pred-result-correct/wrong 一致）
+      if (cj === gIdx && ro['预测方']){
+        if (rm.correct === '✓'){ st.font.bold = true; st.font.color = {rgb:'FF27AE60'}; }
+        else if (rm.correct === '✗'){ st.font.bold = true; st.font.color = {rgb:'FFE74C3C'}; }
+      }
+      // 规律来源列：与页面 sourceBadge 底色/字色一致
+      if (cj === sIdx && ro['规律来源']){
+        var src = String(rm.source || ro['规律来源']).trim();
+        var srcBg = 'FFE1BEE7', srcFg = 'FF6A1B9A';
+        if (src === 'similar' || src === '🔍相似盘'){ srcBg='FFF3E5F5'; srcFg='FF7B1FA2'; }
+        else if (src === 'win6' || src === '近6局'){ srcBg='FFFFE0B2'; srcFg='FFE65100'; }
+        else if (src === 'win7' || src === '近7局'){ srcBg='FFF8BBD0'; srcFg='FF880E4F'; }
+        else if (src === 'win8' || src === '近8局'){ srcBg='FFD1C4E9'; srcFg='FF4527A0'; }
+        else if (src === 'win10' || src === '近10局'){ srcBg='FFC8E6C9'; srcFg='FF2E7D32'; }
+        else if (src === 'global_pattern' || src === '全局'){ srcBg='FFBBDEFB'; srcFg='FF1565C0'; }
+        st.fill = {patternType:'solid',fgColor:{rgb:srcBg}}; st.font.color = {rgb:srcFg}; st.font.bold = true;
+      }
+      // 日期/时间列：深紫字，与页面一致
+      if ((cj === dIdx || cj === tIdx) && ro[cj === dIdx ? '日期' : '时间']){
+        st.font.color = {rgb:'FF302B63'};
       }
       if (cj === aIdx || cj === bIdx || cj === cI){
         var cn = (cj===aIdx) ? 'A' : (cj===bIdx ? 'B' : 'C');
@@ -3624,9 +3902,8 @@ function writeExcel(indices, selectedCols, fname){
   }
   ws['!cols'] = selectedCols.map(function(){ return {wch:14}; });
   ws['!rows'] = [{hpt:28}];
-  var wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, '历史记录');
-  XLSX.writeFile(wb, fname);
+  // v61.43: 改用自带样式写出器（SheetJS 社区版 writeFile 会丢弃 .s 颜色）
+  mmSaveStyledXlsx(ws, '历史记录', fname);
 }
 /* ---------------- 导出日志上报（旁路：写失败绝不影响导出） ----------------
  * 写入 prediction_data 的独立 elog_ 前缀行，主系统管理员面板读取。
