@@ -25,7 +25,7 @@ window.__VENDOR_SRI__ = {
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.65（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.68（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -973,12 +973,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.65</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.68</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.65 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.68 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.65 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.68 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2879,13 +2879,14 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     return s;
   }
 
-  var APP_VERSION = 'v61.67';
+  var APP_VERSION = 'v61.68';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p114';
+  var APP_BUILD = 'p115';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.67 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.68 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【196】【v61.68 · 分片三连修 + 版本号统一：拉取失败 SHARD_MISMATCH、每次全量 24/48、实传送量显示】**① 拉取失败**：v61.46 的读取范围上界 `lt("main~")` 在云端库 en_US.UTF-8 排序规则下 `~` 排在字母前，`main~ < mainh_...`，范围只返回 main 一行、48 片全漏 → 必报「缺片/校验不符」。真云端 REST 实测 gte.main&lt.main~ 仅 1 行、gte.main&lt.mainz 是 49 行；index `fetchMainHydratedRow` 与 susu `_sFetchMainHydrated` 上界改为 `mainz`，真 REST 两端均读回 5968/5967。**② 每次点都有变化（数据没变 24/48）**：上传成功后 cloudSave 把全部历史记录 `_ua` 回填成新服务端时间（`_dirtyLocal` 归 0），hv2 哈希把 `_ua` 算进去 → 每次上传后 24 个 history 片哈希全变、整批重传（预测片无 `_ua` 所以恰好 24/48）。新增 `_mmHashValC`/`_sHashValC` 内容哈希跳过 `_ua`、`_dirtyLocal`，清单写 `hv:3`；上传计划按基线清单版本选算法（hv3 内容哈希 / hv2 整对象 / 旧清单规范化串），读取校验同步 `_mmChunkHash`/`_sChunkHash`。真云端 49 行验证：旧 hv2 清单升级仅一次 24/48（1695KB），之后内容不变 0/48（140KB），改 1 历史+1 预测只传 h1+p0（292KB），只改 `_ua/_dirtyLocal` 0/48，hv3 清单配旧分片读取校验通过。**③ 预检轻量化 + 显示**：权威全量上传预检改 `fetchMainMetaRow`（只读 main 行元数据 ~164KB，不再每次拉 4.6MB 分片）；清单新增 `hl/pl` 总条数，旧清单自动回落完整读；状态栏上传中/完成与成功弹窗统一显示「本次实传 X KB（变化分片 N/48）」，不再显示整份快照 4662KB、也不再被归零收尾覆盖；自动上传复用合并读到的 updated_at+清单省一次往返。**④ 版本锚点统一**：title / ver-chip / 更新说明标签 / 历史归档头 / 使用提示 / APP_VERSION / APP_BUILD 全部对齐 v61.68 / p115（此前 title 等还停在 v61.65），susu 四处对齐 v61.68 / p115。**零改动**：预测算法/权重/ALGO_VER、判重、锚定、导入导出、云同步协议与游标、备份恢复、数据结构、数据库 SQL（save_main_v2/main_unshard 不动）。构建戳 p114 → p115。\n' +
     '【195】【v61.67 · 用户实拍上传失败 57014 + Supabase 日志中密集 backup_* 清理请求，并问「数据库经常崩溃需要重启，是不是项目有问题」】**先更正一处我自己的错归因**：前几轮把我从沙盒直连看到的 403 `policy_default_denied` / `source.policy_name: main-policy` 说成「Supabase 项目级网关策略」，这轮查到 TLS issuer = `ZeroProxy MITM CA`、subject = `zeroproxy.local`，403 响应只有 content-type 与 date 两头，连 example.com 也从沙盒出口回 403 —— **那是沙盒本地出口中间人的默认拒绝策略，`main-policy` 是代理策略名，不是云端项目的策略**；【159】当年已写过同样结论，是我没接住。用户日志里从来没有 403，全是 200 / 204 / 500 / 57014，两条证据完全独立，之前让用户去 Dashboard 查 `main-policy` 的指引作废。**日志真读出来的问题**：17:55:58 与 17:56:05 两条 POST `/rest/v1/prediction_data` 500（`on_conflict=id&select=updated_at`），17:56:06 / 17:56:12 Postgres 57014 `canceling statement due to statement timeout`；同期 GET / OPTIONS 200、DELETE 204、17:56:23 仍 200 —— **是写语句被服务端 statement_timeout 掐断，不是数据库整体崩溃**；重启能暂时好，是因为清掉了积压连接与磁盘 IO 压力，免费 NANO 的突发额度与语句超时上限没变（【158】定案）。**前端确有可修的放大器**：17:55:44~17:55:52 日志里成片 `GET / OPTIONS / DELETE backup_autohour_* / backup_autodaily_*`，源于 `cleanupOldAutoBackups` 在小时档与天档成功回调里各调一次、每次 1 次列表 GET + N 次逐条 DELETE（每条带一次 OPTIONS 预检），且完全不受【158】低 IO 档 /【192】共享冷却约束 —— 服务端已经 57014 时它还会补一轮删除风暴。**修法（只动 index 三处）**：① 清理前判 `window._ioMode()` 返回 quiet 档时直接让路，安静/共享冷却期零请求；② 单次飞行锁 + 10 分钟节流，把同一时段两次回调合并成一次；③ 逐条 delete 改成一条 id 列 `in` 批量删除，`toDelete` 计算逻辑、【116】只轮转 autohour_/autodaily_、手动备份与 `backup_autosave_` 一律保留的口径一字未动；④ `cloudSave` 失败弹窗对 57014 不再甩「手机网络不稳定 / 切换 WiFi / 关 VPN」，如实写「云端数据库写入超时，不是网络问题也不是数据损坏，本地数据已保存、同步已自动降载，请勿反复点上传」。**真跑改前/改后对照**（桩云端 12 小时档 + 10 天档 + 手动备份 + 安全副本，超留 11 条）：同时段两次触发 24 请求 → **2 请求**（GET 1 / DELETE 1），单次触发 12 → 2；quiet 档 12 → **0**；单次删除 11 条 id 集合与改前逐位一致，不含手动备份/安全副本。**零改动**：`ALGO_VER` 仍 v61.5-chronoAlign，不升代际、不用重新学习、账本零污染；`cloudLoad` / `cloudSaveIncremental` / `cloudPollIncremental` 与全部同步协议函数体、【192】故障记账、【193】启动错峰、【194】空白跳过判重、自动备份写入与轮转份数（小时 4 / 天 7）全部逐字未动；susu.html 仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；**数据库与云端配置零操作**。**如实边界**：本版降的是「备份清理风暴 + 误导文案诱发的手动重试」，不增加免费 NANO 的 Disk IO 额度、不修改服务端 statement_timeout；466KB 级 upsert 在额度被持续消耗时仍可能被掐断，那时按【158】书面口径关掉其余设备标签页、等 1~2 分钟再操作，必要时重启项目。两端语法全过、导入与备份域卷子改前/改后同数。\n' +
     '【194】【v61.66 · 用户「空白的不用识别啊 跳过啊」：Excel 收益/投资列空白单元格不识别、不参与判重比对】**先核清现状**：`_impCleanWinValue` 对空白直接返回空串，`_impRowsToRecs` 对整行全空、A/B/C 含空白的行直接 skipped 跳过；锚定 `impAlignByTail` 只比 A/B/C，完全不读收益/投资列 —— 所以你截图里「Excel 第 1–10 行」那批投资空白的行作为锚点是合法的，空白本来就没被识别成 大/中/小。真跑产品解析函数复现同型 Excel（前 12 行投资空白）：识别列 = 商会A/商会B/商会C/收益/通宝，28 行进 28 行、skipped 0，前 12 行 investWinner 全为空串，无一处被识别成 大/中/小，也不产生缺 ABC 的空局。**查到唯一还会把空白当成一个值的地方**：`_impConsumeExtra` 的【83】基准外局内容核对，`_cmStrict` 只要新增区里任一行有收益/投资就整批启用五项逐位一致，空白被拼成空串去和本页有值的局比 → 判不一致 → 整段一行不跳，这批本页已存在的局会被当成新增重导。**修法（只动 susu 导入核对一处）**：新增 `_cmSame` 逐对比较 —— 某格空白视为「未提供」，该字段跳过比对，其余字段仍逐位一致才算同一局；池退到 ABC 三项仅作 extra 侧存在性防呆，`_orderHit` 改用 `_cmSame`。正常两边都有值的行与旧口径逐位等价，【78】清理重复局「三项必须完全一致」口径、`contentKey`、锚定、`_impDedupeAdd` 精确去重、导入行数裁决一律未动。**改前/改后真跑同批对照**：基线 80 局 + 基准外 20 局 + 5 局真新增，文件里这 20 局投资列空白 → 改前 skipped 0 / 待导入 25（重复 20 局），改后 skipped 20 / 待导入 5；收益列空白、两列全空白两组同样修好；正常两边有值 [20,5,true,true] 改前后逐位一致；ABC 真不一致组改前后均一行不跳，没有误放宽。**零改动**：`ALGO_VER` 仍 v61.5-chronoAlign，不升代际、不用重新学习、账本零污染、数据库零操作；index.html 本轮仅版本锚点与更新说明，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动。**如实边界**：本版修的是「空白参与严格判重会重复导」这一类，不改你当前预览里已正确跳过的 20 局；云端 403 网关策略仍待平台侧处理，发版解决不了。\n' +
     '【193】【v61.65 · 用户「这次是部署升级后发生的，是不是 6 个文件同时更新导致的崩溃」：查清整包发布与部署惊群的关系，并把属于前端的那半修掉】**先排除一个误解**：【171】整包发布走 GitHub Git Data API 一次原子提交（读 ref → 6 个 blob → tree → commit → force:false 更新 ref），全程只打 `api.github.com`，**完全不碰 Supabase**，所以「6 个文件同时写云端」不成立，发布动作本身不会压垮数据库。**但用户指的时间点是对的**：部署后按指引「各设备一起 Ctrl+F5」，每台启动 5 秒后都会走 `cloudLoad(true)` + `_forceFullSweep=true`，即拉 main 完整行（约 5MB）+ 按 id 全量扫 rec_ 分页，再叠 `_dupDismissPullCloud`、`flushPendingOlog`、管理员基线感知、心跳与 20 秒主轮询 —— 正是【158】定案的「设备数 × 定时器数」在部署这一刻集中爆发。且 6 文件同目录后 `_sdkSource` 变「本地同域副本」、SDK 不再因外部 CDN 迟到而错开，启动时序反而更整齐。**真 Chromium 4 设备（4 个独立 context）同时打开改前/改后对照**：改前 4 台首次 main 完整行请求落在 9884 / 9981 / 10027 / 10132 ms，**离散度仅 248ms**，等于 4 台同刻各拉一份几 MB 主快照；改后摊到约 2.5 秒窗口。**修法（只动启动首拉的一个定时器，不动任何同步协议）**：① 新增设备级固定错峰：localStorage `mm_boot_stagger_v193` 首次生成 0~2500ms 随机偏移并复用，不每次刷新漂移、可复现；② 启动首次拉取定时器由写死 5000ms 改为 `_BOOT_STAGGER_BASE(3500) + _bootStaggerMs`，即 3.5~6.0 秒，平均与旧 5 秒持平、最坏晚 1 秒，给本地数据加载留足时间；③ 状态栏文案去掉写死的「5秒后」改成「稍后…各设备错峰」；④ `_ioDiag()` 新增「启动错峰ms / 启动错峰基准ms」可见字段。**刻意保留**：`_forceFullSweep=true` 全量扫语义、【101】启动必须按 id 全量扫的修复、15 秒看门狗、首次拉取成功/失败后 `_firstCloudSyncDone` 与补传路径、`cloudLoad` / `cloudSweepRecRows` / `cloudPollIncremental` 全部函数体、【192】共享冷却与 HTTP 故障记账、【191】熔断计数、低 IO 档全部阈值与超时常量、整包发布与单文件发布链路、用户主动「↻ 拉取最新」出口、`ALGO_VER`（仍 v61.5-chronoAlign）、数据结构、云端配置。**如实边界**：错峰只摊开多设备的启动首拉，**不减少每台该拉的数据量**，也不增加免费 NANO 的 Disk IO 突发额度；最坏一台设备的首拉比旧版晚约 1 秒，SLI ②「打开后 10 秒内局数稳定」在弱网本就靠 15 秒看门狗兜底；跨设备不共享偏移（各自本地固定值），仅靠随机分散。云端已处于 403 拒绝态时仍按【158】口径关标签页等 1~2 分钟后重启项目。susu.html 本轮仅 5 处版本标识，draw.html / supabase.js / xlsx.bundle.js / monitor.js 零字节改动；不升代际、不用重新学习、账本零污染、数据库零操作。\n' +
@@ -3073,9 +3074,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.65，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.68，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.65 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.68 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -3120,7 +3121,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.65 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.68 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -19244,7 +19245,7 @@ function _mmFeedStr(st, s) {
         st[2]++;
     }
 }
-function _mmHashFeed(v, st) {
+function _mmHashFeed(v, st, skip) {
     if (v === null || v === undefined) { _mmFeedStr(st, 'Z'); return; }
     var t = typeof v;
     if (t === 'boolean') { _mmFeedStr(st, v ? 'T' : 'F'); return; }
@@ -19253,7 +19254,7 @@ function _mmHashFeed(v, st) {
     if (t !== 'object') { _mmFeedStr(st, 'Z'); return; }
     if (Object.prototype.toString.call(v) === '[object Array]') {
         _mmFeedStr(st, '[');
-        for (var i = 0; i < v.length; i++) _mmHashFeed(v[i], st);
+        for (var i = 0; i < v.length; i++) _mmHashFeed(v[i], st, skip);
         _mmFeedStr(st, ']');
         return;
     }
@@ -19262,14 +19263,25 @@ function _mmHashFeed(v, st) {
     for (var j = 0; j < ks.length; j++) {
         if (v[ks[j]] === undefined) continue;
         var k = ks[j];
+        if (skip && skip[k]) continue;   /* v61.50: hv3 内容哈希跳过同步记账字段 */
         _mmFeedStr(st, String(k.length) + ':' + k + '=');
-        _mmHashFeed(v[ks[j]], st);
+        _mmHashFeed(v[ks[j]], st, skip);
     }
     _mmFeedStr(st, '}');
 }
+/* v61.50 hv3：只哈希「内容」，跳过同步记账字段 _ua / _dirtyLocal。
+   原因：每次上传成功后 cloudSave 把全部记录的 _ua 回填成服务端时间（_dirtyLocal 归 0），
+   这两个字段每次上传都会变 → 若把它们算进哈希，history 的 24 片每次都被判「变了」而整包重传（24/48）。
+   跳过它们后：内容不变 → 0 片；内容变了（a/b/c/时段/收益/投资…）→ 对应片照常上传，不会漏传。 */
+var MM_HASH_VOLATILE = { _ua: 1, _dirtyLocal: 1 };
 function _mmHashVal(v) {
     var st = [0x811c9dc5, 5381, 0];
     _mmHashFeed(v, st);
+    return st[2].toString(36) + '.' + st[0].toString(36) + '.' + st[1].toString(36);
+}
+function _mmHashValC(v) {
+    var st = [0x811c9dc5, 5381, 0];
+    _mmHashFeed(v, st, MM_HASH_VOLATILE);
     return st[2].toString(36) + '.' + st[0].toString(36) + '.' + st[1].toString(36);
 }
 function mainBuildShardPlan(saveData, baseShard) {
@@ -19282,30 +19294,39 @@ function mainBuildShardPlan(saveData, baseShard) {
     var hh = [], ph = [], hs = [], ps = [], i;
     var baseOk = !!(baseShard && Number(baseShard.ver) === MAIN_SHARD_VER && Number(baseShard.hs) === MAIN_H_CHUNK && Number(baseShard.ps) === MAIN_P_CHUNK
         && Object.prototype.toString.call(baseShard.hh) === '[object Array]' && Object.prototype.toString.call(baseShard.ph) === '[object Array]');
-    /* v61.50: 兼容 v61.45 旧清单（缺 hv，hh/ph 为键排序规范化串哈希）。旧清单也能逐片比对：
-       内容没变的片不再重传，只写回一份带 hv:2 新哈希的清单；比对不上最多是多传一片，不会漏传。 */
-    var baseLegacy = baseOk && Number(baseShard.hv) !== 2;
+    /* 基线清单按版本逐片比对：
+       hv>=3 内容哈希（跳过 _ua/_dirtyLocal）直接比；hv=2 整对象流式哈希比 _mmHashVal；旧清单（无 hv）键排序串哈希比。
+       比对不上的片才进 hs/ps；比对算法对不上最多多传一片，不会漏传。 */
+    var baseHv = baseOk ? Number(baseShard.hv) || 0 : 0;
     for (i = 0; i < hc; i++) {
         var hitems = hist.slice(i * MAIN_H_CHUNK, (i + 1) * MAIN_H_CHUNK);
-        var h = _mmHashVal(hitems);
+        var h = _mmHashValC(hitems);
         hh.push(h);
         if (!baseOk) { hs.push({ i: i, items: hitems }); continue; }
         var bhh = baseShard.hh[i];
-        if (bhh === h) continue;
-        if (baseLegacy && bhh && bhh === _mmHashStr(_mmCanon(hitems))) continue;
-        hs.push({ i: i, items: hitems });
+        var sameH = false;
+        if (bhh) {
+            if (baseHv >= 3) sameH = (bhh === h);
+            else if (baseHv === 2) sameH = (bhh === _mmHashVal(hitems));
+            else sameH = (bhh === _mmHashStr(_mmCanon(hitems)));
+        }
+        if (!sameH) hs.push({ i: i, items: hitems });
     }
     for (i = 0; i < pc; i++) {
         var pitems = pred.slice(i * MAIN_P_CHUNK, (i + 1) * MAIN_P_CHUNK);
-        var h2 = _mmHashVal(pitems);
+        var h2 = _mmHashValC(pitems);
         ph.push(h2);
         if (!baseOk) { ps.push({ i: i, items: pitems }); continue; }
         var bph = baseShard.ph[i];
-        if (bph === h2) continue;
-        if (baseLegacy && bph && bph === _mmHashStr(_mmCanon(pitems))) continue;
-        ps.push({ i: i, items: pitems });
+        var sameP = false;
+        if (bph) {
+            if (baseHv >= 3) sameP = (bph === h2);
+            else if (baseHv === 2) sameP = (bph === _mmHashVal(pitems));
+            else sameP = (bph === _mmHashStr(_mmCanon(pitems)));
+        }
+        if (!sameP) ps.push({ i: i, items: pitems });
     }
-    meta._shard = { ver: MAIN_SHARD_VER, hv: 2, hs: MAIN_H_CHUNK, hc: hc, hh: hh, hl: hist.length, ps: MAIN_P_CHUNK, pc: pc, ph: ph, pl: pred.length };
+    meta._shard = { ver: MAIN_SHARD_VER, hv: 3, hs: MAIN_H_CHUNK, hc: hc, hh: hh, hl: hist.length, ps: MAIN_P_CHUNK, pc: pc, ph: ph, pl: pred.length };
     return { meta: meta, hs: hs, ps: ps, hh: hh, ph: ph };
 }
 /* v61.50: 本次分片写入实际发送字节（RPC 参数 JSON 的 UTF-8 长度：元数据 + 变化分片）。 */
@@ -19317,6 +19338,11 @@ function mainShardPlanStats(plan, expectedUa) {
         stats.uploadBytes = (typeof TextEncoder !== 'undefined') ? new TextEncoder().encode(payStr).length : payStr.length;
     } catch (eSz) { stats.uploadBytes = 0; }
     return stats;
+}
+/* 按清单版本算单片的期望哈希：hv>=3 内容哈希（跳过 _ua/_dirtyLocal）、hv=2 整对象流式、旧清单（无 hv）键排序串哈希 */
+function _mmChunkHash(items, hv) {
+    hv = Number(hv) || 0;
+    return hv >= 3 ? _mmHashValC(items) : (hv === 2 ? _mmHashVal(items) : _mmHashStr(_mmCanon(items)));
 }
 /* 由一次性读回的行集合 [main + mainh_/mainp_ 分片] 拼出完整 main payload：
    返回 {empty:true} 无 main；{ok:true, data, updated_at}；{ok:false, reason}（缺片/序号错/哈希不符）。 */
@@ -19339,13 +19365,13 @@ function mainAssembleRows(rows) {
     for (i = 0; i < hc; i++) {
         var cid = 'mainh_' + _mmPad4(i), c = hmap[cid];
         if (!c || Number(c.i) !== i || Object.prototype.toString.call(c.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 ' + cid };
-        if (Object.prototype.toString.call(sh.hh) === '[object Array]' && sh.hh[i] && ((Number(sh.hv) === 2) ? _mmHashVal(c.items) : _mmHashStr(_mmCanon(c.items))) !== sh.hh[i]) return { ok: false, reason: '校验不符 ' + cid };
+        if (Object.prototype.toString.call(sh.hh) === '[object Array]' && sh.hh[i] && _mmChunkHash(c.items, sh.hv) !== sh.hh[i]) return { ok: false, reason: '校验不符 ' + cid };
         for (a = 0; a < c.items.length; a++) hist.push(c.items[a]);
     }
     for (i = 0; i < pc; i++) {
         var cid2 = 'mainp_' + _mmPad4(i), c2 = pmap[cid2];
         if (!c2 || Number(c2.i) !== i || Object.prototype.toString.call(c2.items) !== '[object Array]') return { ok: false, reason: '缺片或序号错 ' + cid2 };
-        if (Object.prototype.toString.call(sh.ph) === '[object Array]' && sh.ph[i] && ((Number(sh.hv) === 2) ? _mmHashVal(c2.items) : _mmHashStr(_mmCanon(c2.items))) !== sh.ph[i]) return { ok: false, reason: '校验不符 ' + cid2 };
+        if (Object.prototype.toString.call(sh.ph) === '[object Array]' && sh.ph[i] && _mmChunkHash(c2.items, sh.hv) !== sh.ph[i]) return { ok: false, reason: '校验不符 ' + cid2 };
         for (a = 0; a < c2.items.length; a++) pred.push(c2.items[a]);
     }
     d.history = hist;
