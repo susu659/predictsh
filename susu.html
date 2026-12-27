@@ -421,7 +421,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
 var SUSU_APP_VERSION = 'v61.76';
-var SUSU_BUILD = 'p123';
+var SUSU_BUILD = 'p126';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -2399,7 +2399,7 @@ function _impByNoVerify(allRecs, hist, align){
   }
   var sysN = hist.length, checked = 0, bestSame = 0;
   var views = [hist];
-  try { if(typeof _chronoView === 'function'){ var cv=_chronoView(hist); if(cv && cv.recs && cv.recs.length>=sysN) views.push(cv.recs.slice()); } } catch(e){}
+  try { if(typeof chronoOrder === 'function'){ var _chronoIdx=chronoOrder(hist); if(_chronoIdx && _chronoIdx.length>=sysN) views.push(_chronoIdx.map(function(i){ return hist[i]; })); } } catch(e){}
   views.forEach(function(v){
     if(!v || v.length < sysN) return;
     var same = 0;
