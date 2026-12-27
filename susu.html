@@ -21,7 +21,7 @@ window.__VENDOR_SRI__ = {
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.68</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.70</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -214,7 +214,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.68</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.70</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -266,7 +266,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.68 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.70 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -420,8 +420,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.68';
-var SUSU_BUILD = 'p115';
+var SUSU_APP_VERSION = 'v61.70';
+var SUSU_BUILD = 'p117';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1146,8 +1146,16 @@ function buildView(local, cached, cloud){
     ingestPreds(base.history, base.predHistory, predMap);
     if (base.predByRid) for (var pk in base.predByRid) if (!predMap[pk]) predMap[pk] = base.predByRid[pk];
   }
-  // 本页上次保留的数据（补全本地可能被清理的部分）
-  if (cached && Array.isArray(cached.history)){
+  /* 【198】云端 main + rec_ 已是权威全集时，绝不再把本页旧缓存并进来。
+     旧版无条件 put(cached.history)：缓存里遗留的旧副本（不同 rid / 缺 _dev/_insSeq）
+     与云端内容键撞车却过不了 _conv 收敛，全被当独立局保留 —— 实测云端 5990+29=6019，
+     旧缓存 5291 条 → VIEW 11310，且 buildView 末尾 saveViewCache 又把 11310 写回缓存，
+     每次打开自我复制、永不收敛（用户截图「11310 局」逐位吻合）。
+     缓存只在云端不可用 / 无 main 时充当离线兜底；云端可用时本次算完自然会用干净结果
+     覆盖旧缓存（自愈）。 */
+  var _cloudAuth = !!(cloud && cloud.ok && mainHist);
+  // 本页上次保留的数据（仅离线兜底；云端可用时不参与合并）
+  if (!_cloudAuth && cached && Array.isArray(cached.history)){
     cached.history.forEach(function(r){ put(r, 2); });
     if (cached.predByRid) for (var ck in cached.predByRid) if (!predMap[ck]) predMap[ck] = cached.predByRid[ck];
   }
@@ -2233,6 +2241,48 @@ function _impReadAs(file, how){
     if (how === 'text') fr.readAsText(file, 'UTF-8'); else fr.readAsArrayBuffer(file);
   });
 }
+/* 【198】CSV 编码自动识别 + 跨行引号解析（与 index.html 逐字同口径）。
+   旧版 readAsText(UTF-8)：Windows Excel 另存的 GBK CSV 中文全变 U+FFFD，表头别名不命中、
+   列退化成位置推断、分数列错位。这里改按字节读：UTF-8 严格解码失败回退 GB18030。 */
+function _impDecodeCsvBytes(buf){
+  var u8 = (buf instanceof Uint8Array) ? buf : new Uint8Array(buf || 0);
+  try{
+    if (u8.length>=2 && u8[0]===0xFF && u8[1]===0xFE) return {text:new TextDecoder('utf-16le').decode(u8.subarray(2)), enc:'UTF-16 LE'};
+    if (u8.length>=2 && u8[0]===0xFE && u8[1]===0xFF) return {text:new TextDecoder('utf-16be').decode(u8.subarray(2)), enc:'UTF-16 BE'};
+    var t = new TextDecoder('utf-8', {fatal:true}).decode(u8);
+    if (t.charCodeAt(0)===0xFEFF) t = t.slice(1);
+    return {text:t, enc:'UTF-8'};
+  }catch(e){
+    try{
+      var t2 = new TextDecoder('gb18030').decode(u8);
+      if (t2.charCodeAt(0)===0xFEFF) t2 = t2.slice(1);
+      return {text:t2, enc:'GBK/GB18030（自动识别）'};
+    }catch(e2){
+      return {text:new TextDecoder('utf-8').decode(u8), enc:'UTF-8'};
+    }
+  }
+}
+function _impParseCSVText(text){
+  var rows=[], row=[], cur='', q=false, i=0, n=text.length;
+  while(i<n){
+    var ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){ cur+='"'; i+=2; continue; } q=false; i++; continue; }
+      cur+=ch; i++; continue;
+    }
+    if(ch==='"' && cur.trim()===''){ q=true; i++; continue; }
+    if(ch===','){ row.push(cur.trim()); cur=''; i++; continue; }
+    if(ch==='\r' || ch==='\n'){
+      if(ch==='\r' && text[i+1]==='\n') i++;
+      row.push(cur.trim()); cur='';
+      if(row.length>1 || row[0]!=='') rows.push(row);
+      row=[]; i++; continue;
+    }
+    cur+=ch; i++;
+  }
+  if(cur!=='' || row.length){ row.push(cur.trim()); if(row.length>1 || row[0]!=='') rows.push(row); }
+  return rows;
+}
 function _impParseCSVLine(line){
   var r=[], c='', q=false;
   for (var i=0;i<line.length;i++){
@@ -2598,13 +2648,13 @@ async function parseImportFile(file){
   if (!file) throw new Error('请先选择文件');
   var name = String(file.name || '').toLowerCase();
   var isCsv = /\.csv$/i.test(name) || (file.type && String(file.type).indexOf('csv') >= 0);
-  var json;
+  var json, csvEnc = '';
   if (isCsv){
-    var txt = await _impReadAs(file, 'text');
-    txt = txt.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    var lines = txt.split('\n').filter(function(l){ return l.trim() !== ''; });
-    if (lines.length < 2) throw new Error('CSV 至少需要表头 + 1 行数据');
-    json = lines.map(_impParseCSVLine);
+    var _dec = _impDecodeCsvBytes(await _impReadAs(file, 'array'));
+    csvEnc = _dec.enc;
+    var txt = _dec.text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    json = _impParseCSVText(txt);
+    if (json.length < 1) throw new Error('CSV 至少需要表头 + 1 行数据');
   } else {
     var ok = await ensureXlsx();
     if (!ok) throw new Error('Excel 组件未加载成功，请检查网络后重试，或改用同内容的 .csv 文件');
@@ -2618,6 +2668,7 @@ async function parseImportFile(file){
   if (!out.recs.length) throw new Error('文件里没有有效数据（已剔除 ' + out.skipped + ' 行空白/非法行）\n' + _impDiagLine(out.labels));
   out.source = isCsv ? 'csv' : 'excel';
   out.fileName = file.name || '';
+  out.csvEncoding = csvEnc;
   return out;
 }
 
@@ -2786,6 +2837,7 @@ async function onImportFileChange(ev){
     _impState.recs = out.recs; _impState.source = out.source;
     _impState.timeInferred = out.timeInferred; _impState.fileName = out.fileName;
     _impState.skipped = out.skipped; _impState.skippedRows = out.skippedRows;
+    _impState.colDiag = out.colDiag; _impState.csvEncoding = out.csvEncoding || '';
     renderImportPreview();
   }catch(e){
     var _em2 = (e && e.message ? e.message : String(e));
@@ -2802,7 +2854,8 @@ async function onImportFileChange(ev){
 function _impAltSources(){
   var out = [_impAnchorCloudMain];
   try { var _ls = readLocalStore(); if (_ls && _ls.history && _ls.history.length) out.push(_ls.history); } catch(e){}
-  try { var _vc = readViewCache(); if (_vc && _vc.history && _vc.history.length) out.push(_vc.history); } catch(e){}
+  /* 【198】不再把本页视图缓存(mm_export_view_v1)当锚定备选：它是本页自己算出来的派生数据，
+     历史上可能残留脏副本；VIEW 现在已由云端权威重建，缓存再掺进来只会把基数重新抬高。 */
   return out;
 }
 function renderImportPreview(){
@@ -2900,9 +2953,20 @@ function renderImportPreview(){
   if (_impState.timeInferred) head += '\n⚠️ 文件没有日期/时间列：新增局的时间按系统末局顺延推算（与系统导入口径一致），非真实开奖时间。';
   var _cd = (typeof window !== 'undefined' && window.__impLastDiag) || _impState.colDiag;
   if (_cd){
-    head += '\n🧩 列识别：A/B/C ← ' + esc(_cd.A) + '/' + esc(_cd.B) + '/' + esc(_cd.C) +
-            '；获胜收益 ← ' + esc(_cd.PW) + '；获胜投资 ← ' + esc(_cd.IW);
+    var _pwTxt = _cd.PW || '（无）', _iwTxt = _cd.IW || '（无）';
+    head += '\n🧩 列识别：A/B/C ← ' + esc(_cd.A) + ' / ' + esc(_cd.B) + ' / ' + esc(_cd.C) +
+            '；获胜收益 ← ' + esc(_pwTxt) + '；获胜投资 ← ' + esc(_iwTxt) +
+            (_impState.csvEncoding ? '；文件编码 ← ' + esc(_impState.csvEncoding) : '');
     if (_cd.extra) head += '；另有未映射等级列 ' + esc(_cd.extra) + '（系统无对应字段，已忽略）';
+    /* 【198】列识别异常标黄：与主系统同口径。 */
+    var _cw = [];
+    if (/位置|校正/.test(String(_cd.A||'') + String(_cd.B||'') + String(_cd.C||'')))
+      _cw.push('分数列 A/B/C 有列未按表头识别（按位置/抽样推断），请核对');
+    if (_pwTxt === '（无）') _cw.push('未识别到「获胜收益」列：导入后获胜收益将为空');
+    else if (/推断/.test(String(_pwTxt))) _cw.push('「获胜收益」表头未命中别名，已按内容推断为「' + _pwTxt + '」，请确认是收益列');
+    if (_iwTxt === '（无）') _cw.push('未识别到「获胜投资」列：导入后获胜投资将为空');
+    else if (/推断/.test(String(_iwTxt))) _cw.push('「获胜投资」表头未命中别名，已按内容推断为「' + _iwTxt + '」，请核对');
+    if (_cw.length) head += '\n⚠️ ' + _cw.join('\n⚠️ ') + '\n　若列认错，请把表头改为「A / B / C」或「商会A / 商会B / 商会C」后重新选择文件。';
     if (_impState.timeInferred) head += '\n📅 日期按系统末局顺延推算（当前半小时一局，约 48 局/天），不读取文件内历史日期';
   }
   if (!align.matched){
