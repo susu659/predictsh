@@ -2656,13 +2656,20 @@ function _errSyncBtn(){
   } catch(e){}
 }
 function _errToggle(){
+  var notify = function(ok, title, msg) {
+    try {
+      if (typeof window.showRecordResult === 'function') {
+        window.showRecordResult(ok, title, msg, 5000);
+      }
+    } catch(e) {}
+  };
   try {
     var m = window.MM_Monitor;
-    if (!m) { try{ showToast(false,'错误上报','monitor.js 未加载，检查部署文件是否一起上传'); }catch(e){} return; }
+    if (!m) { notify(false,'错误上报','monitor.js 未加载，检查部署文件是否一起上传'); return; }
     var cur = m.config();
     if (cur) {
       m.config(null);
-      try{ showToast(true,'错误上报','已关闭：本地留痕保留，不再向云端写任何日志'); }catch(e){}
+      notify(true,'错误上报','已关闭：本地留痕保留，不再向云端写任何日志');
       _errSyncBtn();
       try { var t=document.getElementById('healthText'); if(t) t.textContent=__healthText(); } catch(e){}
       return;
@@ -2673,15 +2680,15 @@ function _errToggle(){
     var url = cc && (cc.url || cc.sbUrl) ? String(cc.url || cc.sbUrl).replace(/\/+$/,'') : '';
     var key = cc && (cc.key || cc.anonKey) ? String(cc.key || cc.anonKey) : '';
     if (!url || !key) {
-      try{ showToast(false,'错误上报','未读到云配置：请先在「☁️ 云同步」里配置并连接一次'); }catch(e){}
+      notify(false,'错误上报','未读到云配置：请先在「☁️ 云同步」里配置并连接一次');
       return;
     }
     var ok = m.config({url:url,key:key,table:'error_logs',trackActions:false});
     if (!ok) {
-      try{ showToast(false,'错误上报','云配置格式不符合白名单（仅 https 域名 + 合法表名），已保持关闭'); }catch(e){}
+      notify(false,'错误上报','云配置格式不符合白名单（仅 https 域名 + 合法表名），已保持关闭');
       return;
     }
-    try{ showToast(true,'错误上报','已启用：错误将 insert-only 写入 error_logs；若未建表会在 Console 留失败计数，不影响功能'); }catch(e){}
+    notify(true,'错误上报','已启用：错误将 insert-only 写入 error_logs；若未建表会在 Console 留失败计数，不影响功能');
     _errSyncBtn();
     try { var t2=document.getElementById('healthText'); if(t2) t2.textContent=__healthText(); } catch(e){}
   } catch(e){ /* 永不因诊断功能抛错影响业务 */ }
@@ -2900,10 +2907,12 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
   var APP_VERSION = 'v61.76';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p123';
+  var APP_BUILD = 'p126';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
   var APP_UPDATE_DESC_RECENT = 'v61.76 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【206】【p126 · 导入批次安全网 p125 复查修复：保留功能点、修掉 6 处会让安全网失效的问题】只动导入批次账本与其接线，不改判重、锚定、去重、云同步协议、数据库结构、预测权重或 ALGO_VER。① 整包撤销恢复后没有写回云端：旧版只调 restoreSnapshotObject（只改本地 + 抬 _syncEpoch + markAllClean），云端 main 仍是导入后的数据且带 _fullBaseline，下一轮 cloudLoad 的 _blMarkOk（cloudHistLen 不小于 localHistLen）成立 → _acceptFullBaseline 把导入记录原样采纳回来，撤销被自动拉取「复活」，提示文案却写「云端会按既有协议收敛」；现与操作日志回滚同口径调用 _finalizeRollbackToCloud（新增可选自定义成功文案，不传时旧文案逐字不变），并把本批新增 RID 同时登记本地墓碑 + 脏队列 delete；旧的 undoLastImport 内存快照兜底分支一并接上。② 撤销非当前批次（刷新后撤销 / ImportBatches.undo(旧id)）时 _ibMarkRolledBack 经 _ibPersist 读的是全局 _importBatch（刷新后为 null 直接 return、撤销旧批次时误写别的批次）→ 被撤销批次的 IndexedDB 明细永远停在 available，同一批可被撤销第二次；现 _ibPersist(reason, target) 支持指定批次，_ibMarkRolledBack 显式写回 b 并把整包撤销快照用完即删（降级 metadata-only）。③ 「只留最近 10 条 / 3 份」是死代码：_ibSaveIndex 先 slice(-10)，_ibPruneStorage 的 while(arr.length>10) 永远进不去，被挤出索引的明细与数 MB 整包撤销快照永远留在 IDB；现 _ibSaveIndex 截断前把被移除批次的明细/快照键一并删除，_ibPruneStorage 先清 rolled_back 的撤销快照、其余按时间只留 3 份。④ 追加 / 按日期覆盖的 addedCount 取的是整份合并数组的有效局数（含旧局，虚高到历史总局数）；现 append 取局数差、dateRange 数本批 RID 仍在主库的条数。⑤ RID 只在导入结束才落盘：现 _ibAddRid 每 200 条节流落盘一次，_ibFinish 仍最终落盘；启动时 _ibMarkStaleRunning 把上次停在 running 的批次标成 interrupted 并同步补写明细。⑥ 「导入后有无改动」旧版只看局数相等（删 5 局又录 5 局会被当成没动过而整包回滚；撤销旧批次风险更大）；_ibFinish 记录导入后 RID 集合指纹 afterRidHash，撤销时局数相等且指纹一致才走整包恢复，否则只按 RID 精确删除（缺指纹的旧批次退回只看局数）；_ibCurrentSnapshotForBatch 不再在缺 snapshotTime 时返回任意当前快照，快照带 _ibBatchId 批次标签、只认本批次的快照。顺带把 susu.html 的 _impByNoVerify 里不存在的 _chronoView 改成 chronoOrder（与主系统同口径，局号核对多一份时间序视图），两端构建戳统一 p126；_test_v6176.js 版本断言同步到 p126 并新增 p126 回归检查。\n' +
+    '【205】【p125 · 导入批次安全网：批次账本、写入 RID、导入前状态与刷新后撤销】只在导入写库链路增加持久化记账，不改判重、锚定、去重、云同步协议、数据库结构、预测权重或 ALGO_VER。每次实际写入的增量/追加/覆盖/按日期覆盖导入生成批次 ID，记录文件名/来源/模式、计划数、实际写入数、跳过/无效数、导入前后局数、写入 RID、按日期覆盖替换掉的旧 RID、快照时间与撤销状态；批次索引存 localStorage，RID 明细和导入前完整状态存既有 IndexedDB `predict_data` 键值库（不新建表、不改云端结构）。导入异常中断时批次保留为 failed/partial，已写入 RID 可追踪；导入成功后的原“撤销本次导入”优先按批次恢复；刷新后可在控制台用 `await ImportBatches.list()` 查看、`await ImportBatches.undo(批次ID)` 撤销最近可恢复批次。若导入后局数又发生变化，不做会覆盖后续手工改动的整包回滚，改为二次确认后仅按本批 RID 删除仍存在的记录并登记本地墓碑；按日期覆盖撤销时解除被恢复旧 RID 的删除墓碑，避免旧局被误删标记带走。本地只保留最近 10 条批次索引/明细、最近 3 份导入前完整状态。\n' +
     '【204】【v61.76 · 文件比系统旧：锚点被旧云端基线拽到文件中间 → 误报“将新增 45 局” · 只加锚定前置判断与提示文案】用户截图：导入《唐商传奇(2)(1).xlsx》时「枝枝」表显示「锚点命中（表内第 1660–1669 行）→ 将新增 45 局」。逐行核对：文件比系统旧 —— 系统 6042 局，「枝枝」「全部」两表末尾 6 行都等于系统末 10 局的前 6 局（文件停在系统第 6038 局，缺系统最新 4 局），系统末 10 局整段在文件里根本不存在；旧 alignByTail 的 ① 时间序 / ② 录入序候选都没命中，退到 ③ 云端旧基线（5990 局）候选，旧基线的末 10 局正好落在这两张表的中段（「枝枝」表内第 1660–1669 行、「全部」第 2941–2950 行）→ 锚点被拽到文件中段，其后 45 / 48 行全被当成新增；而文件没有时间列、timeSlot 是顺延推算的，与系统已有局的真实时段对不上，精确去重认不出 → 把系统已有的大批局整批重复导入。修法（两端新增同名同口径 `_staleFileAnchor`，只在 alignByTail / impAlignByTail 的候选循环【之前】调用，命中即返回；候选顺序、锚定函数本体、去重、算法、权重、ALGO_VER、同步协议、数据库全部未动）：规则 A —— 文件最后 10 行 = 系统历史里更早的一段连续块（其后系统还有 newer 局）→ 文件比系统旧；若最后一个命中正好在系统末尾（newer=0）不算旧文件、返回 null 交回原流程；规则 B —— 文件末尾 k 行（k=9..4）= 系统末 10 局的前 k 局（覆盖中间缺/多一行的情形）→ 缺 10−k 局。命中即把锚点固定在文件末尾、newRecs=[]（0 新增），带 staleBlock / staleMissing；两端预览（单表说明、多表工作表选择器、susu 预览头与详情）如实写「文件比系统旧…系统在其后还有 N 局…锚点固定在文件末尾，0 新增、无需导入」，确认时 0 新增提示与状态栏也改为旧文件文案。顺带修 index 匹配成功但 0 新增分支引用未赋值变量 `_mtLabel`、打印「已匹配undefined10局」的老 bug（_mtLabel 定义提到 if 外）。正常文件（末 10 局完整命中系统末尾，或文件比系统新）行为逐位不变。\n' +
     '【203】【v61.75 · 多表逐表导入第三轮完整审计（逐条查可疑点、只修真实 bug；预测算法 / 权重 / ALGO_VER / 锚定与去重函数本体 / 云同步协议 / 数据库全部未动）】：① 主系统「1 张数据表 + 1 张备注/空表」时只走单表弹窗，旧版剔除统计取的是全部工作表累计值——备注表的文字行被算成数据表的无效行（弹窗显示已剔除 N 行、行号却来自备注表）；现单表分支改用该表自己的 skipped / skippedRows / skippedDetail（susu 单表本来按单表返回，不动）；② 主系统多表里无时间列的表在解析阶段已逐表填好推算时段，旧版每次点选切换又整表重算一遍（空库基准取 new Date()，切一次时间整体平移一次；有数据时白做 O(n) 覆盖），现只在确实缺时段时兜底补填，切表不再改时间线；③ 主系统手动锚点行号在多表下按「有效行序号」换算下标，与对账表/明细展示的表内物理行号两套口径（照对账表填行号必然报错）；新增 _impManualRowToIndex 统一按所选工作表的物理行号映射，单表沿用原口径，多表提示文案改为「表内物理行号，从1开始，含表头与备注行，见对账表左侧」；④ 主系统导入进行中（增量切片写入 / 追加·覆盖批次重建）点「取消」或按 ESC 仍能关闭并清掉 _impRunning，再开一次导入即两批 addRecord 并行写（_impRunning 防重入被关闭动作绕过）；closeImportModal 改在进行中忽略手动关闭、仅内部收尾 closeImportModal(true) 放行；incNext / processNextBatch 补异常兜底，避免回调抛错把 _impRunning 永久卡在 true；⑤ susu 预览与落库的 _impFinalizeAdd 与选表试算同口径显式传当前表 recs（不再依赖可能残留的 window._impAllRecs）；⑥ susu 关闭导入弹窗 / 重新选文件 / 新开弹窗时清空多表选择、剔除明细与列识别状态——旧版解析失败后旧 recs/align/sheets 仍留在内存，后台 5 分钟同步一旦触发 renderImportPreview 会把上一份文件的旧预览重新画出来并恢复确认按钮。真实云端 6040 局实测：单表+备注表剔除数只算数据表、切表时间线不变且零重复计算、手动锚点物理行映射正确、导入中无法关闭绕过、susu 失败不留旧预览。】\n' +
     '【202】【v61.74 · 多表逐表导入再审计 6 点：① 默认选中 /「推荐」改为按「实际将新增局数」（锚定+去重后的 addRecs）挑，不再按「锚点后行数」——锚点后全是系统已有的重复行时，旧口径会把 0 新增的表设成默认+推荐，真正有新增的表反而不推荐（两端同改）；② 主系统多表里某张表没有日期/时间列时，解析阶段就按「本地末局顺延」给每张表填好时段，选表试算的「将新增 N 局」与点进去的预览/落库用同一批 timeSlot 去重，不再两套数字（susu 原本就在逐表解析时填好）；③ 主系统对账表行号改用所选工作表的物理行号（此前主明细改了、对账表仍是有效行序号，多表跳行时同一页里两套行号）；④ 主系统弹窗打开/切换工作表时把模式卡片高亮同步回「增量导入」——旧版只重置 _pendingImportMode，未命中表分支不调用 selectImportMode，界面还停在上次点的「追加/覆盖」高亮、确认按钮却是禁用的；⑤ 主系统新增「导入进行中」标记（_impRunning）：进行中禁止切换工作表、禁止再次进入 confirmImport，关闭/中止即清除，杜绝慢导入时点表或再点确认造成并行写两遍（susu 早有 _impState.busy）；⑥ 诊断补齐：susu 选表试算传该表自己的 recs，主系统预览/落库把当前表 recs 传给 _finalizeImportAdd，恢复「局号辅助核对」一行（旧版此处 allRecs 已被清空、该诊断恒不显示），与 susu 对齐。未动预测算法/权重/ALGO_VER/锚定与去重函数本体/同步协议/数据库。】\n' +
@@ -3564,6 +3573,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
 var CLOUD_CFG_KEY = 'mm_cloud_config_v1';
 var LAST_SERVER_KEY = 'mm_last_server_url_v1'; // v50.9: 记录上次启动实际使用的服务器地址，只有真正换服务器才清同步缓存
 var CLOUD_CONFIG_VERSION = 2; // v46.7: 配置版本号——服务器更换时+1，旧客户端自动弃用旧配置并切到新服务器
+window.CLOUD_CONFIG_VERSION = CLOUD_CONFIG_VERSION; // 跨 script 启动迁移块读取，避免闭包外 ReferenceError
 var DEFAULT_SB_URL = 'https://fumacbyllkdpjejrgiag.supabase.co';
 var DEFAULT_SB_KEY = 'sb_publishable_lcM1McV3jYFYhQzOzOdP1A_6dqmYcm4';
 
@@ -4504,6 +4514,15 @@ var DEFAULT_SB_KEY = 'sb_publishable_lcM1McV3jYFYhQzOzOdP1A_6dqmYcm4';
   window._cloudApi = api;
   window._cloudDevName = devName;
   window._cloudDeviceId = function(){ return deviceId; };
+  // 快照/日志的设备字段统一为「设备名·设备ID后6位」，写入与“是否本机”判断共用同一口径。
+  window._cloudDeviceLabel = function() {
+    try {
+      var name = devName() || '本机';
+      var id = deviceId || '';
+      if (!id) { try { id = localStorage.getItem(DEVICE_KEY) || ''; } catch(e) {} }
+      return id ? (name + '·' + String(id).slice(-6)) : name;
+    } catch(e) { return '本机'; }
+  };
   window._cloudGetConfig = function(){ return { url: sbUrl, key: sbKey }; };
 })();
 </script>
@@ -10358,8 +10377,6 @@ class Predictor {
             _ensembleModels: predAll ? predAll.models : null, // v44.20: 模型贡献归因
             _ensembleWeights: predAll ? predAll.weights : null
         };
-        
-        return result;
     }
     // ===== 多轮学习（含回滚保护）=====
     _snapshotWeights() {
@@ -15052,7 +15069,8 @@ function createSnapshot(reason) {
             reason: reason || '操作',
             count: P.history ? P.history.length : 0,
             device: (function(){
-                var n = (typeof devName === 'function') ? devName() : '本机';
+                if (typeof window._cloudDeviceLabel === 'function') return window._cloudDeviceLabel();
+                var n = '本机';
                 var d = '';
                 try { d = localStorage.getItem('mm_access_device_id') || ''; } catch(e) {}
                 return d ? (n + '·' + d.slice(-6)) : n;
@@ -21712,7 +21730,7 @@ function renderSnapshotList() {
         // reason / count / 非法 time 都可能带 HTML。devCell 早就转义了，这三处漏了 —— 补齐。
         var tStr = isNaN(t.getTime()) ? escHtml(String(s.time == null ? '—' : s.time))
                                        : escHtml(t.toLocaleString('zh-CN'));
-        var localDev = (typeof devName === 'function') ? devName() : '';
+        var localDev = (typeof window._cloudDeviceLabel === 'function') ? window._cloudDeviceLabel() : '';
         var dev = s.device || '本机';
         var alias = getDeviceAlias(dev);
         var disp = alias ? alias : dev;
@@ -21800,7 +21818,7 @@ function _doRestoreActual(s) {
    复用【95】权威上传路径：skipPrecheck 跳过会触发 cloudLoad 的纪元预检，
    authoritative 跳过上传前合并云端旧局；事务屏障 + 恢复待固化屏障让
    20 秒轮询 / 5 分钟对账 / 增量合并在此期间让路，绝不把旧数据灌回来。 */
-function _finalizeRollbackToCloud(reason){
+function _finalizeRollbackToCloud(reason, okTitle, okBody){
     try {
         var _len = (P.history || []).length;
         if (typeof window._beginFullUploadTx === 'function') window._beginFullUploadTx();
@@ -21813,9 +21831,15 @@ function _finalizeRollbackToCloud(reason){
         Promise.resolve(cloudSave(true, true, true)).then(function(ok){
             if (ok === false) {
                 try { window._endFullUploadTx('回滚固化失败'); } catch(e) {}
-                try { setMsg('#e67e22', '⚠️ 回滚已在本机生效（' + _len +
-                    ' 局），但云端基线写入未完成；本端同步保持暂停以免被旧数据覆盖。' +
-                    '请在正常网络下点一次「☁️ 全量上传（管理员）」固化。'); } catch(e) {}
+                try {
+                    var _rollbackMsg = document.getElementById('backupStatusMsg');
+                    if (_rollbackMsg) {
+                        _rollbackMsg.style.color = '#e67e22';
+                        _rollbackMsg.textContent = '⚠️ 回滚已在本机生效（' + _len +
+                            ' 局），但云端基线写入未完成；本端同步保持暂停以免被旧数据覆盖。' +
+                            '请在正常网络下点一次「☁️ 全量上传（管理员）」固化。';
+                    }
+                } catch(e) {}
                 try { showRecordResult(false, '回滚已生效，云端待固化',
                     '本机已回滚到 ' + _len + ' 局。\n\n云端基线写入未成功，本端自动同步已暂停保护这次回滚。' +
                     '\n请换一条正常网络后点一次「☁️ 全量上传（管理员）」；' +
@@ -21824,9 +21848,13 @@ function _finalizeRollbackToCloud(reason){
             }
             try { window._endFullUploadTx('固化完成'); } catch(e) {}
             try { window._endRestoreCloudHold(); } catch(e) {}
-            try { showRecordResult(true, '回滚已同步到云端',
-                '已回滚到 ' + _len + ' 局，并写成新的云端权威基线。\n' +
-                '其他设备刷新后会对齐到这一份；不要再点「恢复」回 5667 局那份备份。', 12000); } catch(e) {}
+            try {
+                // p126：允许调用方自定义成功提示（导入批次撤销等场景不再借用「5667 局备份」的专用文案）；不传时保持原文案。
+                var _okBodyTxt = okBody ? String(okBody).replace(/\{n\}/g, String(_len)) :
+                    ('已回滚到 ' + _len + ' 局，并写成新的云端权威基线。\n' +
+                     '其他设备刷新后会对齐到这一份；不要再点「恢复」回 5667 局那份备份。');
+                showRecordResult(true, okTitle || '回滚已同步到云端', _okBodyTxt, 12000);
+            } catch(e) {}
         }).catch(function(e){
             try { window._endFullUploadTx('回滚固化异常'); } catch(_){}
             try { console.warn('[回滚固化] 异常', e && e.message); } catch(_){}
@@ -29889,6 +29917,7 @@ function _impFileProgress(pct, txt, hide){
 
 document.getElementById('excelInput').addEventListener('change',function(e){
     var file=e.target.files[0]; if(!file) return;
+    window._pendingImportFileName = file.name;
     window._importLastDiag = null; window._importFileEncoding = ''; window._importSheetNote = ''; window._impSheetGroups = null; window._impChosenSheet = -1; window._impSheetBest = -1;
     var st=document.getElementById('importStatus'); st.style.display='block';
     _impFileProgress(0, '① 已选择文件 '+file.name+'（'+(file.size/1048576).toFixed(1)+' MB），准备读取');
@@ -31196,6 +31225,7 @@ function openImportModal(recs, source, opts) {
     if (!Array.isArray(recs)) recs = [];
     _pendingImportRecs = recs;
     _pendingImportSource = source || 'excel';
+    if (source === 'clipboard') window._pendingImportFileName = '剪贴板粘贴';
     _pendingImportMode = 'incremental';
     /* 【202】打开弹窗/切换工作表时把模式卡片的高亮同步回「增量导入」：
        旧版只重置了 _pendingImportMode，DOM 上还留着上次点过的「追加/覆盖」高亮；
@@ -31664,7 +31694,8 @@ async function confirmImport() {
     
     // 覆盖模式：直接清空
     if (mode === 'replace') {
-        try{ createSnapshot('覆盖导入前自动备份（'+(P.history?P.history.length:0)+'条）'); _lastImportSnapshotIdx = _snapshots.length - 1; }catch(e){}
+        try { _ibBegin({ mode: 'replace', plannedCount: recs.length, source: _pendingImportSource, fileName: window._pendingImportFileName }); } catch(e) {}
+        try{ createSnapshot('覆盖导入前自动备份（'+(P.history?P.history.length:0)+'条）'); _lastImportSnapshotIdx = _snapshots.length - 1; try { _ibAttachSnapshot(); } catch(e) {} }catch(e){}
         P.clearAll();
         // v38.2修复：覆盖导入后禁用"上传前合并云端"，否则用户按提示点「上传云端」时，
         // 会把云端旧数据按key全部append回来，导致覆盖变2倍。上传成功后由 setAutoSync(true) 恢复。
@@ -31723,7 +31754,8 @@ async function confirmImport() {
             (_fileNoDate ? '\n（文件另有 ' + _fileNoDate + ' 行无日期，已忽略）' : '') +
             '\n\n已自动建立本地快照；执行后自动同步会暂停，确认无误请手动「☁️ 全量上传」。确定继续？';
         if (!await appConfirmAsync(_okMsg)) { _abortImport('已取消，数据未改动'); return; }
-        try { createSnapshot('按日期覆盖导入前自动备份（' + _rangeTxt + '，' + _removedN + ' 局）'); _lastImportSnapshotIdx = _snapshots.length - 1; } catch(e) {}
+        try { _ibBegin({ mode: 'dateRange', plannedCount: _selRecs.length, removedCount: _removedN, removedRids: _removedRids.slice(), rids: _selRecs.map(function (r) { return r && r._rid; }), source: _pendingImportSource, fileName: window._pendingImportFileName }); } catch(e) {}
+        try { createSnapshot('按日期覆盖导入前自动备份（' + _rangeTxt + '，' + _removedN + ' 局）'); _lastImportSnapshotIdx = _snapshots.length - 1; try { _ibAttachSnapshot(); } catch(e) {} } catch(e) {}
         // 与覆盖导入同款双层防护：本地快照 + 暂停自动同步，杜绝云端旧数据回灌
         _setImportHold();
         // 被替换掉的旧局登记墓碑：万一之后恢复增量同步，也不会把旧局复活
@@ -31803,7 +31835,8 @@ async function confirmImport() {
             return;
         }
         // 增量前自动快照（误导入可回滚）
-        try { createSnapshot('增量导入前自动备份（' + (P.history ? P.history.length : 0) + '条，锚点' + align.tailLen + '局）'); _lastImportSnapshotIdx = _snapshots.length - 1; } catch(e) {}
+        try { _ibBegin({ mode: 'incremental', plannedCount: addRecs.length, skippedCount: (align.dupSkipped || 0) + (window._pendingImportSkipped || 0), source: _pendingImportSource, fileName: window._pendingImportFileName }); } catch(e) {}
+        try { createSnapshot('增量导入前自动备份（' + (P.history ? P.history.length : 0) + '条，锚点' + align.tailLen + '局）'); _lastImportSnapshotIdx = _snapshots.length - 1; try { _ibAttachSnapshot(); } catch(e) {} } catch(e) {}
         // 真增量：直接在现有 P 上分批追加，逐局触发预测/学习/相似盘匹配
         // v31: 记录导入前 accuracy 长度，用于复盘本次新局的预测命中率
         var accLenBefore = P.accuracy ? P.accuracy.length : 0;
@@ -31821,6 +31854,7 @@ async function confirmImport() {
                进度条卡死且无法再开下一次导入。这里捕获后复位标记并如实提示（已写入的局保留）。 */
             try { _incNextStep(); } catch(e3) {
                 window._impRunning = false;
+                try { _ibFail(e3); } catch(_ibE) {}
                 var _em3 = (e3 && e3.message) ? e3.message : String(e3);
                 try { progressText.textContent = '❌ 增量导入中断：' + _em3; } catch(_e3a) {}
                 try { showRecordResult(false, '导入中断', '增量导入过程出现异常：' + _em3 + '\n已写入的局会保留；请核对数据后再选择文件重新导入。'); } catch(_e3b) {}
@@ -31837,6 +31871,7 @@ async function confirmImport() {
                     incInvalid++;
                 } else {
                     P.addRecord(r.a, r.b, r.c, r.timeSlot, r.profitWinner, r.profitA, r.profitB, r.profitC, r.investWinner, r.date, r); // v39.8: 传原始date；v48.4: 沿用rid
+                    try { var _ibIncRec = P.history[P.history.length - 1]; if (_ibIncRec && _ibIncRec._rid) _ibAddRid(_ibIncRec._rid); } catch (_ibE) {}
                 }
                 incDone++;
                 if (_incNow() - _sliceStart >= 60) break;   // 让出主线程前至少完成 1 局
@@ -31869,15 +31904,21 @@ async function confirmImport() {
     // 追加/覆盖模式：合并历史（沿用全量重建流程）
     // v35.3：追加模式也加导入前快照（覆盖模式前面已加过，不重复）
     if (mode === 'append') {
-        try { createSnapshot('追加导入前自动备份（' + (P.history ? P.history.length : 0) + '条）'); _lastImportSnapshotIdx = _snapshots.length - 1; } catch(e) {}
+        try { _ibBegin({ mode: 'append', plannedCount: importRecs.length, skippedCount: window._pendingImportSkipped || 0, source: _pendingImportSource, fileName: window._pendingImportFileName }); } catch(e) {}
+        try { createSnapshot('追加导入前自动备份（' + (P.history ? P.history.length : 0) + '条）'); _lastImportSnapshotIdx = _snapshots.length - 1; try { _ibAttachSnapshot(); } catch(e) {} } catch(e) {}
     }
     var hist;
+    var _bulkOldCount = 0;
     if (mode === 'replace') {
         hist = importRecs;
     } else if (mode === 'dateRange') {
         hist = _dateRangeHist;   // v50.35: 已按时间归并，clearAll 之后仍可用
     } else {
+        _bulkOldCount = P.history.length;
         hist = P.history.slice().concat(importRecs);
+    }
+    if (mode === 'replace' && _importBatch) {
+        try { _ibSetRids(importRecs.map(function (r) { return r && r._rid; }).filter(Boolean)); } catch(e) {}
     }
     
     // v22: 分批异步导入，避免UI卡顿
@@ -31908,6 +31949,7 @@ async function confirmImport() {
            进度条卡死）。捕获后复位标记并如实提示。 */
         try { _processNextBatchStep(); } catch(e4) {
             window._impRunning = false;
+            try { _ibFail(e4); } catch(_ibE) {}
             var _em4 = (e4 && e4.message) ? e4.message : String(e4);
             try { progressText.textContent = '❌ 导入中断：' + _em4; } catch(_e4a) {}
             try { showRecordResult(false, '导入中断', '导入过程出现异常：' + _em4 + '\n请刷新页面后核对数据，再选择文件重新导入（导入前的快照可在「操作日志」里回滚）。'); } catch(_e4b) {}
@@ -31927,6 +31969,12 @@ async function confirmImport() {
             // v50.25：跳过逐局 predict() 全表扫描，这是导入卡死的真正瓶颈
             cumP._skipPred = (_fastMode && ri < _replayFrom);
             cumP.addRecord(r.a, r.b, r.c, r.timeSlot, r.profitWinner, r.profitA, r.profitB, r.profitC, r.investWinner, r.date, r);
+            try {
+                if (mode === 'replace' || (mode === 'append' && ri >= _bulkOldCount)) {
+                    var _ibBulkRec = cumP.history[cumP.history.length - 1];
+                    if (_ibBulkRec && _ibBulkRec._rid) _ibAddRid(_ibBulkRec._rid);
+                }
+            } catch(_ibE) {}
             _batchValid++;
         }
         cumP._skipPred = false;
@@ -31997,8 +32045,593 @@ function postImportAutoTune(mode) {
     }, 12000);
     // v35.3：导入后不再自动询问上传，由用户手动点「上传云端」按钮
 }
+// ============================================================
+// p125：导入批次安全网（只做批次留痕 / RID 索引 / 导入前状态撤销）
+// 不改判重、锚定、云同步协议、数据库结构或 ALGO_VER。
+// ============================================================
+var IMPORT_BATCH_INDEX_KEY = 'mm_import_batches_v1';
+var IMPORT_BATCH_DETAIL_PREFIX = 'mm_import_batch_v1:';
+var IMPORT_BATCH_UNDO_PREFIX = 'mm_import_batch_undo_v1:';
+var IMPORT_BATCH_KEEP = 10;
+var IMPORT_BATCH_UNDO_KEEP = 3;
+var _importBatch = null;
+var _importBatchChain = Promise.resolve();
+
+function _ibNowIso() { try { return new Date().toISOString(); } catch (e) { return ''; } }
+/* p126：导入后主库 RID 集合指纹（与顺序无关），用于判断「导入之后是否又有别的增删/导入」。
+   旧版只用局数相等判断：删 5 局又录 5 局总数不变，会被误判成「没动过」而整包回滚。 */
+function _ibRidHash(hist) {
+    try {
+        var arr = (hist || []).map(function (r) { return r && r._rid ? String(r._rid) : ''; });
+        arr.sort();
+        var s = arr.join('|'), h = 5381;
+        for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
+        return arr.length + ':' + (h >>> 0).toString(36);
+    } catch (e) { return ''; }
+}
+function _ibLoadIndex() {
+    try {
+        var a = JSON.parse(localStorage.getItem(IMPORT_BATCH_INDEX_KEY) || '[]');
+        return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+}
+function _ibSaveIndex(arr) {
+    try {
+        var list = (arr || []).slice(-IMPORT_BATCH_KEEP);
+        // p126：索引按 startedTs 升序只保留最近 10 条；被挤出去的批次，其 IndexedDB 明细与撤销快照一并清理。
+        // 旧版 _ibPruneStorage 的「超过 10 条就删」永远看不到已被 _ibSaveIndex 截掉的条目，IDB 会持续积累旧快照。
+        try {
+            var keep = {};
+            list.forEach(function (x) { if (x && x.id) keep[x.id] = 1; });
+            _ibLoadIndex().forEach(function (x) {
+                if (x && x.id && !keep[x.id]) {
+                    _ibIdbDelete(IMPORT_BATCH_DETAIL_PREFIX + x.id);
+                    _ibIdbDelete(IMPORT_BATCH_UNDO_PREFIX + x.id);
+                }
+            });
+        } catch (e2) {}
+        localStorage.setItem(IMPORT_BATCH_INDEX_KEY, JSON.stringify(list));
+        return true;
+    } catch (e) { console.warn('[导入批次] 索引写入失败:', e && e.message); return false; }
+}
+function _ibMeta(b) {
+    if (!b || !b.id) return null;
+    return {
+        id: b.id,
+        startedAt: b.startedAt || '',
+        finishedAt: b.finishedAt || '',
+        startedTs: b.startedTs || 0,
+        finishedTs: b.finishedTs || 0,
+        durationMs: b.durationMs || 0,
+        mode: b.mode || '',
+        source: b.source || '',
+        fileName: b.fileName || '',
+        status: b.status || 'running',
+        plannedCount: b.plannedCount || 0,
+        addedCount: b.addedCount || 0,
+        invalidCount: b.invalidCount || 0,
+        skippedCount: b.skippedCount || 0,
+        removedCount: b.removedCount || 0,
+        beforeCount: (b.beforeCount == null ? null : b.beforeCount),
+        afterCount: (b.afterCount == null ? null : b.afterCount),
+        afterRidHash: b.afterRidHash || '',
+        ridCount: Array.isArray(b.rids) ? b.rids.length : (b.ridCount || 0),
+        removedRidCount: Array.isArray(b.removedRids) ? b.removedRids.length : (b.removedRidCount || 0),
+        snapshotId: b.snapshotId || null,
+        snapshotTime: b.snapshotTime || null,
+        snapshotReason: b.snapshotReason || '',
+        undoData: b.undoData || null,
+        undoStatus: b.undoStatus || '',
+        undoKind: b.undoKind || '',
+        undoneAt: b.undoneAt || null,
+        error: b.error || ''
+    };
+}
+function _ibUpsertIndex(b) {
+    try {
+        if (!b || !b.id) return;
+        var arr = _ibLoadIndex(), i = -1;
+        for (var k = 0; k < arr.length; k++) if (arr[k] && arr[k].id === b.id) { i = k; break; }
+        var m = _ibMeta(b);
+        if (i >= 0) arr[i] = m; else arr.push(m);
+        arr.sort(function (x, y) { return (x.startedTs || 0) - (y.startedTs || 0); });
+        _ibSaveIndex(arr);
+    } catch (e) { console.warn('[导入批次] 索引更新失败:', e && e.message); }
+}
+function _ibIdbPut(key, value) {
+    try {
+        if (typeof idbSave === 'function') return Promise.resolve(idbSave(key, value));
+    } catch (e) {}
+    return Promise.resolve(false);
+}
+function _ibIdbGet(key) {
+    try {
+        if (typeof idbLoad === 'function') return Promise.resolve(idbLoad(key));
+    } catch (e) {}
+    return Promise.resolve(null);
+}
+function _ibIdbDelete(key) {
+    return new Promise(function (resolve) {
+        try {
+            if (typeof idbOpen !== 'function' || typeof IDB_STORE_NAME === 'undefined') { resolve(false); return; }
+            idbOpen().then(function (db) {
+                try {
+                    var tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+                    tx.objectStore(IDB_STORE_NAME).delete(key);
+                    tx.oncomplete = function () { resolve(true); };
+                    tx.onerror = function () { resolve(false); };
+                } catch (e) { resolve(false); }
+            }).catch(function () { resolve(false); });
+        } catch (e) { resolve(false); }
+    });
+}
+function _ibPersist(reason, target) {
+    // p126：target 可选 —— 撤销旧批次 / 刷新后撤销时，被操作的批次并不是内存里的「当前批次」；
+    // 旧版只认全局 _importBatch（刷新后为 null 直接 return，撤销旧批次时则误写别的批次），
+    // 导致被撤销批次的 IndexedDB 明细永远停在 available、可被重复撤销。
+    var b = target || _importBatch;
+    if (!b || !b.id) return Promise.resolve(false);
+    b.updatedAt = _ibNowIso();
+    if (Array.isArray(b.rids)) b.ridCount = b.rids.length;   // p126：只有元数据（无 rids 数组）时不把 ridCount 冲成 0
+    else if (b.ridCount == null) b.ridCount = 0;
+    _ibUpsertIndex(b);
+    var detail;
+    try {
+        detail = Object.assign({}, b);
+        delete detail._ridSet;
+    } catch (e) { detail = { id: b.id }; }
+    var p = _ibIdbPut(IMPORT_BATCH_DETAIL_PREFIX + b.id, detail).then(function (ok) {
+        b.detailStored = !!ok;
+        if (!ok) console.warn('[导入批次] RID 明细写入 IndexedDB 失败，批次索引仍保留');
+        return !!ok;
+    }).catch(function () { return false; });
+    _importBatchChain = p.catch(function () {});
+    return p;
+}
+function _ibPruneStorage() {
+    try {
+        var arr = _ibLoadIndex();
+        if (arr.length > IMPORT_BATCH_KEEP) {
+            while (arr.length > IMPORT_BATCH_KEEP) {
+                var old = arr.shift();
+                if (old && old.id) {
+                    _ibIdbDelete(IMPORT_BATCH_DETAIL_PREFIX + old.id);
+                    _ibIdbDelete(IMPORT_BATCH_UNDO_PREFIX + old.id);
+                }
+            }
+            _ibSaveIndex(arr);
+        }
+        // p126：已撤销批次的整包撤销快照不再保留（每份数 MB），先单独清掉并降级为 metadata-only。
+        var _dropRolled = false;
+        arr.forEach(function (x) {
+            if (x && x.undoData === 'idb' && x.undoStatus === 'rolled_back') {
+                _ibIdbDelete(IMPORT_BATCH_UNDO_PREFIX + x.id);
+                x.undoData = 'metadata-only';
+                _ibUpsertIndex(x);
+                _dropRolled = true;
+            }
+        });
+        if (_dropRolled) arr = _ibLoadIndex();
+        // 其余按时间倒序只保留最近 IMPORT_BATCH_UNDO_KEEP 份完整快照，超出部分降级为只读元数据。
+        var undoable = arr.filter(function (x) {
+            return x && x.undoData === 'idb';
+        }).sort(function (x, y) { return (y.startedTs || 0) - (x.startedTs || 0); });
+        for (var i = IMPORT_BATCH_UNDO_KEEP; i < undoable.length; i++) {
+            (function (m) {
+                _ibIdbDelete(IMPORT_BATCH_UNDO_PREFIX + m.id);
+                m.undoData = 'metadata-only';
+                _ibUpsertIndex(m);
+            })(undoable[i]);
+        }
+    } catch (e) {}
+}
+function _ibBegin(opts) {
+    opts = opts || {};
+    try {
+        if (_importBatch && _importBatch.status === 'running') {
+            _importBatch.status = 'interrupted';
+            _ibPersist('interrupted');
+        }
+    } catch (e) {}
+    var now = Date.now();
+    var id = 'ib_' + now.toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+    _importBatch = {
+        id: id,
+        startedAt: new Date(now).toISOString(),
+        startedTs: now,
+        finishedAt: '',
+        finishedTs: 0,
+        durationMs: 0,
+        status: 'running',
+        mode: opts.mode || '',
+        source: opts.source || _pendingImportSource || 'excel',
+        fileName: opts.fileName || window._pendingImportFileName || '',
+        plannedCount: opts.plannedCount || 0,
+        addedCount: 0,
+        invalidCount: opts.invalidCount || 0,
+        skippedCount: opts.skippedCount || 0,
+        removedCount: opts.removedCount || 0,
+        beforeCount: (typeof P !== 'undefined' && P.history) ? P.history.length : null,
+        afterCount: null,
+        afterRidHash: '',
+        rids: [],
+        removedRids: Array.isArray(opts.removedRids) ? opts.removedRids.slice() : [],
+        snapshotId: null,
+        snapshotTime: null,
+        snapshotReason: '',
+        undoData: null,
+        undoStatus: 'available',
+        undoKind: '',
+        undoneAt: null,
+        error: ''
+    };
+    _importBatch._ridSet = Object.create(null);
+    (opts.rids || []).forEach(_ibAddRid);
+    window._lastImportBatchId = id;
+    _ibPersist('begin');
+    _ibPruneStorage();
+    return id;
+}
+function _ibAddRid(rid) {
+    var b = _importBatch;
+    if (!b || !rid) return;
+    rid = String(rid);
+    if (!b._ridSet) b._ridSet = Object.create(null);
+    if (b._ridSet[rid]) return;
+    b._ridSet[rid] = 1;
+    b.rids.push(rid);
+    // p126：每 200 条把已写入的 RID 落盘一次（_ibFinish 仍会最终落盘）。
+    // 旧版只在导入全部结束才写一次，几千局的导入中途刷新/崩溃，这批 RID 明细就全丢了。
+    try { if (b.rids.length % 200 === 0) _ibPersist('rids'); } catch (e) {}
+}
+function _ibSetRids(rids) {
+    var b = _importBatch;
+    if (!b) return;
+    b.rids = [];
+    b._ridSet = Object.create(null);
+    (rids || []).forEach(_ibAddRid);
+}
+function _ibAttachSnapshot() {
+    var b = _importBatch;
+    if (!b) return;
+    try {
+        var idx = (typeof _lastImportSnapshotIdx === 'number') ? _lastImportSnapshotIdx : -1;
+        var s = (typeof _snapshots !== 'undefined' && _snapshots[idx]) ? _snapshots[idx] : null;
+        if (!s) { _ibPersist('snapshot-missing'); return; }
+        if (!s.id) {
+            s.id = 'snap_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+            try { if (typeof saveSnapshots === 'function') saveSnapshots(); } catch (e) {}
+        }
+        try { s._ibBatchId = b.id; } catch (e) {}   // p126：给快照打上批次标签，撤销时只认本批次的快照，不误用别的快照
+        b.snapshotId = s.id;
+        b.snapshotTime = s.time || null;
+        b.snapshotReason = s.reason || '';
+        if (typeof s.count === 'number') b.beforeCount = s.count;
+        if (s.data) {
+            b.undoData = 'idb-pending';
+            b.undoKind = 'full-snapshot';
+            var payload = {
+                v: 1,
+                batchId: b.id,
+                snapshotId: s.id,
+                snapshotTime: s.time,
+                reason: s.reason,
+                count: s.count,
+                data: s.data
+            };
+            _ibIdbPut(IMPORT_BATCH_UNDO_PREFIX + b.id, payload).then(function (ok) {
+                if (_importBatch && _importBatch.id === b.id) {
+                    b.undoData = ok ? 'idb' : 'local-snapshot';
+                    _ibPersist('undo-state');
+                } else {
+                    var m = _ibLoadIndex().filter(function (x) { return x.id === b.id; })[0];
+                    if (m) { m.undoData = ok ? 'idb' : 'local-snapshot'; _ibUpsertIndex(m); }
+                }
+            });
+        } else {
+            b.undoData = 'metadata-only';
+            b.undoKind = 'rids-only';
+        }
+        _ibPersist('snapshot');
+    } catch (e) {
+        b.undoData = 'metadata-only';
+        _ibPersist('snapshot-error');
+    }
+}
+function _ibFinish(status, patch) {
+    var b = _importBatch;
+    if (!b) return null;
+    patch = patch || {};
+    var now = Date.now();
+    b.status = status || 'success';
+    b.finishedTs = now;
+    b.finishedAt = _ibNowIso();
+    b.durationMs = b.startedTs ? Math.max(0, now - b.startedTs) : 0;
+    if (patch.addedCount != null) b.addedCount = patch.addedCount;
+    if (patch.invalidCount != null) b.invalidCount = patch.invalidCount;
+    if (patch.skippedCount != null) b.skippedCount = patch.skippedCount;
+    if (patch.removedCount != null) b.removedCount = patch.removedCount;
+    if (patch.afterCount != null) b.afterCount = patch.afterCount;
+    else if (typeof P !== 'undefined' && P.history) b.afterCount = P.history.length;
+    try { if (typeof P !== 'undefined' && P.history) b.afterRidHash = _ibRidHash(P.history); } catch (e) {}
+    if (patch.error) b.error = String(patch.error).slice(0, 1000);
+    if (b.status === 'success' && b.undoStatus !== 'rolled_back') b.undoStatus = 'available';
+    if (b.status === 'failed' || b.status === 'partial_failed') b.undoStatus = b.undoData ? 'available' : 'rids-only';
+    _ibPersist('finish');
+    _ibPruneStorage();
+    return b.id;
+}
+function _ibFail(err) {
+    try {
+        var msg = (err && err.message) ? err.message : String(err || '导入中断');
+        _ibFinish('partial_failed', { error: msg });
+    } catch (e) {}
+}
+function _ibAddTombstones(rids) {
+    try {
+        if (typeof _loadTombIds !== 'function' || typeof _saveTombIds !== 'function') return 0;
+        var arr = _loadTombIds(), set = {};
+        arr.forEach(function (x) { set[String(x)] = 1; });
+        var n = 0;
+        (rids || []).forEach(function (rid) {
+            if (!rid) return;
+            var id = 'rec_' + rid;
+            if (!set[id]) { set[id] = 1; arr.push(id); n++; }
+        });
+        if (n) _saveTombIds(arr);
+        return n;
+    } catch (e) { return 0; }
+}
+function _ibRemoveTombstones(rids) {
+    try {
+        if (typeof _loadTombIds !== 'function' || typeof _saveTombIds !== 'function') return 0;
+        var set = {};
+        (rids || []).forEach(function (rid) { if (rid) set['rec_' + rid] = 1; });
+        var arr = _loadTombIds();
+        var next = arr.filter(function (id) { return !set[String(id)]; });
+        if (next.length !== arr.length) { _saveTombIds(next); return arr.length - next.length; }
+        return 0;
+    } catch (e) { return 0; }
+}
+function _ibFindLocalSnapshot(b) {
+    try {
+        if (!b || !Array.isArray(_snapshots)) return null;
+        for (var i = _snapshots.length - 1; i >= 0; i--) {
+            var s = _snapshots[i];
+            if (!s || !s.data) continue;
+            if (b.id && s._ibBatchId === b.id) return s;
+            if (b.snapshotId && s.id === b.snapshotId) return s;
+            if (b.snapshotTime && s.time === b.snapshotTime) return s;
+        }
+    } catch (e) {}
+    return null;
+}
+function _ibLatestMeta() {
+    var arr = _ibLoadIndex().filter(function (b) {
+        return b && b.undoStatus !== 'rolled_back' &&
+            (b.undoData === 'idb' || b.undoData === 'local-snapshot' || (b.ridCount | 0) > 0);
+    }).sort(function (x, y) { return (y.startedTs || 0) - (x.startedTs || 0); });
+    return arr[0] || null;
+}
+async function _ibResolveBatch(batchId) {
+    var id = batchId || (window._lastImportBatchId || (_importBatch && _importBatch.id) || '');
+    if (!id && !batchId) {
+        var latest = _ibLatestMeta();
+        if (latest) id = latest.id;
+    }
+    if (!id) return null;
+    if (_importBatch && _importBatch.id === id) return _importBatch;
+    var detail = await _ibIdbGet(IMPORT_BATCH_DETAIL_PREFIX + id);
+    if (detail && detail.id) return detail;
+    var meta = _ibLoadIndex().filter(function (x) { return x && x.id === id; })[0];
+    return meta || null;
+}
+function _ibCurrentSnapshotForBatch(b) {
+    try {
+        if (_lastImportSnapshotIdx >= 0 && _snapshots[_lastImportSnapshotIdx]) {
+            var s = _snapshots[_lastImportSnapshotIdx];
+            // p126：旧版 `!b.snapshotTime` 直接返回当前快照，缺快照时间的旧元数据会拿错快照恢复；
+            // 现只认与本批次对得上的快照（批次标签 / 快照时间 / 快照 id 任一命中）。
+            if (b && (s._ibBatchId === b.id || (b.snapshotTime && s.time === b.snapshotTime) || (b.snapshotId && s.id === b.snapshotId))) return s;
+        }
+    } catch (e) {}
+    return _ibFindLocalSnapshot(b);
+}
+async function _ibLoadUndoPayload(b) {
+    var mem = _ibCurrentSnapshotForBatch(b);
+    if (mem && mem.data) return { snapshotTime: mem.time, count: mem.count, data: mem.data, source: 'memory' };
+    if (b.undoData === 'idb' || b.undoData === 'idb-pending') {
+        var p = await _ibIdbGet(IMPORT_BATCH_UNDO_PREFIX + b.id);
+        if (p && p.data) { p.source = 'idb'; return p; }
+    }
+    var local = _ibFindLocalSnapshot(b);
+    if (local && local.data) return { snapshotTime: local.time, count: local.count, data: local.data, source: 'local' };
+    return null;
+}
+function _ibDeleteRidsNow(b) {
+    var rids = (b && b.rids) || [];
+    var set = {};
+    rids.forEach(function (rid) { if (rid) set[String(rid)] = 1; });
+    var removed = [], missing = 0;
+    for (var i = P.history.length - 1; i >= 0; i--) {
+        var rec = P.history[i];
+        var rid = rec && rec._rid ? String(rec._rid) : '';
+        if (!rid || !set[rid]) continue;
+        P.history.splice(i, 1);
+        removed.push(rid);
+        try {
+            for (var j = P.predHistory.length - 1; j >= 0; j--) {
+                if (P.predHistory[j] && String(P.predHistory[j].rid || '') === rid) { P.predHistory.splice(j, 1); break; }
+            }
+        } catch (e) {}
+        try { if (typeof _v49BaselineExempt === 'function') _v49BaselineExempt(rid); } catch (e) {}
+    }
+    missing = rids.length - removed.length;
+    if (removed.length) {
+        try { P._rebuildStatsFromPred(); } catch (e) {}
+        try { P.maxStreakEver = calcMaxStreak(P.history); } catch (e) {}
+        try { markDirtyRidBatch(removed, 'delete'); } catch (e) {}
+        _ibAddTombstones(removed);
+        try { window._skipNextMerge = true; } catch (e) {}
+        try { renderAll(); } catch (e) {}
+        try { P.saveLocal(); } catch (e) { try { debouncedSave(); } catch (e2) {} }
+    }
+    return { removed: removed, missing: missing };
+}
+function _ibMarkRolledBack(b, kind, result) {
+    if (!b || !b.id) return;
+    b.undoStatus = 'rolled_back';
+    b.undoKind = kind || '';
+    b.undoneAt = _ibNowIso();
+    b.undoResult = result || null;
+    // p126：整包撤销快照用完即删（每份数 MB），并把该批次降级为 metadata-only。
+    try {
+        _ibIdbDelete(IMPORT_BATCH_UNDO_PREFIX + b.id);
+        if (b.undoData === 'idb' || b.undoData === 'idb-pending' || b.undoData === 'local-snapshot') b.undoData = 'metadata-only';
+    } catch (e) {}
+    _ibUpsertIndex(b);
+    _ibPersist('rolled-back', b);   // p126：显式写回被撤销的这个批次（不是内存里的「当前批次」）
+    try { if (window._lastImportBatchId === b.id) window._lastImportBatchId = null; } catch (e) {}
+}
+async function undoImportBatch(batchId, opts) {
+    opts = opts || {};
+    var b = await _ibResolveBatch(batchId);
+    if (!b) {
+        showRecordResult(false, '没有可撤销的导入批次', '未找到持久化导入批次。\n可在「操作日志」中选择导入前快照恢复。');
+        return false;
+    }
+    if (b.undoStatus === 'rolled_back' && !opts.force) {
+        showRecordResult(false, '该批次已撤销', '批次 ' + b.id + ' 已标记为撤销；如需再次恢复，请在操作日志中选择其他快照。');
+        return false;
+    }
+    var currentCount = (P.history || []).length;
+    // p126：除局数相等外再核对 RID 集合指纹（缺指纹的旧批次退回只看局数）。
+    // 避免「导入后又删了几局、又录了几局」恰好总数相等时被误判成「导入后没动过」而整包回滚。
+    var _curHash = (typeof _ibRidHash === 'function') ? _ibRidHash(P.history) : '';
+    var sameEndpoint = (b.afterCount == null) ||
+        (currentCount === b.afterCount && (!b.afterRidHash || !_curHash || b.afterRidHash === _curHash));
+    var payload = await _ibLoadUndoPayload(b);
+    var ridCount = (b.rids || []).length;
+    var modeName = ({replace:'覆盖', dateRange:'按日期覆盖', incremental:'增量', append:'追加'})[b.mode] || b.mode || '导入';
+
+    if (payload && payload.data && sameEndpoint && !opts.ridsOnly) {
+        var msg = '确认撤销批次 ' + b.id + '？\n\n' +
+            '模式：' + modeName + '\n' +
+            (b.fileName ? '文件：' + b.fileName + '\n' : '') +
+            '导入前：' + (b.beforeCount == null ? (payload.count || '?') : b.beforeCount) + ' 局\n' +
+            '导入后：' + (b.afterCount == null ? currentCount : b.afterCount) + ' 局\n' +
+            '当前：' + currentCount + ' 局\n\n' +
+            '将恢复到本次导入前的完整状态，并对本批新增 RID 登记删除标记。\n' +
+            '若导入后还编辑过同一批记录，这些编辑也会随快照一起回滚。';
+        if (!await appConfirmAsync(msg)) return false;
+        var beforeRidSet = {};
+        try {
+            var parsed = JSON.parse(payload.data);
+            ((parsed && parsed.history) || []).forEach(function (r) { if (r && r._rid) beforeRidSet[String(r._rid)] = 1; });
+        } catch (e) {}
+        var newRids = (b.rids || []).filter(function (rid) { return rid && !beforeRidSet[String(rid)]; });
+        var ok = false;
+        try {
+            ok = restoreSnapshotObject({ time: payload.snapshotTime, count: payload.count, data: payload.data });
+        } catch (e) {
+            showRecordResult(false, '撤销出错', '恢复导入前状态失败：' + (e && e.message));
+            return false;
+        }
+        if (ok) {
+            try { _ibRemoveTombstones(b.removedRids || []); } catch (e) {}
+            _ibAddTombstones(newRids);
+            try { if (newRids.length && typeof markDirtyRidBatch === 'function') markDirtyRidBatch(newRids, 'delete'); } catch (e) {}
+            try { _lastImportSnapshotIdx = -1; } catch (e) {}
+            _ibMarkRolledBack(b, 'full-snapshot', { restoredCount: currentCount, newTombstones: newRids.length });
+            try { renderAll(); } catch (e) {}
+            // p126：整包撤销必须把恢复结果写成新的云端权威 main（与操作日志回滚 _doRestoreActual 同口径）。
+            // 旧版只改本地：云端仍是导入后的 main（带 _fullBaseline），下一轮 cloudLoad 走 _acceptFullBaseline
+            // 会把导入记录原样采纳回来 —— 撤销被自动拉取「复活」，其它设备也同步不到。
+            showRecordResult(true, '导入批次已撤销',
+                '已恢复到导入前状态，当前共 ' + P.history.length + ' 局。\n\n' +
+                '本批新增 RID 删除标记：' + newRids.length + ' 条；按日期覆盖恢复的旧 RID 墓碑已解除：' + ((b.removedRids || []).length) + ' 条。\n' +
+                '本地已恢复，正在写回云端权威基线（完成后会再提示）。');
+            try {
+                _finalizeRollbackToCloud('导入批次撤销（整包恢复）', '导入批次已撤销并同步到云端',
+                    '已恢复到导入前状态，当前共 {n} 局，并写成新的云端权威基线。\n其他设备刷新后会对齐到这一份。');
+            } catch (e) {}
+            return true;
+        }
+        showRecordResult(false, '撤销失败', '快照恢复失败；可在「操作日志」中手动选择导入前备份。');
+        return false;
+    }
+
+    if (ridCount) {
+        var found = 0;
+        var ridSet = {};
+        (b.rids || []).forEach(function (rid) { ridSet[String(rid)] = 1; });
+        (P.history || []).forEach(function (r) { if (r && r._rid && ridSet[String(r._rid)]) found++; });
+        var changedNote = sameEndpoint ? '' : ('\n注意：导入后数据已变化（局数 ' + b.afterCount + ' → ' + currentCount + '，或已有其他录入/导入），只按 RID 精确删除本批记录，不会覆盖后续改动。');
+        var ridMsg = '按 RID 撤销批次 ' + b.id + '？\n\n' +
+            '模式：' + modeName + (b.fileName ? '\n文件：' + b.fileName : '') + '\n' +
+            '本批记录：' + ridCount + ' 条；当前仍在主库：' + found + ' 条。' + changedNote + '\n\n' +
+            '确定 = 仅删除这些 RID 并登记墓碑，保留其他记录；\n' +
+            '取消 = 不改动。\n\n' +
+            '说明：此方式精确删除导入局，但不会把预测权重/学习统计完全倒回导入前；若导入后没有其他改动，优先使用完整快照撤销。';
+        if (!await appConfirmAsync(ridMsg)) return false;
+        var res = _ibDeleteRidsNow(b);
+        _ibMarkRolledBack(b, 'rids', res);
+        showRecordResult(true, '批次 RID 撤销完成',
+            '已删除本批仍存在的 ' + res.removed.length + ' 局；' + res.missing + ' 局此前已不在主库。\n' +
+            '已登记本地删除墓碑并保存，后续同步按既有删除协议传播。\n当前共 ' + P.history.length + ' 局。');
+        return true;
+    }
+
+    showRecordResult(false, '该批次没有可撤销明细',
+        '批次 ' + b.id + ' 未保留完整快照或 RID 列表。\n请打开「操作日志」，按导入时间选择导入前快照手动恢复。');
+    return false;
+}
+window.ImportBatches = {
+    list: function () { return _ibLoadIndex().sort(function (a, b) { return (b.startedTs || 0) - (a.startedTs || 0); }); },
+    detail: function (id) { return _ibIdbGet(IMPORT_BATCH_DETAIL_PREFIX + id); },
+    undo: undoImportBatch,
+    latest: _ibLatestMeta
+};
+/* p126：上次会话停在 running 的批次（导入中刷新/关闭/崩溃）在启动时统一标成 interrupted，
+   并对 IndexedDB 明细同步补写状态 —— 旧版没人收尾，索引永远停在 running。 */
+function _ibMarkStaleRunning() {
+    try {
+        var arr = _ibLoadIndex(), changed = [];
+        arr.forEach(function (x) {
+            if (x && x.id && x.status === 'running') {
+                x.status = 'interrupted';
+                if (!x.finishedAt) x.finishedAt = _ibNowIso();
+                if (!x.finishedTs) x.finishedTs = Date.now();
+                if (!x.error) x.error = '导入过程被中断（页面刷新/关闭）';
+                changed.push(x.id);
+            }
+        });
+        if (!changed.length) return 0;
+        _ibSaveIndex(arr);
+        changed.forEach(function (id) {
+            Promise.resolve(_ibIdbGet(IMPORT_BATCH_DETAIL_PREFIX + id)).then(function (d) {
+                if (!d || !d.id) return;
+                d.status = 'interrupted';
+                if (!d.finishedAt) d.finishedAt = _ibNowIso();
+                if (!d.finishedTs) d.finishedTs = Date.now();
+                if (!d.error) d.error = '导入过程被中断（页面刷新/关闭）';
+                _ibIdbPut(IMPORT_BATCH_DETAIL_PREFIX + id, d);
+            }).catch(function () {});
+        });
+        return changed.length;
+    } catch (e) { return 0; }
+}
+try { _ibMarkStaleRunning(); } catch (e) {}
+
 // v35.3：撤销最近一次导入，恢复到导入前状态
-async function undoLastImport() {
+async function undoLastImport(batchId) {
+    // p125：优先走持久化批次；找不到批次时保留旧的内存快照撤销兜底。
+    if (!batchId && (window._lastImportBatchId || (_importBatch && _importBatch.id))) {
+        return undoImportBatch(batchId);
+    }
+    if (batchId || (typeof _ibLatestMeta === 'function' && _ibLatestMeta())) {
+        return undoImportBatch(batchId);
+    }
     if (_lastImportSnapshotIdx < 0 || !_snapshots[_lastImportSnapshotIdx]) {
         showRecordResult(false, '撤销失败', '没有可撤销的导入记录\n请刷新页面后重试，或在操作日志中手动恢复');
         return;
@@ -32013,8 +32646,10 @@ async function undoLastImport() {
         var ok = restoreSnapshotObject(snap);
         if (ok) {
             _lastImportSnapshotIdx = -1; // 撤销后清空标记，避免重复撤销
-            showRecordResult(true, '撤销成功', '已恢复到导入前状态\n当前共 ' + P.history.length + ' 条记录\n\n⚠️ 注意：本地已恢复，云端数据未改动\n确认无误后请手动点「上传云端」同步');
+            showRecordResult(true, '撤销成功', '已恢复到导入前状态\n当前共 ' + P.history.length + ' 条记录\n\n本地已恢复，正在写回云端权威基线（完成后会再提示）。');
             try { renderAll(); } catch(e) {}
+            // p126：与操作日志回滚同口径，把恢复结果写成新的云端权威 main（旧版只改本地会被云端拉回）。
+            try { _finalizeRollbackToCloud('撤销本次导入（内存快照）', '撤销成功并同步到云端', '已恢复到导入前状态，当前共 {n} 条记录，并写成新的云端权威基线。\n其他设备刷新后会对齐到这一份。'); } catch(e) {}
         } else {
             showRecordResult(false, '撤销失败', '恢复快照失败，请在操作日志中手动恢复');
         }
@@ -32051,6 +32686,7 @@ function updateDriftBadge() {
 }
 // v30: 增量导入完成（直接在现有P上追加后的收尾，数据主体未重建）
 function finishIncremental(actualAdded, totalParsed, invalidCount, review) {
+    try { _ibFinish('success', { addedCount: actualAdded, invalidCount: invalidCount, afterCount: P.history.length }); } catch(_ibE) {}
     if (P.predHistory.length > 0) {
         P.lastPrediction = P.predHistory[P.predHistory.length - 1].guild;
     }
@@ -32128,6 +32764,20 @@ function finishImport(cumP, mode, totalImported, actualAdded, skipCount) {
     renderAll();
     // v26.4：导入是大操作，立即保存本地
     P.saveLocal();
+    try {
+        // p126：append/dateRange 的 actualAdded 是整份合并数组的有效局数（含全部旧局），
+        // 本批真实新增单独算：append 用局数差；dateRange 数本批 RID 仍留在主库的条数。
+        var _ibAdded = actualAdded;
+        if (_importBatch) {
+            if (mode === 'append') _ibAdded = Math.max(0, P.history.length - (_importBatch.beforeCount || 0));
+            else if (mode === 'dateRange') {
+                var _ibRidSet = {};
+                (P.history || []).forEach(function (r) { if (r && r._rid) _ibRidSet[r._rid] = 1; });
+                _ibAdded = (_importBatch.rids || []).filter(function (rid) { return _ibRidSet[rid]; }).length;
+            }
+        }
+        _ibFinish('success', { addedCount: _ibAdded, skippedCount: skipCount, afterCount: P.history.length });
+    } catch(_ibE) {}
     // v30：导入后自动回测/参数优化/云同步（增量与覆盖共用 postImportAutoTune）
     postImportAutoTune(mode);
     
@@ -32803,29 +33453,43 @@ requestAnimationFrame(function() {
 // ============ v46.0 启动钩子 ============
 // v46.9: 检测到云端服务器已更换 → 备份并清除 IndexedDB 旧数据缓存，然后刷新到新云端。
 // 用 mm_cfg_migrated_v<版本> 标记保证只迁移一次，刷新后配置已为新版、不会再触发，不会死循环。
-if (window._cfgChanged) {
-    var _migKey = 'mm_cfg_migrated_v' + CLOUD_CONFIG_VERSION;
+function _runCloudConfigMigration() {
+    if (!window._cfgChanged) return;
+    var cfgVer = window.CLOUD_CONFIG_VERSION || 2;
+    var _migKey = 'mm_cfg_migrated_v' + cfgVer;
     // v48.5: 旧版靠 localStorage 单个标记防重复刷新；隐私模式/配额满导致 setItem 失败时
     // 每次加载都会再排一次 location.reload()，表现就是「打开页面一直闪」。
     // 三重保险：内存守卫 + sessionStorage 兜底 + setItem 异常兜底。
     var _migDone = false;
     try { _migDone = !!(localStorage.getItem(_migKey) || sessionStorage.getItem(_migKey)); } catch(e) {}
-    if (!_migDone && !window._cfgReloadScheduled) {
-        window._cfgReloadScheduled = true;
-        try { localStorage.setItem(_migKey, '1'); } catch(e) { try { sessionStorage.setItem(_migKey, '1'); } catch(e2) {} }
-        var _doReload = function(msg) {
-            try { showRecordResult(true, '已切换新云端', msg); } catch(e) {}
-            setTimeout(function() { try { location.reload(); } catch(e) {} }, 1200);
-        };
-        try {
-            idbOpen().then(function(db) {
-                try { var tx = db.transaction('predict_data', 'readwrite'); tx.objectStore('predict_data').delete('mm_v190'); } catch(e) {}
-            }).catch(function(){});
+    if (_migDone || window._cfgReloadScheduled) return;
+
+    window._cfgReloadScheduled = true;
+    try { localStorage.setItem(_migKey, '1'); } catch(e) { try { sessionStorage.setItem(_migKey, '1'); } catch(e2) {} }
+    var _doReload = function(msg) {
+        try { showRecordResult(true, '已切换新云端', msg); } catch(e) {}
+        setTimeout(function() { try { location.reload(); } catch(e) {} }, 1200);
+    };
+    try {
+        var _idbCleaned = idbOpen().then(function(db) {
+            try { var tx = db.transaction('predict_data', 'readwrite'); tx.objectStore('predict_data').delete('mm_v190'); } catch(e) {}
+        }).catch(function(){});
+        // IDB 异常或卡住时也不能永久停在旧缓存；最多等待 1.5s，再沿用原提示刷新。
+        var _idbTimeout = new Promise(function(resolve) { setTimeout(resolve, 1500); });
+        Promise.race([_idbCleaned, _idbTimeout]).then(function() {
             _doReload('检测到云端已更换为新服务器：\n\n1. 旧数据缓存已清除\n2. 即将刷新并从新云端加载数据...\n\n本机登录状态与设备授权会保留，无需重新授权。');
-        } catch(e) {
-            _doReload('已切换新云端，即将刷新加载新数据...');
-        }
+        });
+    } catch(e) {
+        _doReload('已切换新云端，即将刷新加载新数据...');
     }
+}
+window._runCloudConfigMigration = _runCloudConfigMigration;
+// loadSbCfg() 由先注册的 DOMContentLoaded init() 执行；本监听在后注册，
+// 因此这里能读到本次加载刚设置的 window._cfgChanged，避免脚本解析期判断恒 false。
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', _runCloudConfigMigration);
+} else {
+    _runCloudConfigMigration();
 }
 // v48.4 修复③：存量重复一次性收敛。升级后首次打开检测本地已有的重复局，
 // 经用户确认后删除，并把被删 rid 写成墓碑排队上传，其他端同步删除。
