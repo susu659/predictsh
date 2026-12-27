@@ -21,7 +21,7 @@ window.__VENDOR_SRI__ = {
 <meta name="renderer" content="webkit">
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>导出数据 · 当日快照 · Excel 增量导入 v61.70</title>
+<title>导出数据 · 当日快照 · Excel 增量导入 v61.76</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI','Segoe UI Emoji',-apple-system,'PingFang SC','Microsoft YaHei','Apple Color Emoji','Noto Color Emoji',sans-serif;
@@ -214,7 +214,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 
 <div class="page">
   <div class="card">
-    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.70</span></div>
+    <div class="brand"><i>▦</i> 商会三竞预测系统 <span id="susuVerChip" class="ver-chip">v61.76</span></div>
     <h1 id="h1Title">导出数据</h1>
     <div class="subtitle" id="subtitle">导出前请验证密码</div>
 
@@ -266,7 +266,7 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
       <button class="act-btn btn-snapshot" id="btnSnapshot"><span class="ico">◎</span> 当日快照</button>
       <button class="act-btn btn-import" id="btnImport"><span class="ico">⬇</span> Excel 增量导入</button>
       <button class="act-btn btn-draw" id="btnDraw"><span class="ico">🎲</span> 商会抽签系统</button>
-      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.70 · 所有时间均为北京时间 UTC+8</span></div>
+      <div class="foot">页面打开时已自动同步并保留数据；导入只做增量，每次导入前自动在云端做全量备份，需还原请到主系统「▣ 云端备份与恢复」<br>抽签系统为内部专用，<b>请从本入口进入</b>，直接输入网址无法使用<br><span style="opacity:.75;">本页版本 v61.76 · 所有时间均为北京时间 UTC+8</span></div>
     </div>
   </div>
 </div>
@@ -420,8 +420,8 @@ body.is-scrolling .ds-table tbody tr{pointer-events:none}
 <script>
 /* 【72】素素页独立版本号，从 v2.0 起。与主系统 v52.x 互不干扰；
    发布目标选 susu.html 时由主系统发布弹窗精准替换本常量与三处显示标识。 */
-var SUSU_APP_VERSION = 'v61.70';
-var SUSU_BUILD = 'p117';
+var SUSU_APP_VERSION = 'v61.76';
+var SUSU_BUILD = 'p123';
 window.SUSU_APP_VERSION = SUSU_APP_VERSION;   // 控制台输 SUSU_APP_VERSION
 window.APP_BUILD_SUSU = SUSU_BUILD;           // 控制台输 APP_BUILD_SUSU，部署校验戳
 /* =====================================================================
@@ -1729,6 +1729,60 @@ function _impBatchAbcEqual(filePrefix, hist){
   for (k in m) if (m[k] > 0) return false;
   return true;
 }
+/* 【204】文件比系统旧（缺系统最新若干局）时的末尾对齐锚定 —— 与主系统 index.html 的
+   `_staleFileAnchor` 逐字同口径（这里用本页 _impRecentWindow / _impSeqMatchAt / _impAbcSame / chronoOrder）。
+   现场：文件末尾只等于系统末 10 局的前 k 局（缺最新几局）→ 旧逻辑三候选都找不到「系统末 10 局」，
+   退到云端旧基线候选，旧基线的末 10 局在文件【中段】命中 → 锚点落到中间、其后几十行全被报成「将新增」。
+   规则 A：文件最后 10 行是系统历史里一段【更早】的连续块（其后系统还有 newer 局）→ 文件比系统旧；
+           若最后一个命中正好在系统末尾（newer=0），说明文件末尾=系统末尾、不是旧文件，返回 null 交回原流程；
+   规则 B：文件末尾 k 行 = 系统末 10 局的前 k 局（k=9..4，文件缺系统最新 10-k 局）。
+   命中即锚定文件末尾、newRecs=[]（0 新增），带 staleBlock / staleMissing 供预览说明。 */
+function _staleFileAnchor(newRecs, h, n){
+  if (!Array.isArray(newRecs) || !Array.isArray(h) || !newRecs.length || !h.length) return null;
+  if (newRecs.length < IMPORT_ANCHOR_LEN || h.length < IMPORT_ANCHOR_LEN) return null;
+  var m = Math.min(IMPORT_ANCHOR_LEN, n || IMPORT_ANCHOR_LEN);
+  var ft = newRecs.slice(newRecs.length - m);
+  var views = [];
+  try {
+    var ord = (typeof chronoOrder === 'function') ? chronoOrder(h) : null;
+    if (!ord || ord.length !== h.length){ ord = []; for (var qq=0; qq<h.length; qq++) ord.push(qq); }
+    if (ord.length >= m) views.push({ src: 'chrono', arr: ord.map(function(q){ return h[q]; }) });
+  } catch(e){}
+  views.push({ src: 'entry', arr: h });
+  var hit = null, atEnd = false;
+  for (var vi=0; vi<views.length; vi++){
+    var arr = views[vi].arr;
+    for (var q = arr.length - m; q >= 0; q--){
+      if (!_impSeqMatchAt(arr, q, ft)) continue;
+      var newer = arr.length - (q + m);
+      if (newer <= 0){ atEnd = true; break; }   // 文件末尾就是系统末尾：不是旧文件，交回原流程
+      if (!hit || newer < hit.newer) hit = { src: views[vi].src, newer: newer };
+      break;   // 从末尾往前找，第一个命中即最靠后一处
+    }
+  }
+  if (atEnd) return null;
+  if (hit) return { matched:true, canIncrement:true, reason:'ok', tailLen:m,
+    anchorIndex:newRecs.length - m, anchorEnd:newRecs.length, overlapCount:newRecs.length,
+    newRecs:[], addRecs:[], tail:ft, histLen:h.length, anchorSource:hit.src,
+    localSeg:newRecs.length < h.length, hitCount:1,
+    staleBlock:true, staleMissing:hit.newer };
+  var tails = [];
+  try { tails.push({ src:'chrono', tail:_impRecentWindow(h, m) }); } catch(e){}
+  tails.push({ src:'entry', tail:h.slice(h.length - m) });
+  for (var ti=0; ti<tails.length; ti++){
+    var tl = tails[ti].tail || [];
+    for (var k = tl.length - 1; k >= 4; k--){
+      if (k > newRecs.length) continue;
+      if (!_impSeqMatchAt(newRecs, newRecs.length - k, tl.slice(0, k))) continue;
+      return { matched:true, canIncrement:true, reason:'ok', tailLen:k,
+        anchorIndex:newRecs.length - k, anchorEnd:newRecs.length, overlapCount:newRecs.length,
+        newRecs:[], addRecs:[], tail:tl.slice(0, k), histLen:h.length, anchorSource:tails[ti].src,
+        localSeg:newRecs.length < h.length, hitCount:1,
+        staleBlock:true, staleMissing:tl.length - k };
+    }
+  }
+  return null;
+}
 function impAlignByTail(newRecs, history, altHistory){
   // v51.14 ㊷：三候选锚定，与主系统 alignByTail 逐字同口径（顺序一致）。
   // ① 时间序末10局（原主候选）② 录入序(物理)末10局 ③ 云端全量基线。
@@ -1772,6 +1826,10 @@ function impAlignByTail(newRecs, history, altHistory){
   var _impTailEndDiagByTail = diag;
   var h = history || [];
   var n = Math.min(IMPORT_ANCHOR_LEN, h.length);
+  /* 【204】文件比系统旧：先看文件末尾是否落在系统历史的更早位置（或只等于系统末 10 局的前 k 局），
+     命中即锚定文件末尾、0 新增 —— 不再让旧云端基线候选把锚点拽到文件中间、把系统已有的局报成新增。 */
+  var _stale = _staleFileAnchor(newRecs, h, n);
+  if (_stale) return _stale;
   var cands = [];
   if (h.length){
     cands.push({ tail: _impRecentWindow(h, n), len: h.length, src: 'chrono' });
@@ -2141,7 +2199,7 @@ function _impFinalizeAdd(align, hist, base, allRecs){
   return align;
 }
 
-function impReconcileHtml(align, recs){
+function impReconcileHtml(align, recs, rows){
   var maxRows = 60, showN = Math.min(recs.length, maxRows), h = '';
   h += '<div style="font-weight:700;margin:6px 0 4px;">📋 对账表（<span class="ib-new">亮绿=将导入</span>，中绿=锚点对齐，灰=系统已有跳过）</div>';
   h += '<div style="max-height:180px;overflow:auto;font-family:monospace;font-size:11.5px;line-height:1.7;border:1px solid #e6e9f2;border-radius:6px;">';
@@ -2150,7 +2208,7 @@ function impReconcileHtml(align, recs){
     if (i >= align.anchorEnd) cls = 'ib-new';
     else if (i >= align.anchorIndex) cls = 'ib-hit';
     else cls = 'ib-skip';
-    h += '<div style="padding:1px 8px;" class="' + cls + '">第' + (i+1) + '行｜' + esc(r.a) + ', ' + esc(r.b) + ', ' + esc(r.c) + '</div>';
+    h += '<div style="padding:1px 8px;" class="' + cls + '">第' + ((rows && rows[i]) ? rows[i] : (i+1)) + '行｜' + esc(r.a) + ', ' + esc(r.b) + ', ' + esc(r.c) + '</div>';
   }
   if (recs.length > maxRows) h += '<div style="padding:2px 8px;color:#999;">…其余 ' + (recs.length-maxRows) + ' 行略（共' + recs.length + '行）</div>';
   return h + '</div>';
@@ -2640,21 +2698,53 @@ function _impRowsToRecs(json){
     timeInferred:timeInferred
   };
   try { window.__impLastDiag = diag; } catch(e) {}
-  return {recs:recs, skipped:skipped, skippedRows:skippedRows,
+  return {recs:recs, recRows:recRowIdx.map(function(x){ return x + 1; }), skipped:skipped, skippedRows:skippedRows,
           timeInferred:timeInferred, colDiag:diag, labels:_built.labels};
+}
+
+/* 【199】多工作表增量选表（与 index.html _impPickSheetOrder 同口径）：
+   每张表独立用「系统末 10 局锚点」试算，选锚点后新增最多的表放到最后。
+   避免只看第一张表漏掉后面表里的新增局，也避免按表顺序拼接时把旧表整段当新增。 */
+function _impPickSheetOrder(groups, hist, cloudMain){
+  var n = groups ? groups.length : 0, order = [], i;
+  for (i = 0; i < n; i++) order.push(i);
+  var res = {order:order, best:-1, bestNew:-1, bestName:''};
+  if (n < 2 || !hist || hist.length < IMPORT_MIN_ANCHOR) return res;
+  var best = -1, bestNew = -1;
+  for (var j = 0; j < n; j++){
+    var recs = groups[j] && groups[j].recs;
+    if (!recs || !recs.length) continue;
+    var a = null;
+    try { a = impAlignByTail(recs, hist, cloudMain); } catch(e) {}
+    if (a && a.matched){
+      var nw = (a.newRecs && a.newRecs.length) || 0;
+      if (nw > bestNew || (nw === bestNew && j > best)) { bestNew = nw; best = j; }
+    }
+  }
+  if (best >= 0){
+    var ord = [];
+    for (i = 0; i < n; i++) if (i !== best) ord.push(i);
+    ord.push(best);
+    res.order = ord; res.best = best; res.bestNew = bestNew;
+    res.bestName = (groups[best] && groups[best].name) || '';
+  }
+  return res;
 }
 
 async function parseImportFile(file){
   if (!file) throw new Error('请先选择文件');
   var name = String(file.name || '').toLowerCase();
   var isCsv = /\.csv$/i.test(name) || (file.type && String(file.type).indexOf('csv') >= 0);
-  var json, csvEnc = '';
+  var csvEnc = '', _groups = [], _allDetail = [];
   if (isCsv){
     var _dec = _impDecodeCsvBytes(await _impReadAs(file, 'array'));
     csvEnc = _dec.enc;
     var txt = _dec.text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-    json = _impParseCSVText(txt);
+    var json = _impParseCSVText(txt);
     if (json.length < 1) throw new Error('CSV 至少需要表头 + 1 行数据');
+    var o0 = _impRowsToRecs(json);
+    _groups.push({name:'CSV', recs:o0.recs, out:o0, detail:(window._importSkippedDetail || []).slice()});
+    _allDetail = (window._importSkippedDetail || []).slice();
   } else {
     var ok = await ensureXlsx();
     if (!ok) throw new Error('Excel 组件未加载成功，请检查网络后重试，或改用同内容的 .csv 文件');
@@ -2662,14 +2752,76 @@ async function parseImportFile(file){
     var XLSX = window.XLSX;
     var wb = XLSX.read(new Uint8Array(buf), {type:'array'});
     if (!wb || !wb.SheetNames || !wb.SheetNames.length) throw new Error('Excel 里没有工作表');
-    json = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:null});
+    /* 【200】每张工作表独立解析、独立留档（recs / 剔除明细 / 列识别）；多表时不再合并成一个数组，
+       由预览列出每表结果让用户点选，点选后只按该表走与单表完全相同的路径。 */
+    for (var si = 0; si < wb.SheetNames.length; si++){
+      var sn = wb.SheetNames[si];
+      var ws = wb.Sheets[sn];
+      if (!ws) continue;
+      var matrix = XLSX.utils.sheet_to_json(ws, {header:1, defval:null});
+      if (!matrix || !matrix.length) continue;
+      var o = _impRowsToRecs(matrix);
+      var gDetail = (window._importSkippedDetail || []).slice();
+      _allDetail = _allDetail.concat(gDetail);
+      _groups.push({name:String(sn || ''), recs:o.recs, out:o, detail:gDetail});
+    }
   }
-  var out = _impRowsToRecs(json || []);
-  if (!out.recs.length) throw new Error('文件里没有有效数据（已剔除 ' + out.skipped + ' 行空白/非法行）\n' + _impDiagLine(out.labels));
-  out.source = isCsv ? 'csv' : 'excel';
-  out.fileName = file.name || '';
-  out.csvEncoding = csvEnc;
-  return out;
+  var _nonEmpty = _groups.filter(function(g){ return g.out && g.out.recs && g.out.recs.length; });
+  if (!_nonEmpty.length){
+    var _skAll = 0; _groups.forEach(function(g){ _skAll += (g.out && g.out.skipped) || 0; });
+    throw new Error('文件里没有有效数据（已剔除 ' + _skAll + ' 行空白/非法行）\n' +
+      _impDiagLine((_groups[0] && _groups[0].out && _groups[0].out.labels) || {}));
+  }
+  _groups = _nonEmpty;
+  window._importSkippedDetail = _allDetail;
+  if (_groups.length === 1){
+    // 单表 / CSV：与旧版逐位一致
+    var g1 = _groups[0], o1 = g1.out, d1 = o1.colDiag || {};
+    try { window.__impLastDiag = d1; } catch(e) {}
+    window._impAllRecs = o1.recs;
+    window._importSkippedDetail = g1.detail || [];
+    return {
+      recs: o1.recs, skipped: o1.skipped, skippedRows: o1.skippedRows,
+      timeInferred: o1.timeInferred, colDiag: d1, labels: o1.labels || {},
+      source: isCsv ? 'csv' : 'excel', fileName: file.name || '', csvEncoding: csvEnc,
+      sheetNote: '', sheets: null, sheetIdx: 0, sheetsBest: -1
+    };
+  }
+  /* 【200】多工作表：逐表独立判定（各自解析 / 各自锚定 / 各自去重），由用户点选本次导入哪一张；
+     默认选中新增最完整的那张（仅作默认，不代替用户决定）。 */
+  var _sheets = _groups.map(function(g){
+    var o = g.out || {};
+    return { name: g.name || '', recs: o.recs || [], rows: o.recRows || null, skipped: o.skipped || 0, skippedRows: o.skippedRows || [],
+             skippedDetail: g.detail || [], timeInferred: !!o.timeInferred, colDiag: o.colDiag || {}, labels: o.labels || {} };
+  });
+  var _pk = _impPickSheetOrder(_sheets.map(function(x){ return {name:x.name, recs:x.recs}; }), VIEW.history, _impAltSources());
+  /* 【202】默认选中 / 「推荐」按【实际将新增局数】(锚定+去重后的 addRecs) 挑，不用「锚点后行数」：
+     锚点后全是系统已有的重复行时，旧口径会把 0 新增的表设成默认+推荐，真正有新增的表反而没被推荐。
+     并列时优先 _pk.best（锚点后行数最多、靠后）。与主系统 index 同口径。 */
+  var _sAdds = [], _bestAdd = -1, _bestSheet = -1;
+  for (var _sa2 = 0; _sa2 < _sheets.length; _sa2++){
+    var _sn2 = 0;
+    try {
+      var _sh2 = _sheets[_sa2];
+      var _sag = impAlignByTail(_sh2.recs || [], VIEW.history, _impAltSources());
+      if (_sag && _sag.matched){ _impFinalizeAdd(_sag, VIEW.history, _impAnchorCloudMain, _sh2.recs); _sn2 = (_sag.addRecs && _sag.addRecs.length) || 0; }
+    } catch(e){ _sn2 = 0; }
+    _sAdds[_sa2] = _sn2;
+    if (_sn2 > _bestAdd){ _bestAdd = _sn2; _bestSheet = _sa2; }
+  }
+  if (_bestAdd > 0 && _pk.best >= 0 && _sAdds[_pk.best] === _bestAdd) _bestSheet = _pk.best;
+  var _chosen = (_bestAdd > 0) ? _bestSheet : ((_pk.best >= 0) ? _pk.best : 0);
+  var _chosenBest = (_bestAdd > 0) ? _bestSheet : -1;
+  var sc = _sheets[_chosen];
+  try { window.__impLastDiag = sc.colDiag; } catch(e) {}
+  window._impAllRecs = sc.recs;
+  window._importSkippedDetail = sc.skippedDetail || [];
+  return {
+    recs: sc.recs, skipped: sc.skipped, skippedRows: sc.skippedRows,
+    timeInferred: sc.timeInferred, colDiag: sc.colDiag, labels: sc.labels,
+    source: isCsv ? 'csv' : 'excel', fileName: file.name || '', csvEncoding: csvEnc,
+    sheetNote: '', sheets: _sheets, sheetIdx: _chosen, sheetsBest: _chosenBest
+  };
 }
 
 /* ---------- 云端全量备份 / 还原 ---------- */
@@ -2806,6 +2958,9 @@ function _impSetProgress(text, pct){
 }
 function openImportModal(){
   _impState.recs = null; _impState.align = null;
+  _impState.sheets = null; _impState.sheetIdx = 0; _impState.sheetsBest = -1;
+  _impState.skipped = 0; _impState.skippedRows = []; _impState.sheetNote = '';
+  try { window._importSkippedDetail = []; window._impAllRecs = null; window.__impLastDiag = {}; } catch(e) {}   // 【203】不留上一份文件的剔除明细/列识别
   _impState.busy = false; _impState.lastBackupId = '';
   var f = document.getElementById('importFile'); if (f) f.value = '';
   _impSetInfo('请选择 .xlsx / .xls / .csv 文件。兼容多种表头：A/B/C（或商会A/B/C、盐行/宝阁/粮堂），可选「日期」「时间段」「获胜收益」（收益/挣）、「获胜投资」（资金/通宝/本金）等列；日期也支持分组行写法。', '');
@@ -2821,11 +2976,23 @@ function openImportModal(){
 function closeImportModal(){
   if (_impState.busy) { showToast(false, '正在导入', '请等待本次导入结束，避免写入一半的数据'); return; }
   document.getElementById('importModal').classList.remove('open');
+  /* 【203】关闭即结束本次会话：清空多工作表选择与预览状态，避免后台 5 分钟同步或残留状态
+     拿上一份文件的 sheets/recs 重新渲染预览（与主系统 closeImportModal 同口径）。 */
+  _impState.recs = null; _impState.align = null;
+  _impState.sheets = null; _impState.sheetIdx = 0; _impState.sheetsBest = -1;
+  _impState.skipped = 0; _impState.skippedRows = []; _impState.sheetNote = '';
+  try { window._importSkippedDetail = []; window._impAllRecs = null; } catch(e) {}
 }
 async function onImportFileChange(ev){
   var file = ev.target && ev.target.files && ev.target.files[0];
   if (!file) return;
   _impState.busy = true;
+  /* 【203】先清掉上一份文件的预览状态：旧版解析失败时 recs/align/sheets 仍是旧文件，
+     后台同步触发 renderImportPreview 会把旧预览重新画出来并恢复确认按钮，用户可能误以为新文件可用。 */
+  _impState.recs = null; _impState.align = null;
+  _impState.sheets = null; _impState.sheetIdx = 0; _impState.sheetsBest = -1;
+  _impState.skipped = 0; _impState.skippedRows = []; _impState.sheetNote = '';
+  try { window._importSkippedDetail = []; window._impAllRecs = null; window.__impLastDiag = {}; } catch(e) {}
   document.getElementById('importConfirmBtn').disabled = true;
   _impSetInfo('⏳ 正在拉取系统最新数据并解析文件…', '');
   var d = document.getElementById('importAnchorDetail');
@@ -2838,6 +3005,10 @@ async function onImportFileChange(ev){
     _impState.timeInferred = out.timeInferred; _impState.fileName = out.fileName;
     _impState.skipped = out.skipped; _impState.skippedRows = out.skippedRows;
     _impState.colDiag = out.colDiag; _impState.csvEncoding = out.csvEncoding || '';
+    _impState.sheetNote = out.sheetNote || '';
+    _impState.sheets = out.sheets || null;
+    _impState.sheetIdx = (typeof out.sheetIdx === 'number') ? out.sheetIdx : 0;
+    _impState.sheetsBest = (typeof out.sheetsBest === 'number') ? out.sheetsBest : -1;
     renderImportPreview();
   }catch(e){
     var _em2 = (e && e.message ? e.message : String(e));
@@ -2858,9 +3029,64 @@ function _impAltSources(){
      历史上可能残留脏副本；VIEW 现在已由云端权威重建，缓存再掺进来只会把基数重新抬高。 */
   return out;
 }
+/* 【200】多工作表选择器：每张表单独试算（各自的锚点 / 将新增局数），点选后只按该表预览与导入。 */
+function _impSheetChooserHtml(){
+  var ss = (_impState.sheets && _impState.sheets.length > 1) ? _impState.sheets : null;
+  if (!ss) return '';
+  var hist = VIEW.history, alt = _impAltSources();
+  var cur = _impState.sheetIdx; if (!(cur >= 0 && cur < ss.length)) cur = 0;
+  var h = '<div id="importSheetPick" style="margin:0 0 10px;padding:8px 10px;background:#f4f7fd;border:1px solid #cfe0f5;border-radius:8px;">' +
+    '<div style="font-size:12px;line-height:1.6;color:#2c4a70;margin-bottom:4px;">🗂 工作簿共 <b>' + ss.length + '</b> 张工作表：每张表单独判定，请点选本次只导入哪一张（当前：<b>' + esc((ss[cur] && ss[cur].name) || '未命名') + '</b>）</div>';
+  for (var i = 0; i < ss.length; i++){
+    var g = ss[i], a = null, ok = false, addN = 0, newN = 0;
+    var _sr = function(k){ return (g.rows && g.rows[k]) ? g.rows[k] : (k + 1); };
+    try {
+      a = impAlignByTail(g.recs || [], hist, alt);
+      if (a && a.matched){
+        _impFinalizeAdd(a, hist, _impAnchorCloudMain, g.recs);   // 【202】试算用该表自己的 recs（局号核对不再借用当前选中表）
+        ok = true; newN = (a.newRecs && a.newRecs.length) || 0; addN = (a.addRecs && a.addRecs.length) || 0;
+      }
+    } catch(e){ a = null; }
+    var on = (i === cur);
+    var txt;
+    if (ok && a.staleBlock) txt = '⏳ 文件比系统旧：表末尾 ' + a.tailLen + ' 局是系统较早的记录' +
+        (a.staleMissing > 0 ? '（系统其后还有 ' + a.staleMissing + ' 局未包含在本表）' : '') +
+        ' → 锚点固定在表末尾，<b>0 新增、无需导入</b>';
+    else if (ok) txt = '锚点命中（表内第 ' + _sr(a.anchorIndex) + '–' + _sr(Math.max(a.anchorIndex, a.anchorEnd - 1)) + ' 行）→ 将新增 <b>' + addN + '</b> 局' +
+        (newN !== addN ? '（锚点后 ' + newN + ' 行，其中 ' + (newN - addN) + ' 局本页已存在）' : '') +
+        (addN === 0 ? '（无新增，无需导入）' : '');
+    else if (hist.length < IMPORT_MIN_ANCHOR) txt = '系统仅 ' + hist.length + ' 局，不足 ' + IMPORT_MIN_ANCHOR + ' 局无法锚定';
+    else txt = '未命中系统末局锚点 → 无法增量导入';
+    h += '<div class="imp-sheet-opt' + (on ? ' on' : '') + '" onclick="_impChooseSheet(' + i + ')" style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;margin-top:4px;border-radius:6px;cursor:pointer;border:1px solid ' + (on ? '#3b82f6' : '#dbe3f0') + ';background:' + (on ? '#e8f1ff' : '#fff') + ';">' +
+      '<span style="flex:0 0 auto;font-size:13px;line-height:1.5;color:' + (on ? '#2563eb' : '#9aa7bd') + ';">' + (on ? '●' : '○') + '</span>' +
+      '<div style="min-width:0;font-size:12px;line-height:1.6;color:#2b3448;"><b>' + esc(g.name || '未命名') + '</b>' +
+      (i === _impState.sheetsBest ? ' <span style="display:inline-block;padding:0 6px;border-radius:8px;background:#e6f7ee;color:#15803d;font-size:11px;border:1px solid #b7e4c7;">推荐</span>' : '') +
+      '<span style="color:#6b7890;">　有效 ' + (g.recs ? g.recs.length : 0) + ' 行' + ((g.skipped || 0) ? '（已剔除 ' + g.skipped + ' 行）' : '') + '</span><br>' +
+      '<span style="color:#3a4560;">' + txt + '</span></div></div>';
+  }
+  h += '</div>';
+  return h;
+}
+function _impChooseSheet(i){
+  var ss = (_impState.sheets && _impState.sheets.length > 1) ? _impState.sheets : null;
+  if (!ss || !(i >= 0 && i < ss.length) || _impState.busy) return;
+  if (_impState.sheetIdx === i) return;
+  var g = ss[i];
+  _impState.sheetIdx = i;
+  _impState.recs = g.recs; _impState.skipped = g.skipped || 0; _impState.skippedRows = g.skippedRows || [];
+  _impState.timeInferred = !!g.timeInferred; _impState.colDiag = g.colDiag || {};
+  try { window.__impLastDiag = g.colDiag || {}; } catch(e) {}
+  try { window._importSkippedDetail = g.skippedDetail || []; } catch(e) {}
+  try { window._impAllRecs = g.recs; } catch(e) {}
+  renderImportPreview();
+}
 function renderImportPreview(){
   var recs = _impState.recs, hist = VIEW.history;
   if (!recs) return;
+  var _ss = (_impState.sheets && _impState.sheets.length > 1) ? _impState.sheets : null;
+  var _sCur = _ss ? (_ss[_impState.sheetIdx] || _ss[0]) : null;
+  var _sRows = _sCur ? (_sCur.rows || null) : null;
+  var _sRowOf = function(i){ return (_sRows && _sRows[i]) ? _sRows[i] : (i + 1); };
   // 后台 5 分钟自动同步会按最新云端数据重算预览，始终只用系统最后 10 局自动锚定
   var align = impAlignByTail(recs, hist, _impAltSources());
   _impState.align = align;
@@ -2869,11 +3095,13 @@ function renderImportPreview(){
              (_impState.skipped ? '，已剔除 ' + _impState.skipped + ' 行空白/非法数据' : '') +
              ' · 当前系统 ' + hist.length + ' 局' +
              (align.fullerLen ? '（已按同源主系统 ' + align.fullerLen + ' 局锚定）' : '');
+  if (_ss) head += '\n🗂 已选工作表「' + ((_sCur && _sCur.name) || '未命名') + '」：本页只按这一张表判定与导入（工作簿共 ' + _ss.length + ' 张，可在下方切换）';
+  else if (_impState.sheetNote) head += '\n🗂 ' + _impState.sheetNote;
   // v51.13 ㊶：把锚定基准与末 10 局摊开，一眼能核对和主系统是否同一批
   if (align.matched){
     // v51.17 ㊺：云端基线锚定时先消费「基准外已存在的局」，再去重复核；
     // 预览与落库共用 _impFinalizeAdd，数字必然一致。
-    _impFinalizeAdd(align, hist, _impAnchorCloudMain);
+    _impFinalizeAdd(align, hist, _impAnchorCloudMain, recs);   // 【203】显式传当前表 recs，与选表试算 / 主系统同一口径（局号辅助核对不借用可能残留的全局）
     var _srcTxt = align.anchorSource === 'rowcount' ? '文件行数差锚定（文件比系统多 ' + align.rowCountExpected +
       ' 局；文件前 ' + hist.length + ' 局与系统有 ' + align.rowCountDiff +
       ' 局位置不同（顺序差异），内容集合同源 ' + align.rowCountSetSame + '/' + align.rowCountCmpN +
@@ -2886,12 +3114,16 @@ function renderImportPreview(){
         (align.diffCheck === 'batch' ? '前 ' + hist.length + ' 局与系统整批同源，已按 ABC 多重集校验' : '末 10 局已按 ABC 逐局校验') + '）'
       : '本页时间序最近 ' + align.tailLen + ' 局';
     // 【84】不按文件长度裁决：统一写明命中处数与「取最后一处」
-    _srcTxt += '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
+    /* 【204】文件比系统旧：锚点固定在文件末尾、0 新增，不再说「其后即新增」 */
+    if (align.staleBlock) _srcTxt = '文件末尾（文件比系统旧，系统在其后还有 ' + align.staleMissing + ' 局未包含在文件里）';
+    else _srcTxt += '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
       (align.localSeg ? '（文件比系统短，属局部导出，不影响裁决）' : '') +
       ((align.hitCount || 1) > 1 ? '（⚠️ 多处命中：请核对上方行号；若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导）' : '');
-    head += '\n🔗 锚定基准：' + _srcTxt + ' = 文件第 ' +
-      (align.anchorIndex + 1) + '-' + align.anchorEnd + ' 行，其后 ' +
-      align.newRecs.length + ' 行';
+    head += '\n🔗 锚定基准：' + _srcTxt + ' = ' + (_sCur ? ('工作表「' + ((_sCur.name) || '未命名') + '」第 ') : '文件第 ') +
+      _sRowOf(align.anchorIndex) + '-' + _sRowOf(Math.max(align.anchorIndex, align.anchorEnd - 1)) + ' 行' +
+      (align.staleBlock ? '（文件末尾）' : '，其后 ' + align.newRecs.length + ' 行');
+    if (align.staleBlock) head += '\n⏳ 文件比系统旧：文件末尾这 ' + align.tailLen + ' 局对应系统较早的位置，系统在其后还有 ' + align.staleMissing +
+      ' 局；锚点固定在文件末尾，其后没有可导入的新局 → 0 新增、无需导入。';
     head += '\n📊 当前系统 ' + (align.fullerLen || hist.length) + ' 局' +
       (align.fullerLen ? '（本页 ' + hist.length + ' 局，已按同源主系统自动校正）' : '') +
       (align.extraLen ? '（锚定基准 ' + align.histLen + ' 局 + 基准外 ' + align.extraLen + ' 局）' : '') +
@@ -2917,8 +3149,8 @@ function renderImportPreview(){
           ' 局 ABC 与文件对应行不一致，增量导入不更新已有局；如需同步修改请到主系统用覆盖导入）'
           : '，其中基准外 ' + align.extraLen + ' 局与文件逐局一致') + '。';
     } else if (align.extraSkipped > 0){
-      head += '\n✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + (align.anchorEnd + 1) + '–' +
-        (align.anchorEnd + align.extraSkipped) + ' 行逐局 ABC 一致，已跳过，不重复导入。';
+      head += '\n✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + _sRowOf(align.anchorEnd) + '–' +
+        _sRowOf(align.anchorEnd + align.extraSkipped - 1) + ' 行逐局 ABC 一致，已跳过，不重复导入。';
     }
     // 【55】v51.27：局部导出（文件 < 系统）时「导入后 > 文件行数」是正常的，不再误报；
     // 全量导出时这是硬不变量，直接禁止，不再只给一行 ⚠️ 放行。
@@ -3016,7 +3248,7 @@ function renderImportPreview(){
     }
     _impSetInfo(head + '\n\n❌ ' + why, 'bad');
     d.className = 'ib-detail show bad';
-    d.innerHTML = '<b>⛔ 增量校验未通过，数据不会被改动</b><br>' + esc(why).replace(/\n/g,'<br>') +
+    d.innerHTML = _impSheetChooserHtml() + '<b>⛔ 增量校验未通过，数据不会被改动</b><br>' + esc(why).replace(/\n/g,'<br>') +
       '<br><br>常见原因：选错文件 / 文件缺少最近几局 / 行顺序被打乱。本页按系统最后 10 局自动锚定，' +
       '并在三候选都失败时用「文件比系统多几局」反推锚点校验；不提供覆盖导入。' +
       '请改用包含最近几局的完整文件重新选择。';
@@ -3025,7 +3257,7 @@ function renderImportPreview(){
     return;
   }
   var nNew = align.addRecs ? align.addRecs.length : align.newRecs.length;
-  var rowsDesc = '文件第 ' + (align.anchorIndex+1) + '–' + align.anchorEnd + ' 行';
+  var rowsDesc = _sCur ? ('工作表「' + ((_sCur.name) || '未命名') + '」第 ' + _sRowOf(align.anchorIndex) + '–' + _sRowOf(Math.max(align.anchorIndex, align.anchorEnd - 1)) + ' 行') : ('文件第 ' + _sRowOf(align.anchorIndex) + '–' + _sRowOf(Math.max(align.anchorIndex, align.anchorEnd - 1)) + ' 行');
   var _matchLabel = align.anchorSource === 'cloud'
       ? '锚定基准（云端全量基线 ' + align.histLen + ' 局）最后 '
       : align.anchorSource === 'manual' ? '手动指定的最后 '
@@ -3037,22 +3269,31 @@ function renderImportPreview(){
     : align.anchorSource === 'rowcount'
       ? '（已按前 ' + hist.length + ' 局内容集合同源校验；增量导入不修改已有局）'
       : '与文件完全一致';
-  var tailTxt = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _matchLabel + align.tailLen + ' 局（' + rowsDesc + '）' + _eqTxt +
-    '；其后 ' + nNew + ' 局为新增，将只导入这 ' + nNew + ' 局。' +
-    (align.dupSkipped ? '（锚点后 ' + align.anchorAfterRows + ' 行，已跳过 ' + align.dupSkipped + ' 局本页已存在）' : '');
-  if (!nNew) tailTxt += '\n文件没有比系统更新的局，无需导入。';
+  var tailTxt;
+  if (align.staleBlock){
+    /* 【204】文件比系统旧：锚点固定在文件末尾，0 新增 */
+    tailTxt = '⏳ 文件比系统旧：文件末尾 ' + align.tailLen + ' 局是系统较早的记录' +
+      (align.staleMissing > 0 ? '，系统在其后还有 ' + align.staleMissing + ' 局（本文件未包含）' : '') +
+      '。锚点已固定在文件末尾（' + rowsDesc + '），其后没有可导入的新局：0 新增、无需导入。';
+  } else {
+    tailTxt = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _matchLabel + align.tailLen + ' 局（' + rowsDesc + '）' + _eqTxt +
+      '；其后 ' + nNew + ' 局为新增，将只导入这 ' + nNew + ' 局。' +
+      (align.dupSkipped ? '（锚点后 ' + align.anchorAfterRows + ' 行，已跳过 ' + align.dupSkipped + ' 局本页已存在）' : '');
+    if (!nNew) tailTxt += '\n文件没有比系统更新的局，无需导入。';
+  }
   _impSetInfo(head + '\n\n' + tailTxt, nNew ? 'good' : '');
   // v51.14 ㊷：明细必须用「实际命中的那个候选」的 tail。
   // 旧版用 hist.slice(-10)（物理末尾），与 head 里的 align.tail（时间序/云端基线）
   // 是两串不同 ABC —— 同一个弹窗两处对不上，正是「看起来数量不对 / 乱」的根源。
-  var html = '<b>🔗 尾局锚点：' + (align.anchorSource === 'cloud' ? '云端全量基线'
+  var html = '<b>🔗 尾局锚点：' + (align.staleBlock ? '文件末尾'
+      : align.anchorSource === 'cloud' ? '云端全量基线'
       : align.anchorSource === 'entry' ? '本页录入序' : '本页时间序') +
     '最后 ' + align.tailLen + ' 局 = ' + rowsDesc + '</b><br>';
   var tail = (align.tail && align.tail.length) ? align.tail.slice()
     : hist.slice(hist.length - align.tailLen);
   for (var ti=0;ti<tail.length;ti++){
     html += '<span class="ib-seq">' + (ti+1) + '. ' + esc(tail[ti].a) + ', ' + esc(tail[ti].b) + ', ' + esc(tail[ti].c) + '</span>' +
-            '<span class="ib-hit">第' + (align.anchorIndex+ti+1) + '行 ✓</span><br>';
+            '<span class="ib-hit">第' + _sRowOf(align.anchorIndex+ti) + '行 ✓</span><br>';
   }
   if (nNew){
     html += '<div class="ib-new" style="margin-top:6px;">➡️ 将新增 ' + nNew + ' 局：</div>';
@@ -3062,9 +3303,9 @@ function renderImportPreview(){
     }
     if (nNew > 20) html += '<span class="ib-new">…还有 ' + (nNew-20) + ' 局</span>';
   }
-  html += impReconcileHtml(align, recs);
+  html += impReconcileHtml(align, recs, _sRows);
   d.className = 'ib-detail show ok';
-  d.innerHTML = html;
+  d.innerHTML = _impSheetChooserHtml() + html;
   /* 【84】禁用条件只保留「无新增」，不再用文件长度禁用。 */
   var _ibOk = document.getElementById('importConfirmBtn');
   var _noNew = (nNew === 0);
@@ -3172,7 +3413,7 @@ async function doImport(){
       throw new Error('预览状态已失效，请重新选择文件（数据未改动）。');
     var align = impAlignByTail(recs, hist, _impAltSources());
     if (align.matched){
-      _impFinalizeAdd(align, hist, _impAnchorCloudMain);
+      _impFinalizeAdd(align, hist, _impAnchorCloudMain, recs);   // 【203】同上，传入当前表 recs
       _impState.align = align;
     } else if (hist.length !== _previewAlign.histLen){
       throw new Error('系统局数已从 ' + _previewAlign.histLen + ' 变为 ' + hist.length +
@@ -3183,7 +3424,7 @@ async function doImport(){
     }
     // v51.17 ㊺：落库与预览共用唯一入口（旧版此处有独立 fallback，数字会分叉）
     if (!align.addRecs || !Array.isArray(align.addRecs))
-      _impFinalizeAdd(align, hist, _impAnchorCloudMain);
+      _impFinalizeAdd(align, hist, _impAnchorCloudMain, recs);
     var addRecs = align.addRecs.slice();
     if (_impState.timeInferred){
       addRecs = addRecs.map(function(r, i){
@@ -3258,6 +3499,7 @@ async function doImport(){
       '原有记录未改动；主系统会在下一轮同步自动收到这 ' + _added + ' 局。');
     var f = document.getElementById('importFile'); if (f) f.value = '';
     _impState.align = null; _impState.recs = null;
+    _impState.sheets = null; _impState.sheetIdx = 0; _impState.sheetsBest = -1;   // 【202】导入成功即清多表选择状态
     var d = document.getElementById('importAnchorDetail'); d.className = 'ib-detail'; d.innerHTML = '';
   }catch(e){
     var msg = (e && e.message) ? e.message : String(e);

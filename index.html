@@ -25,7 +25,7 @@ window.__VENDOR_SRI__ = {
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <!-- v50.8: 内联 favicon，消除 favicon.ico 404 报错 -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23302b63'/%3E%3Crect x='22' y='56' width='14' height='22' rx='3' fill='%23ffd76a'/%3E%3Crect x='43' y='40' width='14' height='38' rx='3' fill='%2300e5c3'/%3E%3Crect x='64' y='26' width='14' height='52' rx='3' fill='%234f8cff'/%3E%3C/svg%3E">
-<title>商会三竞预测系统 v61.70（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.76（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -973,12 +973,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.70</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.76</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.70 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.76 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.70 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.76 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -2897,13 +2897,19 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     return s;
   }
 
-  var APP_VERSION = 'v61.70';
+  var APP_VERSION = 'v61.76';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p117';
+  var APP_BUILD = 'p123';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.70 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.76 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【204】【v61.76 · 文件比系统旧：锚点被旧云端基线拽到文件中间 → 误报“将新增 45 局” · 只加锚定前置判断与提示文案】用户截图：导入《唐商传奇(2)(1).xlsx》时「枝枝」表显示「锚点命中（表内第 1660–1669 行）→ 将新增 45 局」。逐行核对：文件比系统旧 —— 系统 6042 局，「枝枝」「全部」两表末尾 6 行都等于系统末 10 局的前 6 局（文件停在系统第 6038 局，缺系统最新 4 局），系统末 10 局整段在文件里根本不存在；旧 alignByTail 的 ① 时间序 / ② 录入序候选都没命中，退到 ③ 云端旧基线（5990 局）候选，旧基线的末 10 局正好落在这两张表的中段（「枝枝」表内第 1660–1669 行、「全部」第 2941–2950 行）→ 锚点被拽到文件中段，其后 45 / 48 行全被当成新增；而文件没有时间列、timeSlot 是顺延推算的，与系统已有局的真实时段对不上，精确去重认不出 → 把系统已有的大批局整批重复导入。修法（两端新增同名同口径 `_staleFileAnchor`，只在 alignByTail / impAlignByTail 的候选循环【之前】调用，命中即返回；候选顺序、锚定函数本体、去重、算法、权重、ALGO_VER、同步协议、数据库全部未动）：规则 A —— 文件最后 10 行 = 系统历史里更早的一段连续块（其后系统还有 newer 局）→ 文件比系统旧；若最后一个命中正好在系统末尾（newer=0）不算旧文件、返回 null 交回原流程；规则 B —— 文件末尾 k 行（k=9..4）= 系统末 10 局的前 k 局（覆盖中间缺/多一行的情形）→ 缺 10−k 局。命中即把锚点固定在文件末尾、newRecs=[]（0 新增），带 staleBlock / staleMissing；两端预览（单表说明、多表工作表选择器、susu 预览头与详情）如实写「文件比系统旧…系统在其后还有 N 局…锚点固定在文件末尾，0 新增、无需导入」，确认时 0 新增提示与状态栏也改为旧文件文案。顺带修 index 匹配成功但 0 新增分支引用未赋值变量 `_mtLabel`、打印「已匹配undefined10局」的老 bug（_mtLabel 定义提到 if 外）。正常文件（末 10 局完整命中系统末尾，或文件比系统新）行为逐位不变。\n' +
+    '【203】【v61.75 · 多表逐表导入第三轮完整审计（逐条查可疑点、只修真实 bug；预测算法 / 权重 / ALGO_VER / 锚定与去重函数本体 / 云同步协议 / 数据库全部未动）】：① 主系统「1 张数据表 + 1 张备注/空表」时只走单表弹窗，旧版剔除统计取的是全部工作表累计值——备注表的文字行被算成数据表的无效行（弹窗显示已剔除 N 行、行号却来自备注表）；现单表分支改用该表自己的 skipped / skippedRows / skippedDetail（susu 单表本来按单表返回，不动）；② 主系统多表里无时间列的表在解析阶段已逐表填好推算时段，旧版每次点选切换又整表重算一遍（空库基准取 new Date()，切一次时间整体平移一次；有数据时白做 O(n) 覆盖），现只在确实缺时段时兜底补填，切表不再改时间线；③ 主系统手动锚点行号在多表下按「有效行序号」换算下标，与对账表/明细展示的表内物理行号两套口径（照对账表填行号必然报错）；新增 _impManualRowToIndex 统一按所选工作表的物理行号映射，单表沿用原口径，多表提示文案改为「表内物理行号，从1开始，含表头与备注行，见对账表左侧」；④ 主系统导入进行中（增量切片写入 / 追加·覆盖批次重建）点「取消」或按 ESC 仍能关闭并清掉 _impRunning，再开一次导入即两批 addRecord 并行写（_impRunning 防重入被关闭动作绕过）；closeImportModal 改在进行中忽略手动关闭、仅内部收尾 closeImportModal(true) 放行；incNext / processNextBatch 补异常兜底，避免回调抛错把 _impRunning 永久卡在 true；⑤ susu 预览与落库的 _impFinalizeAdd 与选表试算同口径显式传当前表 recs（不再依赖可能残留的 window._impAllRecs）；⑥ susu 关闭导入弹窗 / 重新选文件 / 新开弹窗时清空多表选择、剔除明细与列识别状态——旧版解析失败后旧 recs/align/sheets 仍留在内存，后台 5 分钟同步一旦触发 renderImportPreview 会把上一份文件的旧预览重新画出来并恢复确认按钮。真实云端 6040 局实测：单表+备注表剔除数只算数据表、切表时间线不变且零重复计算、手动锚点物理行映射正确、导入中无法关闭绕过、susu 失败不留旧预览。】\n' +
+    '【202】【v61.74 · 多表逐表导入再审计 6 点：① 默认选中 /「推荐」改为按「实际将新增局数」（锚定+去重后的 addRecs）挑，不再按「锚点后行数」——锚点后全是系统已有的重复行时，旧口径会把 0 新增的表设成默认+推荐，真正有新增的表反而不推荐（两端同改）；② 主系统多表里某张表没有日期/时间列时，解析阶段就按「本地末局顺延」给每张表填好时段，选表试算的「将新增 N 局」与点进去的预览/落库用同一批 timeSlot 去重，不再两套数字（susu 原本就在逐表解析时填好）；③ 主系统对账表行号改用所选工作表的物理行号（此前主明细改了、对账表仍是有效行序号，多表跳行时同一页里两套行号）；④ 主系统弹窗打开/切换工作表时把模式卡片高亮同步回「增量导入」——旧版只重置 _pendingImportMode，未命中表分支不调用 selectImportMode，界面还停在上次点的「追加/覆盖」高亮、确认按钮却是禁用的；⑤ 主系统新增「导入进行中」标记（_impRunning）：进行中禁止切换工作表、禁止再次进入 confirmImport，关闭/中止即清除，杜绝慢导入时点表或再点确认造成并行写两遍（susu 早有 _impState.busy）；⑥ 诊断补齐：susu 选表试算传该表自己的 recs，主系统预览/落库把当前表 recs 传给 _finalizeImportAdd，恢复「局号辅助核对」一行（旧版此处 allRecs 已被清空、该诊断恒不显示），与 susu 对齐。未动预测算法/权重/ALGO_VER/锚定与去重函数本体/同步协议/数据库。】\n' +
+    '【201】【v61.73 · 多表逐表导入审计修补 3 点：① 多表弹窗/预览的「表内第 a–b 行」与明细「第 N 行」改用该表物理行号（Excel 真实行号，之前是有效记录序号，跳过空白/非法行后会偏 5~33 行）；② 主系统预览的「被剔除行逐条明细」修复：_importSkippedDetail 在渲染前被清空导致明细一直不显示，现保留 _pendingSkippedDetail 并随所选表切换；③ 选表试算 _finalizeImportAdd 传入该表自己的 recs（不再借用全局 _impAllRecs）。另实测：切到未命中锚点的表时选择器仍保留可切回、DOM 点击正常。未动算法/权重/ALGO_VER/锚定与去重函数本体/同步协议/数据库。】\n' +
+    '【200】【v61.72 · 多工作表改为「逐表独立判定 + 用户点选」：同一份 xlsx 有多张表时不再合并成一个数组——弹窗/grid 列出每张表的「锚点命中（表内行号）→ 将新增 N 局」，用户点选一张后只按该表走与单表完全相同的预览与导入，其余表不参与；单表/CSV 文件行为逐位不变（无选择器、无多表说明）。实测《唐商传奇(2)(1).xlsx》：工作表「全部」→ 18 局、「枝枝」→ 20 局，可自由切换，预览行号改写为「工作表「X」第 a–b 行」；未动预测算法/权重/ALGO_VER/锚定函数本体/去重/同步协议/数据库。】\n' +
+    '【199】【v61.71 · 多工作表导入统一：同一份 xlsx 在 susu 18 局、index 20 局】用户实拍《唐商传奇(2)(1).xlsx》。逐表核对：工作簿有 2 个表 ——「全部」2992 个合法数据行（锚点 2970–2979，其后 18 行）；「枝枝」1684 个合法数据行（顶部无表头、第 414 行重复表头，锚点 1688–1697，其后 20 行）。两表新增的 18 局相同，多出的 2 行只存在于「枝枝」第 1706 行（2 / 0.5 / 0，中 / 大 / 小）与第 1707 行（0 / 0.5 / 2，中 / 中 / 大）。根因：susu 的 Excel 解析只读第一个工作表 SheetNames[0] → 只看到「全部」的 18 局；index 自 v61.0 起把所有工作表扁平拼接后取最靠后锚点 → 落在「枝枝」→ 20 局。但纯拼接也有隐患：若后面的表是旧副本，会把旧表整段误算成锚点后新增；且无表头的工作表会覆盖列识别提示。修复（index 与 susu 同口径）：新增 `_impPickSheetOrder`，对每张工作表独立用系统末 10 局锚点试算，选「锚点后新增最多」的表放到合并序列最后（其余表在前），合并后仍由既有 `alignByTail` 取最后锚点，新增只来自最完整那张表的尾部；列识别提示优先采用有表头别名的表（不再被无表头表覆盖成第 N 列位置）；导入弹窗/预览新增多工作表说明（如「检测到 2 个工作表（全部 / 枝枝）；增量导入按新增最完整的「枝枝」锚定（20 局新增）」）。真实 Chrome + 真实云端只读实测：两端均显示当前 6019 局、文件 4676 条、锚点命中 2 处、新增 20 局，20 行 ABC 逐位一致，零 pageerror。**未改动**：预测算法 / 权重 / ALGO_VER / 判重与锚定函数本体（alignByTail / _finalizeImportAdd 等一字未动）/ 云同步协议与分片 / 数据库结构；仅改变多工作表的选表与合并顺序。index 与 susu 同步升级，构建戳 p117 → p118。\n' +
     '【198】【v61.70 · susu 导入基数 11310 根治 + CSV 编码自动识别 / 列识别常显 + _appVer 跨端版本提示 + 增量导入时间片】① **susu「系统 11310 局」根因与修复**：云端只读盘点 `main.history` 5990 局 + `rec_` 29 条 = 6019 局（与 index 已录入 6019 逐位一致），全新浏览器加载 susu 也是 6019；问题出在 susu `buildView` 无条件把本页旧缓存 `mm_export_view_v1` 并进视图 —— 旧缓存里 5291 条遗留副本（不同 rid、缺 `_dev` / `_insSeq`）与云端内容键撞车却过不了 `_conv` 收敛，5990 + 29 + 5291 = **11310**，与截图日志逐位吻合，且 `saveViewCache` 又把 11310 写回缓存，每次打开自我复制永不收敛。真 Chrome 播种脏缓存精确复现 11310；修法：云端 `main` 可用时缓存只作离线兜底、不再参与合并（并自然用干净结果覆盖旧缓存自愈），`_impAltSources` 去掉本页视图缓存、只保留云端基线与主系统本地库；复测同一脏缓存下 6019，缓存同步被洗回 6019。**index 与 susu 的导入规则本就同源**（尾 10 局 ABC 连续锚点、局数差 / 逐位同源兜底、去重、表头别名表都是同一套，且有共享核心守卫测试）；但两端是各自单文件内联脚本，susu 不可能直接调用 index 的函数，所以本轮把两端解析层一起升级为同口径。② **CSV 编码 + 跨行解析 + 列识别提示**：index 与 susu 的 CSV 分支从 `readAsText(UTF-8)` 改为按字节读取并自动识别编码（UTF-8 严格解码失败回退 GB18030，兼容 UTF-16 BOM；实测同一份 GBK CSV 由只识别 1 行且列错位恢复为 5 局全字段正确），CSV 改为跨行引号状态机（引号内逗号 / 换行 / 双引号转义）；导入弹窗常显「识别到的列：A/B/C、获胜收益、获胜投资、时间、文件编码」，分数列按位置推断、收益 / 投资未识别或按内容推断、时间列缺失时标黄提示。③ **`_appVer` 跨端版本提示（纯提示不改同步）**：主快照与备份写入 `_appVer: APP_VERSION`；拉取时对比本机 `APP_VERSION`，云端更新时在云端状态栏提示「云端由更新版本写入，本机已落后，建议强制刷新」，云端更旧时提示「最近写入来自旧版，建议其它设备一并更新」，并 `console.warn` 一次，不弹窗、不拦截同步。④ **增量导入让出时间片**：index 增量导入从固定 100 局 / 批改为每片最多约 60ms、片间 `setTimeout(0)` 让出主线程，逐局 `P.addRecord` 顺序与结果逐位不变，进度按局刷新并显示「约剩 N 秒」，不再整批阻塞数秒到十几秒。**未动**：预测算法 / 权重 / 判重口径 / 锚定与去重 / 云同步协议与分片 / 数据库 / ALGO_VER（仍 v61.5-chronoAlign）一律未动；index.html 与 susu.html 同步更新，构建戳 p116 → p117。\n' +
     '【197】【v61.69 · 日常使用体验四项：历史快捷视图、首屏统计卡折叠、手机历史表列精简、命中率归因面板 —— 全部只动展示层，零改预测算法/权重/ALGO_VER、零改既有字段语义、零数据库操作】① 历史区新增「快捷视图」按钮条（最近 7 天 / 只看没填收益/投资 / 只看补录/修正过），与关键词/胜方/收益筛选叠加，再点一次取消，「清除筛选」一并清空；补录/修正标记在插入、编辑、改时间时写入 `_ins` / `_ed`，旧数据用小数 `_insSeq` 识别中间补录。② 首屏统计卡默认只留核心 4 张（已录入局数、预测准确率、近8局准确率、当前连胜），其余 8 张收进「展开更多统计」，展开状态保存在 localStorage。③ 手机端（≤760px）历史表默认只显示 勾选 / 局号 / 时间(含日期) / ABC 合并 / 获胜方 / 对错，点该行在下方展开 获胜收益、获胜投资、预测收益、预测投资、预测方、实际排名、预测概率、规律来源、排名快照、本局标签与 编辑/插入/删除 按钮；PC 端全部列保持不变。④ 新增「命中率归因」只读面板：按盘型分组给出近 100 / 500 局命中率与命中数 —— 四盘完全一致 / 三盘一致 / 两盘一致（读快照四盘协同 level）、冷门盘（预测最高概率低于 42%）、连胜中（预测方赛前已 ≥2 连胜）、断连后（预测方 ≥2 连胜刚被终结），同时显示窗口整体命中率与四盘快照覆盖数；预测快照新增紧凑字段 `tw`（四盘共识级别/票数）在录入、平局、重新计算时写入，旧快照可在历史区点「↻ 重新计算」补齐，不补也能正常用（四盘三行只统计带快照的局，脚注如实写明）。**零改动**：预测链、`ALGO_VER` 仍 v61.5-chronoAlign、判重/导入导出/云同步协议与分片/备份恢复/表结构全部未动；susu 只对齐版本号；数据库零操作。构建戳 p115 → p116。\n' +
     '【196】【v61.68 · 分片三连修 + 版本号统一：拉取失败 SHARD_MISMATCH、每次全量 24/48、实传送量显示】**① 拉取失败**：v61.46 的读取范围上界 `lt("main~")` 在云端库 en_US.UTF-8 排序规则下 `~` 排在字母前，`main~ < mainh_...`，范围只返回 main 一行、48 片全漏 → 必报「缺片/校验不符」。真云端 REST 实测 gte.main&lt.main~ 仅 1 行、gte.main&lt.mainz 是 49 行；index `fetchMainHydratedRow` 与 susu `_sFetchMainHydrated` 上界改为 `mainz`，真 REST 两端均读回 5968/5967。**② 每次点都有变化（数据没变 24/48）**：上传成功后 cloudSave 把全部历史记录 `_ua` 回填成新服务端时间（`_dirtyLocal` 归 0），hv2 哈希把 `_ua` 算进去 → 每次上传后 24 个 history 片哈希全变、整批重传（预测片无 `_ua` 所以恰好 24/48）。新增 `_mmHashValC`/`_sHashValC` 内容哈希跳过 `_ua`、`_dirtyLocal`，清单写 `hv:3`；上传计划按基线清单版本选算法（hv3 内容哈希 / hv2 整对象 / 旧清单规范化串），读取校验同步 `_mmChunkHash`/`_sChunkHash`。真云端 49 行验证：旧 hv2 清单升级仅一次 24/48（1695KB），之后内容不变 0/48（140KB），改 1 历史+1 预测只传 h1+p0（292KB），只改 `_ua/_dirtyLocal` 0/48，hv3 清单配旧分片读取校验通过。**③ 预检轻量化 + 显示**：权威全量上传预检改 `fetchMainMetaRow`（只读 main 行元数据 ~164KB，不再每次拉 4.6MB 分片）；清单新增 `hl/pl` 总条数，旧清单自动回落完整读；状态栏上传中/完成与成功弹窗统一显示「本次实传 X KB（变化分片 N/48）」，不再显示整份快照 4662KB、也不再被归零收尾覆盖；自动上传复用合并读到的 updated_at+清单省一次往返。**④ 版本锚点统一**：title / ver-chip / 更新说明标签 / 历史归档头 / 使用提示 / APP_VERSION / APP_BUILD 全部对齐 v61.68 / p115（此前 title 等还停在 v61.65），susu 四处对齐 v61.68 / p115。**零改动**：预测算法/权重/ALGO_VER、判重、锚定、导入导出、云同步协议与游标、备份恢复、数据结构、数据库 SQL（save_main_v2/main_unshard 不动）。构建戳 p114 → p115。\n' +
@@ -3094,9 +3100,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.70，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.76，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.70 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.76 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -3141,7 +3147,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.70 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.76 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -24287,7 +24293,9 @@ function _impByNoVerify(allRecs, hist, align){
 /* 【68】把「被剔除的行」逐条摊开：用户看到文件局号到 N、导入只认 M 行时，
    能一眼看出是哪几行的 A/B/C 是 #N/A / 空白，而不是笼统一句「已剔除 N 行」。 */
 function _impSkippedHtml(){
-  var d = (typeof window !== 'undefined' && window._importSkippedDetail) || [];
+  var d = (typeof window !== 'undefined' && window._pendingSkippedDetail && window._pendingSkippedDetail.length)
+    ? window._pendingSkippedDetail
+    : ((typeof window !== 'undefined' && window._importSkippedDetail) || []);
   if(!d.length) return '';
   var e = function(v){ return String(v===null||v===undefined?'':v).replace(/[&<>"]/g,function(x){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[x]; }); };
@@ -24444,6 +24452,7 @@ function _impParseSheetMatrix(rows2d, sheetName){
   var hasSeparateCols = hasTimeCol && hasDateCol;
   var hasProfitCols = (colMap.PW !== undefined) || (colMap.PA !== undefined);
   var recs = [];
+  var recRows = [];
   for (var i = start; i < rows2d.length; i++) {
     var row = rows2d[i];
     if (!row || row.length < 3 || row.every(function(c){return c===null;})) {
@@ -24464,9 +24473,39 @@ function _impParseSheetMatrix(rows2d, sheetName){
     if (_slotD) rec.date=_importDateFromSlot(_slotD);
     if (hasProfitCols) { rec.profitWinner=colMap.PW!==undefined?cleanWinValue(row[colMap.PW]):''; rec.profitA=colMap.PA!==undefined?String(row[colMap.PA]||'').trim():''; rec.profitB=colMap.PB!==undefined?String(row[colMap.PB]||'').trim():''; rec.profitC=colMap.PC!==undefined?String(row[colMap.PC]||'').trim():''; }
     rec.investWinner=colMap.IW!==undefined?cleanWinValue(row[colMap.IW]):'';
-    recs.push(rec);
+    recs.push(rec); recRows.push(i + 1);
   }
-  return {recs:recs, hasTimeCol:hasTimeCol, hasSeparateCols:hasSeparateCols, hasProfitCols:hasProfitCols, labels:_built.labels};
+  return {recs:recs, recRows:recRows, hasTimeCol:hasTimeCol, hasSeparateCols:hasSeparateCols, hasProfitCols:hasProfitCols, labels:_built.labels};
+}
+/* 【199】多工作表增量选表：每个 sheet 独立按「系统末 10 局锚点」试算，选“锚点之后新增最多”的那张表
+   放到合并序列的最后。这样扁平合并后的 alignByTail 取到的最后锚点一定来自最完整的表，
+   新增区也不会把后续其他 sheet 的整段历史误算成新增（旧版纯按 sheet 顺序拼接：
+   A 表末尾有锚点、B 表是旧副本时，B 表全部 1684 行会被当成锚点后新增）。
+   返回 order 为合并顺序；best=-1 表示无单表命中（空库/选错文件），保持原顺序。 */
+function _impPickSheetOrder(groups, hist, cloudMain){
+    var n = groups ? groups.length : 0, order = [], i;
+    for (i = 0; i < n; i++) order.push(i);
+    var res = {order: order, best: -1, bestNew: -1, bestName: ''};
+    if (n < 2 || !hist || hist.length < IMPORT_MIN_ANCHOR) return res;
+    var best = -1, bestNew = -1;
+    for (var j = 0; j < n; j++) {
+        var recs = groups[j] && groups[j].recs;
+        if (!recs || !recs.length) continue;
+        var a = null;
+        try { a = alignByTail(recs, hist, cloudMain); } catch (e) {}
+        if (a && a.matched) {
+            var nw = (a.newRecs && a.newRecs.length) || 0;
+            if (nw > bestNew || (nw === bestNew && j > best)) { bestNew = nw; best = j; }
+        }
+    }
+    if (best >= 0) {
+        var ord = [];
+        for (i = 0; i < n; i++) if (i !== best) ord.push(i);
+        ord.push(best);
+        res.order = ord; res.best = best; res.bestNew = bestNew;
+        res.bestName = (groups[best] && groups[best].name) || '';
+    }
+    return res;
 }
 /* v51.7 ㉟: 解析失败时把「识别到的列」写进报错，一眼能看出是哪列认错了。 */
 function _impDiagLine(labels){
@@ -29717,7 +29756,7 @@ document.getElementById('btnImportClipboard').addEventListener('click', async fu
             document.getElementById('inputA').scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
-        window._importLastDiag = null; window._importFileEncoding = '';
+        window._importLastDiag = null; window._importFileEncoding = ''; window._importSheetNote = ''; window._impSheetGroups = null; window._impChosenSheet = -1; window._impSheetBest = -1;
         var recs = _parseClipboardTable(text);
         if (recs.length === 0) {
             st.className = 'import-status import-error';
@@ -29850,7 +29889,7 @@ function _impFileProgress(pct, txt, hide){
 
 document.getElementById('excelInput').addEventListener('change',function(e){
     var file=e.target.files[0]; if(!file) return;
-    window._importLastDiag = null; window._importFileEncoding = '';
+    window._importLastDiag = null; window._importFileEncoding = ''; window._importSheetNote = ''; window._impSheetGroups = null; window._impChosenSheet = -1; window._impSheetBest = -1;
     var st=document.getElementById('importStatus'); st.style.display='block';
     _impFileProgress(0, '① 已选择文件 '+file.name+'（'+(file.size/1048576).toFixed(1)+' MB），准备读取');
     // v27.3：自动识别文件格式（Excel或CSV）
@@ -29938,23 +29977,83 @@ document.getElementById('excelInput').addEventListener('change',function(e){
         setTimeout(function(){
         try{
             var wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
-            // v61.0【I6】多 sheet：遍历全部工作表，每个 sheet 各自识别表头、各自解析后按 sheet 顺序合并；
+            // v61.0【I6】多 sheet：遍历全部工作表，每个 sheet 各自识别表头、各自解析；
+            // 【199】再按「单表独立锚定、新增最多的表放最后」重排，避免多表重叠时跨表串行误算新增。
             // 单 sheet 文件（绝大多数情况）走同一条路径，行为与原逻辑逐位一致。
             var _sheetNames = (wb && wb.SheetNames && wb.SheetNames.length) ? wb.SheetNames : [];
             var recs=[];
             var hasTimeCol=false, hasSeparateCols=false;
             window._importParseSkipped = 0; window._importSkippedRows = []; window._impAllRecs = null; window._importSkippedDetail = [];
+            window._impSheetGroups = null; window._impChosenSheet = -1; window._impSheetBest = -1; window._importSheetNote = '';
+            var _sheetGroups = [];
             for (var _sIdx=0; _sIdx<_sheetNames.length; _sIdx++) {
                 var ws=wb.Sheets[_sheetNames[_sIdx]];
                 if (!ws) continue;
                 var json=XLSX.utils.sheet_to_json(ws,{header:1,defval:null});
                 if (!json || !json.length) continue;
+                /* 【200】每张表单独留档：剔除行数/行号/明细按调用前后差值归属本表；
+                   多表时逐表独立判定、由用户在弹窗里点选，不再把多张表拼成一个数组。 */
+                var _sk0 = (window._importParseSkipped||0), _sr0 = (window._importSkippedRows||[]).length, _sd0 = (window._importSkippedDetail||[]).length;
                 var _pr = _impParseSheetMatrix(json, _sheetNames[_sIdx]);
-                recs = recs.concat(_pr.recs);
-                if (_pr.hasTimeCol) hasTimeCol = true;
-                if (_pr.hasSeparateCols) hasSeparateCols = true;
+                _sheetGroups.push({name:String(_sheetNames[_sIdx]||''), recs:_pr.recs,
+                    rows:_pr.recRows || null,
+                    skipped:(window._importParseSkipped||0) - _sk0,
+                    skippedRows:(window._importSkippedRows||[]).slice(_sr0),
+                    skippedDetail:(window._importSkippedDetail||[]).slice(_sd0),
+                    hasTimeCol:_pr.hasTimeCol, hasSeparateCols:_pr.hasSeparateCols, labels:_pr.labels});
             }
-            window._impAllRecs = recs;   // 【68】完整有效行（含局号列）；【71】起仅供局号辅助核对
+            _sheetGroups = _sheetGroups.filter(function(g){ return g.recs && g.recs.length; });
+            if (_sheetGroups.length === 0) throw new Error('未识别到有效数据（跳过 '+(window._importParseSkipped||0)+' 行）。\n'+_impDiagLine(window._importLastDiag));
+            if (_sheetGroups.length === 1) {
+                // 单表（绝大多数情况）：与旧版逐位一致——不弹选择器、不加多表说明
+                var _g0 = _sheetGroups[0];
+                recs = _g0.recs;
+                hasTimeCol = _g0.hasTimeCol; hasSeparateCols = _g0.hasSeparateCols;
+                window._importLastDiag = _g0.labels;
+                window._impAllRecs = recs;
+                /* 【203】单表也按「这张表自己的」剔除统计：_sheetGroups 会过滤掉 0 有效行的备注/空表，
+                   但上面循环里全局 _importParseSkipped/_importSkippedRows/_importSkippedDetail 是全部工作表累计，
+                   不覆盖的话「1 张数据表 + 1 张备注表」会把备注表的文字行算成数据表的无效行（弹窗显示已剔除 N 行、
+                   行号来自另一张表）。与 _impOpenChosenSheet 同口径逐表取数，单数据表结果逐位不变。 */
+                window._importParseSkipped = _g0.skipped || 0;
+                window._importSkippedRows = (_g0.skippedRows || []).slice();
+                window._importSkippedDetail = (_g0.skippedDetail || []).slice();
+            } else {
+                /* 【200】多表：不再合并数组。每张表各自独立（各自解析/各自锚定/各自去重），
+                   弹窗列出每表「锚点命中（表内行号）→ 将新增 N 局」让用户点选；点选后只按该表走与单表完全相同的
+                   预览/导入/落库路径。默认选中新增最完整的那张（仅作默认，不替用户决定）。 */
+                window._impSheetGroups = _sheetGroups;
+                /* 【202】多表里某张表没有日期/时间列时，解析阶段就按「本地末局顺延」给它填好时段：
+                   选表试算的「将新增 N 局」与点进去后的预览/落库用同一批 timeSlot 去重，数字不再两套。
+                   单表路径不进这里，行为不变。 */
+                for (var _ft = 0; _ft < _sheetGroups.length; _ft++) {
+                    var _fgt = _sheetGroups[_ft];
+                    if (!_fgt.hasTimeCol && !_fgt.hasSeparateCols) _impFillInferredTime(_fgt.recs);
+                }
+                var _pk = _impPickSheetOrder(_sheetGroups, P.history, _anchorCloudMain);
+                /* 【202】默认选中 / 「推荐」按【实际将新增局数】(锚定+去重后的 addRecs) 挑，不再用「锚点后行数」：
+                   锚点后全是系统已有的重复行时，旧口径会把 0 新增的表设成默认+推荐，真正有新增的表反而没被推荐。
+                   并列时优先 _pk.best（锚点后行数最多、靠后）。 */
+                var _sheetAdds = [], _bestAdd = -1, _bestSheet = -1;
+                for (var _sa = 0; _sa < _sheetGroups.length; _sa++) {
+                    var _sn = 0;
+                    try {
+                        var _sg = _sheetGroups[_sa];
+                        var _sga = alignByTail(_sg.recs || [], P.history, _anchorCloudMain);
+                        if (_sga && _sga.matched) { _finalizeImportAdd(_sga, P.history, _anchorCloudMain, _sg.recs); _sn = (_sga.addRecs && _sga.addRecs.length) || 0; }
+                    } catch (e) { _sn = 0; }
+                    _sheetAdds[_sa] = _sn;
+                    if (_sn > _bestAdd) { _bestAdd = _sn; _bestSheet = _sa; }
+                }
+                if (_bestAdd > 0 && _pk.best >= 0 && _sheetAdds[_pk.best] === _bestAdd) _bestSheet = _pk.best;
+                window._impSheetBest = (_bestAdd > 0) ? _bestSheet : -1;
+                window._impChosenSheet = (_bestAdd > 0) ? _bestSheet : ((_pk.best >= 0) ? _pk.best : 0);
+                _impOpenChosenSheet('excel');
+                st.className='import-status import-success'; st.style.display='block';
+                st.textContent='✅ 文件解析完成（'+_sheetGroups.length+' 个工作表），请在弹窗中点选要导入的工作表';
+                try{ _impFileProgress(100,'',true); }catch(_e){}
+                return;
+            }
             if(recs.length===0)throw new Error('未识别到有效数据（跳过 '+(window._importParseSkipped||0)+' 行）。\n'+_impDiagLine(window._importLastDiag));
             // v24: 无时间列时，以导入时间为准自动往前推算（按当前局间隔：半小时/一小时）
             window._importTimeInferred = (!hasTimeCol && !hasSeparateCols);
@@ -30105,6 +30204,61 @@ function _batchAbcEqual(filePrefix, hist) {
     for (k in m) if (m[k] > 0) return false;
     return true;
 }
+/* 【204】文件比系统旧（缺系统最新若干局）时的末尾对齐锚定。
+   真实现场：系统 6042 局，文件《唐商传奇(2)(1).xlsx》的「枝枝」「全部」两表末尾 6 行都等于
+   系统末 10 局的前 6 局（即文件停在系统第 6038 局，缺最新 4 局），系统末 10 局整段在文件里找不到；
+   旧逻辑 ①② 候选都未命中 → 退到 ③ 云端旧基线（5990 局），旧基线的末 10 局落在文件【中段】
+   （枝枝表内第 1660–1669 行 / 全部第 2941–2950 行）→ 锚点被拽到中间，其后 45 / 48 行全算「新增」；
+   而文件无时间列、timeSlot 是顺延推算的，与系统已有局真实时段对不上，精确去重认不出 →
+   把系统已有的大批局重复导入（用户截图「将新增 45 局」）。
+   这里在候选循环之前先看文件末尾：
+   规则 A：文件最后 10 行是系统历史里一段【更早】的连续块（其后系统还有 newer 局）→ 文件比系统旧；
+           若最后一个命中正好在系统末尾（newer=0），说明文件末尾=系统末尾、不是旧文件，返回 null 交回原流程；
+   规则 B：文件末尾 k 行 = 系统末 10 局的前 k 局（k=9..4，文件缺系统最新 10-k 局；覆盖末 10 行里
+           中间缺/多一行的情形）。
+   命中即锚定在文件末尾、newRecs=[]（0 新增），带 staleBlock / staleMissing 供预览说明。 */
+function _staleFileAnchor(newRecs, h, n){
+    if (!Array.isArray(newRecs) || !Array.isArray(h) || !newRecs.length || !h.length) return null;
+    if (newRecs.length < IMPORT_ANCHOR_LEN || h.length < IMPORT_ANCHOR_LEN) return null;
+    var m = Math.min(IMPORT_ANCHOR_LEN, n || IMPORT_ANCHOR_LEN);
+    var ft = newRecs.slice(newRecs.length - m);
+    var views = [];
+    try { var cv = _chronoView(h); if (cv && cv.recs && cv.recs.length >= m) views.push({ src: 'chrono', arr: cv.recs }); } catch(e) {}
+    views.push({ src: 'entry', arr: h });
+    var hit = null, atEnd = false;
+    for (var vi = 0; vi < views.length; vi++) {
+        var arr = views[vi].arr;
+        for (var q = arr.length - m; q >= 0; q--) {
+            if (!_seqMatchAt(arr, q, ft)) continue;
+            var newer = arr.length - (q + m);
+            if (newer <= 0) { atEnd = true; break; }   // 文件末尾就是系统末尾：不是旧文件，交回原流程
+            if (!hit || newer < hit.newer) hit = { src: views[vi].src, newer: newer };
+            break;   // 从末尾往前找，第一个命中即最靠后一处
+        }
+    }
+    if (atEnd) return null;
+    if (hit) return { matched: true, canIncrement: true, reason: 'ok', tailLen: m,
+        anchorIndex: newRecs.length - m, anchorEnd: newRecs.length, overlapCount: newRecs.length,
+        newRecs: [], addRecs: [], tail: ft, histLen: h.length, anchorSource: hit.src,
+        localSeg: newRecs.length < h.length, hitCount: 1,
+        staleBlock: true, staleMissing: hit.newer };
+    var tails = [];
+    try { tails.push({ src: 'chrono', tail: _recentWindow(h, m) }); } catch(e) {}
+    tails.push({ src: 'entry', tail: h.slice(h.length - m) });
+    for (var ti = 0; ti < tails.length; ti++) {
+        var tl = tails[ti].tail || [];
+        for (var k = tl.length - 1; k >= 4; k--) {
+            if (k > newRecs.length) continue;
+            if (!_seqMatchAt(newRecs, newRecs.length - k, tl.slice(0, k))) continue;
+            return { matched: true, canIncrement: true, reason: 'ok', tailLen: k,
+                anchorIndex: newRecs.length - k, anchorEnd: newRecs.length, overlapCount: newRecs.length,
+                newRecs: [], addRecs: [], tail: tl.slice(0, k), histLen: h.length, anchorSource: tails[ti].src,
+                localSeg: newRecs.length < h.length, hitCount: 1,
+                staleBlock: true, staleMissing: tl.length - k };
+        }
+    }
+    return null;
+}
 function alignByTail(newRecs, history, altHistory) {
     // v51.14 ㊷：多候选锚定，与素素页 impAlignByTail 逐字同口径。
     // ① 时间序末10局（原主候选）② 录入序(物理)末10局 ③ 云端全量基线。
@@ -30139,6 +30293,10 @@ function alignByTail(newRecs, history, altHistory) {
     }
     var h = history || [];
     var n = Math.min(IMPORT_ANCHOR_LEN, h.length);
+    /* 【204】文件比系统旧：先看文件末尾是否落在系统历史的更早位置（或只等于系统末 10 局的前 k 局），
+       命中即锚定文件末尾、0 新增 —— 不再让旧云端基线候选把锚点拽到文件中间、把系统已有的局报成新增。 */
+    var _stale = _staleFileAnchor(newRecs, h, n);
+    if (_stale) return _stale;
     var cands = [];
     if (h.length) {
         cands.push({ tail: _recentWindow(h, n), len: h.length, src: 'chrono' });
@@ -30547,9 +30705,11 @@ function _finalizeImportAdd(align, hist, base, allRecs){
     return align;
 }
 // v31-5: 三态对账表——灰=系统已有跳过，中绿=锚点对齐段，亮绿加粗=将新增导入
-function renderImportReconcile(align, recs) {
+function renderImportReconcile(align, recs, rows) {
     // v45.3: 缺参数时返回空串而不是抛错（模块单独渲染/异常调用不应拖垮整页）
     if (!align || !Array.isArray(recs)) return '';
+    /* 【202】多表时行号用所选工作表的物理行号（rows = 该表 recRows），与上方「工作表第 a–b 行」、
+       明细「第 N 行 ✓」同口径；单表 / 缺 rows 时与旧版一致仍为有效行序号 i+1（susu 同款）。 */
     var maxRows = 60;
     var showN = Math.min(recs.length, maxRows);
     var html = '<div style="font-weight:700;margin:6px 0 4px;">📋 Excel 对账表（亮绿=将导入，中绿=锚点对齐，灰=系统已有跳过）</div>';
@@ -30562,15 +30722,30 @@ function renderImportReconcile(align, recs) {
         else { bg = 'color:#aaa;'; }
         /* 【86】recs 来自用户上传的 Excel 单元格，直接拼进 innerHTML 是 XSS 面；
            susu 侧同位置早已用 esc()，这里补齐，显示内容不变。 */
-        html += '<div style="' + bg + 'padding:0 8px;">第' + (i+1) + '行｜' +
+        html += '<div style="' + bg + 'padding:0 8px;">第' + ((rows && rows[i]) ? rows[i] : (i + 1)) + '行｜' +
                 escHtml(r.a) + ', ' + escHtml(r.b) + ', ' + escHtml(r.c) + '</div>';
     }
     if (recs.length > maxRows) html += '<div style="color:#999;padding:0 8px;">…其余 ' + (recs.length - maxRows) + ' 行略（共' + recs.length + '行）</div>';
     html += '</div>';
     return html;
 }
+/* 【203】手动锚点行号 → recs 下标。
+   多表时预览/对账表/明细展示的都是「所选工作表的表内物理行号」（rows = 该表 recRows），
+   这里按同一口径把输入行号映射成 recs 下标（找不到 = 不是该表有效数据行）。
+   单表没有多表选择器（_impSheetGroups 仅多表时存在），沿用旧口径：行号 = 第几个有效数据行（row-1），行为不变。 */
+function _impManualRowToIndex(row, recs){
+    var gs = window._impSheetGroups, gi = window._impChosenSheet;
+    if (gs && gs.length > 1 && gi >= 0 && gi < gs.length && gs[gi] && gs[gi].rows && gs[gi].rows.length) {
+        var rw = gs[gi].rows;
+        for (var k = 0; k < rw.length; k++) if (rw[k] === row) return { ok: true, idx: k, physical: true };
+        return { ok: false, idx: -1, physical: true };
+    }
+    var s = row - 1;
+    return { ok: (s >= 0 && recs && s < recs.length), idx: s, physical: false };
+}
 // v31-5: 用户手动指定锚点起始行（Excel数据行号，从1开始）
 function manualImportAlign() {
+    if (window._impRunning) return;   // 【203】导入进行中不改锚点
     var input = document.getElementById('manualAnchorRow');
     if (!input) return;
     var row = parseInt(input.value, 10);
@@ -30579,10 +30754,18 @@ function manualImportAlign() {
     var tailLen = Math.min(IMPORT_ANCHOR_LEN, histLen);
     var diag = document.getElementById('manualAlignDiag');
     if (!row || row < 1) { input.style.outline='2px solid #c0392b'; if(diag) diag.innerHTML='请输入有效的起始行号（正整数）。'; return; }
-    var s = row - 1;
+    var _mp = _impManualRowToIndex(row, recs);
+    if (!_mp.ok) {
+        input.style.outline='2px solid #c0392b';
+        if(diag) diag.innerHTML = _mp.physical
+            ? ('❌ 第' + row + '行不是所选工作表里的有效数据行，请核对上方对账表里的表内行号。')
+            : ('❌ 第' + row + '行超出有效数据范围（当前 ' + recs.length + ' 行）。');
+        return;
+    }
+    var s = _mp.idx;
     if (s + tailLen > recs.length) {
         input.style.outline='2px solid #c0392b';
-        if(diag) diag.innerHTML='❌ 第' + row + '行之后不足' + tailLen + '局（Excel共' + recs.length + '行），无法作为锚点起始行。';
+        if(diag) diag.innerHTML='❌ 第' + row + '行之后不足' + tailLen + '局（' + (_mp.physical ? '工作表共' + recs.length + '行有效数据' : 'Excel共' + recs.length + '行') + '），无法作为锚点起始行。';
         return;
     }
     // v51.15 ㊸：与自动锚定同口径——三候选（时间序 / 录入序 / 云端基线）。
@@ -30959,6 +31142,52 @@ function _showImportDatePanel(show) {
     if (el) el.style.display = show ? 'block' : 'none';
 }
 // 打开导入模式选择模态框（v30：打开时即做尾局锚点校验）
+/* 【201】把「有效记录下标」换成该表内的物理行号（1 起，与 Excel 表内行号一致）；没有行号表时退回下标+1。 */
+function _impRowOf(g, i){
+    if (g && g.rows && g.rows[i]) return g.rows[i];
+    return i + 1;
+}
+/* 【200】多工作表：打开某一张工作表的导入预览。recs 就是该表自己的解析结果，
+   后续锚定/预览/确认/落库全部走与单表完全相同的路径，不合并、不跨表。 */
+function _impOpenChosenSheet(src){
+    var gs = window._impSheetGroups;
+    if (!gs || !gs.length) return;
+    var i = window._impChosenSheet;
+    if (!(i >= 0 && i < gs.length)) i = 0;
+    window._impChosenSheet = i;
+    var g = gs[i];
+    window._importParseSkipped = g.skipped || 0;
+    window._importSkippedRows = g.skippedRows || [];
+    window._importSkippedDetail = g.skippedDetail || [];
+    window._importLastDiag = g.labels || null;
+    window._importFileEncoding = '';
+    window._importSheetNote = '';
+    window._impAllRecs = g.recs;
+    var _ti = (!g.hasTimeCol && !g.hasSeparateCols);
+    window._importTimeInferred = _ti;
+    /* 【203】多表无时间列在解析阶段已逐表填好推算时段；只有确实缺时段时才在这里兜底补填。
+       旧版每次切换工作表都整表重算：空库时基准取 new Date()，切换一次时间整体平移一次
+       （同一张表前后预览时间不一致），有数据时也是白做一遍 O(n) 覆盖。 */
+    if (_ti && (!g.recs.length || !g.recs[0].timeSlot)) _impFillInferredTime(g.recs);
+    openImportModal(g.recs, src || 'excel', {timeInferred: _ti});
+}
+function _impChooseSheet(i){
+    var gs = window._impSheetGroups;
+    if (!gs || !(i >= 0 && i < gs.length)) return;
+    if (window._impRunning) return;   // 【202】导入进行中禁止切换工作表（与 susu _impState.busy 同口径）
+    if (window._impChosenSheet === i) return;
+    window._impChosenSheet = i;
+    try { _impOpenChosenSheet('excel'); } catch(e) { try{ console.warn('[导入] 切换工作表失败：', e && e.message ? e.message : e); }catch(_){} }
+}
+/* 无时间列时以本地末局时间为基准往前顺延（v50.24 口径）；多表逐表点选时每张表各自推算 */
+function _impFillInferredTime(recs){
+    var base=new Date();
+    if(P.history&&P.history.length){var _lt=parseTimeSlot(P.history[P.history.length-1].timeSlot);if(_lt)base=_lt;}
+    for(var ti=0;ti<recs.length;ti++){
+        var hoursAgo = recs.length - 1 - ti;
+        recs[ti].timeSlot = getTimeSlotHoursAgo(hoursAgo, base);
+    }
+}
 function openImportModal(recs, source, opts) {
     try{ _impFileProgress(100,'',true); var _st=document.getElementById('importStatus'); if(_st){_st.style.display='block';_st.className='import-status import-success';_st.textContent='✅ 文件解析完成，共 '+(typeof recs!=='undefined'&&recs?recs.length:0)+' 行，请在下方选择导入方式';} }catch(e){}
 
@@ -30968,6 +31197,15 @@ function openImportModal(recs, source, opts) {
     _pendingImportRecs = recs;
     _pendingImportSource = source || 'excel';
     _pendingImportMode = 'incremental';
+    /* 【202】打开弹窗/切换工作表时把模式卡片的高亮同步回「增量导入」：
+       旧版只重置了 _pendingImportMode，DOM 上还留着上次点过的「追加/覆盖」高亮；
+       多表切到「未命中锚点」的表时不会有 selectImportMode('incremental') 兜底，
+       界面看着像选中了覆盖导入、确认按钮却是禁用的，状态与显示不一致。 */
+    try {
+        document.querySelectorAll('.import-mode-option').forEach(function(el){
+            el.classList.toggle('selected', el.getAttribute('data-mode') === 'incremental');
+        });
+    } catch(e) {}
     window._importAutoAppendAllowed = false;  // 【117】每次打开重置，只放行「空库自动切」或「用户显式点追加」
     // v50.35: 每次打开按当前文件重建日期列表，隐藏日期面板
     _importDateList = [];
@@ -31000,9 +31238,60 @@ function openImportModal(recs, source, opts) {
     // 否则首次导入后元素被替换、再次导入时 getElementById 返回 null
     window._pendingImportSkipped = window._importParseSkipped || 0;
     window._pendingSkippedRows = window._importSkippedRows || [];
+    window._pendingSkippedDetail = (window._importSkippedDetail || []).slice();
     window._importParseSkipped = 0; window._importSkippedRows = []; window._impAllRecs = null; window._importSkippedDetail = [];
+    var _mg = (window._impSheetGroups && window._impSheetGroups.length > 1) ? window._impSheetGroups : null;
+    var _mgi = window._impChosenSheet;
+    if (_mg && !(_mgi >= 0 && _mgi < _mg.length)) _mgi = 0;
+    var _mgName = _mg ? (_mg[_mgi].name || '未命名') : '';
+    var _mgRows = _mg ? ((_mg[_mgi] && _mg[_mgi].rows) || null) : null;
+    var _rOf = function(i){ return (_mgRows && _mgRows[i]) ? _mgRows[i] : (i + 1); };
     document.getElementById('importModalSub').innerHTML =
+        (_mg ? '已选工作表「<strong>' + escHtml(_mgName) + '</strong>」：' : '') +
         '检测到 <strong id="importNewCount">' + recs.length + '</strong> 条有效数据' + (window._pendingImportSkipped ? '（已自动剔除 <strong style="color:#e67e22;">' + window._pendingImportSkipped + '</strong> 行空白/合计/非法行）' : '') + '，当前已有 <strong id="importExistCount">' + existCount + '</strong> 条记录。';
+    /* 【200】多工作表选择器：每张表单独判定（各自的锚点 / 将新增局数），点选即切换为只按该表导入。 */
+    if (_mg) {
+        (function(){
+            var _h = '<div id="importSheetPick" style="margin-top:8px;padding:8px 10px;background:#f4f7fd;border:1px solid #cfe0f5;border-radius:8px;">' +
+                '<div style="font-size:12px;line-height:1.6;color:#2c4a70;margin-bottom:6px;">🗂 工作簿共 <strong>' + _mg.length + '</strong> 张工作表：每张表单独判定，请点选本次只导入哪一张（其余表不参与）：</div>';
+            for (var _gi = 0; _gi < _mg.length; _gi++) {
+                var _gg = _mg[_gi], _ga = null, _gOk = false, _gAdd = 0, _gNew = 0;
+                try {
+                    _ga = alignByTail(_gg.recs || [], P.history, _anchorCloudMain);
+                    if (_ga && _ga.matched) {
+                        _finalizeImportAdd(_ga, P.history, _anchorCloudMain, _gg.recs);
+                        _gOk = true; _gNew = (_ga.newRecs && _ga.newRecs.length) || 0;
+                        _gAdd = (_ga.addRecs && _ga.addRecs.length) || 0;
+                    }
+                } catch (e) { _ga = null; }
+                var _cur = (_gi === _mgi);
+                var _txt;
+                if (_gOk) {
+                    if (_ga.staleBlock) {
+                        _txt = '⏳ 文件比系统旧：表末尾 ' + _ga.tailLen + ' 局是系统较早的记录' +
+                            (_ga.staleMissing > 0 ? '（系统其后还有 ' + _ga.staleMissing + ' 局未包含在本表）' : '') +
+                            ' → 锚点固定在表末尾，<strong>0 新增、无需导入</strong>';
+                    } else {
+                        _txt = '锚点命中（表内第 ' + _impRowOf(_gg, _ga.anchorIndex) + '–' + _impRowOf(_gg, Math.max(_ga.anchorIndex, _ga.anchorEnd - 1)) + ' 行）→ 将新增 <strong>' + _gAdd + '</strong> 局' +
+                            (_gNew !== _gAdd ? '（锚点后 ' + _gNew + ' 行，其中 ' + (_gNew - _gAdd) + ' 局已存在）' : '') +
+                            (_gAdd === 0 ? '（无新增，无需导入）' : '');
+                    }
+                } else if (P.history.length < IMPORT_MIN_ANCHOR) {
+                    _txt = '系统仅 ' + P.history.length + ' 局，不足 ' + IMPORT_MIN_ANCHOR + ' 局无法锚定（首次导入可选下方「追加/覆盖」整表导入）';
+                } else {
+                    _txt = '未命中系统末局锚点 → 无法增量导入（可选下方「追加/覆盖」整表导入）';
+                }
+                _h += '<div class="imp-sheet-opt' + (_cur ? ' on' : '') + '" onclick="_impChooseSheet(' + _gi + ')" style="display:flex;align-items:flex-start;gap:8px;padding:6px 8px;margin-top:4px;border-radius:6px;cursor:pointer;border:1px solid ' + (_cur ? '#3b82f6' : '#dbe3f0') + ';background:' + (_cur ? '#e8f1ff' : '#fff') + ';">' +
+                    '<span style="flex:0 0 auto;font-size:13px;line-height:1.5;color:' + (_cur ? '#2563eb' : '#9aa7bd') + ';">' + (_cur ? '●' : '○') + '</span>' +
+                    '<div style="min-width:0;font-size:12px;line-height:1.6;color:#2b3448;">' +
+                    '<strong>' + escHtml(_gg.name || '未命名') + '</strong>' + (_gi === window._impSheetBest ? ' <span style="display:inline-block;padding:0 6px;border-radius:8px;background:#e6f7ee;color:#15803d;font-size:11px;border:1px solid #b7e4c7;">推荐</span>' : '') +
+                    '<span style="color:#6b7890;">　有效 ' + (_gg.recs ? _gg.recs.length : 0) + ' 行' + ((_gg.skipped || 0) ? '（已剔除 ' + _gg.skipped + ' 行）' : '') + '</span><br>' +
+                    '<span style="color:#3a4560;">' + _txt + '</span></div></div>';
+            }
+            _h += '</div>';
+            document.getElementById('importModalSub').innerHTML += _h;
+        })();
+    }
     /* 【198】列识别常显提示：选完文件立刻能看到「哪列当成了 A/B/C、收益/投资/时间认到了哪一列」，
        列被位置推断、收益/投资未识别时标黄。旧版只在解析报错时通过 _impDiagLine 写进报错弹窗，
        成功时用户看不到任何识别结果（GBK 乱码表头全走位置推断也不会有任何提示）。 */
@@ -31034,6 +31323,10 @@ function openImportModal(recs, source, opts) {
         }
         document.getElementById('importModalSub').innerHTML += _h;
     })();
+    if (window._importSheetNote) {
+        document.getElementById('importModalSub').innerHTML +=
+            '<div id="importSheetNote" style="margin-top:6px;padding:7px 10px;background:#eef6ff;border:1px solid #cfe2ff;border-radius:8px;font-size:12px;line-height:1.65;color:#2c4a70;">🗂 ' + escHtml(window._importSheetNote) + '</div>';
+    }
     if (_pendingTimeInferred) {
         document.getElementById('importModalSub').innerHTML +=
             '<div style="margin-top:8px;padding:9px 12px;background:#fdecea;border:1px solid #f5c6cb;border-radius:8px;color:#721c24;font-size:12.5px;line-height:1.65;">' +
@@ -31066,24 +31359,35 @@ function openImportModal(recs, source, opts) {
     if (align.matched) {
         // v51.17 ㊺：云端基线锚定时先消费基准外已存在的局，再去重复核；
         // 预览与落库共用 _finalizeImportAdd，数字必然一致。
-        _finalizeImportAdd(align, P.history, _anchorCloudMain);
+        _finalizeImportAdd(align, P.history, _anchorCloudMain, recs);   // 【202】传当前表/文件 recs：恢复「局号辅助核对」诊断（旧版此处 allRecs 已被清空，恒不显示）
         var nNew = align.addRecs.length;
-        var rowsDesc = 'Excel第' + (align.anchorIndex + 1) + '–' + align.anchorEnd + '行' +
-            '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
-            (align.localSeg ? '（文件比系统短，属局部导出，不影响裁决）' : '') +
-            /* 【86】多命中时把固有边界说破：新增区里若也出现同样的 10 局连续片段，
-               最后一处会被当成锚点，导致少导；请核对行号与「将新增 N 局」。 */
-            ((align.hitCount || 1) > 1 ? '（⚠️ 多处命中：请核对上方行号；若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导）' : '');
-        if (nNew > 0) {
-            var _mtLabel = align.anchorSource === 'cloud'
-                ? '锚定基准（云端全量基线 ' + align.histLen + ' 局）最后 '
-                : align.anchorSource === 'manual' ? '手动指定的最后 '
-                : align.anchorSource === 'entry' ? '本页录入序最后 '
-                : align.anchorSource === 'diff' ? '局数差锚定（文件比系统多 ' + align.diffExpected + ' 局，' +
-                    (align.diffCheck === 'batch' ? '整批 ABC 同源校验）定位的锚点段 ' : '末 10 局逐局校验）的最后 ')
-                : align.anchorSource === 'rowcount' ? '按文件行数差定位的锚点段 '
-                : align.anchorSource === 'fuller' ? '同源主系统更完整数据的最后 '
-                : '本页时间序最后 ';
+        var _anLast = Math.max(align.anchorIndex, align.anchorEnd - 1);
+        var _rowsBase = (_mg ? ('工作表「' + escHtml(_mgName) + '」第') : 'Excel第') + _rOf(align.anchorIndex) + '–' + _rOf(_anLast) + '行';
+        /* 【204】文案变量提前到 if 外：旧版 _mtLabel 只在 nNew>0 分支里赋值，
+           nNew=0 分支会拼出「已匹配undefined10局」（真 bug，顺手修正）。 */
+        var _mtLabel = align.anchorSource === 'cloud'
+            ? '锚定基准（云端全量基线 ' + align.histLen + ' 局）最后 '
+            : align.anchorSource === 'manual' ? '手动指定的最后 '
+            : align.anchorSource === 'entry' ? '本页录入序最后 '
+            : align.anchorSource === 'diff' ? '局数差锚定（文件比系统多 ' + align.diffExpected + ' 局，' +
+                (align.diffCheck === 'batch' ? '整批 ABC 同源校验）定位的锚点段 ' : '末 10 局逐局校验）的最后 ')
+            : align.anchorSource === 'rowcount' ? '按文件行数差定位的锚点段 '
+            : align.anchorSource === 'fuller' ? '同源主系统更完整数据的最后 '
+            : '本页时间序最后 ';
+        var rowsDesc = _rowsBase + (align.staleBlock
+            ? ''
+            : '（文件内共 ' + (align.hitCount || 1) + ' 处连续命中，按【最后 / 最靠后】一处定位；其后即新增）' +
+              (align.localSeg ? '（文件比系统短，属局部导出，不影响裁决）' : '') +
+              /* 【86】多命中时把固有边界说破：新增区里若也出现同样的 10 局连续片段，
+                 最后一处会被当成锚点，导致少导；请核对行号与「将新增 N 局」。 */
+              ((align.hitCount || 1) > 1 ? '（⚠️ 多处命中：请核对上方行号；若新增区里也有同样的 10 局连续片段，最后一处会被当成锚点而少导）' : ''));
+        if (align.staleBlock) {
+            incDesc.innerHTML = '⏳ <strong>文件比系统旧</strong>：文件末尾 <strong>' + align.tailLen + '</strong> 局是系统较早的记录' +
+                (align.staleMissing > 0 ? '，系统在该处之后还有 <strong>' + align.staleMissing + '</strong> 局（本文件未包含）' : '') +
+                '。锚点已固定在文件末尾（' + _rowsBase + '），<strong>其后没有可导入的新局：0 新增、无需导入</strong>。' +
+                '<br><span style="opacity:.85;">若这份文件确实是新数据，请核对是否选错了工作表 / 文件版本（系统共 ' + P.history.length +
+                ' 局，文件有效 ' + recs.length + ' 行）。</span>';
+        } else if (nNew > 0) {
             var _eqTxt = (align.anchorSource === 'diff' && align.diffCheck === 'batch')
                 ? '（文件前 ' + P.history.length + ' 局与系统整批 ABC 同源校验通过）'
                 : align.anchorSource === 'rowcount'
@@ -31091,7 +31395,7 @@ function openImportModal(recs, source, opts) {
                     ' 局【位置】不同（顺序差异，不是缺局）；内容集合同源 ' +
                     align.rowCountSetSame + '/' + align.rowCountCmpN + ' 局、内容差异 ' +
                     align.rowCountContentDiff + ' 局；已按行数差定位，增量导入只追加新局，不修改已有局）'
-                  : '与Excel完全一致';
+                  : (_mg ? '与所选工作表逐局一致' : '与Excel完全一致');
             incDesc.innerHTML = '✅ ' + (align.anchorSource === 'rowcount' ? '已定位' : '已匹配') + _mtLabel + '<strong>' + align.tailLen + '</strong>局（' + rowsDesc + '）' + _eqTxt + '；其后 <strong style="color:#e67e22;">' + nNew + '</strong> 局为新增，将只导入这 ' + nNew + ' 局。不会只因某一行比分相同就误判为重复。' +
                 '<div style="margin-top:4px;font-size:11.5px;opacity:.85;">🔗 锚定基准：' +
                 (align.anchorSource === 'cloud' ? '云端全量基线 ' + align.histLen + ' 局' :
@@ -31121,7 +31425,7 @@ function openImportModal(recs, source, opts) {
                           ' 局 ABC 与文件对应行不一致，增量导入不更新已有局；如需同步修改请用覆盖导入）'
                           : '，其中基准外 ' + align.extraLen + ' 局与文件逐局一致') + '。'
                       : align.extraSkipped > 0
-                        ? '<br>✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + (align.anchorEnd+1) + '–' + (align.anchorEnd+align.extraSkipped) + ' 行逐局一致，已跳过。'
+                        ? '<br>✅ 基准外 ' + align.extraSkipped + ' 局与文件第 ' + _rOf(align.anchorEnd) + '–' + _rOf(align.anchorEnd+align.extraSkipped-1) + ' 行逐局一致，已跳过。'
                         : '') +
                 // 【84】导入文件不必比历史记录长：局部导出时「导入后局数 > 文件行数」本就正常，
                 // 不再拿文件长度做硬拦截 / 误报，只把两边数字如实摆出来供核对。
@@ -31138,7 +31442,8 @@ function openImportModal(recs, source, opts) {
         // 「锚定基准 / 末10局」是两串不同 ABC —— 与素素页截图那个错位同源。
         var histTail = (align.tail && align.tail.length) ? align.tail.slice()
             : P.history.slice(P.history.length - align.tailLen);
-        var _srcLabel = align.anchorSource === 'cloud' ? '云端全量基线'
+        var _srcLabel = align.staleBlock ? '文件末尾'
+            : align.anchorSource === 'cloud' ? '云端全量基线'
             : align.anchorSource === 'manual' ? '手动对齐'
             : align.anchorSource === 'entry' ? '本页录入序'
             : align.anchorSource === 'diff' ? '局数差锚定' : '本页时间序';
@@ -31147,7 +31452,7 @@ function openImportModal(recs, source, opts) {
             var rr = histTail[ti];
             html += '<div class="anchor-seq">' + (ti + 1) + '. ' +
                     escHtml(rr.a) + ', ' + escHtml(rr.b) + ', ' + escHtml(rr.c) + '</div>';
-            html += '<div class="anchor-seq" style="color:#2e7d32;">第' + (align.anchorIndex + ti + 1) + '行 ✓</div>';
+            html += '<div class="anchor-seq" style="color:#2e7d32;">第' + _rOf(align.anchorIndex + ti) + '行 ✓</div>';
         }
         html += '</div>';
         if (nNew > 0) {
@@ -31159,7 +31464,7 @@ function openImportModal(recs, source, opts) {
             }
             if (nNew > 20) html += '<div>…还有 ' + (nNew - 20) + ' 局</div>';
         }
-        html += renderImportReconcile(align, recs);
+        html += renderImportReconcile(align, recs, _mgRows);
         detail.innerHTML = html;
         detail.classList.add('show', 'ok');
         /* 【86】【84】漏改收口：这两条都是拿「文件行数 vs 系统局数」裁决的旧逻辑。
@@ -31232,7 +31537,7 @@ function openImportModal(recs, source, opts) {
             : '<div style="font-weight:700;margin-bottom:4px;">⛔ 增量校验未通过，已禁用「确认导入」，数据不会被改动；如确需整份追加，请手动点下方「追加导入」（会产生重复局）</div>' + msg;
         if (align.reason === 'no-anchor') {
             manualHtml += '<div style="margin-top:10px;padding:8px;background:#f5f5f5;border-radius:6px;">'
-                + '<div style="font-size:12px;color:#555;margin-bottom:4px;">若你确认文件正确、只是起始行位置特殊，可手动指定系统最后' + align.tailLen + '局对应 Excel 的<b>起始行号</b>（数据行，从1开始，不含表头）：</div>'
+                + '<div style="font-size:12px;color:#555;margin-bottom:4px;">若你确认文件正确、只是起始行位置特殊，可手动指定系统最后' + align.tailLen + '局对应' + (_mg ? '所选工作表的' : ' Excel 的') + '<b>起始行号</b>（' + (_mg ? '表内物理行号，从1开始，含表头与备注行，见上方对账表左侧行号' : '数据行，从1开始，不含表头') + '）：</div>'
                 + '<input id="manualAnchorRow" type="number" min="1" placeholder="例如 3" style="width:80px;padding:4px 6px;border:1px solid #ccc;border-radius:4px;"> '
                 + '<button onclick="manualImportAlign()" style="padding:4px 10px;background:#5b6bff;color:#fff;border:none;border-radius:4px;cursor:pointer;">用此行号对齐</button>'
                 + '<div id="manualAlignDiag" style="font-size:12px;color:#c0392b;margin-top:4px;"></div>'
@@ -31294,15 +31599,26 @@ function selectImportMode(mode) {
     }
 }
 // 关闭导入模态框
-function closeImportModal() {
+function closeImportModal(_force) {
+    /* 【203】导入进行中（增量切片写入 / 追加·覆盖批次重建）不允许手动关闭：旧版「取消」按钮与 ESC
+       直调本函数会把 _impRunning 清成 false，用户再开一次导入就会两批 addRecord 并行写同一份数据。
+       内部收尾统一传 true（closeImportModal(true)）才放行并复位；进行中手动关闭直接忽略。 */
+    if (window._impRunning && !_force) return;
     document.getElementById('importModalOverlay').classList.remove('open');
     _pendingImportRecs = [];
     _importDateList = [];
     _importDateAnchor = null;
     _showImportDatePanel(false);
+    /* 【202】关闭即结束本次导入会话：清导入进行中标记与多工作表选择状态，
+       避免下次打开（或异常中断后）沿用上一份工作簿的表清单/推荐标记。 */
+    window._impRunning = false;
+    window._impSheetGroups = null;
+    window._impChosenSheet = -1;
+    window._impSheetBest = -1;
 }
 // 确认导入（根据选择的模式执行）
 async function confirmImport() {
+    if (window._impRunning) return;   // 【202】导入进行中不重复进入（防连点/模式卡片重放确认导致并行写两遍）
     _importErrors = []; // v29修复：重置导入错误列表
     var recs = _pendingImportRecs;
     var mode = _pendingImportMode;
@@ -31312,6 +31628,7 @@ async function confirmImport() {
     var progressText = document.getElementById('importProgressText');
     var _dateRangeHist = null;   // v50.35: 按日期覆盖时提前算好（clearAll 之后 P.history 就没了）
     function _abortImport(msg) {
+        window._impRunning = false;
         confirmBtn.disabled = false;
         progressWrap.classList.remove('show');
         progressFill.style.width = '0%';
@@ -31336,6 +31653,7 @@ async function confirmImport() {
     window._importFastMode = (!_fullReplay && recs.length > 800);
     
     confirmBtn.disabled = true;
+    window._impRunning = true;   // 【202】导入进行中标记：切表/重入确认一律拦下，结束（closeImportModal / _abortImport）时清
     progressWrap.classList.add('show');
 
     // v50.16修复：覆盖模式下 L18300 的 clearAll() 会先把 modelWeights 重置为默认值，
@@ -31438,7 +31756,7 @@ async function confirmImport() {
             progressFill.style.width = '0%';
             progressText.textContent = '❌ 增量校验未通过：未匹配系统最后' + align.tailLen + '局，已中止（数据未改动）';
             setTimeout(function() {
-                closeImportModal();
+                closeImportModal(true);
                 var st0 = document.getElementById('importStatus');
                 st0.style.display = 'block';
                 st0.className = 'import-status import-error';
@@ -31449,7 +31767,7 @@ async function confirmImport() {
         }
         // v51.17 ㊺：落库与预览共用唯一入口（旧版此处有独立 fallback，数字会分叉）
         if (!align.addRecs || !Array.isArray(align.addRecs))
-            _finalizeImportAdd(align, P.history, _anchorCloudMain);
+            _finalizeImportAdd(align, P.history, _anchorCloudMain, recs);   // 【202】同上，落库与预览同一把尺子
         var addRecs = align.addRecs.slice();
         // 无时间列：新增局时间基于系统末局顺延（不使用解析时按导入时刻推算的时间）
         if (_pendingTimeInferred) {
@@ -31468,13 +31786,18 @@ async function confirmImport() {
            锚定（取最后一个命中）+【83】内容核对 + 精确去重共同保证，不靠长度。 */
         if (addRecs.length === 0) {
             progressFill.style.width = '100%';
-            progressText.textContent = '✅ 锚点匹配通过，但Excel没有比系统更新的局，无需导入';
+            var _staleZero = !!(_pendingAlign && _pendingAlign.staleBlock);
+            progressText.textContent = _staleZero
+                ? '⏳ 文件比系统旧：系统在文件末尾之后还有 ' + (_pendingAlign.staleMissing || 0) + ' 局，本文件没有可导入的新局，无需导入'
+                : '✅ 锚点匹配通过，但Excel没有比系统更新的局，无需导入';
             setTimeout(function() {
-                closeImportModal();
+                closeImportModal(true);
                 var st1 = document.getElementById('importStatus');
                 st1.style.display = 'block';
                 st1.className = 'import-status import-success';
-                st1.textContent = '✅ 增量校验通过：' + recs.length + ' 条数据系统均已有，无新增局';
+                st1.textContent = _staleZero
+                    ? '⏳ 文件比系统旧，0 新增：数据未改动（系统共 ' + P.history.length + ' 局）'
+                    : '✅ 增量校验通过：' + recs.length + ' 条数据系统均已有，无新增局';
                 setTimeout(function(){ st1.style.display = 'none'; }, 5000);
             }, 900);
             return;
@@ -31494,6 +31817,16 @@ async function confirmImport() {
         var _incNow = function(){ return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); };
         var _incT0 = _incNow();
         function incNext() {
+            /* 【203】异常兜底：旧版时间切片回调里任一环节抛错，_impRunning 会永久停在 true，
+               进度条卡死且无法再开下一次导入。这里捕获后复位标记并如实提示（已写入的局保留）。 */
+            try { _incNextStep(); } catch(e3) {
+                window._impRunning = false;
+                var _em3 = (e3 && e3.message) ? e3.message : String(e3);
+                try { progressText.textContent = '❌ 增量导入中断：' + _em3; } catch(_e3a) {}
+                try { showRecordResult(false, '导入中断', '增量导入过程出现异常：' + _em3 + '\n已写入的局会保留；请核对数据后再选择文件重新导入。'); } catch(_e3b) {}
+            }
+        }
+        function _incNextStep() {
             var _sliceStart = _incNow();
             while (incDone < incTotal) {
                 var ri = incDone;
@@ -31571,6 +31904,16 @@ async function confirmImport() {
     
     var _batchValid = 0, _batchInvalid = 0;
     function processNextBatch() {
+        /* 【203】异常兜底：旧版批次回调抛错会让 _impRunning 永久停在 true（弹窗再也关不掉、
+           进度条卡死）。捕获后复位标记并如实提示。 */
+        try { _processNextBatchStep(); } catch(e4) {
+            window._impRunning = false;
+            var _em4 = (e4 && e4.message) ? e4.message : String(e4);
+            try { progressText.textContent = '❌ 导入中断：' + _em4; } catch(_e4a) {}
+            try { showRecordResult(false, '导入中断', '导入过程出现异常：' + _em4 + '\n请刷新页面后核对数据，再选择文件重新导入（导入前的快照可在「操作日志」里回滚）。'); } catch(_e4b) {}
+        }
+    }
+    function _processNextBatchStep() {
         var startIdx = currentBatch * batchSize;
         var endIdx = Math.min(startIdx + batchSize, hist.length);
         for (var ri = startIdx; ri < endIdx; ri++) {
@@ -31731,7 +32074,7 @@ function finishIncremental(actualAdded, totalParsed, invalidCount, review) {
     }
     progressText.textContent = '✅ 增量导入完成！' + detail;
     setTimeout(function() {
-        closeImportModal();
+        closeImportModal(true);
         var st = document.getElementById('importStatus');
         st.style.display = 'block';
         st.className = 'import-status import-success';
@@ -31844,7 +32187,7 @@ function finishImport(cumP, mode, totalImported, actualAdded, skipCount) {
     progressText.textContent = '✅ ' + modeName + '导入完成！' + detail;
     
     setTimeout(function() {
-        closeImportModal();
+        closeImportModal(true);
         var st = document.getElementById('importStatus');
         st.style.display = 'block';
         st.className = 'import-status import-success';
