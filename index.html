@@ -31,7 +31,7 @@ window.__VENDOR_SRI__ = {
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="dns-prefetch" href="https://registry.npmmirror.com">
-<title>商会三竞预测系统 v61.80（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
+<title>商会三竞预测系统 v61.92（24 态盘面 · 四盘融合 · Excel 增量导入 · 备份与日志 · 还原防竞态 · 后台休眠 · 命中率口径 · 上局相似盘复盘 · 收益盘去重提速 · 全站确认弹窗 · 手机回前台补传 · 局号连续不跳序 · 导入表头识别 · 抽签页登录门禁 · 入口票据诊断 · 业务时区统一 · 两端逐行一致 · 增量导入双端同口径 · 新增局复核 · 无时间列不误删 · 时间序局号 · 基准外局不重复导 · 跨日锚点不误判 · 恢复不丢新局 · 局数差锚定 · 整批同源校验 · 周期假命中防护 · 两端同源守卫 · 局部导出锚定 · 全量上传不吞增量 · 全链路守卫 · 行数差定位新增）</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 /* v50.12: 字体栈把彩色 emoji 字体排在 Segoe UI Symbol 之前——Symbol 里也有这些字符的
@@ -245,6 +245,26 @@ button{flex:1;min-width:110px;padding:14px 20px;border:none;border-radius:9px;fo
 .pred-history-table tr.dup-hl-keep,.history-table tr.dup-hl-keep{background:#fff4e0 !important;box-shadow:inset 5px 0 0 #f39c12}
 .pred-history-table tr.dup-row-flash,.history-table tr.dup-row-flash{animation:dupFlash 1.1s ease-out 2}
 @keyframes dupFlash{0%{background:#ff9e9e !important}100%{background:#ffe1e1 !important}}
+/* 【p138】最长相似盘定位：整段匹配行统一紫色框线，连续行上下相接形成一整块。
+   纯静态边框/底色，无动画，滚动期不触发重绘；与【66】dup 高亮互不覆盖（id 选择器更具体）。 */
+.history-table tbody#historyBody tr.sim-match-box,.pred-history-table tr.sim-match-box{background:#f3e5f5 !important;box-shadow:inset 5px 0 0 #7b1fa2}
+#historyBody tr.sim-match-box>td{border-top:2px solid #7b1fa2 !important;border-bottom:2px solid #7b1fa2 !important}
+#historyBody tr.sim-match-box>td:first-child{border-left:3px solid #7b1fa2 !important}
+#historyBody tr.sim-match-box>td:last-child{border-right:3px solid #7b1fa2 !important}
+.sim-locate-btn{flex:0 0 auto;border:1px solid #7b1fa2;background:#fff;color:#6a1b9a;border-radius:6px;
+  font-size:11px;line-height:1.4;cursor:pointer;padding:1px 7px;font-weight:600;white-space:nowrap}
+.sim-locate-btn:hover{background:#7b1fa2;color:#fff}
+.sim-locate-btn.sim-locate-main{font-size:12px;padding:3px 10px;margin-left:8px}
+.sim-locate-clear{border-color:#b0bec5;color:#607d8b;background:#fafafa}
+.sim-locate-clear:hover{background:#607d8b;color:#fff}
+/* 【p140】临时同页视图里的「未来 2 局」：真实历史表行，不是相似盘片段本身。
+   橙色虚线框与紫色匹配框刻意区分，避免被误读成匹配段。纯静态无动画。 */
+.history-table tbody#historyBody tr.sim-future-row{background:#fff8e1 !important;box-shadow:inset 5px 0 0 #f57c00}
+#historyBody tr.sim-future-row>td{border-top:2px dashed #f57c00 !important;border-bottom:2px dashed #f57c00 !important}
+#historyBody tr.sim-future-row>td:first-child{border-left:3px dashed #f57c00 !important}
+#historyBody tr.sim-future-row>td:last-child{border-right:3px dashed #f57c00 !important}
+.sim-future-tag{display:inline-block;margin-left:4px;padding:0 5px;border:1px dashed #f57c00;border-radius:6px;
+  color:#e65100;background:#fff3e0;font-size:10px;font-weight:700;line-height:1.5;white-space:nowrap}
 .dup-clean-list{max-height:44vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;font-size:13px}
 #dupCleanModal .import-modal{text-align:left}
 .hist-batch-btn{flex:0 0 auto;min-width:auto;padding:8px 14px;font-size:13px;font-weight:600;border:none;border-radius:8px;cursor:pointer;transition:all .15s}
@@ -978,12 +998,12 @@ a .ico,.tab-btn .ico{margin-right:.3em}
 <div id="learnTip" role="status" aria-live="polite"><span class="ico" aria-hidden="true" style="background-color:#D81B60">◆</span> 学习完成</div>
 <div class="container">
 <header>
-<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.80</span></h1>
+<h1><span class="ico" aria-hidden="true" style="background-color:#F0A500">★</span> 商会三竞预测系统 <span class="ver-chip" title="点击查看更新说明">v61.92</span></h1>
 <p class="subtitle"><span>四盘协同 · 十模型融合 · 权重自适应</span><span style="color:#4caf50;font-weight:600;">☁️ 增量实时同步（省流量）</span><span style="color:#e91e63;font-weight:600;"><span class="ico" aria-hidden="true" style="background-color:#00838F">◎</span> 样本外证据 · 漂移检测</span></p>
 <details id="updateNote" style="margin:10px 0 4px;font-size:13px;color:inherit;max-width:820px;">
-<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.80 完整版）</summary>
+<summary style="cursor:pointer;display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;list-style:none;"><span class="ico" aria-hidden="true" style="background-color:#FB8C00">♪</span> 更新说明（v61.92 完整版）</summary>
 <div id="updateNoteRecent" style="margin-top:8px;padding:10px 14px;background:rgba(255,255,255,.10);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:200px;overflow-y:auto;"></div>
-<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.80 之前的累计修复）</summary>
+<details id="updateNoteOld" style="margin-top:8px;"><summary style="cursor:pointer;opacity:.85;">查看历史归档（v61.92 之前的累计修复）</summary>
 <div id="updateNoteHistory" style="margin-top:6px;padding:10px 14px;background:rgba(255,255,255,.07);border-radius:10px;line-height:1.75;white-space:pre-wrap;max-height:320px;overflow-y:auto;font-size:12px;"></div></details>
 </details>
 </header>
@@ -1095,11 +1115,30 @@ for delete to anon using (
 <button class="cloud-btn" id="cloudDiagBtn" style="background:#3949ab;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;" title="只读对比本地历史、云端主快照、增量行与墓碑，定位新局卡在上传/拉取/合并哪一段（不改动任何数据）"><span class="ico" aria-hidden="true" style="background-color:#3949AB">✚</span> 同步体检</button>
 <button class="cloud-btn" id="healthBtn" style="background:#00695c;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;" title="只读系统健康面板：六项 SLI、Long Task、局数漂移、同步自愈、待传归因、JS 错误；不写云端、不改数据、不触发重绘"><span class="ico" aria-hidden="true" style="background-color:#00897B">🩺</span> 系统健康</button>
 <button class="cloud-btn" id="darkModeBtn" style="background:#455a64;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#455A64">☾</span> 深色模式</button>
+<button class="cloud-btn" id="skinBtn" style="display:none;background:#b42322;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;" title="2027 新年特供皮肤：纯外观设置，不影响任何功能与数据"><span class="ico" aria-hidden="true" style="background-color:#E6A920">✿</span> 皮肤</button>
 <button class="cloud-btn" id="encryptBtn" style="background:#5d4037;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#5D4037">⌖</span> 数据加密</button><button class="cloud-btn" id="testModeBtn" style="background:#e91e63;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#E91E63">△</span> 测试模式</button>
 <button class="cloud-btn" id="ghPublishBtn" style="display:none;background:#24292e;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#3F51B5">▲</span> 发布到GitHub</button>
 <button class="cloud-btn" id="ghHistoryBtn" style="display:none;background:#e65100;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#546E7A">▤</span> 版本回滚</button>
 <button class="cloud-btn" id="ghCheckBtn" style="background:#6f42c1;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;"><span class="ico" aria-hidden="true" style="background-color:#6F42C1">◎</span> 检查更新</button>
 <button class="cloud-btn" id="btnAiPredictTop" style="background:#9c27b0;color:#fff;flex:0 0 auto;min-width:auto;padding:8px 14px;display:none;"><span class="ico" aria-hidden="true" style="background-color:#7B1FA2">◉</span> 手动AI预测下一局</button>
+</div>
+<!-- 【p142】新年皮肤设置面板：独立 id + 全内联样式，刻意不复用 modal-overlay / w2-mask，
+     因此不进入 _popupGuardOpen 让路列表，后台同步照常；纯外观设置，不写任何数据。 -->
+<div id="skinPanel" style="display:none;position:fixed;inset:0;z-index:100004;background:rgba(60,18,12,.55);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fffaf3;color:#4a2a1c;border-radius:14px;width:min(480px,94vw);max-height:86vh;display:flex;flex-direction:column;box-shadow:0 18px 60px rgba(60,18,12,.4);overflow:hidden;">
+    <div style="padding:14px 18px;border-bottom:1px solid #edcf9a;font-size:16px;font-weight:700;background:linear-gradient(135deg,#7d1216,#b42322);color:#ffefc4;">🎊 2027 新年特供皮肤</div>
+    <div id="skinDesc" style="padding:12px 18px;font-size:13px;line-height:1.7;border-bottom:1px solid #f0dfc2;">—</div>
+    <div style="padding:12px 18px;display:flex;flex-wrap:wrap;gap:8px;">
+      <button id="skinEnable" style="width:auto;background:#b42322;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;">🎊 启用（本机）</button>
+      <button id="skinRestore" style="width:auto;background:#607d8b;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;">↩️ 还原默认外观</button>
+      <button id="skinSetDefault" style="width:auto;background:#e6a920;color:#4a2a1c;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:700;">⭐ 设为全局默认</button>
+      <button id="skinClearDefault" style="width:auto;background:#95a5a6;color:#fff;border:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:13px;">✖ 取消全局默认</button>
+    </div>
+    <div style="padding:0 18px 12px;font-size:11px;color:#9a6a4a;line-height:1.7;">纯外观层：只改颜色与背景，不改任何功能、数据、预测口径与同步协议；挂在 &lt;html&gt; 属性上，切换零重绘。全局默认随已有云端快照同步，其它设备在下一轮同步后自动生效。</div>
+    <div style="padding:10px 18px;border-top:1px solid #f0dfc2;display:flex;justify-content:flex-end;">
+      <button id="skinClose" style="width:auto;background:#7d1216;color:#ffefc4;border:none;padding:7px 18px;border-radius:8px;cursor:pointer;font-size:13px;">关闭</button>
+    </div>
+  </div>
 </div>
 <!-- 【104】L0 验收版：独立只读健康面板。刻意不复用 modal-overlay / w2-mask 等 class，
      因此不进入 _popupGuardOpen 让路列表，不改动任何现有渲染与弹窗行为。全部内联样式，零新增 CSS 规则。 -->
@@ -1352,6 +1391,11 @@ for delete to anon using (
   <button type="button" class="qv-btn" data-qv="missing" title="只看获胜收益或获胜投资还没填的局">只看没填收益/投资</button>
   <button type="button" class="qv-btn" data-qv="fixed" title="只看插入补录过的局、或编辑修正过的局">只看补录/修正过</button>
   <span class="qv-hint" id="histQuickHint"></span>
+  <!-- 【p141】临时定位视图的就近出口：与详情块两处「✖ 取消定位」共用同一撤销路径。
+       刻意不带 .qv-btn class，否则会被 v61.69 的快捷视图按钮监听当成 data-qv='' 切换。 -->
+  <button type="button" class="sim-locate-btn sim-locate-clear sim-locate-cancel" id="histSimCancel"
+    data-sim-clear="1" style="display:none;"
+    title="取消定位：恢复历史表正常分页，清除紫色框线与未来2局标记">✖ 取消定位</button>
 </div>
 <div class="history-table-container" id="historyContainer">
 <table class="history-table">
@@ -3058,13 +3102,25 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     return s;
   }
 
-  var APP_VERSION = 'v61.80';
+  var APP_VERSION = 'v61.92';
   window.APP_VERSION = APP_VERSION;   // 【116】跨 script 块可见：发布自检 / 系统健康 / 控制台都要读  // v51.27: 修基准外局 ABC 不一致时「一行不跳」把已有局重复导（13 局 → 实际 5 局）；按文件行数差精确定位新增；算法口径 ALGO_VER 未变
   // 【69】版本号统一为 v52.0；APP_BUILD 只作部署校验戳，页面上不显示，不是版本号
-  var APP_BUILD = 'p130';
+  var APP_BUILD = 'p142';
   window.APP_BUILD = APP_BUILD;   // 控制台输 APP_BUILD，与交付说明里的构建戳一致即部署成功
   // 更新描述：每次升级必须同步填写，随版本号一起展示
-  var APP_UPDATE_DESC_RECENT = 'v61.80 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+  var APP_UPDATE_DESC_RECENT = 'v61.92 完整更新说明（v50.35 ~ v61.12 累积交付的全部功能）：\n' +
+    '【222】【p142 · 用户「做一个新年特供版的皮肤，不影响任何功能，管理员可以设置还原并设置默认」：2027 新年特供皮肤（纯外观层）】**皮肤怎么做到零功能影响**：只改 background / background-image / color / border-color / box-shadow 等绘制属性，绝不改尺寸、布局、display、position、z-index、overflow、pointer-events、动画与过渡；CSS 追加在既有第 7 个 style 块末尾（不新增 style 标签），脚本追加在既有最后一个 script 块末尾（不新增 script 标签）。状态挂在 html 的 data-skin 属性而非 body class —— 两处渲染签名 _renderAllSig / _cardsUiSig 都读 body.className，本方案下它一字不变，故切换皮肤零重绘、零预测重算。真 Chromium 实测：启用前后 _renderAllSig 与 computePredSig 完全相同、局数不变、bodyClass 恒为空。皮肤不进 CONFIG 的 30 键白名单、不进 computePredSig、不进 P、不进备份账本、不进导入锚定；项目 v50.10 霓虹层对 body 背景 / ::after 固定渐变层 / 表头带 !important，皮肤用同款绘制属性 !important 压过，但 position:fixed / z-index:-1 / pointer-events:none 全部不动，合成层一次性绘制行为不变。紫色匹配框与橙色未来2局框的规则未被任何皮肤选择器覆盖，class 仍正常命中。**管理员设置 / 还原 / 设默认**：按钮条加「✿ 皮肤」，仅 _enterAdminMode 显示、_exitAdminMode 隐藏并收起面板（成对，避免漏配对）；独立 id + 全内联样式面板，刻意不进 _popupGuardOpen 让路列表，实测面板打开期间 guard=false、后台同步照常。四个动作：🎊 启用（本机）/ ↩️ 还原默认外观（只清本机，不动全局）/ ⭐ 设为全局默认 / ✖ 取消全局默认。优先级：本机显式设置 > 云端全局默认缓存 > 默认外观；面板实时显示当前本机与全局默认两行状态。**全局默认怎么同步**：复用 p131 验证过的分片 meta 顺风车 —— 在三个权威 main 写入端（cloudSave 的 saveData、_restoreFromBackupDo 的 mainData、_restoreFromSusuBakDo 的 mainData）成对补 skinDefault 字段，由 mainBuildShardPlan 自动放进 meta、随同一次 CAS 事务落地，零新增请求 / 行 / RPC 参数 / 哈希改动；读取端在 _cloudLoadBody 拉到 main 后调 _skinOnCloud，旧云端无该字段时不动本机缓存。管理员点「设为全局默认」时本机立即生效并复用已有的 cloudSave(true)（自带预检 / 远端合并 / CAS）传播，其它设备下一轮同步自动启用；「取消全局默认」以 default 值同样传播，不会因备份恢复被旧值清掉。**真 Chromium 验证**：初始默认外观 / 按钮隐藏 → 管理员模式按钮显示 → 面板打开 guard=false → 启用后头图变红金、体色 rgb(255,246,236)、渲染签名与预测指纹与局数全部不变 → 还原归零 → 拉到云端全局默认后本机自动启用 → 云端回退 default 后归零 → 旧云端无字段零行为变化 → 本机显式覆盖优先 →设默认调用 cloudSave(true) 一次、取消默认再调用一次 → 3 个写入端配对齐全、分片 meta 携 ny2027 且不在 _shard 清单 →两条恢复路径在全局默认为 ny2027 时捕获值仍为 ny2027（不被旧备份清掉）→ 深色模式叠加时皮肤仍在 → 退出管理员模式按钮与面板一起收起；白名单仍 30、CONFIG 无皮肤字段、ALGO_VER 仍 v61.5-chronoAlign，零 pageerror。**如实边界**：全局默认靠已有的手动全量上传传播，不是新增云端机制；管理员点设默认后其它端在下一轮同步（通常 20 秒内）生效；云端未就绪时只本机生效并给可见提示。皮肤不参与任何预测 / 判重 / 导入 / 同步口径。**零改动**：预测链 / 相似盘算法 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderHistory 行构造 / 弹窗调度 / 全部同步与降载常量 / 定位视图状态机 / ALGO_VER。\n' +
+    '【221】【p141 · 用户「在这里（历史表快捷视图行）也加个取消定位，然后全部过一遍不要有bug」：新增第三个就近出口 + 主动复查揪出并修掉 1 处真 bug】**新增**：历史表「快捷视图」行最右侧（截图红框位）加「✖ 取消定位」，只在临时定位视图激活时显示，与详情块、复盘块两处出口共用同一条 _simClearHighlight() 撤销路径。刻意**不带 .qv-btn class** —— 否则会被 v61.69 的 histQuickBar 点击监听当成 data-qv 空串切换快捷视图；document 捕获阶段委托扩展到 #histQuickBar，stopPropagation 后 bar 的冒泡监听收不到，双保险。按钮可见性由 syncCancelBtn(on) 在三个状态写入点（定位写入 / 显式撤销 / 数据签名失效）直接同步，renderHistory 末尾的 _applySimHighlight 只作兜底，因此滚动期 renderHistory 被 _histDeferIfScrolling 让路时按钮也不滞后。**主动复查揪出的真 bug**：临时定位视图激活时点「🧹 清除筛选」完全无效 —— 真 Chromium 复现改前 128 行 / _simHL=true / 按钮显示 / hint 临时视图提示全部一动不动，因为 _simTempSet 优先于一切筛选而清除筛选不撤定位状态。修法：清除筛选语义就是「回到正常浏览」，开头先调 _simClearHighlight() 再走原有清筛选逻辑；改后 100 行 / _simHL=false / 按钮隐藏 / total=140 / hint 空，恢复正常分页。顺手收口两处一致性：复盘块「✖ 清除框线」文案改为「✖ 取消定位」（现在还管橙色未来2局与临时分页）；补 dark-mode 下按钮配色；删掉一条完全冗余的 :empty CSS。**真 Chromium 全路径验证**：初始隐藏 → 激活快捷视图 7d 后仍隐藏且 qv=7d（监听未被误触）→ 定位后显示（紫126/橙2/128行）→ 点行内取消全部归零；详情块取消、复盘块定位后行内取消（紫18/橙2/20行）、复盘关闭按 src 不误伤 matchlist（按钮保持显示）、数据 push 一局自动失效隐藏、重绘保持、清除筛选修复对照 —— 全部按钮可见性与状态一致，零 pageerror。静态清单：_simHL 写入点 3 处与 syncCancelBtn 4 个调用点逐项配对，三个 data-sim-clear 按钮分别落在 qv-bar / 详情块 / 复盘块，6 个关键 id 唯一。**如实边界**：临时视图中改筛选下拉仍以临时视图优先（hint 已明示在临时视图中并给出取消按钮），属设计口径不是 bug；末段之后不足 2 局按实际剩余显示；手机端 qv-hint 独占一行时按钮跟在其后，flex:0 0 auto 保证不被压缩。**零改动**：预测链 / 相似盘算法与 14 档扫描 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderHistory 行构造 / 快捷视图过滤逻辑（仅清除筛选入口多一次撤销）/ 弹窗调度 / 全部同步与降载常量 / ALGO_VER（仍 v61.5-chronoAlign）。\n' +
+    '【220】【p140 · 用户四条收紧「只要最长的 / 临时加载不能是加载相似盘里的 / 未来2局也要显示 / 然后可以取消定位」：最长档专用定位 + 未来2局真实历史行 + 完整撤销路径】**① 只要最长的**：标题按钮由「📍 定位全部」改为「📍 定位最长 N 段」，只读同源登记表 _simLongestMatchSegs（构造时按 _maxLen 过滤并列最长档，分组 key 已带 matchLen 故组内每段等长可整组判定）；短档的分组卡片与单项行尾**不再渲染定位按钮**，短档位次一概不进临时视图。实测 140 局：全部匹配 11 段，最长档 18 局 × 10 段，标题显示「定位最长 10 段」，唯一定位按钮属于最长档分组卡片，短档 12 局那一项无按钮。**② 临时加载不能是加载相似盘里的**：临时同页视图里显示的始终是**历史表真实行**（局号取 td.hcol-no、物理下标取 data-idx、rid 取 data-rid，三路独立断言均与当前 _chronoView 换算一致），不是相似盘列表的片段副本，也不把任何预测/推演值写成历史记录。**③ 未来2局也要显示**：_simLocateSegs 统一计算每段结束位次之后的 2 局（裁剪到当前历史长度）并入临时视图，新 class sim-future-row 用橙色虚线框 + 浅橙底 + 左侧竖条标注，与紫色实线匹配框刻意区分；紫色优先、两 class 不重叠；提示条写明「最长 N 段 + 每段之后 2 局已集中在同一页」。**④ 可以取消定位**：按钮文案明确为「✖ 取消定位」，_simClearHighlight 与数据签名失效路径都同步清紫色框、橙色未来标记、临时视图并恢复原页码；复盘块按 src=recap 撤销不误伤本局详情定位。**真 Chromium 验证（140 局乱序数据，位次≠物理下标）**：点「定位最长 10 段」→ 表格 128 行 = 紫色 126 行（最长段并集）+ 橙色 2 行（位次 129/130，即末段之后的未来2局）；紫色框与橙色框各自的**显示局号 / 物理下标 / rid 三路独立断言全部相等**，全行恰为两者并集、无多余短档行、两 class 重叠 0；hint 命中 128 局正确。开着胜方筛选 + 搜索 + 快捷视图前置也能正确清空并定位；重绘保持；详情面板重建后委托仍生效；临时视图下 gotoHistoryPage(2) 不乱跳；dup 弹窗共存；复盘块定位也获得未来2局（紫 18 + 橙 2）；取消后紫/橙全归零、恢复正常 100 行分页、原页码 2 回归；数据 push 一局后自动失效；零 pageerror。**行为变更登记（不是 bug）**：p139 的 _p139_main.js 旧断言「表格全部行 == 匹配段并集」现在为 false，因临时页多了 2 行未来局；其「框线物理下标全等 / 框线 rid 全等」仍为 true，证明紫色框精确等于最长段并集。本轮由 _p140_main.js / _p140_edge.js 两套新探针按新口径覆盖；p138 的 _p138_shuffle.js 仍全绿。**如实边界**：未来2局取每段之后 2 个时间序位次，若已落在另一最长段内则紫色优先、不重复标橙；末段之后不足 2 局时按实际剩余局数显示；橙色行只是历史表真实行，不参与任何预测或口径计算。**零改动**：预测链 / 相似盘算法与 14 档扫描 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderHistory 行构造（仅临时视图的位次集合多并入 future 区间）/ 弹窗调度 / 全部同步与降载常量 / ALGO_VER（仍 v61.5-chronoAlign）。\n' +
+    '【219】【p139 · 用户纠正「理解错了，要的定位不是上局的，是这局的（匹配的历史片段），如果不在同一页，定位时自动临时加载在同一页」：把定位搬到本局详情块，并新增临时同页视图】**先认错**：p138 把定位做在了「上局相似盘复盘」块，用户要的是截图里「🎯 匹配的历史片段（相同模式已分组）」—— 本局 predict 的相似盘推理详情。**新增**：该块标题行加「📍 定位全部」「✖ 退出临时定位」；每个分组卡片头部加「📍 定位 N 段」，每个单项行尾加「📍 定位」。分组构造时同步登记数字区间（_grp.segs → best.mergedSegs），与 mergedRanges 显示文案同源，按钮只带索引不塞长数组，renderCards 末尾把同源登记表写入 window._simMatchSegs；无匹配组时置空撤销旧登记。**核心需求「不在同一页就临时加载在同一页」**：定位时进入「临时同页视图」—— renderHistory 只保留匹配段覆盖的时间序位次行，并把 pageSize 从 100 临时抬到全部匹配行数、curPage 强制 1，原本分散在多个 100 行分页的片段一次全在同一页；提示条写明「📍 临时定位视图：N 段匹配已集中在同一页」，点「✖ 退出临时定位」立刻恢复 100 行/页的正常分页。不复用 _dupLocate（它按页号翻页，与本需求直接冲突），但沿用其清筛选 / 清搜索 / 退快捷视图口径；进入前记住原页码、退出时恢复，避免退出后被丢到第 1 页。**统一状态机（防前几轮同型 bug）**：两份定位合并为唯一 window._simHL = {segs, sig, src, count}，src 区分 matchlist / recap；数据签名 histSig() 由 _simHistSig 暴露给 renderHistory 共用，不写第二套；_applySimHighlight 不再依赖某一块面板 display，框线落在历史表上由签名与显式出口决定存废；关闭复盘块改为按 recap 来源撤销，不误伤本局详情的定位；状态因数据变化失效时同步清 _simPrevPage 并主动重绘一次，修掉「页码记忆残留 + 旧临时视图滞留」这处真边界。**真 Chromium 验证（含乱序数据）**：140 局（2 个正常分页）周期数据，11 段匹配并集 132 局 —— 点定位全部后表格 132 行、框线 132 行、**显示局号 / 物理下标 / rid 三路独立断言全等、全部同一页**，hint 与 total=132 正确；前置开着胜方筛选 + 搜索 + 快捷视图时仍能正确清空并定位。分组卡片单组 10 段 → 126 行同页；单段 12 行同页；复盘块单段 18 行 / 定位全部 126 行也进同页视图且 src=recap；详情面板重绘后事件委托仍生效；临时视图下 gotoHistoryPage(2) 不乱跳；重绘保持；dup 弹窗共存不冲突；复盘关闭不误伤 matchlist（框线 132 保持）；数据 push 一局后自动失效回正常分页；退出后恢复原页码 2、框线归零；零 pageerror。**如实边界**：140 局确定性打乱物理顺序（位次≠物理下标）下三路断言仍全等；临时视图只显示匹配段覆盖的行、不给 100 行上限，是「临时」视图，退出即恢复既有分页；pageSize 抬升只在该视图生效，不改任何常驻分页常量。**零改动**：预测链 / 相似盘算法与 14 档扫描 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderHistory 行构造（仅过滤循环开头加 1 行位次守卫 + pageSize/curPage/hint 三处视图内分支）/ 弹窗调度 / 全部同步与降载常量 / ALGO_VER（仍 v61.5-chronoAlign）。复盘块原有功能保留，仅统一到同一状态机并同步获得同页能力。\n' +
+    '【218】【p138 · 新功能「最长相似盘定位」：点复盘块里的 📍 定位 → 跳到对应历史记录，整段匹配行用明显紫色框线标出；不是 bug 修复，是增量功能，且按前几轮踩过的坑逐条设防】**新增什么**：「📏 上局最长相似盘」标题行加「📍 定位全部 N 段」与「✖ 清除框线」；并列最长段每段行尾加「📍 定位」。点单段 → 定位到该段第 1 局并框出整段；点全部 → 定位到第一段并框出所有并列段的并集。框线为 3px 紫色外框 + 2px 上下边框 + 浅紫底 + 左侧 5px 竖条，连续行上下相接形成一整块，纯静态无动画、滚动期零重绘。**口径（最关键的防错设计）**：按钮只带「时间序位次」data-sim-s/-e，与复盘显示的「第X~Y局」、历史表 td.hcol-no 局号、_dispNoOf 三者同号；物理下标在点击瞬间由 _chronoView(P.history).idx 现算，不缓存物理下标 / 对象引用，跨端合并、中间补录、导入、还原后不会框错行。贴 class 的口径与【66】_applyDupHighlight 逐字同款（扫 [data-idx] → closest(tr) → 跳过 hist-more 展开行），故翻页 / 清筛选 / 20s 轮询重绘后自动重贴，且与 dup 标红互不覆盖。定位动作复用产品已验证的 _dupLocate(idx)：快捷视图退出、筛选清空、按筛选后位次算页号、gotoHistoryPage、scrollIntoView 全走原路径，不另造一套。**按前几轮 bug 模式逐条设防**：① 状态带数据签名 histSig()（长度 + 首/中/尾 rid + 尾时段，与 _dupDataSig 同款），数据一变自动撤销框线，不留指向旧数据的框；② 每次 _applySimHighlight 都用当前 _chronoView 现算下标集合，不改变 sig 的细微变化也不会框错行；③ 复盘块被关闭（CONFIG.showLastSimRecap=false）时显式调 _simClearHighlight()，不依赖 renderHistory 恰好被调用——这正是 p137 修过的「条件消失时没有撤销路径」同类坑；④ 提供「✖ 清除框线」出口，不做只增不减的状态机；⑤ 事件委托挂 document 且只绑一次，复盘 innerHTML 重建不影响；⑥ 段区间在 _compute 里与复盘 html 同源登记（window._simRecapSegs），无匹配段时置空，缓存命中路径仍有效。**真 Chromium 验证（含乱序数据）**：80 局确定性打乱物理顺序（_chronoView 重排回时间序，位次≠物理下标），5 段并列最长、单段框 18 行、「定位全部」框 66 行 —— 框出行的**显示局号、物理下标、rid 三路独立断言全部相等**；重绘保持、显式清除归零、数据 push 一局后自动失效、复盘缓存命中路径、dup 弹窗共存（框线 18 行不被清、两种 class 无冲突）全过，零 pageerror。220 局边界：开启胜方筛选 + 搜索 + 快捷视图后点跨页段 [88,105]，_dupLocate 自动清筛选与快捷视图、定位到目标行，第 1 页框出可见的 88~100（13 行），翻到第 2 页自动补上 101~105（5 行）；关闭复盘块后框线归零。**如实边界**：一页 100 行，跨 100 位次的段只在当前页显示可见部分，翻页后自动补齐，这是分页的物理限制不是 bug；滚动 / 惯性期间 renderHistory 会按产品既有 _histDeferIfScrolling 让路，停手后随补跑的 renderHistory 一起重贴框线；无匹配段 / 历史不足 13 局 / 超过 12000 局时复盘块本就不显示段列表，自然也没有定位按钮。**零改动**：预测链 / 相似盘算法与 14 档扫描 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 既有文案数字 / renderHistory 行构造（仅末尾追加一个重贴钩子）/ 弹窗调度 / 全部同步与降载常量 / ALGO_VER（仍 v61.5-chronoAlign）。复盘块原有口径自检、上局实际开、命中判定文字逐字未动，只在其后增加按钮与区间登记。\n' +
+    '【217】【p137 · 用户「还有」：换弹窗生命周期维度，又查出并修掉 2 个真 bug，都是前九轮清单查不出的状态同步缺口】**真 Chromium 改前复现**：① 云端在弹窗存续期间再升一版（v61.87 → v61.88），`_forceUpdateShow` 已存在分支只改按钮文字，标题仍是「必须更新到 v61.87」、说明仍是「云端已是 v61.87」，而按钮与 diag.targetVer 已是 v61.88、sessionStorage 的 tried key 也用新号——**文案与实际切换目标三处不一致**。② 云端 main 被同版或旧版设备重新写过（cmp<=0）时，`_noteCloudAppVer` 只在 cmp>0 触发弹窗、从不撤销，于是不可关闭弹窗仍锁着「必须更新到更高版本」，而状态栏已提示「云端最近一次写入来自旧版 v61.85」，**两处自相矛盾且用户没有出口**——实测 cmp=0 与 cmp<0 后 shown 均为 true。**修法（只动版本提示分支与弹窗 IIFE 内状态维护）**：① 把标题 / 说明 / 按钮 / 尾部指引四个节点提升到 IIFE 作用域，弹窗已存在分支随 targetVer 逐处对齐；② 新增幂等的 `window._forceUpdateHide()`，在 cmp<=0 分支调用：清 tick 定时器、移除 overlay、复位 navDone/tries/targetVer，**不写 tried 标记**，保证云端再次由更新版本写入时能重新弹出；③ 加 `cancelled` 标志，`doNav()` 开头作废 hide 之前已排队的错峰定时器，避免「弹窗没了却仍强制切页」这一修 ② 时必然引入的新问题；④ diag 增加 cancelled 只读字段便于诊断。ESC 捕获监听与遮罩穿透监听原本就带 `!ov || !ov.parentNode` 守卫，overlay 移除后自动失效，无残留监听。**改后真 Chromium 复验**：A 升级后标题/说明/按钮/targetVer 全部 v61.88；B 同版与旧版后 shown=false、cancelled=true，状态栏提示与弹窗不再矛盾；错峰最长 1188ms 的设备在定时器到点前 hide → 导航 0 次、页面未被切走；云端再升版 → 重新弹窗、cancelled 复位、最终正常切换 1 次；零 pageerror。**如实登记不动**：hide 不清理【191】的 mm_boot_ts / mm_boot_n（那是刷新熔断计数，与版本切换无关，p136 已确认只在 doNav 真正执行时清）；force 路径仍不复查 hardBusy（用户显式点按钮的既有口径）。**零改动**：预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源 / 全部同步与降载常量 / busy() 与 hardBusy() 判据本身 / ALGO_VER（仍 v61.5-chronoAlign）。\n' +
+    '【216】【p136 · 用户「豆包检测出来了，你能不能检查出来」：换运行时全量探测法，又查出并修掉 1 个真 bug，出在 p133 事务屏障与 p133 设备错峰的交界】**真 Chromium 改前复现**：强制更新弹窗闸门全部放行后，在「正在切换到新版…」出现、设备错峰 setTimeout（0~1200ms，实测设备 id 取 621ms）尚未到点的窗口里，模拟用户立刻点导入（_impRunning=true）或后台增量上传恰好启动——**改前依旧 location.replace 切走（navCount=1），而硬事务仍在进行（imp=true）**；无新事务的对照组正常切换（navCount=1）。**根因**：p133 的 hardBusy() 只在 tick() 里判，而 tick() 调完 navigate() 就 return、不再排定时器；navigate() 只是排队错峰，到点由 setTimeout 直接 doNav()，中间这最多 1.2 秒是屏障盲区，批次账本 / 云端固化重试 / 服务端 _ua 回填都可能被掐断，正是「导入要准 / 数据不能错」的缺口。**修法（只动弹窗 IIFE 内导航时序）**：doNav(force) 在实际 replace 前复查 hardBusy()，非 force 且命中时 navDone=false、给可见暂缓文案、清旧 timer 并重新进入 tick() 继续监测；用户主动点「立即更新」(force) 仍立即执行，尊重显式选择。同时把「已切换过一次」的 sessionStorage 标记与【191】熔断计数清理从 navigate() 移到 doNav() 真正执行前——旧写法在排队时就写标记，一旦复查取消切换，重进 tick() 会被误判成「已切换过一次但本机仍显示旧版」而永久不再尝试（隐性死锁）；顺带修掉错峰期间页面被关导致标记残留、下次打开误报的边界。**改后真 Chromium 复验**：错峰窗口内开始导入 → navCount=0、弹窗保留、状态「该操作不可中断，完成后自动切换新版，不会强制刷新」、tried 标记未提前写；导入放行后 755ms 自动切换成功；无新事务对照组仍正常切换；零 pageerror。**如实登记不动**：force 路径不复查 hardBusy（用户显式点「立即更新」时若确有事务，由用户承担该切换），这是产品既有「给用户可取消的出口」口径，不改。**零改动**：预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源 / 全部同步与降载常量 / busy() 与 hardBusy() 判据本身 / ALGO_VER（仍 v61.5-chronoAlign）。\n' +
+    '【215】【p135 · 继续全量排查：查出并修掉版本标记字段在两个权威 main 写入端的配对缺口】**这是 p131/p132/p134 同一类清单里的最后一个漏网字段**：前几轮把 30 键 CONFIG、_aiStrength / _calibrationT、learnIters 默认值、CSS 层级逐项配对过，唯独【198】的 _appVer 只查了「cloudSave 的 saveData（20074）」这一个写入端，没查另两个不经过 saveData 的权威 main 写入端。**真 Chromium 用产品真实函数 + REST 桩复现（改前）**：① `_restoreFromBackupDo`（云端备份恢复落地，23248 的 mainData 字面量）写出的 main **_appVer 缺失**，而 config / aiStrength / calibrationT 全在；② `_restoreFromSusuBakDo`（susu 导入备份还原，22645 的 Object.assign）把 bak.mainRest 里备份创建时的旧版本号 v61.70 **原样写回**。**后果**：① 云端 main 丢失版本标记后，所有端 `_cloudLoadBody` 的版本提示调用拿到 undefined 静默返回，【198】跨端版本提示与【p131】强制同版弹窗**全部不再触发**——刚建立的强制更新机制被一次备份恢复打哑；② 旧值写回后，读取端实测显示「云端最近一次写入来自旧版 v61.70（本机 v61.84）」，而云端其实刚由本机 v61.84 写入，**方向反了**；若备份创建于更高版本，还会被判成「云端由更新版本写入」而把本机强制弹窗踢到线上。**修法**：两个 mainData 均补版本标记赋值，与 cloudSave 的 saveData 同口径；随同一次 save_main_v2 CAS 事务落地、由 makeMainShardPlan 自动放进 meta，零新增请求、零新增行、零改分片清单与哈希算法。旧备份里的旧值被当前版本覆盖。**改后真 Chromium 复验**：两路径捕获的 mainData 均为当前 APP_VERSION，读取端同版无提示无弹窗、零 pageerror；config 与两个指纹态仍齐全。**本轮同时扫过、如实登记不动**：perfAlgoVer 在两个 mainData 里同样不带，但恢复落地会主动把 P._perfAlgoVer 置 legacy 走 ensureAlgoPerf 惰性清空，是有意设计；_fullBaseline 在 23248 里不带，接收端 _staleHoldVerdict 由递增的 _syncEpoch 兜底判定权威，补它要动基线判定口径，本轮不动。两者均不影响版本标记功能。**零改动**：预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源 / 全部同步与降载常量 / 弹窗调度逻辑 / ALGO_VER（仍 v61.5-chronoAlign）。本轮业务代码只有 2 行新增（两处版本标记赋值）与配套注释。\n' +
+    '【214】【p134 · 用户「认真的全部过一遍 检查出所有 bug」：又查出并修掉 2 个真 bug，都是前几轮收敛复查漏掉的层级/默认值交界】**Bug A（默认态分叉，影响所有端概率一致）**：_CONFIG_SYNC_FIELDS 的 learnIters def=3 是【v41】遗留，而 CONFIG.learnIters 出厂值是 4。p131 把白名单扩到 30 键后，resetConfigToDefaults() 现在遍历 30 项，会把 learnIters 重置成 3；loadLocal / 7 条恢复路径在「旧存档缺 config」时不调用 applyConfigSnapshot，于是这一端 cfgSig 与其它端（4）不同 → computePredSig 实测不同 → 概率与「几盘一致」结论分叉。真 Chromium 复现：reset 后 learnIters=3，把它改成 4 后 cfgSig 变化(cfgSigDiffers=true)。**修法**：def 3→4 与 CONFIG 出厂值对齐。cfgSig 读的是 CONFIG[k] 而非 def，改 def 不动任何指纹口径、不动 ALGO_VER，只消除默认态分叉；面板控件 cfgLearnIters 也随之显示正确的 4。改后复现：reset 后 4，cfgSigDiffers=false；无 config 的 2 局旧存档与出厂对照的 cfgSig 段逐字相同。**Bug B（强制更新弹窗被业务弹窗盖住，影响「不更新不能关闭弹窗」）**：弹窗 z-index 旧值 1100002，而产品【134】档的 recordResultModal=1100011 / recordConfirmModal=1100010 / dupCleanModal=1100012 全部更高。真 Chromium 复现：三者任一打开时 elementFromPoint 命中 recordResultTitle，fuOnTop=false，用户看不到也点不到「立即更新」，且这些弹窗命中 _popupGuardOpen 让后台同步让路。触发链真实存在：_cloudLoadBody 在 16222 行 _noteCloudAppVer 触发强制更新弹窗，紧接着 16238 行的暂停态 appConfirmAsync 就打开 recordConfirmModal。**修法**：z 提到 1100020（全页最高层，现最高 1100012），与产品既有 11000xx 档同款。改后复现：fuOnTop=true；结果弹窗存在时 ESC 仍关不掉强制更新弹窗（不可关闭保持），点「立即更新」按钮 force 出口立即导航成功（navCount=1、到新页），不死锁。**如实登记的第三个不一致、刻意不动**：发布工具允许 v61.84.1 这类三位版本，但 _verParts 只解析两位，_verCmp 会把 v61.84.1 与 v61.84 判成同版，检查更新 / 版本提示都不提示；产品从 v50 到 v61 一直用两位版本，修它需动 _verCmp 全链路口径，本轮为控制改动面不动，仅登记，需要支持三位版本时单独立项。**零改动**：预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源 / 全部同步与降载常量 / 弹窗调度逻辑（hardBusy / busy / tick / navigate 一字未动）；ALGO_VER 仍 v61.5-chronoAlign。改前改后累计 diff 仅 2 处业务值 + 按纪律升版锚点与说明条目。\n' +
+    '【213】【p133 · 用户五条硬约束「同步要快 / 导入要准 / 数据不能错 / 数据库不能崩 / 流量不能超」过一遍：查出并修掉强制更新弹窗与事务链的一处硬冲突】**真 Chromium 四场景复现（改前）**：导入进行中(_impRunning) / 恢复待固化(_restoreCloudHold) / 全量上传事务(_fullUploadTx) 三个不可中断场景，在弹窗 tick 的 20 秒兜底处**全部被 location.replace 强制切走**（navCount=1），而可安全中断的「首次同步未完成」同样切走（属预期）。**后果**：几千局时间切片导入常需几十秒，20 秒刷新会掐断 confirmImport 的时间切片与 _ibBegin/_ibFinish 批次账本，导入结果不完整；恢复固化的重试窗口是 0/5/15/40/90/180 秒，被打断后 _restoreCloudHold 虽由 localStorage 持久化但闭包里的 mainData 与重试任务已消失，退化为【96】修过的「本地已恢复、云端未固化」；增量上传/拉取进行中被切走会丢服务端 _ua 回填，给 LWW 覆盖留入口。**修法（只动弹窗 IIFE 内的调度，不动任何业务链路）**：① 新增 hardBusy() 分类不可中断事务（_impRunning / _addBusy / _autoSyncHold / _restoreCloudHold / _fullUploadTxActive / _cloudSaving / _syncIncrRunning / _cloudPullRunning / _pollIncrRunning），tick 到 50 次(20 秒)时若 hard 为真则继续等待并给可见进度说明，绝不强制切换；可安全中断的等待类仍按 20 秒兜底切换，未传完的数据下一轮继续同步。② busy() 补齐 _syncFuseBlown / _ioQuietUntil / _restoreCloudHold 三道闸门，与 _ioKickPoll 的五道闸门同口径，降载/熔断窗口不再被误判成「已同步完」。③ 自动切换按 mm_access_device_id 稳定错峰 0~1200ms 后再 replace，避免多端同时下载 3MB 主文档、同时启动首拉与全量扫打向同一 Supabase 免费实例；点「立即更新」按钮(force)与本地 file 模式仍立即执行，navFired 防重复导航。**五维核对**：同步快（首拉错峰 2600+1200ms、idle 每 20s、补拉防抖 300ms、顺延 4×250ms 全部在位）；导入准（alignByTail / _ibBegin / _ibFinish / _impRunning / _setImportHold 未动，3 条增量导入端到端通过）；数据不错（30 键 CONFIG + 两个指纹态跨端逐字节一致、备份恢复四条配对齐全）；数据库不崩（quiet 档 / 共享冷却 / 刷新熔断 / 全量上传事务 / 分片 CAS 与 250 条变化片全部保留）；流量不超（_q6c 六位精简 / _slimPredHist / fetchMainMetaRow 只读 meta / mainShardPlanStats 只发变化片，p131 新增字段量约 440 字节随同一次 CAS 写入，零新增请求）。**真 Chromium 改后**：三事务场景 navCount=0、弹窗保留且状态可见；21 秒长导入放行后 212ms 自动切换，不困住用户；可安全中断场景仍切换；弹窗期间 _popupGuardOpen()=false 且补拉实发 1 次，后台同步照常。ALGO_VER 仍 v61.5-chronoAlign，预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源 / 全部同步与降载常量零改动。\n' +
+    '【212】【p132 · 用户「全部过一遍 有没有 bug」：查出并修掉 p131 四处配对缺口】**四处真 bug 都在「备份 / 恢复」链，是 p131 补齐跨端输入时只覆盖了主链路、漏了配对端**：① **createSnapshot 写入端只存 aiStrength 不存 calibrationT**，而 restoreSnapshotObject 已回填 calibrationT，于是「撤销到上一份快照」时校准温度保留当前值、与其它端分叉（写入/读取不配对）；② **三条恢复路径漏回填**：susu 导入备份还原（src.config）、本地自动备份恢复（b.data.config）、云端备份恢复落地（data.config）都走了 resetConfigToDefaults + applyConfigSnapshot 恢复了 30 键 CONFIG，却没有回填 _aiStrength / _calibrationT，恢复后保留旧值；其中云端备份恢复紧接着把 P 写成云端权威 main，等于把分叉值固化到云端、其它端跟着分叉；③ **恢复落地构造的 mainData 缺两个态**：这条路径不经过 cloudSave 的 saveData，固化后的云端 main 会缺字段，其它端拉到后按「旧云端缺字段保留本机当前值」处理，不收敛；④ **saveLocal 第二次配额降级 d2 缺两个态**：严格配额浏览器走到 d2 时只留 history/权重/perf/epoch，刷新后两个指纹态回落到构造器默认 0.6/1.0，与云端/其它端分叉。**修法**：四处均补齐两个态的写入或回填，一律沿用「缺字段时保留当前值」的保守语义（与 v50.1 三项小学习态同款），旧备份 / 旧云端无字段时零行为变化；mainData 与其它 main 写入端同口径带上两个态。**顺带修一处体验瑕疵**：_noteCloudAppVer 每轮主轮询都会调 _forceUpdateShow，弹窗已存在时旧写法把状态文案重置成通用等待语，会让「已切换过一次」的缓存排查指引每 20 秒闪一次；改为只更新按钮上的目标版本、文案继续由 tick() 独占维护。**如实登记不改的历史项**：_CONFIG_SYNC_FIELDS 的 learnIters def=3 与 CONFIG 默认 4 不一致，是【v41】起就存在的口径（resetConfigToDefaults 原本就把 13 项里的它重置为 3）；现在 snapshotConfig() 恒含 30 键，新存档 / 新云端总能回填实际值，只有旧存档缺 config 时才会落到 3，改 def 会动 cfgSig 口径，本版不动。**真 Chromium 验证**：createSnapshot 快照带 ai=0.91/ct=1.37/config 30 键 → restoreSnapshotObject 精确回填 0.91/1.37；mainData 与 d2 字面量含两个态、三条恢复路径回填齐全；弹窗重复调用文案 stable=true 且 _popupGuardOpen()=false、弹窗期间 _ioKickPoll() 实发 1 次补拉；零 pageerror。ALGO_VER 仍 v61.5-chronoAlign，预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源全部零改动。\n' +
+    '【211】【p131 · 用户实拍 A 端三盘一致 / B 端两盘一致且概率不同：补齐跨端输入，靠现有分片 meta 原子落地，不改预测架构】**根因不是同步慢，也不是各端各算必然分叉**：predict() 是确定性函数，同一份输入必然同概率。真分叉来自输入没同步全 —— computePredSig 的 cfgSig 有 **30 个 CONFIG 键**影响概率，而 _CONFIG_SYNC_FIELDS 白名单只有 **13 个**，17 个不同步；再加 _aiStrength / _calibrationT 两个进了指纹却明确「仅留本地不上云」的状态。fourWayMinTopProb=0.42 的弃权门槛下，参数差一点某盘就从有效票变弃权，level 3 掉成 2，正是用户看到的现象。历史文档里「共九个参数不进跨端同步」是 v61.13 旧口径，v61.3/v61.4 后新增的 dayShape 五项 / dayShapeRecal / dynJudgeNgram / fusionSimW 都没跟上警告与白名单，本版一并更正。**为什么用现有分片**：save_main_v2 在一次事务里 CAS 更新 main + 写变化片 + 清多余片，makeMainShardPlan 会把 saveData 里除 history/predHistory 外的键原样放进 main 元数据行。所以补同步字段 = 只改 saveData，随同一次 CAS 原子落地，零新增请求、零新增行、零改分片清单与哈希算法，也不必新建 verdict 行去改 renderCards 显示源（那是 bug 面最大的方案）。**四项落地**：① _CONFIG_SYNC_FIELDS 补到 30 键与 cfgSig 逐键对齐；applyConfigSnapshot 增加 bool 分支（必须还原 true/false，写成 0/1 会让 useMarginModel===false / useDayShapeFactor===false / dayShapeRecal===false 三处严格判定失效，dedupSimAcrossLayers!==false 等宽松判定反向误判），control 为空的键跳过 UI 回填；② _aiStrength / _calibrationT 纳入云端 main、备份、IDB 完整副本、localStorage 精简副本，并在 restoreFromData / loadLocal / restoreSnapshotObject / 增量合并四处回填，旧数据缺字段时保留当前值不回默认；③ 低版本强制更新弹窗：复用 _noteCloudAppVer 的 _verCmp>0 判据，独立 id overlay、className 刻意留空故不进 _popupGuardOpen 让路列表（与【187】健康面板同款），20s 轮询 / 补拉 / 补传照常运行；屏蔽 ESC 与遮罩穿透实现不可关闭；等 _dirtyRids / _pendingCloudSave / _cloudSaving / _syncIncrRunning / _cloudPullRunning / _pollIncrRunning / _firstCloudSyncDone / _impRunning / _addBusy / _autoSyncHold / _fullUploadTxActive 放行后（有界 20 秒兜底）用 location.replace 原地换线上新版，并清 mm_boot_ts / mm_boot_n 防【191】熔断误判；④ 更正过时警告与发布工具 _pairs 第 9 项锚点。**如实边界**：window.close()+window.open() 不可行（close 只能关脚本自己开的窗口，open 可能被拦截且会复制 sessionStorage 熔断计数），故用 location.replace 等效「关旧开新」；本地 file:// 打开时弹窗给出替换文件后刷新的指引，不自动跳到线上。触发强制弹窗要求云端 main 已由更新版本写过（发布后需有一台新版设备上传过基线），不是纯发布即弹。_aiCache 因 AI 停用恒 null、指纹项恒 0，不构成分叉，未上云以免伪造对象改变预测分支。补 17 键后各端会统一到同一口径，看起来概率变了是修正分叉不是改算法；同步延迟窗口内两端输入本就不同，此时概率不一样不是 bug。ALGO_VER 仍 v61.5-chronoAlign，预测链 / 判重 / 导入锚定 / 云同步协议与游标 / 分片清单与 RPC / renderCards 显示源全部零改动。\n' +
     '【210】【p130 · 用户「特别是部署后更容易一直转圈，直接打开反而不容易」：代码侧根治 spinner 挂起】这句话把触发条件收窄了：部署后按指引各设备 Ctrl+F5 会让 3MB HTML 与全部子资源缓存变冷、外部 CDN 竞速窗口完整暴露，某个源半开挂起的概率大增；直接打开时缓存热、竞速瞬间分出胜负，挂起概率低。**真 Chromium 最小实测**：一个永不结束的 <script src> 让 readyState 恒 interactive、loadEventEnd 恒 null；同样挂起的 fetch 请求 loadEventEnd=55ms —— fetch 不 delay load 事件。整页改前对照（一源成功 + 一源半开）：改前组件其实已就绪（sdk/xlsx=cdn.jsdelivr.net、hasSupabase=true、状态栏「云端已连接」）却 load=null 一直转圈；改后 load 1637ms、组件与状态栏逐位相同，双标签并发强刷同样 1614/1695ms 全部 complete。**修法**：_netLoadScript 对外部 https 项改用 fetch + AbortController 取文本、按 __VENDOR_SRI__ 表用 crypto.subtle 做 SHA-384 校验（登记源校验不通过一律拒绝执行，安全性不低于原 integrity/crossOrigin 写法）、再间接 eval 全局执行（与 <script> 的 UMD 包装语义一致），readyFn 仍验预期全局真的存在；超时/成功/失败均 abort 在途请求，cleanup 一并取消。于是任何 CDN 源挂起都不再压住 load 事件，超时到点 failAll 照常给状态栏可见原因，用户不再对着 spinner 干等。本地 ./ 项保留原 <script src> 路径（命中即秒完成且不启动外部竞速），老内核缺 fetch / AbortController / crypto.subtle / TextEncoder 时同样回落原路径，行为逐位不变。**四条边界真验证**：全部源挂起 → load 955ms + 「全部不可达」可见文案；SRI 不匹配 → 登记源被拒、未登记源按原设计仍可用；无 crypto.subtle → 降级 script 路径正常；本地副本齐全 →「本地同域副本」、零外部竞速。**如实边界**：组件真的取不到时功能仍不可用，本版根治的是「功能已就绪却一直转圈／全部失败也只转圈不给原因」，不是把 CDN 变快；老内核降级路径仍可能挂 load，且 5918 局规模的首屏计算长任务仍需虚拟列表 / Worker 化独立立项。补齐随包 supabase.js / xlsx.bundle.js / monitor.js 仍是让「云端已连接」稳定的第一优先，只是不再是转圈的唯一解。预测算法 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 导入锚定 / 判重 / 批次账本 / 云同步协议 / 数据结构 / 补拉闸门 / 启动错峰全部零改动。\n' +
     '【209】【p129 · 用户实拍「经常卡死、一直转圈、卡住进不去，不是网络问题」：查清是两类主线程阻塞，不是下载慢】截图证据：线上两个标签均显示 v61.76，说明前几轮 v61.77/v61.78 的修复**还没发布到 GitHub Pages**，用户遇到的仍是旧版。**真因一（一直转圈）**：标签 spinner 由 load 事件控制。随包 supabase.js / xlsx.bundle.js 缺失时会回落外部 CDN 竞速，本地项 3 秒（慢网 6 秒）、外部项 6 秒（慢网 12 秒）超时前 load 事件不会 fired；真 Chromium 把外部请求挂起成半开态后实测 readyState 卡在 interactive、loadEventEnd 为 null、sdkSource 已是全部不可达但 spinner 仍不停止。追加实测：cleanup 里先清空 script 的 src 再移除节点**无效**，属浏览器资源计数行为，代码侧无法根治，唯一解法是补齐随包本地副本（【134】实测空目录 load 7159ms、补齐后 580ms）。**真因二（卡住进不去，与网络无关）**：真 Chromium CPU 4x 降速 + 本地 5918 局精简副本，启动期两段约 900ms 连续同步长任务落在 1.8s 与 2.7s，CPU profile 热点为 (program) 浏览器解析/样式/layout、_datasetYearAnchor 全表重扫、findSimilarSegments / sortAndDedupeMatches、renderHistory 大 DOM 写入；对照本地 0 局时长任务总计仅 560ms、最大 184ms，非常流畅 —— 证明卡顿随本地数据规模而来，与下载速度无关，与用户判断一致。【187】的「标签页转圈属正常」提示判据是本地 0 局，故本场景完全不显示，用户看不到任何说明。**修法（只调一个启动常量，不动任何业务口径）**：_BOOT_STAGGER_BASE 900 → 2600、SPAN 600 → 1200，启动首拉由 2.4~3.0 秒回调到 4.1~5.3 秒（initCloud 1.5 秒 + 基准 + 设备偏移），把 SDK 可用时 5MB main 快照解析与基线重建整体挪出 2.5~3.8 秒的首屏重活窗口，仍比原版 3.5~6.0 秒快且保留错峰防惊群；体感同步速度由【体感提速】轮的动作/停手/回前台补拉（300ms 防抖）保证，不因首拉回调变慢。另如实登记：试过撤除启动预热 __v49BootWarm 的强制重绘标志，CPU 4x 改前/改后对照无稳定收益（长任务 2578ms vs 2906ms），已整段撤回，不夹带无收益改动。**如实边界**：外部依赖挂起造成的 spinner 不停止、以及 5918 局规模的首屏计算本身，代码侧本轮未根治，前者需部署补齐随包文件，后者需独立立项做历史表虚拟列表 / predict Worker 化，均不在这轮调参范围内。预测算法 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 导入锚定 / 判重 / 批次账本 / 云同步协议 / 数据结构 / 补拉闸门全部零改动。\n' +
     '【208】【p128 · 导入/同步专项复查：补拉绕过五道同步闸门，会冲开全量上传事务】真 Chromium 页面内把 cloudPollIncremental 换成计数探针、逐场景触发 _ioKickPoll() 复现：正常基线补拉 1 次，但「全量上传事务中 / 恢复待固化屏障 / quiet 档共享冷却 / 5xx 冷却但连续失败仅 1 / 刚录入 30 秒内」五个场景**各补拉 1 次**，六项全红。根因：上一轮【体感提速】【拉满】新增的动作/停手/回前台补拉是 cloudPollIncremental 的新调用方，而 cloudSweepRecRows 开头明确写了「调用方各自判断连接状态，此处不做事务屏障」；新调用方只带了后台/弹窗/滚动/SDK 状态/连续失败几道闸门，漏掉了主轮询与 30s 模块轮询共有的五道，等于给【95】【106】【98】修过的「全量上传归零期间拉取把旧 rec_ 行拉回来、还原局数自己跳变」和【158】【192】的过载降载档开了一个新的并发入口。修法（只补闸门，不动任何请求内容/协议）：_ioKickPoll 与 _ioOnSuccess 两处补拉入口统一加 _fullUploadTxActive() / _autoSyncHold / _syncFuseBlown / _ioModeNow() 判 quiet 档 / _ioQuietUntil 共享冷却 / _lastLocalChange 30 秒录入保护，全部与主轮询同口径；_ioOnSuccess 在事务中保留 _ioNeedResync，事务结束后主轮询照常补，一轮不漏。真页面复测：六场景 [1,0,0,0,0,0]；显式暂停/熔断/广播冷却再补 4 场景全 0；长滑动期间 0、停手后 1、事务中 0、事务结束 1，顺延与补拉语义不回归。预测算法 / 权重 / ALGO_VER（仍 v61.5-chronoAlign）/ 导入锚定 / 判重 / 批次账本 / 云同步协议 / 数据结构 / 跨端对账口径 / 9 处版本替换字面量全部零改动。\n' +
@@ -3267,9 +3323,9 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     '㉒【备份列表存储型 XSS 修复（审查发现）】云端备份列表把 prediction_data 的 id 直接拼进内联 onclick：该表用 anon key + 全开 RLS、任何人可写，id 里塞一个单引号加分号再拼一段脚本，就能在管理员打开「云端备份与恢复」时执行任意代码；而只做 escHtml 也不够——单引号被转成字符实体后，浏览器解析 HTML 属性时又解码回单引号，照样能截断 JS 字符串。现统一先用 JSON.stringify 生成双引号 JS 字面量、再 escHtml 做属性转义，上方「系统备份」恢复/删除与下方「susu 导入备份」还原/删除四个按钮全部覆盖，列表里用 id 兜底显示的时间文本也补了转义。正常 id 渲染结果不变，不影响任何点击行为。\n' +
     '㉑【时间段不再向下填充 + 无表头修正（日期部分已随 ㉓ 一并撤销）】文件里 23:58-00:28 / 00:28-00:58 只是个别行各自的局时间，旧版灌给后续 400+ 局造成 95 局共用同一 timeSlot、186 个 recKey 撞车；现文件内时间段标注整体不再参与导入（日期时间一律按 ㉓ 口径），推算时间线逐局唯一，1519 个 timeSlot 两两不同、重复 recKey 为 0。全角冒号归一化、无表头时把修正后的 start 传给列映射，仍保留。备份确认层同步加固：取消不再把状态串到下方 susu 区、onOk 的 Promise 异常有兜底、清掉一处死代码。\n' +
     '⑳【备份「点恢复没反应」根因修复】浏览器勾选「阻止此页面创建更多对话框」、或在某些预览器 / iframe 沙箱里，原生 confirm() 会被静默屏蔽（不弹窗、直接返回 false）。旧版恢复 / 还原 / 删除 / 清理全部卡在 if(!confirm(...)) return; 第一行，表现为「点了完全没反应」；而 susu.html 不用原生 confirm，导入照常工作，正好对上现象。本文件 v45.5 录入链路注释里记录过同一个坑，这次补齐备份模块：**恢复、还原、删除、清理、本地备份恢复统一改走系统自带的页内确认弹窗**（showRecordConfirm，z-index 100010），不再依赖浏览器对话框；页内弹窗不可用时才降级，并识别「瞬时返回 false」为被屏蔽，给可见提示而不是无声退出。同时加固：所有云端 await 加 15~20 秒超时（挂起不再永久卡住）；busy 锁带时间戳、60 秒自动解锁；cleanup 改 try/finally 释放；确认后按钮立刻变「还原中…」、状态栏在表格上下各写一份（滚动到列表也看得见）；9 个备份函数显式挂 window，杜绝作用域隐患。实测模拟「confirm 被屏蔽」环境下，点「还原」仍能弹出页内确认并完整走完还原链。\n' +
-    '⚠️ 使用提示：四盘五项 + 融合链三项 + useMarginModel 共九个参数不进跨端同步字段，所有设备请一起换成 v61.80，混用旧版会用不同口径算同一份历史、跨端结论分叉。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
+    '⚠️ 使用提示（【p131】已更正过时口径）：30 个影响概率的 CONFIG 键与 _aiStrength / _calibrationT 已随分片 main 元数据跨端同步，所有设备请一起换成 v61.92；混用旧版会用不同代码读同一份数据，跨端结论分叉。本版起低版本会强制弹窗更新。**本轮修 susu 增量导入仍失败：㊽ 的 diff 要求末 10 局在单一视角连续存在，但 VIEW.history 是「云端 main + 基准外局追加尾部」，末 10 局被切成两段必然失败。改成「文件前 N 行与系统整批同源」的 ABC 多重集校验，对任何重排免疫；并修掉 diff 命中后被基准外消费吞掉新增局、doImport 重新锚定抖动两处接缝。预测算法一行没动**：算法口径标识 ALGO_VER 仍是 v50.40-board24（与 APP_VERSION 刻意解耦），因此不会触发预测记录隔离、不用点「↻ 强制重新学习」、历史准确率照常累计；susu.html 保留抽签入口与跳转窗口，请一并覆盖上传；**draw.html 原文件一个字节都不用改**，只需把门禁片段贴进它的 <head> 最前面；数据库一个操作都不用做。面板里若「异常局」不为 0，多是早期导入过 42 态口径允许、24 态不允许的盘面（无 0 或无 2/3），只提示不改数据。换版后建议点一次「☁️ 全量上传」固化。㉜ 之后全站所有确认（清空、删除、撤销、回滚、导入、强制同步、检查更新等）都走页面内弹窗，浏览器勾了「阻止此页面创建更多对话框」也能正常点，不会再「点了没反应」。㉚ 的复盘在下拉展开 / 弹窗打开 / 切后台时自动让路，连续多次渲染只算一次；若不需要这块，控制台执行 CONFIG.showLastSimRecap=false; renderAll(); 可彻底关闭。㉛ 把收益/投资相似盘去重从平方级降到近线性（预测结果逐位不变），这是「录入卡顿」的根治，不需要你做任何设置。㉟ 之后「商会A/商会B/商会C + A/B/C」这种双套表头的 Excel 能正常识别并弹出导入确认框；识别失败也会弹窗告诉你哪一列认错了，不会再「点了没反应」。㉞ 之后历史表局号按录入顺序固定（第 N 条录入/导入的记录），不会再因云端合并跳号；表格、删除、编辑、导出、回测的「第 N 局」全部同号；列表没刷新时点删除 / 编辑会提示刷新而不是误伤别的局。㉝ 之后手机录完立刻锁屏 / 切后台，回到前台会立即补传本地新局，不会再「录了别的设备看不到」；操作日志里的「共 N 局」是当时总局数、按时间倒序，历史表按局号正序，不是数据乱。⑱ 的还原防竞态不需要你在 Supabase 做任何操作。㉗ 的「相似盘信号历史命中率」若刚换算法口径会从 0 重新累计（最多 200 条），属正常冷启动；㉘ 的「上局相似盘复盘」是独立复盘块，不参与预测。想知道这轮到底有没有更准，去「↗ 回测分析 → ⚖️ 新旧口径对照」把维度切到「完整盘面模型 开/关」跑一次最近 100 局，再切回「新旧融合口径」跑 100 局 —— 两个结果都由你自己的数据说话，不由我拍脑袋。㊱ 之后抽签页必须登录后从「◇ / 🎲 商会抽签系统」入口进入，直接输网址会被拦回；**你的原版 draw.html 不用改样式、不用改功能**，只贴一次门禁片段即可。㊲ 若从主系统点抽签仍被拦，卡片会直接告诉你是不是主系统版本没更新或没强刷——按提示覆盖上传最新 index.html 并 Ctrl+F5 即可。㊳ 业务时区统一为北京时间：所有设备对「今天几月几日」给出同一答案；若某日局数超过 48，胶囊与快照会提示可能混有跨时区重复标注，请核对，不会自动改动任何历史局。【51】两端导入核心加常驻一致性守卫，index 的增量/追加/覆盖/按日期覆盖/剪贴板/手动对齐逐条端到端实跑通过。【52】修「局部导出文件」增量导入：文件比系统短时（如 45 行 / 4720 局）不再被绝对位置自洽 gap≤60 判死，系统末 10 局在文件第 20–29 行命中，其后 16 局正常导入；两端同口径，全量文件与周期假命中防护不回归。【53】修「全量上传抹掉导入的局」：全量上传前先全扫合并云端 rec_ 增量行；归零时保留基线外行且拉取游标不再前移；状态栏如实报告保留数；自动压缩不再无条件删未入基线的行。【54】主动全链路复查：上传前合并在大批量时不再弹窗阻塞、保留行缺时间戳也不丢、连点全量上传不并发；新增端到端状态机常驻守卫。【55】修「增量只有 5 局却显示 13 局」：文件是全量导出时按「文件行数 − 系统局数」精确定位末尾新增，基准外局不再因 ABC 一行对不上就整批不跳；导入后超过文件行数改为硬拦截。';
   window.APP_UPDATE_DESC_RECENT = APP_UPDATE_DESC_RECENT;   // 【116】发布自检跨 script 块要读，旧版漏导出导致恒判「未置顶」
-  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.80 之前的累计修复，均已包含在当前版本）：\n' +
+  var APP_UPDATE_DESC_HISTORY = '历史归档（v61.92 之前的累计修复，均已包含在当前版本）：\n' +
     '· v51.26（已并入 v51.27）：主动全链路复查，修上传前合并在大批量时弹窗阻塞 / 游标兜底 / 归零并发；新增端到端状态机常驻守卫。\n' +
     '· v51.25（已并入 v51.26）：修全量上传抹掉云端 rec_ 增量行（上传前全扫合并 / 游标回退 / 状态栏如实 / 压缩不误删）。\n' +
     '· v51.24（已并入 v51.25）：修局部导出文件（文件比系统短）被绝对位置自洽判死，末 10 局明明匹配却禁止增量导入；两端同口径。\n' +
@@ -3314,7 +3370,7 @@ function _netLoadScript(urls, onOk, onFail, kind, readyFn) {
     if(r) r.textContent = APP_UPDATE_DESC_RECENT;
     if(h) h.textContent = APP_UPDATE_DESC_HISTORY;
   } catch(e){} })();
-  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.80 完整更新说明。';
+  var APP_UPDATE_DESC_V484 = '历史兼容占位：循环动画清理、移动端悬浮按钮移除、增量同步判重规范化等早期修复，均已并入 v61.92 完整更新说明。';
 
   // ========== v50.35：弹窗「交互优先」通道 ==========
   // 复现（4178 局 + 真实鼠标）：弹窗显示时后台只要有一个 400ms 长任务，
@@ -5322,7 +5378,14 @@ function normalizeWindowWeights() {
     }
 }
 // ===== v41: 可跨端同步的配置快照（本地存储 / 云端主数据 / 备份 / 快照统一对齐，修复多端参数分叉）=====
-// 只纳入面板可改 + 被学习就地改写的标量；prior/simW/fusion* 为固定常量，不随端同步。
+// 【p131】白名单必须与 computePredSig() 的 cfgSig 逐键对齐：那 30 个键全部影响 predict() 结果，
+// 只同步其中 13 个时，两端用不同参数算同一份历史必然分叉（实拍 A 端三盘一致 / B 端两盘一致、
+// 概率也不同）。历史文档里「共九个参数不进跨端同步」是 v61.13 的旧口径，v61.3/v61.4 后
+// 又加了 dayShape 五项 / dayShapeRecal / dynJudgeNgram / fusionSimW，警告与白名单都没跟上。
+// 下面 30 项 = 原 13 项面板参数 + 17 项进指纹参数；control:'' 表示无面板控件（不回填 UI）。
+// bool 类型必须单独处理：applyConfigSnapshot 走 Number(v)，若把 false 写成 0，
+// CONFIG.useMarginModel===false / useDayShapeFactor===false / dayShapeRecal===false 这三处
+// 严格 ===false 判定会失效，dedupSimAcrossLayers!==false 等宽松判定也会反向误判。
 var _CONFIG_SYNC_FIELDS = [
     { key: 'streakDecayMax',   control: 'cfgStreakDecayMax',   type: 'float', def: 0.18 },
     { key: 'coldBonusCap',     control: 'cfgColdBonusCap',     type: 'float', def: 0.025 },
@@ -5332,11 +5395,32 @@ var _CONFIG_SYNC_FIELDS = [
     { key: 'win10W',           control: 'cfgWin10W',           type: 'float', def: 0.12 },
     { key: 'globalW',          control: 'cfgGlobalW',          type: 'float', def: 0.08 },
     { key: 'learnRate',        control: 'cfgLearnRate',        type: 'float', def: 0.06 },
-    { key: 'learnIters',       control: 'cfgLearnIters',       type: 'int',   def: 3 },
+    /* 【p134】def 必须与 CONFIG.learnIters 出厂值 4 一致：旧值 3 是【v41】遗留，
+       resetConfigToDefaults() 后落到 3，而其它端/新存档是 4，cfgSig 不同 → 概率分叉。
+       cfgSig 读的是 CONFIG[k] 而非 def，改 def 不动任何指纹口径，只消除默认态分叉。 */
+    { key: 'learnIters',       control: 'cfgLearnIters',       type: 'int',   def: 4 },
     { key: 'learnDecay',       control: 'cfgLearnDecay',       type: 'float', def: 0.7 },
     { key: 'minData',          control: 'cfgMinData',           type: 'int',   def: 3 },
     { key: 'patternThreshold', control: 'cfgPatternThresh',    type: 'float', def: 0.60 },
-    { key: 'rollbackWindow',  control: 'cfgRollbackWindow',   type: 'int',   def: 5 }
+    { key: 'rollbackWindow',  control: 'cfgRollbackWindow',   type: 'int',   def: 5 },
+    // 【p131】以下 17 项与 cfgSig 补齐，默认值逐字取自 CONFIG 定义
+    { key: 'simLenExp',              control: '', type: 'float', def: 1.8 },
+    { key: 'simQualityBlend',        control: '', type: 'float', def: 0.50 },
+    { key: 'fourWayPriorN',          control: '', type: 'float', def: 20 },
+    { key: 'fourWayConsensusMin',    control: '', type: 'float', def: 0.75 },
+    { key: 'fourWayMinTopProb',      control: '', type: 'float', def: 0.42 },
+    { key: 'fusionRefineBlend',      control: '', type: 'float', def: 0.62 },
+    { key: 'dedupSimAcrossLayers',   control: '', type: 'bool',  def: false },
+    { key: 'conflictDampen',         control: '', type: 'bool',  def: true },
+    { key: 'fusionSimW',             control: '', type: 'float', def: 0.38 },
+    { key: 'useMarginModel',         control: '', type: 'bool',  def: true },
+    { key: 'useDayShapeFactor',      control: '', type: 'bool',  def: true },
+    { key: 'dayShapeBlend',          control: '', type: 'float', def: 0.60 },
+    { key: 'dayShapePriorN',         control: '', type: 'float', def: 8 },
+    { key: 'dayShapeMinSample',      control: '', type: 'float', def: 12 },
+    { key: 'dayShapeMaxTop',         control: '', type: 'float', def: 0.58 },
+    { key: 'dayShapeRecal',          control: '', type: 'bool',  def: true },
+    { key: 'dynJudgeNgram',          control: '', type: 'bool',  def: true }
 ];
 function snapshotConfig() {
     var out = {};
@@ -5349,11 +5433,14 @@ function applyConfigSnapshot(cfg) {
         var v = cfg[f.key];
         if (v === undefined || v === null || !isFinite(Number(v))) return;
         var num = Number(v);
-        CONFIG[f.key] = (f.type === 'int') ? Math.round(num) : num;
+        /* 【p131】bool 必须还原成 true/false，不能留 0/1：产品里有三处严格 ===false 判定 */
+        CONFIG[f.key] = (f.type === 'bool') ? (num !== 0)
+                      : (f.type === 'int') ? Math.round(num) : num;
     });
     normalizeWindowWeights();
     // 回填面板控件，保证界面显示与当前生效参数一致（旧版本无对应控件时静默跳过）
     _CONFIG_SYNC_FIELDS.forEach(function (f) {
+        if (!f.control) return;   // 【p131】无面板控件的键跳过，getElementById('') 无意义
         var el = document.getElementById(f.control);
         if (el) el.value = CONFIG[f.key];
     });
@@ -5364,6 +5451,7 @@ function resetConfigToDefaults() {
     _CONFIG_SYNC_FIELDS.forEach(function (f) { CONFIG[f.key] = f.def; });
     normalizeWindowWeights();
     _CONFIG_SYNC_FIELDS.forEach(function (f) {
+        if (!f.control) return;
         var el = document.getElementById(f.control);
         if (el) el.value = CONFIG[f.key];
     });
@@ -12120,6 +12208,8 @@ class Predictor {
         var s = {};
         if (Array.isArray(full.history)) s.history = full.history;
         if (full.modelWeights) s.modelWeights = full.modelWeights;
+        if (typeof full.aiStrength === 'number') s.aiStrength = full.aiStrength;   // 【p131】
+        if (typeof full.calibrationT === 'number') s.calibrationT = full.calibrationT; // 【p131】
         if (full.modelPerf) s.modelPerf = full.modelPerf;
         if (full.advancedModelPerf) s.advancedModelPerf = full.advancedModelPerf;
         if (full.windowPerf) s.windowPerf = full.windowPerf;
@@ -12167,6 +12257,10 @@ class Predictor {
                         modelPerf: dataObj.modelPerf,
                         windowPerf: dataObj.windowPerf,
                         advancedModelPerf: dataObj.advancedModelPerf,
+                        /* 【p131 补漏】第二次降级也必须带上两个指纹态：它们是
+                           computePredSig 的输入，丢了会让刷新后回落到 0.6/1.0 与其它端分叉。 */
+                        aiStrength: (typeof dataObj.aiStrength === 'number' && isFinite(dataObj.aiStrength)) ? dataObj.aiStrength : 0.6,
+                        calibrationT: (typeof dataObj.calibrationT === 'number' && isFinite(dataObj.calibrationT)) ? dataObj.calibrationT : 1.0,
                         _syncEpoch: dataObj._syncEpoch || 0
                     };
                     localStorage.setItem(key, JSON.stringify(d2));
@@ -12201,6 +12295,7 @@ class Predictor {
                 patternHitCache: this.patternHitCache || {},
                 stateTransition: this._stateTransition || {}, // v44.1: 盘面转移矩阵
                 aiStrength: this._aiStrength || 0.6, // v44.20: AI裁判强度
+                calibrationT: (typeof this._calibrationT === 'number' && isFinite(this._calibrationT)) ? this._calibrationT : 1.0, // 【p131】温度缩放系数随全链路对齐
                 calibrationBuckets: this._calibrationBuckets || [], // v44.20: 概率分桶
                 evidenceLog: this._evidenceLog || [], // v44.30: 样本外证据表
                 driftState: this._driftState || 'stable', // v44.30: 漂移状态
@@ -12364,6 +12459,9 @@ class Predictor {
         if (p.patternHitCache) this.patternHitCache = p.patternHitCache;
         this._stateTransition = (p.stateTransition && typeof p.stateTransition === 'object') ? p.stateTransition : {}; // v44.1
         this._aiStrength = (typeof p.aiStrength === 'number' && isFinite(p.aiStrength)) ? p.aiStrength : 0.6; // v44.20
+        /* 【p131】_calibrationT 进 cfgSig 之后的全链路口径：clearAll 不重置它，
+           缺字段时保留当前值（与 v50.1 三项小学习态同款保守语义），有字段则权威对齐。 */
+        if (typeof p.calibrationT === 'number' && isFinite(p.calibrationT)) this._calibrationT = p.calibrationT;
         this._calibrationBuckets = Array.isArray(p.calibrationBuckets) ? p.calibrationBuckets : []; // v44.20
         this._evidenceLog = Array.isArray(p.evidenceLog) ? p.evidenceLog.slice(-200) : []; // v44.30
         this._driftState = (typeof p.driftState === 'string') ? p.driftState : 'stable'; // v44.30
@@ -12512,6 +12610,10 @@ class Predictor {
             resetConfigToDefaults();
             if (p.config) applyConfigSnapshot(p.config);
             applyRuntimeState(this, p.runtimeState);
+            /* 【p131】两个进了 computePredSig 指纹的本地学习态必须随存档回填，
+               否则刷新后回落到构造器默认 0.6/1.0，与云端/其它端算出的概率分叉。 */
+            if (typeof p.aiStrength === 'number' && isFinite(p.aiStrength)) this._aiStrength = p.aiStrength;
+            if (typeof p.calibrationT === 'number' && isFinite(p.calibrationT)) this._calibrationT = p.calibrationT;
             // v25.2修复：加载完成后强制归一化窗口权重，清除历史遗留的负权重
             normalizeWindowWeights();
             // v39.0: 旧数据补rid + 重建统计数组
@@ -13149,6 +13251,9 @@ function _alignRemoteModels(remoteData) {
     if (remoteData.stateTransition && typeof remoteData.stateTransition === 'object') P._stateTransition = remoteData.stateTransition;
     if (typeof remoteData.driftState === 'string') P._driftState = remoteData.driftState;
     if (remoteData.driftObserveStart !== undefined) P._driftObserveStart = remoteData.driftObserveStart;
+    /* 【p131】增量合并也对齐两个指纹态：旧云端缺字段时保留本机当前值，不回默认、不覆盖 */
+    if (typeof remoteData.aiStrength === 'number' && isFinite(remoteData.aiStrength)) P._aiStrength = remoteData.aiStrength;
+    if (typeof remoteData.calibrationT === 'number' && isFinite(remoteData.calibrationT)) P._calibrationT = remoteData.calibrationT;
 }
 function _mergeRemoteHistoryIntoLocal(remoteData) {
     try {
@@ -15244,8 +15349,11 @@ function createSnapshot(reason) {
                 _bestBrier: (typeof P._bestBrier !== "undefined" ? P._bestBrier : null),
                 patternHitCache: P.patternHitCache, config: snapshotConfig(),
                 runtimeState: snapshotRuntimeState(P),
-                // v50.1: 本地回滚快照留存 AI 强度/转移矩阵/漂移态（aiStrength 不上云，仅本地回滚用）
+                // v50.1: 本地回滚快照留存学习态/转移矩阵/漂移态
+                // 【p131 补漏】restoreSnapshotObject 已回填 calibrationT，写入端必须配对存它；
+                // 只存 aiStrength 会让「撤销到上一份快照」时校准温度保留当前值、与其它端分叉。
                 aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6,
+                calibrationT: (typeof P._calibrationT === 'number' && isFinite(P._calibrationT)) ? P._calibrationT : 1.0,
                 stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {},
                 driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable',
                 driftObserveStart: P._driftObserveStart || null
@@ -15316,6 +15424,7 @@ function restoreSnapshotObject(s) {
         P.learnIterations = d.learnIterations || 0;
         // v50.1: 回滚快照带回本地留存的学习态；旧快照缺字段时保留当前值，不强制重置
         if (typeof d.aiStrength === 'number' && isFinite(d.aiStrength)) P._aiStrength = d.aiStrength;
+        if (typeof d.calibrationT === 'number' && isFinite(d.calibrationT)) P._calibrationT = d.calibrationT; // 【p131】
         if (d.stateTransition && typeof d.stateTransition === 'object') P._stateTransition = d.stateTransition;
         if (typeof d.driftState === 'string') P._driftState = d.driftState;
         if (d.driftObserveStart !== undefined) P._driftObserveStart = d.driftObserveStart;
@@ -15377,7 +15486,17 @@ function _noteCloudAppVer(v, where) {
     var cmp = _verCmp(v, APP_VERSION);
     var msg = '';
     if (cmp > 0) msg = '⚠️ 云端由更新版本 ' + v + ' 写入，本机仍为 ' + APP_VERSION + '；本机可能缺少新字段，建议强制刷新 / 更新本机文件后再操作';
-    else if (cmp < 0) msg = 'ℹ️ 云端最近一次写入来自旧版 ' + v + '（本机 ' + APP_VERSION + '）；旧端可能不识别新字段，建议其它设备一并更新';
+    /* 【p131】本机落后时升为强制更新：独立 overlay、不可关闭，但刻意不进 _popupGuardOpen 让路列表，
+       后台 20s 轮询 / 补拉 / 补传照常运行，等闸门放行再原地换成线上新版页面。 */
+    if (cmp > 0) { try { if (typeof window._forceUpdateShow === 'function') window._forceUpdateShow(v, APP_VERSION); } catch(e) {} }
+    else {
+      /* 【p137】云端版本回退 / 对齐到本机版本时，强制更新弹窗必须解除：
+         它不可关闭，旧写法只在 cmp>0 触发、从不撤销，于是云端 main 被同版或旧版设备
+         重新写过之后，弹窗仍锁着「必须更新到更高版本」，而状态栏已提示云端来自旧版，
+         两处自相矛盾且用户没有出口。 hide() 幂等，每轮主轮询调用无副作用。 */
+      try { if (typeof window._forceUpdateHide === 'function') window._forceUpdateHide(); } catch (e) {}
+      if (cmp < 0) msg = 'ℹ️ 云端最近一次写入来自旧版 ' + v + '（本机 ' + APP_VERSION + '）；旧端可能不识别新字段，建议其它设备一并更新';
+    }
     if (window._cloudAppVerHint !== msg) { window._cloudAppVerHint = msg; window._cloudBarSig = ''; }
     if (msg && window._cloudAppVerSeen !== v + '|' + msg) {
         window._cloudAppVerSeen = v + '|' + msg;
@@ -15482,6 +15601,7 @@ function _enterAdminMode() {
     var _ab2 = document.getElementById('backupRestoreBtn'); if (_ab2) _ab2.style.display = '';
     var _ab3 = document.getElementById('cloudReconfigBtn'); if (_ab3) _ab3.style.display = '';
     var _ab4 = document.getElementById('hardResetBtn'); if (_ab4) _ab4.style.display = '';
+ var _skb = document.getElementById('skinBtn'); if (_skb) _skb.style.display = '';   // 【p142】皮肤设置仅管理员可改
 }
 function _exitAdminMode() {
     _isAdmin = false;
@@ -15500,6 +15620,8 @@ function _exitAdminMode() {
     var _ab2 = document.getElementById('backupRestoreBtn'); if (_ab2) _ab2.style.display = 'none';
     var _ab3 = document.getElementById('cloudReconfigBtn'); if (_ab3) _ab3.style.display = 'none';
     var _ab4 = document.getElementById('hardResetBtn'); if (_ab4) _ab4.style.display = 'none';
+ var _skb = document.getElementById('skinBtn'); if (_skb) _skb.style.display = 'none';   // 【p142】与 _enterAdminMode 配对
+ var _skp = document.getElementById('skinPanel'); if (_skp) _skp.style.display = 'none';
 }
 function toggleAdminMode() {
     if (_isAdmin) {
@@ -16164,6 +16286,9 @@ async function _cloudLoadBody(silent) {
         var res = await fetchMainHydratedRow(); // v61.45: 分片自动拼回 + 哈希校验
         var data = res.data, error = res.error;
         try { if (data && data.data) _noteCloudAppVer(data.data._appVer, 'main'); } catch (e) {}
+        /* 【p142】全局默认皮肤：只读 main 元数据里的一个字符串，不改任何同步/合并行为。
+           旧云端无该字段时函数内部不改本机缓存，零行为变化。 */
+        try { if (data && data.data && typeof window._skinOnCloud === 'function') window._skinOnCloud(data.data.skinDefault); } catch (e) {}
         /* 【147】暂停态不再死锁。旧闸门在函数开头 bare return：覆盖导入 / 清空后
            _setImportHold() 把 _autoSyncEnabled=false 与 _autoSyncHold=true 写进 localStorage
            跨刷新保留，之后「启动 5 秒自动拉取」「20 秒轮询」「手动点↻拉取最新」全被挡死，
@@ -16405,7 +16530,8 @@ async function _cloudLoadBody(silent) {
                 // 合并后用最新的 P.history 存本地
                 try { P.saveLocal(); } catch(e) {}
                 // v50.8: 走保护写入，避免启动早期残缺 predHistory 覆盖 IDB 完整副本
-                _idbSaveProtected({history: P.history, predHistory: P.predHistory, accuracy: P.accuracy, profitAccuracy: P.profitAccuracy, profitBrierHistory: P.profitBrierHistory, investAccuracy: P.investAccuracy, modelWeights: P.modelWeights, modelPerf: P.modelPerf, advancedModelPerf: P.advancedModelPerf, windowPerf: P.windowPerf, patternHitCache: P.patternHitCache, config: snapshotConfig(), runtimeState: snapshotRuntimeState(P), threeWayAnalysis: P._threeWayAnalysis || null, _syncEpoch: P._syncEpoch, _adminOverride: P._adminOverride, aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6, stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {}, driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable', driftObserveStart: P._driftObserveStart || null});
+                _idbSaveProtected({history: P.history, predHistory: P.predHistory, accuracy: P.accuracy, profitAccuracy: P.profitAccuracy, profitBrierHistory: P.profitBrierHistory, investAccuracy: P.investAccuracy, modelWeights: P.modelWeights, modelPerf: P.modelPerf, advancedModelPerf: P.advancedModelPerf, windowPerf: P.windowPerf, patternHitCache: P.patternHitCache, config: snapshotConfig(), runtimeState: snapshotRuntimeState(P), threeWayAnalysis: P._threeWayAnalysis || null, _syncEpoch: P._syncEpoch, _adminOverride: P._adminOverride, aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6, stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {}, driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable', driftObserveStart: P._driftObserveStart || null,
+                    calibrationT: (typeof P._calibrationT === 'number' && isFinite(P._calibrationT)) ? P._calibrationT : 1.0});
                 _lastFullSyncCount = P.history.length;
                 _lastIncrSyncCount = P.history.length;
                 _saveSyncCounts();
@@ -16645,7 +16771,9 @@ function buildBackupSaveData() {
         threeWayAnalysis: P._threeWayAnalysis || null, // v50.8: 三盘分析结论
         _syncEpoch: P._syncEpoch || 0,
         perfAlgoVer: P._perfAlgoVer || ALGO_VER,
-        // v50.1: 与 main 快照同源的三项小学习态（aiStrength 留本地）
+        // v50.1: 与 main 快照同源的学习态；【p131】两个指纹态一并随备份对齐
+        aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6,
+        calibrationT: (typeof P._calibrationT === 'number' && isFinite(P._calibrationT)) ? P._calibrationT : 1.0,
         stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {},
         driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable',
         driftObserveStart: P._driftObserveStart || null,
@@ -19987,7 +20115,14 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
             _syncEpoch: P._syncEpoch || 0,
             perfAlgoVer: P._perfAlgoVer || ALGO_VER,
             _adminOverride: _isAdmin ? { at: Date.now() } : (P._adminOverride || null),
-            // v50.1: 跨端对齐的本地学习态（AI 已停用，aiStrength 仅留本地不上云；evidenceLog / calibrationBuckets 亦不上云）
+            /* 【p131】_aiStrength / _calibrationT 都进了 computePredSig 指纹，却原本不上云，
+               是同版两端概率仍可能不同的最后两个变量。搭分片 meta 的顺风车原子写入：
+               makeMainShardPlan 会把 saveData 里除 history/predHistory 外的键原样放进 main 元数据，
+               随同一次 save_main_v2 CAS 事务落地，零新增请求、零新增行、零改分片清单与哈希。
+               evidenceLog / calibrationBuckets / _aiCache（AI 停用恒 null）仍不上云。 */
+            aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6,
+            calibrationT: (typeof P._calibrationT === 'number' && isFinite(P._calibrationT)) ? P._calibrationT : 1.0,
+            // v50.1: 跨端对齐的本地学习态
             stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {},
             driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable',
             driftObserveStart: P._driftObserveStart || null,
@@ -20001,7 +20136,10 @@ async function cloudSave(manual, skipPrecheck, authoritative) {
             _deadRids: _deadRidsForMain(),
             /* 【198】主快照写入端版本：供其它端拉取时发现混版（旧端不认新字段 / 新端看旧端写入）。纯提示字段，
                不参与任何判重、合并、锚定逻辑；分片写入时随 meta 原样保留。 */
-            _appVer: APP_VERSION
+            _appVer: APP_VERSION,
+            /* 【p142】全局默认皮肤：随 main 元数据原样落地，零新增请求/行/哈希改动。
+               纯外观偏好，不进 CONFIG / computePredSig / P，不参与任何判重与合并。 */
+            skinDefault: (typeof window._skinDefaultNow === 'function') ? window._skinDefaultNow() : 'default'
         };
         /* 【161】性能收口：精简已在上面 _slimPredHist 循环内完成，省下的字符数由 _q6c 精确累计。
            不再另起一轮 5716 条对象副本、不再做第二次 4MB 级 JSON.stringify，
@@ -20804,9 +20942,10 @@ function bindCloudEvents() {
                             ['均已并入 ' + oldVer + ' 完整更新说明', '均已并入 ' + inputVer + ' 完整更新说明'],
                             /* 【139】收窄到第 9 处「使用提示」行：旧写法 '所有设备请一起换成 '+oldVer
                                会同时命中更新说明【121】历史条目里同号的那句，把 changelog 留痕改掉。
-                               用所在行独有前缀限定，只改当前版标识，不动历史条目。 */
-                            ['共九个参数不进跨端同步字段，所有设备请一起换成 ' + oldVer,
-                             '共九个参数不进跨端同步字段，所有设备请一起换成 ' + inputVer]
+                               用所在行独有前缀限定，只改当前版标识，不动历史条目。
+                               【p131】该行文案已更正过时口径（30 键 + 2 个指纹态已同步），锚点句式同步更新。 */
+                            ['所有设备请一起换成 ' + oldVer + '；混用旧版会用不同代码读同一份数据',
+                             '所有设备请一起换成 ' + inputVer + '；混用旧版会用不同代码读同一份数据']
                         ];
                         /* 【138】构建戳 APP_BUILD 与版本号解耦：发布只改版本标识，不动 pNN。
                            构建戳是部署验收用的交付标记，由交付方随内容改动推进，
@@ -22467,6 +22606,10 @@ function _susuBakApplyToLocal(bak, curMain) {
     if (src.bestBrier !== undefined && isFinite(src.bestBrier)) P._bestBrier = src.bestBrier;
     if (src.patternHitCache) P.patternHitCache = Object.assign({}, src.patternHitCache);
     try { resetConfigToDefaults(); if (src.config) applyConfigSnapshot(src.config); } catch (e) {}
+    /* 【p131 补漏】两个进 computePredSig 指纹的学习态必须随备份回填，
+       缺字段时保留当前值（与 v50.1 三项小学习态同款保守语义）。 */
+    if (typeof src.aiStrength === 'number' && isFinite(src.aiStrength)) P._aiStrength = src.aiStrength;
+    if (typeof src.calibrationT === 'number' && isFinite(src.calibrationT)) P._calibrationT = src.calibrationT;
     try { applyRuntimeState(P, src.runtimeState); } catch (e) {}
     if (P.predHistory.length > 0) P.lastPrediction = P.predHistory[P.predHistory.length - 1].guild;
     try { P._migrateRids(); P._rebuildStatsFromPred(); } catch (e) {}
@@ -22570,6 +22713,11 @@ async function _restoreFromSusuBakDo(id, btn) {
         var mainData = Object.assign({}, bak.mainRest || {}, {
             history: bak.history,
             predHistory: (bak.predHistory && bak.predHistory.length) ? bak.predHistory : (curMain.predHistory || []),
+            /* 【p135】bak.mainRest 里有备份创建时的旧 _appVer，原样写回会让其它端把
+               这次由本机新版做的权威写入误判成「旧版写入」/「云端更新版本」；
+               用当前 APP_VERSION 覆盖，与 cloudSave 的 saveData 同口径。 */
+            _appVer: APP_VERSION,
+            skinDefault: (typeof window._skinDefaultNow === 'function') ? window._skinDefaultNow() : 'default',
             _syncEpoch: nextEpoch,
             _adminOverride: (typeof _isAdmin !== 'undefined' && _isAdmin)
                 ? { at: Date.now() } : (curMain._adminOverride || null)
@@ -22876,6 +23024,9 @@ function _restoreLocalBackupDo(idx) {
         P.patternHitCache = b.data.patternHitCache || {};
         resetConfigToDefaults(); // v42: 缺参数先回默认
         if (b.data.config) applyConfigSnapshot(b.data.config);
+        /* 【p131 补漏】本地自动备份由 _backupData() 写入，已带两个指纹态 */
+        if (typeof b.data.aiStrength === 'number' && isFinite(b.data.aiStrength)) P._aiStrength = b.data.aiStrength;
+        if (typeof b.data.calibrationT === 'number' && isFinite(b.data.calibrationT)) P._calibrationT = b.data.calibrationT;
         applyRuntimeState(P, b.data.runtimeState); // v42: 恢复学习状态/局间隔
         P.saveLocal();
         renderAll();
@@ -23148,6 +23299,10 @@ async function _restoreFromBackupDo(backupId) {
         if (data.patternHitCache) P.patternHitCache = Object.assign({}, data.patternHitCache);
         resetConfigToDefaults();
         if (data.config) applyConfigSnapshot(data.config);
+        /* 【p131 补漏】恢复落地后紧接着会把 P 写成云端权威 main，
+           不回填这两个态就会把恢复前的旧值固化到云端、其它端跟着分叉。 */
+        if (typeof data.aiStrength === 'number' && isFinite(data.aiStrength)) P._aiStrength = data.aiStrength;
+        if (typeof data.calibrationT === 'number' && isFinite(data.calibrationT)) P._calibrationT = data.calibrationT;
         applyRuntimeState(P, data.runtimeState);
         if (P.predHistory.length > 0) P.lastPrediction = P.predHistory[P.predHistory.length-1].guild;
         P._migrateRids(); P._rebuildStatsFromPred();
@@ -23182,6 +23337,14 @@ async function _restoreFromBackupDo(backupId) {
             patternHitCache: P.patternHitCache || {},
             config: snapshotConfig(),
             runtimeState: snapshotRuntimeState(P),
+            /* 【p135 补漏】这条路径不经过 cloudSave 的 saveData，缺 _appVer 会让云端
+               main 丢失版本标记：_noteCloudAppVer(undefined) 静默返回，混版提示与
+               强制更新弹窗都不再触发。与 20074 行 cloudSave 同口径补上。 */
+            _appVer: APP_VERSION,
+            skinDefault: (typeof window._skinDefaultNow === 'function') ? window._skinDefaultNow() : 'default',
+            /* 【p131 补漏】与其它 main 写入端同口径，两个指纹态随权威快照一起固化 */
+            aiStrength: (typeof P._aiStrength === 'number' && isFinite(P._aiStrength)) ? P._aiStrength : 0.6,
+            calibrationT: (typeof P._calibrationT === 'number' && isFinite(P._calibrationT)) ? P._calibrationT : 1.0,
             stateTransition: (P._stateTransition && typeof P._stateTransition === 'object') ? P._stateTransition : {},
             driftState: (typeof P._driftState === 'string') ? P._driftState : 'stable',
             driftObserveStart: P._driftObserveStart || null,
@@ -27170,7 +27333,7 @@ function renderCards() {
             // v44.30-fix2: key 带上长度——旧数据/缓存里 matchedSlice 可能为空，
             // 否则所有同结果的片段会被误并成一组，分组后长度信息丢失、看起来"排序又乱了"
             var _gKey = _seqKey + '|' + (_mm.matchLen||6) + '|' + (_mm.nextWinner || '?');
-            if (!_mergedMap[_gKey]) { _mergedMap[_gKey] = { count: 0, best: _mm, anyExact: false, ranges: [] }; }
+            if (!_mergedMap[_gKey]) { _mergedMap[_gKey] = { count: 0, best: _mm, anyExact: false, ranges: [], segs: [] }; }
             var _grp = _mergedMap[_gKey];
             _grp.count++;
             // v44.30-fix1: 组内代表取"窗口最长"那条（长度相同才比相似度），保证长窗口排在前面
@@ -27182,6 +27345,9 @@ function renderCards() {
             var _dsn = (_mm.dispStartNo !== undefined) ? _mm.dispStartNo : ((_mm.startIdx || 0) + 1);
             var _den = (_mm.dispEndNo !== undefined) ? _mm.dispEndNo : (_dsn + (_mm.matchLen||6) - 1);
             _grp.ranges.push('第'+_dsn+'~'+_den+'局');
+            /* 【p139】同时登记数字区间：定位按钮只带索引，实际段由此表给出，
+               与 mergedRanges 显示文案同源，避免再解析字符串产生口径偏差。 */
+            _grp.segs.push([_dsn, _den]);
         }
         matches = [];
         for (var _gk in _mergedMap) {
@@ -27189,6 +27355,7 @@ function renderCards() {
             _g2.best.mergedCount = _g2.count;
             _g2.best.mergedExact = _g2.anyExact;
             _g2.best.mergedRanges = _g2.ranges;
+            _g2.best.mergedSegs = _g2.segs;
             if (_g2.anyExact) _g2.best.isExactMatch = true;
             matches.push(_g2.best);
         }
@@ -27199,11 +27366,26 @@ function renderCards() {
         });
         if (matches.length > 0) {
             var totalMatches = (si.matches || []).length;
-            lines.push('<div style="margin-top:6px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;"><strong>🎯 匹配的历史片段（相同模式已分组）</strong>');
-            lines.push('<span style="font-size:11px;color:#888;">共'+matches.length+'组 / '+totalMatches+'个匹配</span></div>');
-            // v44.30-fix2: 口径自证——全历史 14 档扫描 / 完全匹配 / 重叠只留最长 / 当前最长档位
             var _maxLen = 0;
             matches.forEach(function(_m){ if((_m.matchLen||0) > _maxLen) _maxLen = _m.matchLen||0; });
+            /* 【p140】用户「只要最长的」：定位入口只认并列最长档，短档一律不给按钮、不进临时视图。
+               分组 key 已带 matchLen，所以组内每段长度都等于 m2.matchLen，可整组判定。 */
+            var _longestSegs = [], _longestN = 0;
+            matches.forEach(function(_m){
+                if ((_m.matchLen||0) !== _maxLen) return;
+                var gs = (_m.mergedSegs || []);
+                if (!gs.length) {
+                    var ds = (_m.dispStartNo !== undefined) ? _m.dispStartNo : ((_m.startIdx||0)+1);
+                    var de = (_m.dispEndNo !== undefined) ? _m.dispEndNo : (ds + (_m.matchLen||6) - 1);
+                    gs = [[ds, de]];
+                }
+                for (var q = 0; q < gs.length; q++) { _longestSegs.push(gs[q]); _longestN++; }
+            });
+            lines.push('<div style="margin-top:6px;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;"><strong>🎯 匹配的历史片段（相同模式已分组）</strong>');
+            lines.push('<span style="font-size:11px;color:#888;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">共'+matches.length+'组 / '+totalMatches+'个匹配'
+                + '<button class="sim-locate-btn" data-sim-all-match="1" title="只把最长档的并列片段集中在历史表同一页，紫色框线标出匹配行、橙色虚线标出每段之后的未来2局">📍 定位最长 '+_longestN+' 段</button>'
+                + '<button class="sim-locate-btn sim-locate-clear" data-sim-clear="1" title="取消定位：恢复历史表正常分页，清除紫色框线与未来2局标记">✖ 取消定位</button></span></div>');
+            // v44.30-fix2: 口径自证——全历史 14 档扫描 / 完全匹配 / 重叠只留最长 / 当前最长档位
             // v44.30-fix4: 补原始命中/去重/近似段，让"匹配少"可核对
         // v61.5【128】：这行的说明写的是「按对局时间排序后扫描」，旧代码却喂物理序 P.history，
         // 乱序数据下原始命中/去重/近似段三条统计与上方 14 档扫描不同源。改为时间序视图。
@@ -27220,6 +27402,8 @@ function renderCards() {
                matches 上百条时就是上百次缓存键全量计算（各 4800 局）。
                同一轮渲染里 history 不可能变，取一次对象引用即可。 */
             var _cvSim = _chronoView(P.history);
+            var _matchSegsArr = [];   // 【p139】与本次详情 html 同源，点击定位时按索引读取
+            window._simLongestMatchSegs = _longestSegs;   // 【p140】只含并列最长档
             for (var mi2 = 0; mi2 < matches.length; mi2++) {
                 var m2 = matches[mi2];
                 var mSimPct = (m2.similarity * 100).toFixed(0);
@@ -27248,6 +27432,8 @@ function renderCards() {
                 var isGrouped = (m2.mergedCount && m2.mergedCount > 1);
                 if (isGrouped) {
                     var rangesHtml = m2.mergedRanges.join(' · ');
+                    var _gSegs = m2.mergedSegs || [];
+                    _matchSegsArr.push(_gSegs);
                     lines.push('<div class="sim-group-card" style="border:2px solid '+simBg+';border-radius:8px;margin:4px 0;padding:6px 8px;background:#fff;">'+
                         '<div class="sim-group-head" style="display:flex;align-items:center;gap:8px;">'+
                         '<span style="flex:0 0 auto;min-width:42px;text-align:center;padding:2px 6px;border-radius:4px;background:'+simBg+';color:'+simFg+';font-weight:700;">'+simLabel+'</span>'+
@@ -27255,6 +27441,9 @@ function renderCards() {
                         '<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">['+mSeq+']</span>'+
                         '<span style="flex:0 0 auto;font-weight:700;color:'+mColor+';">&#8594; '+mNextW+'</span>'+
                         '<span style="flex:0 0 auto;background:#9c27b0;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700;">x'+m2.mergedCount+'</span>'+
+                        ((m2.matchLen||6) === _maxLen
+                          ? '<button class="sim-locate-btn" data-sim-mi="'+mi2+'" title="只定位本组 '+m2.mergedCount+' 段最长片段，并附每段之后的未来2局">📍 定位 '+m2.mergedCount+' 段</button>'
+                          : '')+
                         '</div>'+
                         '<div class="sim-group-ranges" style="font-size:11px;color:#888;margin-top:4px;padding-left:52px;line-height:1.8;">'+rangesHtml+'</div>'+
                         '</div>');
@@ -27262,16 +27451,25 @@ function renderCards() {
                     var _dsn2 = (m2.dispStartNo !== undefined) ? m2.dispStartNo : ((m2.startIdx || 0) + 1);
                     var _den2 = (m2.dispEndNo !== undefined) ? m2.dispEndNo : (_dsn2 + (m2.matchLen||6) - 1);
                     var rangeStr2 = '第'+_dsn2+'~'+_den2+'局';
+                    _matchSegsArr.push([[_dsn2, _den2]]);
                     lines.push('<div class="match-history-item" style="display:flex;align-items:center;gap:8px;padding:4px 6px;border-bottom:1px solid #f0e0f5;font-size:12px;line-height:1.5;">'+
                         '<span class="match-history-sim" style="flex:0 0 auto;min-width:42px;text-align:center;padding:2px 6px;border-radius:4px;background:'+simBg+';color:'+simFg+';font-weight:700;">'+simLabel+'</span>'+
                         '<span class="match-history-range" style="flex:0 0 auto;color:#888;min-width:70px;font-size:11px;">'+rangeStr2+'</span>'+
                         '<span style="flex:0 0 auto;background:#7b1fa2;color:#fff;font-size:10px;padding:1px 6px;border-radius:8px;font-weight:700;">'+(m2.matchLen||6)+'局</span>'+
                         '<span class="match-history-seq" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">['+mSeq+']</span>'+
                         '<span style="flex:0 0 auto;">&#8594;</span>'+
-                        '<span class="match-history-winner" style="flex:0 0 auto;font-weight:700;color:'+mColor+';min-width:22px;text-align:center;">'+mNextW+'</span></div>');
+                        '<span class="match-history-winner" style="flex:0 0 auto;font-weight:700;color:'+mColor+';min-width:22px;text-align:center;">'+mNextW+'</span>'+
+                        ((m2.matchLen||6) === _maxLen
+                          ? '<button class="sim-locate-btn" data-sim-mi="'+mi2+'" title="定位到第'+_dsn2+'局，并框出第'+_dsn2+'~'+_den2+'局整段及其后2局">📍 定位</button>'
+                          : '')+'</div>');
                 }
             }
             lines.push('</div>');
+            window._simMatchSegs = _matchSegsArr;
+            window._simLongestMatchSegs = _longestSegs;
+        } else {
+            window._simMatchSegs = [];   // 【p139】无匹配组时撤销旧的区间登记
+            window._simLongestMatchSegs = [];   // 【p140】最长档登记同步撤销
         }
         // v50.29: 四盘协同分析日志
         if (P._similarAnalysisLog) {
@@ -27351,6 +27549,9 @@ function renderCards() {
         // 开关：觉得卡可一键关（控制台 CONFIG.showLastSimRecap=false; renderAll();）
         if (typeof CONFIG !== 'undefined' && CONFIG.showLastSimRecap === false) {
           _rp.style.display = 'none';
+          /* 【p138】复盘条件消失时必须有撤销路径：只置 display:none 不会触发
+             renderHistory，历史表上的框线会留着。显式清一次，幂等无副作用。 */
+          try { if (window._simClearHighlight) window._simClearHighlight('recap'); } catch (eC) {}
           return;
         }
         var _h0 = (P && P.history) || [];
@@ -27467,6 +27668,7 @@ function renderCards() {
               _ms.forEach(function(_m){ var _l = Number(_m.matchLen) || 0; if (_l > _max) _max = _l; });
               var _tops = _ms.filter(function(_m){ return _max > 0 && (Number(_m.matchLen) || 0) === _max; });
               if (!_tops.length) {
+                window._simRecapSegs = [];   // 【p138】无匹配段时撤销旧的定位区间
                 _oL.push('<div style="color:#888;">上局之前没有可用的相似盘匹配片段（无最长档位可对照）。</div>');
               } else {
                 var _dirs = {}, _hitCnt = 0;
@@ -27481,9 +27683,16 @@ function renderCards() {
                     : (_hitCnt === _tops.length ? '<span style="color:#2e7d32;font-weight:700;">✅ 全部命中</span>'
                        : _hitCnt > 0 ? '<span style="color:#e65100;font-weight:700;">⚠️ 部分命中（' + _hitCnt + '/' + _tops.length + ' 段推中）</span>'
                        : '<span style="color:#c0392b;font-weight:700;">❌ 未命中</span>');
-                _oL.push('<div style="margin-bottom:6px;font-size:13px;"><strong>📏 上局最长相似盘：</strong>'
-                      + '<b>' + _max + ' 局</b>，并列 <b>' + _tops.length + '</b> 段 → ' + _sum
-                      + '　' + _verdict + '</div>');
+                /* 【p138】定位入口：只加按钮与区间登记，不改任何复盘口径/文案数字。
+                   按钮只带时间序位次，不带物理下标 —— 数据增删后由 _simLocateSegs 现算，永不失效。 */
+                _oL.push('<div style="margin-bottom:6px;font-size:13px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><strong>📏 上局最长相似盘：</strong>'
+                      + '<span><b>' + _max + ' 局</b>，并列 <b>' + _tops.length + '</b> 段 → ' + _sum
+                      + '　' + _verdict + '</span>'
+                      + '<button class="sim-locate-btn sim-locate-main" data-sim-all="1" '
+                      + 'title="跳到历史表并框出全部 ' + _tops.length + ' 段匹配记录">📍 定位全部 ' + _tops.length + ' 段</button>'
+                      + '<button class="sim-locate-btn sim-locate-main sim-locate-clear" data-sim-clear="1" '
+                      + 'title="取消定位：恢复历史表正常分页，清除紫色框线与未来2局标记">✖ 取消定位</button></div>');
+                var _segList = [];
                 _oL.push('<div style="max-height:190px;overflow-y:auto;border:1px solid #d1c4e9;border-radius:6px;padding:6px;background:#faf5fc;">');
                 var _mColors = {A:'#e74c3c', B:'#3498db', C:'#2ecc71'};
                 _tops.forEach(function(_m){
@@ -27492,6 +27701,7 @@ function renderCards() {
                   // 旧版用 origStartIdx（相对 _prev 的物理下标）会显示成完全不相干的一段。
                   var _ds = (_m.dispStartNo !== undefined) ? _m.dispStartNo : ((_m.startIdx || 0) + 1);
                   var _de = (_m.dispEndNo !== undefined) ? _m.dispEndNo : (_ds + _max - 1);
+                  _segList.push([_ds, _de]);
                   var _seq = '';
                   if (_m.matchedSlice && _m.matchedSlice.length) {
                     _seq = _m.matchedSlice.map(function(_r){
@@ -27507,9 +27717,12 @@ function renderCards() {
                         + '<span style="flex:0 0 auto;">→</span>'
                         + '<span style="flex:0 0 auto;font-weight:700;color:' + (_mColors[_d] || '#666') + ';min-width:22px;text-align:center;">' + _d + '</span>'
                         + '<span style="flex:0 0 auto;font-size:11px;color:' + (_isHit ? '#2e7d32' : '#c0392b') + ';">'
-                        + (_act ? (_isHit ? '✅中' : '❌未中') : '平') + '</span></div>');
+                        + (_act ? (_isHit ? '✅中' : '❌未中') : '平') + '</span>'
+                        + '<button class="sim-locate-btn" data-sim-s="' + _ds + '" data-sim-e="' + _de + '" '
+                        + 'title="定位到第' + _ds + '局，并用紫色框线标出第' + _ds + '~' + _de + '局整段匹配记录">📍 定位</button></div>');
                 });
                 _oL.push('</div>');
+                window._simRecapSegs = _segList;   // 【p138】与本次复盘 html 同源，点击时读
                 if (_tops.length > 1) {
                   _oL.push('<div style="font-size:11px;color:#6a1b9a;margin-top:4px;">↑ 最长局数并列的 '
                          + _tops.length + ' 段已全部列出（含推不同方向的），不做合并、不取平均。</div>');
@@ -28251,6 +28464,28 @@ function renderHistory() {
     var filterW = (_v40Fw && _v40Fw.value) || '';
     var filterP = (_v40Fp && _v40Fp.value) || '';
     var quickView = window._histQuickView || '';   // v61.69: 快捷视图（'' / 7d / missing / fixed）
+    /* 【p139】临时同页视图：定位本局相似盘匹配段时，历史表只保留这些段覆盖的时间序位次，
+       并把 pageSize 放大到全部匹配行数 —— 原本分散在多个 100 行分页的片段一次都在同一页。
+       判据与 _applySimHighlight 共用 _simHistSig()，不另写第二套数据签名。 */
+    var _simTempSet = null;
+    try {
+      var _st = window._simHL;
+      if (_st && typeof window._simHistSig === 'function' && _st.sig === window._simHistSig() && _st.segs) {
+        _simTempSet = Object.create(null);
+        for (var _si = 0; _si < _st.segs.length; _si++) {
+          var _a = parseInt(_st.segs[_si][0], 10) || 0, _b = parseInt(_st.segs[_si][1], 10) || 0;
+          if (_a > 0 && _b >= _a) for (var _k = _a; _k <= _b; _k++) _simTempSet[_k] = 1;
+        /* 【p140】把每段之后的未来 2 局也纳入临时页：显示的是历史表真实行，
+           不是相似盘片段列表；与匹配行同页但用橙色虚线区分。 */
+        for (var _fu = 0; _fu < (_st.future || []).length; _fu++) {
+          var _fa = parseInt(_st.future[_fu][0], 10) || 0, _fb = parseInt(_st.future[_fu][1], 10) || 0;
+          if (_fa > 0 && _fb >= _fa) for (var _fk = _fa; _fk <= _fb; _fk++) _simTempSet[_fk] = 1;
+        }
+        }
+        if (!Object.keys(_simTempSet).length) _simTempSet = null;
+      }
+    } catch (e) {}
+    if (_simTempSet) quickView = '';   // 临时视图优先于快捷视图
     // v34.2性能优化：过滤阶段预计算winner，渲染阶段直接复用，避免重复调用getWinner
     // v51.12 ㊵：展示列表统一按「局号(录入序)」升序，局号连续递增、两端同号。
     // 旧版按 _chronoView 时间序渲染却用录入序编号，遇到时间相位不一致的补录局
@@ -28281,6 +28516,7 @@ function renderHistory() {
     var _seenPhys = Object.create(null); // 同一物理下标只渲染一次，杜绝重复行
     var _needWinner = !!(filterW || searchKw);
     for (var fi = 0; fi < _orderedRecs.length; fi++) {
+        if (_simTempSet && !_simTempSet[fi + 1]) continue;   // 【p139】只留匹配段覆盖的时间序位次
         var frec = _orderedRecs[fi];
         var origIdx = _orderedPhys[fi];
         if (quickView === '7d' && fi < _qvCut) continue;
@@ -28309,11 +28545,17 @@ function renderHistory() {
     try {
         var _qh = document.getElementById('histQuickHint');
         if (_qh) {
-            var _qDes = _histQvLabel(quickView);
+            var _qDes = _simTempSet
+                ? ('📍 临时定位视图：最长 ' + ((window._simHL && window._simHL.segs) || []).length +
+                   ' 段 + 每段之后 2 局已集中在同一页（点「✖ 取消定位」恢复分页）')
+                : _histQvLabel(quickView);
             _qh.textContent = _qDes ? ('已筛选：' + _qDes + ' · 命中 ' + total + ' 局') : '';
         }
     } catch(e) {}
     var pageSize=100; // v34.2性能优化：每页从300降到100，大幅减少DOM渲染压力
+    /* 【p139】临时同页视图：把页容量抬到全部匹配行数，跨页片段一次全显示。
+       仅在该视图生效，退出后立刻回到 100 行/页的既有口径。 */
+    if (_simTempSet) pageSize = Math.max(pageSize, total || 1);
     var totalPages=Math.max(1,Math.ceil(total/pageSize));
     // Read current page from a data attr; default to LAST page on first load
     var container=document.getElementById('historyContainer');
@@ -28322,6 +28564,7 @@ function renderHistory() {
     // 默认显示最后一页（最新数据）；用户手动翻页后（data-page 有值）保持当前页不跳转。
     var hasPageAttr = container.hasAttribute('data-page');
     var curPage = hasPageAttr ? parseInt(container.getAttribute('data-page')) : totalPages;
+    if (_simTempSet) curPage = 1;   // 【p139】临时视图恒在第 1 页（本来也只有一页）
     if(curPage<1)curPage=1; if(curPage>totalPages)curPage=totalPages;
     container.setAttribute('data-page',curPage);
     var startIdx=(curPage-1)*pageSize;
@@ -28490,6 +28733,8 @@ function renderHistory() {
     try { if (typeof _refreshHistSelUI === 'function') _refreshHistSelUI(); } catch(e) {}
     // 【66】重绘会重建 <tr>，预览期间重新贴上重复行标红
     try { if (window._applyDupHighlight) window._applyDupHighlight(); } catch(e) {}
+    // 【p138】同理：翻页 / 清筛选 / 20s 轮询重绘后，重新贴上最长相似盘的紫色框线
+    try { if (window._applySimHighlight) window._applySimHighlight(); } catch(e) {}
     // v26.5：删除/编辑/时间编辑按钮已改为全局事件委托，这里不再重复绑定
 }
 function gotoHistoryPage(p){
@@ -35171,6 +35416,10 @@ if (_btnCleanDupMain) _btnCleanDupMain.onclick = function(){ try { window._dupOp
 
 var clearFilterBtn = document.getElementById('btnClearFilter');
 if (clearFilterBtn) clearFilterBtn.onclick = function() {
+    /* 【p141】清除筛选的语义是「回到正常浏览」：临时定位视图优先于一切筛选，
+       不先撤掉它，用户点这个按钮会看到表格一动不动（真 Chromium 复现：128 行/hl 完全不变）。
+       无 src 全撤销，与行内「✖ 取消定位」同一条路径。 */
+    try { if (window._simHL && typeof window._simClearHighlight === 'function') window._simClearHighlight(); } catch (eC) {}
     document.getElementById('historySearch').value = '';
     document.getElementById('filterWinner').value = '';
     document.getElementById('filterProfit').value = '';
@@ -36649,6 +36898,8 @@ body > div.m157-hint-yield{z-index:9 !important;pointer-events:none !important}
 .qv-btn.active{background:#302b63;color:#fff;border-color:#302b63}
 .qv-btn:active{opacity:.78}
 .qv-hint{margin-left:auto;font-size:12px;color:#7a7f92;line-height:1.5}
+/* 【p141】历史表行内「✖ 取消定位」：只在临时视图激活时出现，不被 qv-hint 挤换行 */
+.sim-locate-cancel{flex:0 0 auto;min-height:32px;padding:4px 12px;font-size:12px}
 /* 3) 命中率归因面板 */
 .attr-panel{
   margin:14px 0 0;padding:14px 16px;background:#fff;border:1px solid #e6e8f0;border-radius:12px;
@@ -36735,9 +36986,128 @@ body.dark-mode .attr-table th,body.dark-mode .attr-table td{border-color:#2a3a66
 body.dark-mode .attr-name{color:#e6e9ff}
 body.dark-mode .stats-toggle{background:#16213e;color:#dfe6ff;border-color:#533483}
 body.dark-mode .qv-btn{background:#16213e;color:#dfe6ff;border-color:#4a4a8a}
+body.dark-mode .sim-locate-cancel{background:#16213e;color:#dfe6ff;border-color:#4a4a8a}
+body.dark-mode .sim-locate-cancel:hover{background:#607d8b;color:#fff}
 body.dark-mode .qv-btn.active{background:#5c6bc0;color:#fff;border-color:#5c6bc0}
 body.dark-mode .qv-bar .qv-label{color:#c9c6ff}
 body.dark-mode .attr-desc,body.dark-mode .attr-note,body.dark-mode .attr-sub{color:#a9b4d0}
+
+/* ========== 【p142】2027 新年特供皮肤（纯外观层） ==========
+   约束：只改 background / background-image / color / border-color / box-shadow 等绘制属性；
+   绝不改尺寸、布局、display、position、z-index、overflow、pointer-events、动画与过渡；
+   不新增元素、不新增动画、不进 CONFIG / computePredSig / P / 云同步数据结构。
+   挂在 <html data-skin="ny2027"> 而非 body class，故 _renderAllSig / _cardsUiSig
+   中的 body.className 完全不变 —— 切换皮肤零重绘、零预测重算、零请求。 */
+/* 项目 v50.10 的霓虹层对 body 背景与 ::after 固定渐变层带 !important，
+   这里同样只改绘制属性并带 !important 压过；不改 position/z-index/attachment，合成层行为不变。 */
+html[data-skin="ny2027"] body{
+  background-color:#fff6ec !important;
+  background-image:radial-gradient(900px 420px at 8% 0%,rgba(212,47,46,.09),transparent 70%),
+                   radial-gradient(760px 380px at 96% 8%,rgba(230,169,32,.10),transparent 72%) !important;
+  color:#4a2a1c !important;
+}
+html[data-skin="ny2027"] body::after{
+  background:radial-gradient(1100px 520px at 12% -8%,rgba(212,47,46,.16),transparent 60%),
+             radial-gradient(900px 480px at 88% -4%,rgba(230,169,32,.14),transparent 55%),
+             radial-gradient(1000px 620px at 50% 115%,rgba(180,35,34,.10),transparent 62%),
+             linear-gradient(168deg,#fff6ec 0%,#fff0da 48%,#ffe9cf 100%) !important;
+}
+html[data-skin="ny2027"] body::before{background:linear-gradient(90deg,#e6a920,#c0392b,#e6a920) !important;}
+html[data-skin="ny2027"] header{
+  background:linear-gradient(120deg,#7d1216 0%,#b42322 42%,#d4482c 74%,#8d1a18 100%);
+}
+html[data-skin="ny2027"] header::after{
+  background:radial-gradient(600px 120px at 18% 0%,rgba(255,226,150,.24),transparent),
+             radial-gradient(520px 110px at 86% 100%,rgba(255,205,90,.22),transparent);
+}
+html[data-skin="ny2027"] .container{background:#fffaf3;}
+html[data-skin="ny2027"] header h1,
+html[data-skin="ny2027"] .section-title,
+html[data-skin="ny2027"] .summary-text,
+html[data-skin="ny2027"] .stat-card .stat-value{color:#7d1216;}
+html[data-skin="ny2027"] .subtitle,
+html[data-skin="ny2027"] .stat-card .stat-title,
+html[data-skin="ny2027"] .pred-card .prob-detail{color:#9a6a4a;}
+html[data-skin="ny2027"] .section-title::before{background:linear-gradient(180deg,#e6a920,#c0392b);}
+html[data-skin="ny2027"] .pred-card,
+html[data-skin="ny2027"] .summary-box,
+html[data-skin="ny2027"] .stat-card,
+html[data-skin="ny2027"] .chart-card,
+html[data-skin="ny2027"] .insight-card{
+  background:#fffdf7;border-color:#edcf9a;
+}
+html[data-skin="ny2027"] .pred-card.rank-1,
+html[data-skin="ny2027"] body.dark-mode .pred-card.rank-1{
+  background:linear-gradient(150deg,#fff4d6 0%,#ffe9b8 100%);
+  border-color:#e6a920;
+}
+html[data-skin="ny2027"] .pred-card .guild-name{color:#8d2a18;}
+html[data-skin="ny2027"] .win-prob{
+  background:linear-gradient(120deg,#b42322,#e6a920);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+html[data-skin="ny2027"] .pred-card.rank-1 .win-prob{
+  background:linear-gradient(120deg,#c0392b,#e8a100,#d48806);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+html[data-skin="ny2027"] .prob-bar{background:#f6e7cc;}
+html[data-skin="ny2027"] .prob-bar-fill{box-shadow:0 0 8px rgba(230,169,32,.45);}
+html[data-skin="ny2027"] .input-section{background:linear-gradient(180deg,#fffaf1,#fff3e2);border-color:#edcf9a;}
+html[data-skin="ny2027"] .history-table{background:#fffdf7;}
+html[data-skin="ny2027"] .history-table th{background:linear-gradient(180deg,#9d1f1c,#7d1216) !important;color:#ffe9b8 !important;}
+html[data-skin="ny2027"] .history-table td{color:#5a3524;border-color:#f0dfc2;}
+html[data-skin="ny2027"] .history-table tr:nth-child(even){background:#fff8ec;}
+html[data-skin="ny2027"] .history-table-container{box-shadow:0 8px 28px rgba(125,18,22,.13);}
+html[data-skin="ny2027"] .cloud-bar{background:#fff4dc;border-color:#e6c37a;}
+html[data-skin="ny2027"] .tab-btn{background:#fff4dc;color:#9a6a4a;}
+html[data-skin="ny2027"] .tab-btn.active{background:#b42322 !important;color:#ffefc4 !important;}
+html[data-skin="ny2027"] .sim-detail-panel,
+html[data-skin="ny2027"] .law-box,
+html[data-skin="ny2027"] .insight-box,
+html[data-skin="ny2027"] .learn-box{background:#fff8ea;border-color:#edcf9a;color:#5a3524;}
+html[data-skin="ny2027"] .access-box{background:#fffaf3;}
+html[data-skin="ny2027"] .access-box h2{color:#7d1216;}
+html[data-skin="ny2027"] .qv-bar{background:#fff4dc;border-color:#e6c37a;}
+html[data-skin="ny2027"] .ds-header{background:linear-gradient(135deg,#7d1216,#b42322);}
+html[data-skin="ny2027"] .ds-summary{background:#fff4dc;color:#7d1216;}
+html[data-skin="ny2027"] .ds-table th{background:#ffe9b8;color:#7d1216;}
+html[data-skin="ny2027"] ::selection{background:rgba(180,35,34,.28);}
+/* 深色模式叠加时仍保持红金调；只覆盖绘制属性，不改 dark-mode 类本身 */
+html[data-skin="ny2027"] body.dark-mode{background-color:#2a1410 !important;background-image:none !important;color:#f4dcba !important;}
+html[data-skin="ny2027"] body.dark-mode::after{
+  background:radial-gradient(1100px 520px at 12% -8%,rgba(180,35,34,.22),transparent 60%),
+             linear-gradient(168deg,#2a1410 0%,#3a1c14 48%,#241009 100%) !important;
+}
+html[data-skin="ny2027"] body.dark-mode .container,
+html[data-skin="ny2027"] body.dark-mode .cloud-bar,
+html[data-skin="ny2027"] body.dark-mode .qv-bar{background:#3a1c14;border-color:#8a4a22;}
+html[data-skin="ny2027"] body.dark-mode .pred-card,
+html[data-skin="ny2027"] body.dark-mode .summary-box,
+html[data-skin="ny2027"] body.dark-mode .stat-card,
+html[data-skin="ny2027"] body.dark-mode .history-table{background:#3a1c14;border-color:#8a4a22;}
+html[data-skin="ny2027"] body.dark-mode .history-table th{background:linear-gradient(180deg,#9d1f1c,#7d1216);color:#ffe9b8;}
+html[data-skin="ny2027"] body.dark-mode .history-table td{color:#f0d6b4;border-color:#5a2c1c;}
+html[data-skin="ny2027"] body.dark-mode .history-table tr:nth-child(even){background:#43211a;}
+html[data-skin="ny2027"] body.dark-mode .section-title,
+html[data-skin="ny2027"] body.dark-mode header h1,
+html[data-skin="ny2027"] body.dark-mode .stat-card .stat-value,
+html[data-skin="ny2027"] body.dark-mode .summary-text{color:#ffd88a;}
+html[data-skin="ny2027"] body.dark-mode .subtitle,
+html[data-skin="ny2027"] body.dark-mode .pred-card .guild-name,
+html[data-skin="ny2027"] body.dark-mode .pred-card .prob-detail{color:#e0bd94;}
+html[data-skin="ny2027"] body.dark-mode .tab-btn{background:#3a1c14;color:#e0bd94;}
+html[data-skin="ny2027"] body.dark-mode .tab-btn.active{background:#b42322;color:#ffefc4;}
+html[data-skin="ny2027"] body.dark-mode .sim-detail-panel,
+html[data-skin="ny2027"] body.dark-mode .law-box,
+html[data-skin="ny2027"] body.dark-mode .insight-box,
+html[data-skin="ny2027"] body.dark-mode .learn-box{background:#3a1c14;border-color:#8a4a22;color:#f0d6b4;}
+html[data-skin="ny2027"] body.dark-mode input,
+html[data-skin="ny2027"] body.dark-mode select{background:#2a1410;color:#f4dcba;border-color:#8a4a22;}
+/* 中性按钮条：只改少数带 !important 的深色模式变体，保留全部语义色按钮不动 */
+html[data-skin="ny2027"] body.dark-mode #snapshotBtn,
+html[data-skin="ny2027"] body.dark-mode #darkModeBtn{background:#5a2c1c !important;color:#ffd88a !important;border-color:#8a4a22 !important;}
+html[data-skin="ny2027"] body.dark-mode #accessAdminBtn,
+html[data-skin="ny2027"] body.dark-mode #adminModeBtn{background:#4a2410 !important;color:#ffd88a !important;border-color:#8a4a22 !important;}
 </style>
 <script>
 /* ================== 【157】v61.30 弹窗关闭状态机（沿用 v50.35 语义，补齐四类缺口） ==================
@@ -39440,6 +39810,529 @@ function openDrawFromIndex(e){
   };
 })();
 
+/* ===== 【p131】低版本强制更新：不可关闭弹窗 + 后台同步继续 + 原地换新页 =====
+   触发：_noteCloudAppVer 的 _verCmp>0 分支（云端 main 由更新版本写入）。
+   为什么不能用 window.close()+window.open()：close() 只能关脚本自己打开的窗口，
+   用户手动开的标签浏览器直接拒绝；open() 可能被弹窗拦截，且带 opener 会复制
+   sessionStorage，把 mm_boot_ts / mm_boot_n 刷新熔断计数带过去，新页一加载就撞【191】。
+   location.replace 等效于「关旧开新」：不留历史回退、不新增标签、不被拦截、不复制会话。
+   为什么后台能继续同步：overlay 用独立 id 且不设 .modal-overlay / .access-overlay /
+   .import-modal-overlay 等任何 _popupGuardOpen 命中的 class，与【187】健康面板同款手法，
+   所以 20s 主轮询 / 30s 模块轮询 / 补拉 / 补传 / 心跳的让路判据全都不触发。
+   弹窗本身是纯静态 DOM，不参与 renderAll，不会被后台渲染干扰。 */
+(function(){
+  var PFX = 'mm_fu_done_';
+  var ov = null, stateEl = null, btn = null, titleEl = null, descEl = null, tipEl = null, timer = 0, tries = 0;
+  var navDone = false, navFired = false, cancelled = false, targetVer = '', localVer = '', isFile = false;
+  function gv(n) { try { return window[n]; } catch (e) { return undefined; } }
+  function onlineUrl() {
+    var c = {}; try { c = window.ghCfg || {}; } catch (e) {}
+    return 'https://' + (c.owner || 'susu659') + '.github.io/' + (c.repo || 'predictsh') + '/?t=' + Date.now();
+  }
+  function setState(t) { if (stateEl && stateEl.textContent !== t) stateEl.textContent = t; }
+  /* 与 index.html:3368 回前台补传同款忙碌口径；只放行同步链路相关的闸门，
+     有界等待 20 秒兜底，绝不因为某个状态长期挂起而把用户永久困在弹窗里。 */
+  function busy() {
+    try {
+      var d = gv('_dirtyRids');
+      if (d && typeof d === 'object' && Object.keys(d).length > 0) return '待上传 ' + Object.keys(d).length + ' 局';
+      if (gv('_pendingCloudSave')) return '待上传数据正在排队';
+      if (gv('_cloudSaving') || gv('_syncIncrRunning')) return '增量上传进行中';
+      if (gv('_cloudPullRunning')) return '云端拉取进行中';
+      if (gv('_pollIncrRunning')) return '增量拉取进行中';
+      if (gv('_firstCloudSyncDone') === false) return '首次云端同步尚未完成';
+      if (gv('_impRunning')) return '导入进行中';
+      if (gv('_addBusy')) return '录入处理中';
+      if (gv('_autoSyncHold')) return '同步暂停中';
+      /* 【p133】与 _ioKickPoll 五道闸门同口径补齐：熔断 / quiet 共享冷却期间
+         自动同步本就暂缓，切换前不该把「正在等保护窗口」误判成数据已同步完。 */
+      if (gv('_syncFuseBlown')) return '反复刷新熔断保护中';
+      if (Number(gv('_ioQuietUntil')) > Date.now()) return '服务端降载冷却中';
+      if (window._restoreCloudHold && window._restoreCloudHold.active) return '恢复待固化屏障中';
+      if (typeof window._fullUploadTxActive === 'function' && window._fullUploadTxActive()) return '全量上传事务中';
+    } catch (e) {}
+    return '';
+  }
+  /* 【p133】不可中断事务清单：这些场景下 location.replace 会直接打断进行中的批次/事务，
+     造成导入账本不完整、云端固化重试链被掐断、_ua 回填丢失，正是「导入要准 / 数据不能错 /
+     数据库不能崩」的硬冲突。兜底切换只允许作用于「可安全中断的等待类」。 */
+  function hardBusy() {
+    try {
+      if (gv('_impRunning') || gv('_addBusy')) return true;
+      if (gv('_autoSyncHold')) return true;
+      if (window._restoreCloudHold && window._restoreCloudHold.active) return true;
+      if (typeof window._fullUploadTxActive === 'function' && window._fullUploadTxActive()) return true;
+      if (gv('_cloudSaving') || gv('_syncIncrRunning')) return true;
+      if (gv('_cloudPullRunning') || gv('_pollIncrRunning')) return true;
+    } catch (e) {}
+    return false;
+  }
+  /* 多端几乎同时放行时，用设备 id 稳定错峰 0~1200ms 再 replace，避免同时下载 3MB 主文档、
+     同时启动首拉与全量扫打向同一 Supabase 免费实例（与 _BOOT_STAGGER 错峰同款思路）。 */
+  function navDelay() {
+    try {
+      var d = localStorage.getItem('mm_access_device_id') || '';
+      var h = 0; for (var i = 0; i < d.length; i++) h = (Math.imul(h, 31) + d.charCodeAt(i)) >>> 0;
+      return h % 1200;
+    } catch (e) { return 0; }
+  }
+  function navigate(force) {
+    if (navDone && !force) return;
+    var key = PFX + targetVer, tried = false;
+    try { tried = sessionStorage.getItem(key) === '1'; } catch (e) {}
+    if (tried && !force) {
+      setState('⚠️ 已切换过一次但本机仍显示旧版（多为浏览器缓存）。请手动强制刷新，或点下方按钮再试一次。');
+      return;
+    }
+    navDone = true;
+    /* 【p136】一次性标记与熔断计数清理移到 doNav() 真正执行前：
+       navigate() 现在只是「排队」，错峰最多 1.2 秒，期间可能检测到新事务而取消切换；
+       若提前写 tried 标记，取消后重进 tick() 会被误判成「已切换过一次」而永久不再尝试。 */
+    /* 点按钮(force) 与本地文件模式立即执行；自动切换按设备错峰，最多 1.2 秒 */
+    if (force || isFile) { try { doNav(force); } catch (e) {} return; }
+    setTimeout(function () { try { doNav(false); } catch (e) {} }, navDelay());
+  }
+  function doNav(force) {
+    /* 【p137】hide() 之后已排队的错峰定时器必须作废，不能弹窗没了还强制切页。 */
+    if (cancelled && !force) return;
+    if (navFired) return;
+    /* 【p136】错峰窗口内可能新起不可中断事务（用户看到「正在切换」后立刻点导入/录入，
+       或后台增量上传恰好启动）。tick() 在 navigate() 后已 return，不再监测，
+       旧写法到点直接 replace 会把刚起的批次账本/固化重试/_ua 回填整段掐断。 */
+    if (!force && hardBusy()) {
+      navDone = false;
+      setState('⏳ 切换前检测到新的导入/同步事务，已暂缓切换；后台同步继续运行，完成后自动切换（数据不会丢）');
+      try { clearTimeout(timer); } catch (e) {}
+      tick();
+      return;
+    }
+    navFired = true;
+    /* 清掉【191】刷新熔断计数：本次是版本切换不是反复强刷，不能让新页一落地就暂停自动同步 */
+    try {
+      sessionStorage.setItem(PFX + targetVer, '1');
+      sessionStorage.removeItem('mm_boot_ts');
+      sessionStorage.removeItem('mm_boot_n');
+    } catch (e) {}
+    if (isFile) { try { location.reload(); } catch (e) {} return; }
+    try { location.replace(onlineUrl()); } catch (e) {}
+  }
+  function tick() {
+    if (!ov || !ov.parentNode) return;
+    tries++;
+    var b = busy(), hard = hardBusy();
+    if (b) setState('⏳ 后台同步继续运行中：' + b +
+                    (hard ? '；该操作不可中断，完成后自动切换新版，不会强制刷新' : '；数据不会丢失，完成后自动切换新版'));
+    else { setState('✅ 数据已同步完成，正在切换到新版…'); navigate(); return; }
+    /* 【p133】兜底只作用于可安全中断的等待类；事务类继续等，绝不强制切换。
+       长事务期间每轮都给可见进度说明，不静默挂起，也不无限重置 tries。 */
+    if (tries >= 50 && hard) setState('⏳ 已等待约 20 秒：当前是不可中断的导入/同步事务，继续等待其完成（不会强制刷新，数据不会丢）');
+    if (tries >= 50 && !hard) { setState('⏳ 已等待约 20 秒，为不耽误使用现在切换（未传完的数据下一轮会继续同步）'); navigate(); return; }
+    timer = setTimeout(tick, 400);
+  }
+  window._forceUpdateShow = function (v, local) {
+    targetVer = String(v || '').trim(); localVer = String(local || '').trim();
+    if (!targetVer) return;
+    isFile = (function(){ try { return location.protocol === 'file:'; } catch(e){ return false; } })();
+    /* 【p131 补漏】_noteCloudAppVer 每轮主轮询都会调到这里：旧写法把状态文案
+       重置成通用等待语，会让「已切换过一次」的缓存排查指引每 20 秒闪一次。
+       弹窗已存在时只更新目标版本，文案继续由 tick() 独占维护。 */
+    if (ov && ov.parentNode) {
+      /* 【p137】目标版本可能在弹窗存续期间再升一版：旧写法只改按钮，
+         标题 / 说明 / 尾部指引仍停在旧号，而 diag.targetVer 与 sessionStorage key 已用新号，
+         文案与实际切换目标不一致。这里逐处对齐。 */
+      if (titleEl) titleEl.textContent = '⚠️ 必须更新到 ' + targetVer + ' 才能继续使用';
+      if (descEl) descEl.textContent = '本机版本 ' + (localVer || '未知') + '，云端已是 ' + targetVer +
+        '。为避免旧版用不同口径算同一份历史、造成各端概率与「几盘一致」结论分叉，本次更新为强制。';
+      if (btn) btn.textContent = isFile ? '已替换文件，点此刷新' : '立即更新到 ' + targetVer;
+      if (tipEl) tipEl.textContent = isFile
+        ? '本机是本地文件打开：请把新版 index.html 与随包文件放到同一目录替换后，点上方按钮刷新。'
+        : '本窗口不可关闭；切换后当前页会原地换成线上新版（不留旧页、不新开标签）。';
+      return;
+    }
+    cancelled = false; navDone = false; navFired = false; tries = 0;
+    try { ov = document.createElement('div'); } catch (e) { return; }
+    ov.id = '_forceUpdateOverlay';   // 独立 id，className 刻意留空：不进 _popupGuardOpen 列表
+    /* 【p134】z 必须高于【134】档的结果/确认/清理弹窗（1100010~1100012）：
+       旧值 1100002 时 recordResultModal / recordConfirmModal / dupCleanModal 一开就把
+       强制更新弹窗整块盖住（实测 elementFromPoint 命中 recordResultTitle），
+       用户看不到也点不到「立即更新」，且这些弹窗命中 _popupGuardOpen 让后台同步让路。
+       1100020 是全页最高层（现最高 1100012），与产品既有 11000xx 档同款。 */
+    ov.style.cssText = 'position:fixed;inset:0;z-index:1100020;background:rgba(10,8,32,.94);' +
+      'display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box;';
+    var card = document.createElement('div');
+    card.style.cssText = 'background:#fff;border-radius:16px;max-width:460px;width:100%;padding:26px 24px;' +
+      'box-shadow:0 20px 60px rgba(0,0,0,.45);font-size:15px;line-height:1.7;color:#333;text-align:center;';
+    var h = document.createElement('div');
+    h.textContent = '⚠️ 必须更新到 ' + targetVer + ' 才能继续使用';
+    h.style.cssText = 'font-size:19px;font-weight:700;color:#302b63;margin-bottom:12px;';
+    var p = document.createElement('div');
+    p.textContent = '本机版本 ' + (localVer || '未知') + '，云端已是 ' + targetVer +
+      '。为避免旧版用不同口径算同一份历史、造成各端概率与「几盘一致」结论分叉，本次更新为强制。';
+    p.style.marginBottom = '10px';
+    var p2 = document.createElement('div');
+    p2.textContent = '✅ 后台数据同步照常继续：刚录入或刚打开时的待传数据会在切换前同步完，不会丢失。';
+    p2.style.cssText = 'background:#e8f5e9;color:#1b5e20;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px;';
+    stateEl = document.createElement('div');
+    stateEl.style.cssText = 'min-height:26px;font-size:14px;color:#5e35b1;font-weight:600;margin-bottom:14px;';
+    stateEl.textContent = '⏳ 后台同步继续运行中…';
+    btn = document.createElement('button');
+    btn.textContent = isFile ? '已替换文件，点此刷新' : '立即更新到 ' + targetVer;
+    btn.style.cssText = 'width:100%;min-height:48px;border:none;border-radius:9px;cursor:pointer;' +
+      'background:linear-gradient(90deg,#0f0c29,#302b63);color:#fff;font-size:16px;font-weight:700;';
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); navigate(true); });
+    var tip = document.createElement('div');
+    tip.textContent = isFile
+      ? '本机是本地文件打开：请把新版 index.html 与随包文件放到同一目录替换后，点上方按钮刷新。'
+      : '本窗口不可关闭；切换后当前页会原地换成线上新版（不留旧页、不新开标签）。';
+    tip.style.cssText = 'margin-top:12px;font-size:12px;color:#888;line-height:1.6;';
+    titleEl = h; descEl = p; tipEl = tip;
+    card.appendChild(h); card.appendChild(p); card.appendChild(p2);
+    card.appendChild(stateEl); card.appendChild(btn); card.appendChild(tip);
+    ov.appendChild(card);
+    try { document.body.appendChild(ov); } catch (e) { return; }
+    /* 不可关闭：屏蔽 ESC 与遮罩穿透，但不阻断同步链路的任何定时器 / 请求 */
+    try {
+      document.addEventListener('keydown', function (e) {
+        if (!ov || !ov.parentNode) return;
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+      ['pointerdown', 'click'].forEach(function (t) {
+        ov.addEventListener(t, function (e) {
+          if (e.target !== btn && !(btn && btn.contains && btn.contains(e.target))) {
+            e.preventDefault(); e.stopPropagation();
+          }
+        }, true);
+      });
+    } catch (e) {}
+    if (timer) { try { clearTimeout(timer); } catch (e) {} }
+    tries = 0; tick();
+  };
+  /* 【p137】云端版本回退 / 对齐时解除强制更新：幂等，不写 tried 标记，
+     这样以后云端再次由更新版本写入时能重新弹出。 */
+  window._forceUpdateHide = function () {
+    cancelled = true; navDone = false;
+    if (timer) { try { clearTimeout(timer); } catch (e) {} timer = 0; }
+    if (ov && ov.parentNode) { try { ov.parentNode.removeChild(ov); } catch (e) {} }
+    ov = null; stateEl = null; btn = null; titleEl = null; descEl = null; tipEl = null;
+    tries = 0; targetVer = '';
+  };
+  /* 供验证与诊断只读探查，不参与任何业务决策 */
+  window._forceUpdateDiag = function () {
+    return { shown: !!(ov && ov.parentNode), targetVer: targetVer, localVer: localVer,
+             navDone: navDone, cancelled: cancelled, tries: tries, busy: busy(), state: stateEl ? stateEl.textContent : '',
+             guardOpen: (typeof window._popupGuardOpen === 'function') ? !!window._popupGuardOpen() : null };
+  };
+})();
+
+  /* ===== 【p138/p139】相似盘定位：点「📍 定位」→ 历史表临时同页视图 + 整段紫色框线 =====
+     设计要点（都是为了「不要有 bug」）：
+     ① 段一律用「时间序位次」，与「第X~Y局」、历史表局号、_dispNoOf 同口径；
+        物理下标在点击瞬间由 _chronoView(P.history).idx 现算，不缓存下标/对象引用。
+     ② 状态只有一份 window._simHL，带数据签名 histSig()：数据一变自动撤销；
+        另有显式「✖ 退出临时定位」出口，不做只增不减的状态机。src 区分来源，
+        关闭某一块面板只撤销该来源的状态，不误伤另一处定位。
+     ③ 贴 class 口径与【66】_applyDupHighlight 逐字同款（[data-idx] → closest('tr')
+        → 跳过 hist-more），重绘自动重贴，与 dup 标红互不覆盖。
+     ④ 【p139】定位即进入「临时同页视图」：renderHistory 只保留匹配段覆盖的行、
+        并把 pageSize 临时放大到全部匹配行数，跨原本多个分页的片段一次全在同一页。
+        不复用 _dupLocate（它按页号翻页，与本需求冲突），但沿用其清筛选/快捷视图口径。
+     ⑤ 纯静态边框/底色，无动画；事件委托挂 document 且只绑一次，详情/复盘 innerHTML
+        每次重算都重建按钮也不受影响。 */
+  (function(){
+    var CLS = 'sim-match-box', FCLS = 'sim-future-row';
+    function histSig(){
+      try {
+        var h = (window.P && P.history) || [], n = h.length;
+        /* 与 _dupDataSig 同款：首/中/尾 rid + 尾时段 + 长度，
+           覆盖云端合并替换中间局、编辑时间、导入、还原等变化，不留指向旧数据的框线。 */
+        var a = h[0] || {}, m = h[Math.floor(n / 2)] || {}, z = h[n - 1] || {};
+        return n + '|' + String(a._rid || '') + '|' + String(m._rid || '') +
+               '|' + String(z._rid || '') + '|' + String(z.timeSlot || '');
+      } catch (e) { return ''; }
+    }
+    /* 【p139】renderHistory 的临时视图判据必须用同一份签名，不另写一份 */
+    window._simHistSig = histSig;
+    /* 【p141】历史表行内取消按钮的可见性：由状态写入点直接保证，
+       renderHistory 末尾的 _applySimHighlight 只作兜底同步。
+       这样即使滚动期 renderHistory 被 _histDeferIfScrolling 让路，按钮也不会滞后。 */
+    function syncCancelBtn(on){
+      try {
+        var el = document.getElementById('histSimCancel');
+        if (el) el.style.display = on ? '' : 'none';
+      } catch (e) {}
+    }
+    function clearBoxes(){
+      try {
+        var rows = document.querySelectorAll('.' + CLS + ',.' + FCLS);
+        for (var i = 0; i < rows.length; i++) rows[i].classList.remove(CLS, FCLS);
+      } catch (e) {}
+    }
+    /* 位次区间 → 物理下标数组。cv.idx[k] 是时间序第 k+1 局在 P.history 里的物理下标，
+       正是 renderHistory 写进 data-idx 的那个值。 */
+    function idxsOf(s, e){
+      var out = [];
+      try {
+        var h = (window.P && P.history) || [];
+        if (!h.length || typeof _chronoView !== 'function') return out;
+        var cv = _chronoView(h);
+        if (!cv || !cv.idx || !cv.idx.length) return out;
+        var a = Math.max(1, Math.min(parseInt(s, 10) || 0, cv.idx.length));
+        var b = Math.max(a, Math.min(parseInt(e, 10) || 0, cv.idx.length));
+        for (var k = a - 1; k <= b - 1; k++) {
+          var v = cv.idx[k];
+          if (typeof v === 'number' && v >= 0 && h[v]) out.push(v);
+        }
+      } catch (err) {}
+      return out;
+    }
+    /* renderHistory 末尾调用；也可由定位动作主动补调。无状态时零 DOM 写入（正常浏览零开销）。 */
+    window._applySimHighlight = function(){
+      try {
+        var st = window._simHL;
+        /* 【p139】不再依赖某一块面板的 display：定位可能来自「匹配的历史片段」
+           或「上局复盘」，框线落在历史表上，由数据签名与显式出口决定存废。 */
+        if (!st || st.sig !== histSig()) {
+          syncCancelBtn(false);
+          if (st) {
+            window._simHL = null;
+            /* 【p139】数据变化时一并清掉原页码记忆，否则下次定位不记新页码、
+               退出会跳到更早那次残留的页码。且本轮 renderHistory 末尾才走到这里，
+               表格刚按旧临时视图渲染完，必须主动重绘一次回到正常分页。 */
+            window._simPrevPage = 0;
+            if (document.querySelector('.' + CLS)) clearBoxes();
+            window._historyRenderSig = null;
+            try { if (typeof renderHistory === 'function') renderHistory(); } catch (e) {}
+          }
+          return;
+        }
+        syncCancelBtn(true);
+        /* 每次调用都用当前 _chronoView 现算物理下标集合：
+           即便两次 renderHistory 之间发生了不改变 sig 的细微变化，也不会框错行。 */
+        var set = Object.create(null), fset = Object.create(null);
+        for (var gi = 0; gi < st.segs.length; gi++) {
+          var ids = idxsOf(st.segs[gi][0], st.segs[gi][1]);
+          for (var jj = 0; jj < ids.length; jj++) set[ids[jj]] = 1;
+        }
+        /* 【p140】未来2局是每段之后的真实历史行，用橙色虚线标；紫色匹配段优先。 */
+        for (var gf = 0; gf < (st.future || []).length; gf++) {
+          var fids = idxsOf(st.future[gf][0], st.future[gf][1]);
+          for (var fj = 0; fj < fids.length; fj++) if (!set[fids[fj]]) fset[fids[fj]] = 1;
+        }
+        var tb = document.getElementById('historyBody');
+        if (!tb) return;
+        var marks = tb.querySelectorAll('[data-idx]');
+        for (var q = 0; q < marks.length; q++) {
+          var tr = marks[q].closest ? marks[q].closest('tr') : null;
+          if (!tr || !tr.classList) continue;
+          if (tr.classList.contains('hist-more')) continue;
+          var idx = parseInt(marks[q].getAttribute('data-idx'), 10);
+          if (isNaN(idx)) continue;
+          if (set[idx]) { tr.classList.add(CLS); tr.classList.remove(FCLS); }
+          else if (fset[idx]) { tr.classList.remove(CLS); tr.classList.add(FCLS); }
+          else tr.classList.remove(CLS, FCLS);
+        }
+      } catch (e) {}
+    };
+    /* segs: [[起始位次, 结束位次], ...]；单段 / 单组 / 定位全部共用同一条路径。
+       【p139】定位 = 进入临时同页视图 + 框线，一个状态一条撤销路径。 */
+    window._simLocateSegs = function(segs, src){
+      try {
+        if (!segs || !segs.length) return false;
+        var set = Object.create(null);
+        /* 按钮属性传来的是字符串，统一规范成数字，杜绝位次循环里字符串比较 */
+        var norm = [];
+        for (var ni = 0; ni < segs.length; ni++) {
+          var a = parseInt(segs[ni][0], 10) || 0, b = parseInt(segs[ni][1], 10) || 0;
+          if (a > 0 && b >= a) norm.push([a, b]);
+        }
+        if (!norm.length) return false;
+        for (var i = 0; i < norm.length; i++) {
+          var ids = idxsOf(norm[i][0], norm[i][1]);
+          for (var j = 0; j < ids.length; j++) set[ids[j]] = 1;
+        }
+        if (!Object.keys(set).length) return false;
+        /* 【p140】每段之后的「未来 2 局」：真实历史表行，裁剪到当前历史长度。
+           不是相似盘片段本身，也不是预测结果，只是让片段之后的实际开奖可见。 */
+        var histN = 0;
+        try { histN = ((window.P && P.history) || []).length; } catch (eN) {}
+        var fut = [];
+        for (var fi = 0; fi < norm.length; fi++) {
+          var fs = norm[fi][1] + 1, fe = Math.min(norm[fi][1] + 2, histN);
+          if (fs <= fe && fs > 0) fut.push([fs, fe]);
+        }
+        window._simHL = { segs: norm, future: fut, sig: histSig(), src: src || 'matchlist', count: Object.keys(set).length };
+        syncCancelBtn(true);
+        /* 沿用 _dupLocate 的清筛选/快捷视图口径：用户主动点了定位，合理 */
+        window._histQuickView = '';
+        try { if (typeof _syncHistQuickUI === 'function') _syncHistQuickUI(); } catch (eQ) {}
+        var fw = document.getElementById('filterWinner'), fp = document.getElementById('filterProfit'),
+            sk = document.getElementById('historySearch');
+        if (fw) fw.value = ''; if (fp) fp.value = ''; if (sk) sk.value = '';
+        var cont = document.querySelector('.history-table-container') || document.getElementById('historyContainer');
+        /* 只在第一次进入临时视图时记原页码：反复定位不覆盖，退出后回到用户原来那页 */
+        if (cont && !window._simPrevPage) {
+          var _pp = parseInt(cont.getAttribute('data-page'), 10);
+          window._simPrevPage = (_pp > 0) ? _pp : 0;
+        }
+        if (cont) cont.setAttribute('data-page', '1');
+        /* 强制重绘：临时视图改变了过滤集与 pageSize，签名必然不同，但保险起见清一次 */
+        window._historyRenderSig = null;
+        try { if (typeof renderHistory === 'function') renderHistory(); } catch (eR) {}
+        /* 滚动到历史表；停手后再补贴一次，覆盖 _histDeferIfScrolling 让路分支 */
+        try {
+          var hEl = document.getElementById('historyContainer') || document.querySelector('.history-table-container');
+          if (hEl && hEl.scrollIntoView) hEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (eS) {}
+        setTimeout(function(){ try { window._applySimHighlight(); } catch (e) {} }, 90);
+        setTimeout(function(){ try { window._applySimHighlight(); } catch (e) {} }, 700);
+        return true;
+      } catch (e) { return false; }
+    };
+    /* 【p139】带来源过滤的撤销：复盘关闭只清复盘那一份，不误伤「匹配的历史片段」的定位。
+       退出临时视图必须强制重绘，否则 renderHistory 的签名守卫会让正常分页回不来。 */
+    window._simClearHighlight = function(src){
+      /* 【p141】来源不匹配时状态未变，按钮可见性必须保持原样（不能误隐藏） */
+      if (src && window._simHL && window._simHL.src !== src) return false;
+      window._simHL = null;
+      syncCancelBtn(false);
+      clearBoxes();
+      /* 恢复进入临时视图之前的页码，再重绘回正常分页 */
+      try {
+        if (window._simPrevPage) {
+          var c2 = document.querySelector('.history-table-container') || document.getElementById('historyContainer');
+          if (c2) c2.setAttribute('data-page', String(window._simPrevPage));
+        }
+      } catch (eP) {}
+      window._simPrevPage = 0;
+      window._historyRenderSig = null;
+      try { if (typeof renderHistory === 'function') renderHistory(); } catch (e) {}
+      return true;
+    };
+    /* 事件委托：两个面板的 innerHTML 每次重算都会重建按钮，挂 document 只绑一次 */
+    document.addEventListener('click', function(ev){
+      try {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var b = t.closest('.sim-locate-btn');
+        if (!b || !b.closest) return;
+        var inMatch = !!b.closest('#simDetailBody');
+        var inRecap = !!b.closest('#simLastRecapBody');
+        var inBar = !!b.closest('#histQuickBar');
+        if (!inMatch && !inRecap && !inBar) return;
+        ev.preventDefault(); ev.stopPropagation();
+        if (b.getAttribute('data-sim-clear') === '1') { window._simClearHighlight(); return; }
+        if (inBar) return;   // 【p141】qv-bar 里的按钮只有「取消定位」一个动作，已在上面处理
+        if (inMatch) {
+          /* 【p139】本局「匹配的历史片段」：按钮只带索引，段区间由同源登记表给出 */
+          if (b.getAttribute('data-sim-all-match') === '1') {
+            /* 【p140】「只要最长的」：只读同源的最长档登记表，短档一概不进临时视图 */
+            window._simLocateSegs((window._simLongestMatchSegs || []).slice(), 'matchlist');
+          } else {
+            var mi = parseInt(b.getAttribute('data-sim-mi'), 10);
+            if (!isNaN(mi) && window._simMatchSegs && window._simMatchSegs[mi])
+              window._simLocateSegs(window._simMatchSegs[mi], 'matchlist');
+          }
+        } else {
+          if (b.getAttribute('data-sim-all') === '1') {
+            window._simLocateSegs(window._simRecapSegs || [], 'recap');
+          } else {
+            var s = b.getAttribute('data-sim-s'), e = b.getAttribute('data-sim-e');
+            window._simLocateSegs([[s, e]], 'recap');
+          }
+        }
+      } catch (e) {}
+    }, true);
+  })();
+
+
+/* ============================================================
+ * 【p142】2027 新年特供皮肤 · 管理员设置 / 还原 / 全局默认
+ * 纯 UI 偏好：只挂在 <html data-skin> 属性上，不改 body.className，
+ * 故 _renderAllSig / _cardsUiSig 不变 —— 切换零重绘、零预测重算、零请求。
+ * 不进 CONFIG(30 键白名单) / computePredSig / P / 备份账本 / 导入锚定。
+ * ============================================================ */
+(function(){
+    var K_LOCAL = 'mm_skin_v1', K_GLOBAL = 'mm_skin_global_v1', NY = 'ny2027', DEF = 'default';
+    function _get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+    function _set(k, v){ try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+    function _norm(v){ return v === NY ? NY : DEF; }
+    function _effective(){
+        var l = _get(K_LOCAL);
+        return (l === NY || l === DEF) ? l : _norm(_get(K_GLOBAL) || DEF);
+    }
+    /* 三个权威 main 写入端统一从这里取全局默认值；函数定义在最后一块脚本，
+       但只在运行时（cloudSave / 备份恢复落地）被调用，声明已就绪。 */
+    window._skinDefaultNow = function(){ return _norm(_get(K_GLOBAL) || DEF); };
+    function _desc(){
+        var el = document.getElementById('skinDesc'); if (!el) return;
+        var l = _get(K_LOCAL), g = _norm(_get(K_GLOBAL) || DEF), e = _effective();
+        el.textContent = '当前本机：' + (e === NY ? '🎊 新年特供' : '默认外观')
+            + ((l === NY || l === DEF) ? '（本机显式设置）' : '（跟随全局默认）')
+            + '　·　全局默认：' + (g === NY ? '🎊 新年特供' : '默认外观');
+    }
+    function _apply(){
+        try {
+            var d = document.documentElement;
+            if (_effective() === NY) d.setAttribute('data-skin', NY);
+            else d.removeAttribute('data-skin');
+        } catch(e){}
+        _desc();
+    }
+    /* 云端 main 读取端：只接受两个合法值；旧云端无字段时不动本机缓存 */
+    window._skinOnCloud = function(v){
+        if (v === NY || v === DEF) _set(K_GLOBAL, v);
+        _apply();
+    };
+    /* 只读诊断，供门禁探针核对（不改任何数据） */
+    window._skinDiag = function(){
+        var p = document.getElementById('skinPanel'), b = document.getElementById('skinBtn');
+        return { attr: document.documentElement.getAttribute('data-skin') || '',
+                 local: _get(K_LOCAL), global: _get(K_GLOBAL), effective: _effective(),
+                 defaultNow: window._skinDefaultNow(),
+                 bodyClass: (document.body && document.body.className) || '',
+                 panel: p ? p.style.display : null, btn: b ? b.style.display : null,
+                 guard: (typeof _popupGuardOpen === 'function') ? _popupGuardOpen() : null };
+    };
+    function _note(t){
+        try { if (typeof techLog === 'function') techLog('[皮肤] ' + t); } catch(e){}
+        var el = document.getElementById('skinDesc');
+        if (el) el.textContent = _descText() + '　·　' + t;
+    }
+    function _descText(){
+        var l = _get(K_LOCAL), g = _norm(_get(K_GLOBAL) || DEF), e = _effective();
+        return '当前本机：' + (e === NY ? '🎊 新年特供' : '默认外观')
+            + ((l === NY || l === DEF) ? '（本机显式设置）' : '（跟随全局默认）')
+            + '　·　全局默认：' + (g === NY ? '🎊 新年特供' : '默认外观');
+    }
+    function _local(v){ _set(K_LOCAL, v); _apply(); }
+    async function _global(v, label){
+        _set(K_GLOBAL, v); _set(K_LOCAL, null); _apply();   // 本机跟随新的全局默认
+        /* 传播复用已有的手动全量上传：自带预检 / 远端合并 / CAS / 分片只传变化片，
+           零新增云端请求路径。云端未就绪时只本机生效，不报错、不影响任何功能。 */
+        if (typeof cloudSave === 'function' && typeof supabaseClient !== 'undefined' && supabaseClient) {
+            try { await cloudSave(true); _note('已' + label + '，正在同步到其它设备'); }
+            catch(e){ _note('已' + label + '（同步未成功，其它设备待下次云端同步）'); }
+        } else {
+            _note('已' + label + '（云端未就绪，本机已生效）');
+        }
+    }
+    var _btn = document.getElementById('skinBtn'), _panel = document.getElementById('skinPanel');
+    if (_btn && _panel) {
+        _btn.onclick = function(){ _panel.style.display = 'flex'; _desc(); };
+        _panel.onclick = function(e){ if (e.target === _panel) _panel.style.display = 'none'; };
+    }
+    var _close = document.getElementById('skinClose');
+    if (_close) _close.onclick = function(){ if (_panel) _panel.style.display = 'none'; };
+    var _en = document.getElementById('skinEnable');
+    if (_en) _en.onclick = function(){ _local(NY); };
+    var _re = document.getElementById('skinRestore');
+    if (_re) _re.onclick = function(){ _local(DEF); };   // 只还原本机，不动全局默认
+    var _sd = document.getElementById('skinSetDefault');
+    if (_sd) _sd.onclick = function(){ _global(NY, '设为全局默认'); };
+    var _cd = document.getElementById('skinClearDefault');
+    if (_cd) _cd.onclick = function(){ _global(DEF, '取消全局默认'); };
+    _apply();   // 启动即恢复：本机显式设置 > 云端全局默认缓存 > 默认外观
+})();
 </script>
 </body>
 </html>
